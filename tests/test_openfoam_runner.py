@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,6 +16,15 @@ SPEC.loader.exec_module(RUNNER)
 
 
 class OpenFOAMEnvironmentTests(unittest.TestCase):
+    @unittest.skipUnless(os.name=="posix", "POSIX OpenFOAM environment setup")
+    def test_sourced_script_receives_no_accidental_filename_argument(self):
+        with tempfile.TemporaryDirectory() as temp:
+            candidate=Path(temp)/"openfoam path with spaces.sh"
+            candidate.write_text('if [ "$#" -ne 0 ]; then return 43; fi\n'
+                                 'export ARCHIMEDEFAN_FOAM_FIXTURE="configured"\n')
+            env=RUNNER.source_openfoam_environment(candidate)
+            self.assertEqual(env.get("ARCHIMEDEFAN_FOAM_FIXTURE"),"configured")
+
     def test_binaries_alone_are_not_a_configured_environment(self):
         with patch.object(RUNNER.shutil, "which", return_value="/usr/bin/foam"):
             self.assertFalse(RUNNER.openfoam_environment_ready({"PATH": "/usr/bin"}))
