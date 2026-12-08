@@ -245,6 +245,14 @@ class MeasurementTests(unittest.TestCase):
             for comparison in report["comparisons"]:
                 self.assertEqual(comparison["data_kind"],"synthetic")
                 self.assertEqual(comparison["comparison_status"],"matched_within_declared_tolerances")
+            study=report["uncertainty_linearization_study"]
+            nominal,boundary=study["cases"]
+            self.assertEqual(nominal["invalid_draws"],0)
+            self.assertLess(abs(nominal["relative_std_difference_from_first_order"]),.02)
+            self.assertGreater(boundary["invalid_draws"],0)
+            self.assertIsNone(boundary["mc_standard_uncertainty_all_draws"])
+            self.assertEqual(boundary["first_order_linearization_status"],"requires_nonlinear_assessment")
+            self.assertEqual(len(nominal["draw_provenance"]["draws_sha256_float64_little_endian"]),64)
 
 
 class SpectralTests(unittest.TestCase):
