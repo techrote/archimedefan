@@ -132,6 +132,17 @@ class MeasurementTests(unittest.TestCase):
         rows[2]["restriction_id"]=rows[3]["restriction_id"]="different"
         self.assertFalse(compare_measurement_groups(reduce_measurements(rows),0,1)["same_restriction_id"])
 
+    def test_matched_flow_allows_explicitly_different_throttle(self):
+        rows=[row("A",i) for i in range(2)]+[row("B",i,restriction_id="other") for i in range(2)]
+        report=reduce_measurements(rows)
+        with self.assertRaises(ValueError):
+            compare_measurement_groups(report,0,1,require_same_restriction=False)
+        compared=compare_measurement_groups(report,0,1,
+            matching={"rpm":.01,"volume_flow_m3_s":.01}, require_same_restriction=False)
+        self.assertEqual(compared["comparison_status"],"matched_within_declared_tolerances")
+        self.assertFalse(compared["same_restriction_id"])
+        self.assertFalse(compared["require_same_restriction"])
+
     def test_json_roundtrip_config_and_csv(self):
         config=MeasurementConfig(**json.loads(json.dumps(asdict(MeasurementConfig()))))
         rows=parse_measurements_csv(synthetic_csv_text())
@@ -214,6 +225,13 @@ class SpectralTests(unittest.TestCase):
         self.assertAlmostEqual(result["order"][peak],1)
         self.assertAlmostEqual(result["rms_from_psd"],1/math.sqrt(2),places=6)
         self.assertEqual(result["calibration_reference"],"uncalibrated")
+
+    def test_nonfinite_spectral_outputs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            time_series_spectrum(np.arange(16)*1e-309,np.arange(16,dtype=float))
+        with np.errstate(over="ignore",invalid="ignore",divide="ignore"):
+            with self.assertRaises(ValueError):
+                time_series_spectrum(np.arange(32)/100,1e200*np.sin(np.arange(32)))
 
     def test_timing_and_physical_units_are_not_invented(self):
         t=np.arange(32)/100.

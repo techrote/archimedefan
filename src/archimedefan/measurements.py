@@ -443,6 +443,7 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
 def compare_measurement_groups(
     report: Mapping[str, Any], reference_group: int, candidate_group: int,
     matching: Mapping[str, float] | None = None,
+    require_same_restriction: bool = True,
 ) -> dict:
     """Compare B-A using paired variation and common-calibration covariance.
 
@@ -460,8 +461,12 @@ def compare_measurement_groups(
     matching = {"rpm": .01} if matching is None else dict(matching)
     if not matching:
         raise ValueError("at least one explicit matching quantity is required")
+    if not isinstance(require_same_restriction, bool):
+        raise ValueError("require_same_restriction must be a boolean")
+    if not require_same_restriction and not (set(matching) & {"volume_flow_m3_s", "static_pressure_pa"}):
+        raise ValueError("different restrictions require an explicit matched flow or pressure target")
     matches = {}
-    eligible = a["restriction_id"] == b["restriction_id"]
+    eligible = not require_same_restriction or a["restriction_id"] == b["restriction_id"]
     for name, tolerance in matching.items():
         if name not in METRIC_UNITS or not math.isfinite(tolerance) or tolerance < 0:
             raise ValueError("matching requires known metrics and finite non-negative relative tolerances")
@@ -479,6 +484,7 @@ def compare_measurement_groups(
         "data_kind": report["data_kind"], "notice": report["notice"],
         "reference_group": reference_group, "candidate_group": candidate_group,
         "matching": matches, "same_restriction_id": a["restriction_id"] == b["restriction_id"],
+        "require_same_restriction": require_same_restriction,
         "comparison_status": "matched_within_declared_tolerances" if eligible else "not_matched_no_ranking",
         "metrics": {},
     }
@@ -543,6 +549,8 @@ def time_series_spectrum(
         raise ValueError("nonuniform sampling exceeds the declared timing tolerance; resampling needs a separate justified method")
     if signal_unit not in {"arbitrary", "V", "Pa", "m/s^2"}:
         raise ValueError("signal_unit must be arbitrary, V, Pa or m/s^2")
+    if not isinstance(calibration_reference, str):
+        raise ValueError("calibration_reference must be text")
     if signal_unit != "arbitrary" and not calibration_reference.strip():
         raise ValueError("physical signal units require a calibration reference")
     if rpm is not None and (_number(rpm, "rpm") <= 0):
@@ -551,10 +559,16 @@ def time_series_spectrum(
     if isinstance(segment, bool) or not isinstance(segment, int) or not 16 <= segment <= len(y):
         raise ValueError("nperseg must be an integer between 16 and sample count")
     fs = 1.0/median_dt
+    if not math.isfinite(fs) or fs <= 0:
+        raise ValueError("sampling interval is not numerically representable as a finite positive rate")
+    if rpm is not None and rpm/60 <= 0:
+        raise ValueError("rotation frequency is below numerical resolution")
     freq, psd = welch(y, fs=fs, window="hann", nperseg=segment, noverlap=segment//2,
                       detrend="constant", scaling="density")
+    if not np.all(np.isfinite(freq)) or not np.all(np.isfinite(psd)):
+        raise ValueError("spectral estimate overflowed or became nonfinite")
     integrated = float(trapezoid(psd, freq))
-    return {
+    result = {
         "method": "Welch_Hann_50percent_overlap_constant_detrend",
         "sample_count": len(y), "sample_rate_hz": fs, "maximum_relative_timing_jitter": jitter,
         "nperseg": segment, "frequency_hz": freq.tolist(), "psd": psd.tolist(),
@@ -564,6 +578,8 @@ def time_series_spectrum(
         "calibration_reference": calibration_reference or "uncalibrated",
         "notice": "A fixed-speed spectrum only; no A weighting, sound level, acoustic power, balance acceptance or variable-speed order tracking is inferred.",
     }
+    json.dumps(result, allow_nan=False)
+    return result
 
 
 def demo_rows(seed: int = 20261208) -> list[dict]:

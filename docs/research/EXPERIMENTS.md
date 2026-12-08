@@ -33,9 +33,11 @@ The reducer defaults to matched RPM within a declared 1% numerical tolerance and
 an identical restriction label. That tolerance is an analysis setting, not an
 instrument specification or an operating recommendation. Callers can instead
 require multiple quantities or another explicitly named metric. It returns
-no ranked difference when the match fails. For a controlled matched-flow test,
-use a common restriction_id to identify the same measurement installation and
-record actual valve/throttle settings in the run manifest and notes.
+no ranked difference when the match fails. For a controlled matched-flow curve comparison, different throttle settings may
+be required. Explicitly set require_same_restriction=False and match flow or
+pressure as well as any RPM target. The code then retains the different
+restriction labels. RPM alone cannot enable this opt-out. Record the common
+measurement installation and actual throttle settings in the manifest.
 
 ## Instrumentation and installation record
 
