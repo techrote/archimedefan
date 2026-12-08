@@ -1,0 +1,105 @@
+# Executed aerodynamic research checkpoint
+
+**Disposition: experimental / Draft / HOLD. No physical performance ranking or
+rotor qualification is established.** The machine-readable
+[run manifest](../../results/aerodynamics/run_manifest.json) records execution
+time, package versions, model-source hashes and output hashes.
+
+## Executed work
+
+- 26 aerodynamic/annular qualification tests passed, including independent
+  analytical limits, conservation, invalid-input rejection, geometry matching,
+  conditional-domain refusal and adverse bypass conditioning.
+- Six radial resolutions were executed for annular numerical convergence.
+- 36 annular base-flow parameter combinations were solved.
+- 294 comparative pressure-flow samples were evaluated across six proxy
+  designs. Only 124 were inside the declared model domain; other performance
+  values remain null.
+- 768 paired closure scenarios were executed: 128 shared draws across six
+  designs, using seed 50401. The larger-splitter configuration had three
+  unsupported samples at the selected delivered flow.
+
+These counts are numerical research work. There were no physical tests,
+measured prototype polars, original rotor CAD, or certified operating values.
+
+## Numerical verification
+
+The conservative annular solver reproduced the analytical Poiseuille/Couette
+solutions with second-order convergence. At 256 radial cells, the relative
+flow error was 1.5259e-5 (0.001526%) and the relative torque error 1.1775e-9.
+The wide-gap test independently exercised curvature terms; the narrow-gap test
+recovered the plane-channel asymptote. Zero forcing and equal-speed rigid-body
+rotation correctly produced zero dissipation/torque where applicable.
+
+The discrete axial-force, torque-flux and power ledgers closed to numerical
+roundoff in the tested cases. This verifies the stated equations; it does not
+establish that a real spinning ring remains in their laminar base-flow regime.
+
+Raw data: [convergence CSV](../../results/aerodynamics/gap_convergence.csv),
+[convergence JSON](../../results/aerodynamics/gap_convergence.json),
+[gap parameter sweep](../../results/aerodynamics/gap_sweep.csv).
+
+## A conditional comparison, not a measured fan curve
+
+The following illustration uses the documented default closures, 1200 rpm as a
+numerical speed input and 0.075 m3/s delivered flow. Pressure belongs to the
+model's ideal constant-open-area stream tube. It is not automatically the
+static pressure reported by an ISO/AMCA fan test installation.
+
+| Proxy configuration | Conditional pressure (Pa) | Conditional shaft power (W) | Conditional static efficiency |
+|---|---:|---:|---:|
+| Banded | 10.419 | 1.6464 | 47.46% |
+| Banded, small splitters | 9.719 | 1.7993 | 40.51% |
+| Banded, large splitters | 8.976 | 1.8716 | 35.97% |
+| Conventional, equal blades | 9.068 | 1.4874 | 45.72% |
+| Conventional, equal envelope | 12.189 | 1.7334 | 52.74% |
+| Conventional, equal clearance | 10.056 | 1.4874 | 50.71% |
+
+This table is an example of what the assumptions imply, not a performance
+claim. The equal-envelope conventional reference has more swept area; the
+equal-clearance reference has a smaller housing bore. The small difference
+between the first and fourth rows is especially sensitive to unknown losses.
+It cannot support an efficiency claim for the printed prototype.
+
+Reproduce an individual row with evaluate_point(default_designs()[name], .075).
+The complete declared-domain curves and null exclusions are retained in
+[fan_scenarios.json](../../results/aerodynamics/fan_scenarios.json) and
+[fan_scenarios.csv](../../results/aerodynamics/fan_scenarios.csv).
+
+## What the closure sweep tells us
+
+At the same selected delivered flow, the banded-minus-equal-blades efficiency
+difference ranged across both signs in the selected closure ensemble. Its
+5th/50th/95th percentiles were approximately -18.22 / -3.94 / +6.89 percentage
+points. These are scenario-set summaries, not confidence limits or estimated
+probabilities of physical benefit.
+
+The chosen default splitters did not receive an automatic improvement factor.
+Their extra area can create lift, blockage and drag; sufficiently ineffective
+splitters are an explicit loss. Their poorer result in this scenario set does
+not rule out a better geometry, different incidence, realistic cascade effects
+or a measured benefit under restriction. It does rule out treating added
+splitter area as a free pressure/efficiency improvement inside this model.
+
+The useful conclusion is a measurement priority: the result depends materially
+on the unknown blade/cascade polar, conventional tip-loss penalty, rotating-ring
+windage and splitter effectiveness. Reducing numerical discretisation error
+cannot settle those uncertainties.
+
+Raw paired draws, per-sample exclusions, exact configurations, matching
+contracts and summaries are retained in
+[closure_sensitivity.json](../../results/aerodynamics/closure_sensitivity.json),
+[closure_draws.csv](../../results/aerodynamics/closure_draws.csv), and
+[closure_sensitivity.csv](../../results/aerodynamics/closure_sensitivity.csv).
+
+## Independent solver status
+
+The OpenFOAM runner and all six benchmark case templates were generated and
+their preparation path executed. This checkpoint alone has status
+prepared_not_executed for OpenFOAM; no independent OpenFOAM result is claimed
+until an actual run records executed_verification_pass or
+executed_verification_fail. The final integration's archived workflow results
+may supply that later evidence.
+
+See [model derivations and limitations](AERODYNAMICS.md) and the
+[OpenFOAM benchmark protocol](OPENFOAM_BENCHMARK.md).

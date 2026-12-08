@@ -88,6 +88,12 @@ class AnnularGapTests(unittest.TestCase):
             self.assertLess(r["verification"]["torque_relative_error"],1e-4)
             json.dumps(r,allow_nan=False)
 
+    def test_incompressible_warning_uses_peak_not_mean_velocity(self):
+        r=solve_annular_gap(AnnularGapConfig(rpm=0,delta_pressure_pa=1100))
+        self.assertLess(abs(r["mean_axial_velocity_m_s"]),.3*343)
+        self.assertGreater(max(r["profiles"]["axial_velocity_m_s"]),.3*343)
+        self.assertIn("incompressible_assumption_requires_review",r["flags"])
+
 
 if __name__=="__main__":
     unittest.main()

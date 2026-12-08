@@ -143,6 +143,11 @@ divided by the exact open cross-sectional area. At each radial station, the
 relative tangential velocity is U - swirl_exit/2. A bounded root solve enforces
 the local angular-momentum balance between blade torque and downstream swirl.
 
+The pressure quantity belongs to an ideal stream tube of constant open area.
+It is not automatically equivalent to fan static pressure measured across an
+ISO/AMCA installation: inlet/outlet area change, diffuser recovery, plenum
+kinetic energy and the measurement reference planes need separate treatment.
+
 The assumed section coefficients are
 
     C_L = lift_slope * incidence
@@ -180,6 +185,11 @@ For the banded case, the outer annular bypass is solved from
 R_laminar comes from the verified exact annular solution; K_entry and the ring
 windage multiplier are unknown closures. Multiplying an exact laminar result
 by an assumed correction does not validate a real gap model.
+
+Bypass root bracketing only uses supported internal swirl solutions. The final
+mass-balance residual is reported and checked against max(1e-10 m3/s,
+1e-7 times gross flow); meeting a root-variable tolerance alone is insufficient
+near an ill-conditioned, almost zero-pressure operating point.
 
 Splitters receive their actual extra surface area and blockage. Their lift
 effectiveness is independently varied from zero to one while their drag

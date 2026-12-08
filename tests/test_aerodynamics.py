@@ -19,6 +19,7 @@ class AerodynamicsTests(unittest.TestCase):
                     self.assertGreater(r["static_efficiency"],0)
                     self.assertLessEqual(r["static_efficiency"],1)
                     self.assertAlmostEqual(r["gross_flow_m3_s"],flow+r["leakage_flow_m3_s"],places=12)
+                    self.assertLess(abs(r["diagnostics"]["bypass_balance_residual_m3_s"]),1e-10)
 
     def test_outside_incidence_is_null_not_stall_extrapolation(self):
         r=evaluate_point(AeroConfig(),.01)
@@ -94,7 +95,17 @@ class AerodynamicsTests(unittest.TestCase):
         self.assertEqual(a,b)
         self.assertFalse(a["physical_ranking_established"])
         self.assertIn("not physical benefit probability",a["interpretation"])
+        self.assertEqual(a["configurations"]["banded_proxy"]["rpm"],pair["banded_proxy"].rpm)
+        self.assertIn("matching",a)
         json.dumps(a,allow_nan=False)
+
+    def test_ill_conditioned_bypass_is_audited_not_silently_accepted(self):
+        c=AeroConfig(housing_radius_m=.3,gap_entrance_loss_coefficient=.01,incidence_limit_deg=20,radial_stations=8)
+        r=evaluate_point(c,.09)
+        if r["supported"]:
+            self.assertLessEqual(abs(r["diagnostics"]["bypass_balance_residual_m3_s"]),max(1e-10,1e-7*r["gross_flow_m3_s"]))
+        else:
+            self.assertIsNone(r["pressure_pa"])
 
     def test_equal_shaft_power_reproduces_known_supported_point(self):
         c=AeroConfig()
