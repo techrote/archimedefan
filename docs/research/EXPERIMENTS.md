@@ -158,6 +158,13 @@ a common scale uncertainty generally does not. This is not permission to
 declare unrelated instruments or changing zero drift fully correlated.
 One report requires a single explicitly identified calibration session.
 
+The output separately records calibration_evidence.status. Default examples
+remain illustrative_assumptions; missing references are explicitly identified.
+Even supplied references are marked not independently verified. Entering zero
+standard uncertainty with an absent calibration reference does not establish
+exact physical measurement. Comparison outputs retain specimen/point identities,
+the calibration session and evidence status.
+
 Matched pair_ids use the variation of paired differences. Otherwise independent
 group-mean Type A variances are added. Partial pairing is not silently promoted
 to a fully paired experiment. The alternative Type B uncertainty obtained by
@@ -171,6 +178,13 @@ orifice pressure, denominator singularities and large uncertainty can invalidate
 first-order propagation. The code rejects zero orifice pressure in uncertainty
 reduction and flags proximity to the pressure uncertainty scale. Unmodelled
 installation bias and prototype variability are not included.
+
+Efficiency ratios are also flagged when their denominator power is within five
+stated standard uncertainties of zero. This heuristic identifies an unreliable
+linearization, not a physical operating limit. Such a flag is retained in group
+comparisons. It does not make the other ratios physically validated. The
+orifice-flow Type B calculation has an independent analytical sensitivity check
+for pressure, density, coefficient, expansibility and both diameters.
 
 ## CSV, API and reproducibility
 

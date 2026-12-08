@@ -87,6 +87,38 @@ class MeasurementTests(unittest.TestCase):
         self.assertAlmostEqual(a["type_b_standard_uncertainty"],b["type_b_standard_uncertainty"],places=7)
         self.assertAlmostEqual(a["type_b_standard_uncertainty"],math.hypot(40*.005,.2),places=7)
 
+    def test_missing_calibration_evidence_is_explicit(self):
+        config=MeasurementConfig(calibrations={name:Calibration() for name in SENSORS},
+            calibration_basis="user_assigned", flow_calibration_reference="not_supplied")
+        report=reduce_measurements([row(repeat=i,data_kind="measured") for i in range(2)],config)
+        self.assertEqual(report["calibration_evidence"]["status"],"incomplete_references")
+        self.assertIn("static_pressure_pa",report["calibration_evidence"]["missing_references"])
+        self.assertTrue(any("zero uncertainty" in warning for warning in report["warnings"]))
+
+    def test_efficiency_near_uncertain_denominator_is_flagged(self):
+        rows=[row(repeat=i,current_a=.001,volume_flow_m3_s=1e-6,torque_nm=None) for i in range(2)]
+        group=reduce_measurements(rows)["groups"][0]
+        metric=group["metrics"]["wire_to_air_static_efficiency"]
+        self.assertGreater(metric["estimate"],0)
+        self.assertLess(metric["estimate"],1)
+        self.assertEqual(metric["linearization_status"],"requires_nonlinear_assessment")
+        rows += [row("B",i,current_a=.001,volume_flow_m3_s=1e-6,torque_nm=None) for i in range(2)]
+        comparison=compare_measurement_groups(reduce_measurements(rows),0,1)
+        self.assertEqual(comparison["metrics"]["wire_to_air_static_efficiency"]["linearization_status"],"requires_nonlinear_assessment")
+        self.assertEqual(comparison["reference_identity"]["specimen_id"],"A")
+        self.assertEqual(comparison["candidate_identity"]["specimen_id"],"B")
+
+    def test_orifice_uncertainty_matches_analytic_sensitivities(self):
+        config=MeasurementConfig(flow_method="orifice")
+        report=reduce_measurements([row(repeat=i,volume_flow_m3_s=None,orifice_dp_pa=100.) for i in range(2)],config)
+        metric=report["groups"][0]["metrics"]["volume_flow_m3_s"]
+        beta=config.orifice_diameter_m/config.duct_diameter_m
+        dp_u=math.hypot(100*.005,.1)
+        relative=math.sqrt((.0122/.61)**2+.002**2+(.5*dp_u/100)**2+
+            (.5*.012/1.2041)**2+(2*.00005/(.05*(1-beta**4)))**2+
+            (2*beta**4*.00005/(.1*(1-beta**4)))**2)
+        self.assertAlmostEqual(metric["type_b_standard_uncertainty"]/metric["estimate"],relative,places=8)
+
     def test_single_repeat_does_not_claim_zero_uncertainty(self):
         metric=reduce_measurements([row()])["groups"][0]["metrics"]["static_pressure_pa"]
         self.assertIsNone(metric["type_a_standard_uncertainty"])

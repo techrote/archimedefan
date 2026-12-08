@@ -407,6 +407,17 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
             warnings.append("A nonpositive input power prevents the corresponding fan-efficiency calculation.")
         if any((row["wire_to_air_static_efficiency"] or 0) > 1 or (row["shaft_static_efficiency"] or 0) > 1 for row in reduced):
             warnings.append("A static efficiency exceeds unity: check pressure/flow definitions, calibration and input-power measurement.")
+        for efficiency_name, power_name in (("wire_to_air_static_efficiency", "electrical_power_w"),
+                                            ("shaft_static_efficiency", "shaft_power_w")):
+            power_metric = metrics[power_name]
+            if metrics[efficiency_name]["estimate"] is None:
+                continue
+            power_uncertainty = power_metric.get("combined_standard_uncertainty")
+            if power_uncertainty is None:
+                power_uncertainty = power_metric.get("type_b_standard_uncertainty")
+            if power_uncertainty and power_metric["estimate"] <= 5 * power_uncertainty:
+                metrics[efficiency_name]["linearization_status"] = "requires_nonlinear_assessment"
+                warnings.append(f"{power_name} is close to its stated uncertainty scale; first-order {efficiency_name} uncertainty can be unreliable near the denominator boundary.")
         if config.flow_method == "orifice":
             cal = _calibration(config, "orifice_dp_pa")
             corrected_dp = [row["orifice_dp_pa"]*cal.scale+cal.offset for row in samples]
@@ -421,9 +432,26 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
                               for s, r in zip(samples, reduced)],
         })
     notice = "Synthetic example observations; no fan performance was measured." if kind == "synthetic" else "User-labelled measured observations; authenticity, calibration and rig conformity are not verified by this software."
+    active_sensors = set(required_numeric)
+    if any(row.get("torque_nm") is not None for row in rows):
+        active_sensors.add("torque_nm")
+    references = {sensor: _calibration(config, sensor).reference for sensor in sorted(active_sensors)}
+    missing_references = [sensor for sensor, reference in references.items()
+                          if reference.strip().lower() in {"not_supplied", "unprovided", "unknown"}]
+    if config.flow_calibration_reference.strip().lower() in {"not_supplied", "unprovided", "unknown"}:
+        missing_references.append("flow_measurement_method")
+    assumed_references = any(reference == "illustrative_assumption" for reference in references.values())
+    assumed_references = assumed_references or config.flow_calibration_reference == "illustrative_assumption_not_a_calibrated_rig"
+    evidence_status = ("incomplete_references" if missing_references else
+                       "illustrative_assumptions" if assumed_references or "illustrative" in config.calibration_basis.lower()
+                       else "references_supplied_not_independently_verified")
     report = {
         "schema_version": 1, "data_kind": kind, "notice": notice,
         "config": asdict(config), "calibration_session": next(iter(sessions)),
+        "calibration_evidence": {"status": evidence_status, "active_channel_references": references,
+                                 "flow_calibration_reference": config.flow_calibration_reference,
+                                 "missing_references": missing_references,
+                                 "interpretation": "Software records references; it does not verify certificates or establish that the budget covers all significant effects."},
         "calibration_model": {"parameter_names": names, "parameter_values": parameters.tolist(),
                               "covariance": covariance.tolist(),
                               "assumption": "The same calibration parameters apply to every row; other parameters independent unless explicit correlations supplied."},
@@ -436,6 +464,8 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
     }
     if "illustrative" in config.calibration_basis.lower():
         report["warnings"].append("The uncertainty budget is illustrative; replace it with actual instrument and calibration evidence before interpreting physical comparisons.")
+    if missing_references:
+        report["warnings"].append("Calibration references are missing for: " + ", ".join(missing_references) + ". A supplied zero uncertainty must not be interpreted as evidence of exact physical measurement.")
     json.dumps(report, allow_nan=False)
     return report
 
@@ -483,6 +513,10 @@ def compare_measurement_groups(
     result = {
         "data_kind": report["data_kind"], "notice": report["notice"],
         "reference_group": reference_group, "candidate_group": candidate_group,
+        "reference_identity": {key: a[key] for key in ("specimen_id", "point_id", "restriction_id")},
+        "candidate_identity": {key: b[key] for key in ("specimen_id", "point_id", "restriction_id")},
+        "calibration_session": report["calibration_session"],
+        "calibration_evidence": report.get("calibration_evidence"),
         "matching": matches, "same_restriction_id": a["restriction_id"] == b["restriction_id"],
         "require_same_restriction": require_same_restriction,
         "comparison_status": "matched_within_declared_tolerances" if eligible else "not_matched_no_ranking",
@@ -520,6 +554,8 @@ def compare_measurement_groups(
             "expanded_interval": [delta-expanded, delta+expanded] if expanded is not None else None,
             "type_b_if_calibrations_were_independent": math.hypot(ma["type_b_standard_uncertainty"], mb["type_b_standard_uncertainty"]),
         }
+        if ma.get("linearization_status") == "requires_nonlinear_assessment" or mb.get("linearization_status") == "requires_nonlinear_assessment":
+            result["metrics"][name]["linearization_status"] = "requires_nonlinear_assessment"
     result["interpretation"] = "Conditional difference estimate. Shared calibration may cancel partially; model/installation bias and coverage probability are not established. A synthetic comparison supports no physical ranking."
     return result
 
