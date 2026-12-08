@@ -169,10 +169,23 @@ relaxationFactors { fields { p 0.3; } equations { U 0.7; } }
     return manifest
 
 
+def openfoam_environment_ready(env: dict) -> bool:
+    """A distribution package can expose binaries without its required etc files."""
+    commands = ("simpleFoam", "blockMesh", "checkMesh", "postProcess")
+    if not all(shutil.which(cmd, path=env.get("PATH", "")) for cmd in commands):
+        return False
+    locations = []
+    if env.get("FOAM_ETC"):
+        locations.append(Path(env["FOAM_ETC"]) / "controlDict")
+    if env.get("WM_PROJECT_DIR"):
+        locations.append(Path(env["WM_PROJECT_DIR"]) / "etc" / "controlDict")
+    return any(path.is_file() for path in locations)
+
+
 def openfoam_environment() -> dict:
-    """Use PATH, otherwise source a known installed package's bashrc quietly."""
+    """Use a configured environment, otherwise source an installed bashrc quietly."""
     env = dict(os.environ)
-    if all(shutil.which(cmd, path=env.get("PATH")) for cmd in ("simpleFoam", "blockMesh", "checkMesh", "postProcess")):
+    if openfoam_environment_ready(env):
         return env
     candidates = [Path("/usr/share/openfoam/etc/bashrc")]
     for root, pattern in (("/usr/share", "openfoam*/etc/bashrc"), ("/usr/lib/openfoam", "*/etc/bashrc"), ("/opt", "openfoam*/etc/bashrc")):
@@ -183,9 +196,9 @@ def openfoam_environment() -> dict:
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, timeout=30)
             # Captured environment is used internally and never printed/logged.
             parsed = dict(item.split("=",1) for item in result.stdout.decode(errors="replace").split("\0") if "=" in item)
-            if all(shutil.which(cmd, path=parsed.get("PATH")) for cmd in ("simpleFoam","blockMesh","checkMesh","postProcess")):
+            if result.returncode == 0 and openfoam_environment_ready(parsed):
                 return parsed
-    raise RuntimeError("OpenFOAM executables unavailable; install/source an OpenCFD package with simpleFoam, blockMesh, checkMesh and postProcess")
+    raise RuntimeError("OpenFOAM environment unavailable; install/source an OpenCFD package with simpleFoam, blockMesh, checkMesh, postProcess and its etc/controlDict configuration")
 
 
 def run_command(case: Path, args: list[str], env: dict, *, timeout: int) -> str:
@@ -195,6 +208,8 @@ def run_command(case: Path, args: list[str], env: dict, *, timeout: int) -> str:
                                    timeout=timeout, check=False)
     text = log_path.read_text(errors="replace")
     if completed.returncode != 0:
+        print(f"Last solver log lines from {log_path}:", file=sys.stderr)
+        print("\n".join(text.splitlines()[-60:]), file=sys.stderr)
         raise RuntimeError(f"{args[0]} exited {completed.returncode}; see {log_path}")
     return text
 
