@@ -137,7 +137,7 @@ def solve_annular_gap(config: AnnularGapConfig = AnnularGapConfig(), *, include_
         flags.extend(["centrifugal_instability_not_resolved", "taylor_vortices_and_turbulent_windage_not_resolved"])
     if abs(mean_u)*2*gap/nu > 1000:
         flags.append("axial_reynolds_number_requires_regime_assessment")
-    if max(abs(wi*a), abs(wo*b), abs(mean_u)) > 0.3*343:
+    if max(abs(wi*a), abs(wo*b), float(np.max(np.abs(axial)))) > 0.3*343:
         flags.append("incompressible_assumption_requires_review")
     result = {"model": "concentric_annular_laminar_base_flow_v1",
         "status": "numerically_solved_unvalidated_for_rotor", "config": asdict(config), "flags": flags,

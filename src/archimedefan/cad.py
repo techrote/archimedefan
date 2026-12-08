@@ -52,17 +52,21 @@ def export_stl(mesh:dict[str,Any],path:str|Path,include_stationary:bool=False)->
 
 
 def openscad_text(config:GeometryConfig|dict[str,Any]|None=None,*,radial_segments:int=24,axial_segments:int=64,circumferential_segments:int=128)->str:
+    """Editable 2D Boolean union followed by a common axial twist.
+
+    All rotor parts share the same constant twist; hub and band are axisymmetric.
+    Unioning the section first avoids expensive repeated 3D mesh intersections.
+    """
     c=require_valid(config)
-    # Reuse mesh argument validation without producing the larger export mesh.
     build_mesh(c,radial_segments=radial_segments,axial_segments=4,circumferential_segments=circumferential_segments,include_housing=False)
     if isinstance(axial_segments,bool) or not isinstance(axial_segments,int) or not 4<=axial_segments<=192:
         raise ValueError("axial_segments must be an integer from 4 to 192")
     values="\n".join(f"{name} = {json.dumps(value)};" for name,value in c.to_dict().items())
     return """// ARCHIMEDEFAN — editable geometric research proxy, dimensions mm.
 // No original prototype CAD, print qualification or operating limit is supplied.
-// F6/CLI rendering produces a Boolean union. Preview components overlap at joins.
+// F6/CLI rendering produces a Boolean-union section followed by common twist.
 // Tangential blade thickness is arc width; root collars are NOT true fillets.
-// export_part: \"rotor\", \"housing\", or \"assembly\" (separate moving/stationary bodies).
+// export_part: \"rotor\", \"housing\", or \"assembly\".
 """+values+f"""
 export_part = "rotor";
 radial_segments = {radial_segments};
@@ -78,67 +82,164 @@ rhous=(!banded && reference_mode=="equal_clearance" ? rt : ro)+housing_clearance
 span=rt-rh;
 function bump(d)=let(x=max(0,min(1,1-max(d,0)/root_flare_span_mm))) x*x*(3-2*x);
 function thick(r,splitter=false)=blade_thickness_mm+root_flare_mm*((splitter?0:bump(r-rh))+bump(rt-r));
-function pidx(s,i,j)=(s*(radial_segments+1)+i)*(axial_segments+1)+j;
-function bpoint(s,i,j,phase,splitter)=
+function profile_point(side,i,phase,splitter)=
     let(r0=splitter?rt-span*splitter_span_fraction:rh-join_overlap_mm,
         r1=rt+(banded?join_overlap_mm:0),
         r=r0+(r1-r0)*i/radial_segments,
-        z=axial_length_mm*(j/axial_segments-.5),
-        a=phase+twist_deg*j/axial_segments+sweep_deg*(r-rh)/span
-          +(s==0?-1:1)*thick(r,splitter)/(2*r)*180/PI)
-    [r*cos(a),r*sin(a),z];
-function reverse_triangle(t)=[t[2],t[1],t[0]];
-function quad(a,b,c,d)=[[a,b,c],[a,c,d]];
-module blade(phase,splitter=false) {
-    points=[for(s=[0:1],i=[0:radial_segments],j=[0:axial_segments]) bpoint(s,i,j,phase,splitter)];
-    // The Python builder uses right-hand outward normals. OpenSCAD polyhedron
-    // requires the opposite vertex winding; reverse each triangle below.
-    outward=concat(
-       [for(i=[0:radial_segments-1],j=[0:axial_segments-1]) each
-          quad(pidx(0,i,j),pidx(0,i+1,j),pidx(0,i+1,j+1),pidx(0,i,j+1))],
-       [for(i=[0:radial_segments-1],j=[0:axial_segments-1]) each
-          quad(pidx(1,i,j),pidx(1,i,j+1),pidx(1,i+1,j+1),pidx(1,i+1,j))],
-       [for(j=[0:axial_segments-1]) each quad(pidx(0,0,j),pidx(0,0,j+1),pidx(1,0,j+1),pidx(1,0,j))],
-       [for(j=[0:axial_segments-1]) each quad(pidx(0,radial_segments,j),pidx(1,radial_segments,j),pidx(1,radial_segments,j+1),pidx(0,radial_segments,j+1))],
-       [for(i=[0:radial_segments-1]) each quad(pidx(0,i,0),pidx(1,i,0),pidx(1,i+1,0),pidx(0,i+1,0))],
-       [for(i=[0:radial_segments-1]) each quad(pidx(0,i,axial_segments),pidx(0,i+1,axial_segments),pidx(1,i+1,axial_segments),pidx(1,i,axial_segments))]);
-    polyhedron(points=points,faces=[for(t=outward) reverse_triangle(t)],convexity=12);
+        a=phase+sweep_deg*(r-rh)/span+side*thick(r,splitter)/(2*r)*180/PI)
+    [r*cos(a),r*sin(a)];
+module blade_profile(phase,splitter=false){
+    polygon(points=concat(
+        [for(i=[0:radial_segments]) profile_point(-1,i,phase,splitter)],
+        [for(i=[radial_segments:-1:0]) profile_point(1,i,phase,splitter)]));
 }
-module tube(inside,outside){
-    difference(){cylinder(h=axial_length_mm,r=outside,center=true);
-                 if(inside>0)cylinder(h=axial_length_mm+2,r=inside,center=true);}
+module annulus(inside,outside){
+    difference(){circle(r=outside);if(inside>0)circle(r=inside);}
 }
-module rotor(){
+module rotor_profile(){
     union(){
-        tube(rb,rh);
-        if(banded)tube(ri,ro);
+        annulus(rb,rh);
+        if(banded)annulus(ri,ro);
         for(i=[0:blade_count-1]){
-            blade(i*360/blade_count);
+            blade_profile(i*360/blade_count);
             if(splitter_count_per_passage>0)
               for(j=[1:splitter_count_per_passage])
-                blade(i*360/blade_count+j*360/(blade_count*(splitter_count_per_passage+1)),true);
+                blade_profile(i*360/blade_count+j*360/(blade_count*(splitter_count_per_passage+1)),true);
         }
     }
 }
+module rotor(){
+    // OpenSCAD's positive linear_extrude twist is clockwise seen from +z.
+    // Our cylindrical theta increases counter-clockwise, hence the minus sign.
+    translate([0,0,-axial_length_mm/2])
+      linear_extrude(height=axial_length_mm,twist=-twist_deg,slices=axial_segments,convexity=20)
+        rotor_profile();
+}
+module housing(){
+    difference(){cylinder(h=axial_length_mm,r=rhous+housing_wall_mm,center=true);
+                 cylinder(h=axial_length_mm+2,r=rhous,center=true);}
+}
 assert(outer_diameter_mm>hub_diameter_mm+2*band_thickness_mm,"No blade span");
-assert(bore_diameter_mm<hub_diameter_mm,"Invalid hub bore");
+assert(bore_diameter_mm>=0 && bore_diameter_mm<hub_diameter_mm,"Invalid hub bore");
+assert(blade_count>=2 && blade_count<=24 && floor(blade_count)==blade_count,"Invalid blade count");
 assert(banded || splitter_count_per_passage==0,"Unsupported unattached splitters");
 assert(splitter_span_fraction>=0 && splitter_span_fraction<.8,"Invalid splitter span");
-assert(housing_clearance_mm>0,"Non-positive housing clearance");
+assert((splitter_span_fraction==0)==(splitter_count_per_passage==0),"Splitter span/count mismatch");
+assert(root_flare_span_mm>0 && blade_thickness_mm>0,"Non-positive thickness input");
+assert(join_overlap_mm>0 && join_overlap_mm<band_thickness_mm,"Invalid join overlap");
+assert(housing_clearance_mm>=minimum_clearance_mm && minimum_clearance_mm>0,"Invalid housing clearance");
 if(export_part=="rotor")rotor();
-else if(export_part=="housing")tube(rhous,rhous+housing_wall_mm);
-else {rotor();color([.55,.65,.75,.3])tube(rhous,rhous+housing_wall_mm);}
+else if(export_part=="housing")housing();
+else {rotor();color([.55,.65,.75,.3])housing();}
 '''
 
 
+def _twist_prismatic_mesh(vertices:np.ndarray,faces:np.ndarray,twist_deg:float,segments:int)->tuple[np.ndarray,np.ndarray,dict[str,Any]]:
+    """Twist a verified prismatic section with symmetric side triangulation.
+
+    Ordinary diagonal loft triangles can add a first-order signed-volume bias
+    to thin blades. Four triangles about a midpoint rotated at the half-step
+    remove that directional bias while retaining the exact cap triangulation.
+    """
+    if isinstance(segments,bool) or not isinstance(segments,int) or not 4<=segments<=192:
+        raise ValueError("Twist segments must be an integer 4..192")
+    if not np.isfinite(twist_deg):raise ValueError("Twist must be finite")
+    zmin=float(vertices[:,2].min());zmax=float(vertices[:,2].max());length=zmax-zmin
+    if length<=0:raise ValueError("Prismatic source has zero axial extent")
+    tolerance=max(length,1.)*2e-6
+    bottom=faces[np.all(np.abs(vertices[faces,2]-zmin)<tolerance,axis=1)]
+    if not len(bottom):raise ValueError("Prismatic source has no bottom-cap triangles")
+    selected=np.unique(bottom.reshape(-1))
+    lookup={int(old):i for i,old in enumerate(selected)}
+    cap=np.array([[lookup[int(i)] for i in tri] for tri in bottom],int)
+    xy=vertices[selected,:2]
+    area=-float(np.sum(np.cross(xy[cap[:,1]]-xy[cap[:,0]],xy[cap[:,2]]-xy[cap[:,0]])))/2
+    if area<=0:raise ValueError("Bottom cap is not consistently outward-oriented")
+    edges=np.vstack([cap[:,[0,1]],cap[:,[1,2]],cap[:,[2,0]]])
+    _,inverse,counts=np.unique(np.sort(edges,axis=1),axis=0,return_inverse=True,return_counts=True)
+    boundary=edges[counts[inverse]==1]
+    count=len(xy);points=[];triangles=[]
+    for level in range(segments+1):
+        angle=radians(float(twist_deg))*level/segments
+        rot=np.array([[cos(angle),-sin(angle)],[sin(angle),cos(angle)]])
+        coords=xy@rot.T;z=zmin+length*level/segments
+        points.extend(np.column_stack([coords,np.full(count,z)]).tolist())
+    triangles.extend(cap.tolist())
+    triangles.extend((cap[:,::-1]+segments*count).tolist())
+    for level in range(segments):
+        angle=radians(float(twist_deg))*(level+.5)/segments
+        rot=np.array([[cos(angle),-sin(angle)],[sin(angle),cos(angle)]])
+        z=zmin+length*(level+.5)/segments
+        for a,b in boundary:
+            midpoint=((xy[a]+xy[b])/2)@rot.T
+            center=len(points);points.append([float(midpoint[0]),float(midpoint[1]),z])
+            quad=[level*count+int(a),(level+1)*count+int(a),(level+1)*count+int(b),level*count+int(b)]
+            triangles.extend([[quad[j],quad[(j+1)%4],center] for j in range(4)])
+    v=np.asarray(points,float);f=np.asarray(triangles,int)
+    # A cap triangulator may add interior vertices; intermediate unused copies
+    # must be pruned so connected-component auditing remains meaningful.
+    used,indices=np.unique(f,return_inverse=True);v=v[used];f=indices.reshape(-1,3)
+    audit=mesh_audit(v,f)
+    if not audit["valid"]:raise ValueError("Symmetric twist failed closed-mesh audit")
+    analytic=area*length
+    return v,f,{"twist_deg":float(twist_deg),"axial_segments":segments,"profile_area_mm2":area,
+                "exact_profile_twist_volume_mm3":analytic,
+                "relative_volume_error_against_profile":audit["signed_volume_mm3"]/analytic-1,
+                "construction":"four_side_triangles_about_rotated_half_step_midpoint"}
+
+
+def _fused_stl_bytes(vertices:np.ndarray,faces:np.ndarray)->bytes:
+    t=vertices[faces];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);length=np.linalg.norm(n,axis=1)
+    if np.any(length<=0):raise ValueError("Degenerate triangle in fused mesh")
+    n=n/length[:,None]
+    data=bytearray(b"ARCHIMEDEFAN BOOLEAN SECTION + SYMMETRIC TWIST; MM; RESEARCH PROXY".ljust(80,b" "))
+    data.extend(struct.pack("<I",len(t)))
+    for normal,triangle in zip(n,t):data.extend(struct.pack("<12fH",*normal,*triangle.reshape(-1),0))
+    return bytes(data)
+
+
 def render_openscad(scad_path:str|Path,stl_path:str|Path,*,timeout_seconds:float=180)->dict[str,Any]:
+    """Execute CAD union; generated helical rotors receive a conservative twist mesh.
+
+    Conventional and other supplied SCAD files use direct OpenSCAD 3D rendering.
+    The helical generator shares one twist across the complete rotor section,
+    permitting an untwisted Boolean solve followed by explicit symmetric lofting.
+    """
+    import re
+    import tempfile
     executable=shutil.which("openscad")
     if not executable:return {"executed":False,"status":"unavailable","reason":"OpenSCAD executable not installed"}
-    result=subprocess.run([executable,"-o",str(stl_path),str(scad_path)],capture_output=True,text=True,timeout=timeout_seconds)
-    ok=result.returncode==0 and Path(stl_path).exists() and Path(stl_path).stat().st_size>84
-    return {"executed":True,"status":"exported" if ok else "failed","returncode":result.returncode,
-            "stdout":result.stdout,"stderr":result.stderr,"path":str(stl_path),
-            "note":"Boolean-union CAD export only; no structural or manufacturing qualification"}
+    source=Path(scad_path).read_text(encoding="utf-8")
+    def parameter(name):
+        match=re.search(r"^"+re.escape(name)+r"\s*=\s*([^;]+);",source,re.MULTILINE)
+        return json.loads(match.group(1)) if match else None
+    conservative=False;twist=None;segments=None
+    if "module rotor_profile()" in source:
+        try:
+            twist=parameter("twist_deg");segments=parameter("axial_segments")
+            conservative=parameter("export_part")=="rotor" and isinstance(twist,(int,float)) and isinstance(segments,int)
+        except (TypeError,ValueError):pass
+    target=Path(stl_path);target.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="archimedefan-cad-",dir=target.parent) as temp:
+        temporary=Path(temp)/"boolean.stl"
+        command=[executable,"--export-format","binstl","-o",str(temporary)]
+        if conservative:command.extend(["-D","twist_deg=0"])
+        command.append(str(scad_path))
+        process=subprocess.run(command,capture_output=True,text=True,timeout=timeout_seconds)
+        ok=process.returncode==0 and temporary.exists() and temporary.stat().st_size>84
+        report={"executed":True,"status":"exported" if ok else "failed","returncode":process.returncode,
+                "stdout":process.stdout,"stderr":process.stderr,"path":str(stl_path),
+                "construction":"direct_openscad_boolean",
+                "note":"Computational geometry only; no structural or manufacturing qualification"}
+        if ok:
+            if conservative:
+                v,f=read_stl(temporary)
+                v,f,detail=_twist_prismatic_mesh(v,f,float(twist),segments)
+                temporary.write_bytes(_fused_stl_bytes(v,f))
+                report["construction"]="openscad_planar_boolean_then_symmetric_twist"
+                report["twist_mesh"]=detail
+            temporary.replace(target)
+        return report
 
 
 def _cadquery_shape(config:GeometryConfig,radial_segments:int=24):

@@ -11,7 +11,7 @@ export function download(name,content,type="application/json"){
  const blob=content instanceof Blob?content:new Blob([content],{type});const url=URL.createObjectURL(blob);
  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false,zeroY=false,note=""}){
+export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false,zeroY=false,note="",record=null}){
  container.replaceChildren();container.classList.add("plot");
  const top=document.createElement("div");top.className="plot-title";const h=document.createElement("h3");h.textContent=title;top.append(h);container.append(top);
  const valid=(p)=>p&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&(!logX||p[0]>0)&&(!logY||p[1]>0);
@@ -48,5 +48,17 @@ export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false
  });
  container.append(svg,legend);
  if(note){const n=document.createElement("p");n.className="small";n.textContent=note;container.append(n);}
- const save=document.createElement("button");save.textContent="Save SVG";save.addEventListener("click",()=>download(title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".svg",new XMLSerializer().serializeToString(svg),"image/svg+xml"));top.append(save);
+ const save=document.createElement("button");save.textContent="Save SVG";save.addEventListener("click",()=>{
+  const scope=note||record?.notice||(typeof record?.interpretation==="string"?record.interpretation:"Calculated numerical scenario; physical rotor performance and safety are not validated.");
+  const wrap=(text,width)=>{const lines=[];let line="";for(const word of text.split(/\s+/)){if(line.length+word.length>width){lines.push(line);line="";}line+=(line?" ":"")+word;}if(line)lines.push(line);return lines;};
+  const lines=wrap(scope,117),rows=Math.ceil(series.length/2),height=H+85+rows*22+lines.length*18;
+  const out=el("svg",{viewBox:"0 0 "+W+" "+height,width:W,height,xmlns:NS,role:"img","aria-label":title});
+  out.append(el("rect",{width:W,height,fill:"#121d2b"}),el("title",{},title),el("desc",{},scope));
+  out.append(el("metadata",{},JSON.stringify({title,xLabel,yLabel,logX,logY,series,scope,calculation:record})));
+  out.append(el("text",{x:24,y:28,fill:"#e7edf3","font-size":20,"font-family":"system-ui"},title));
+  const group=el("g",{transform:"translate(0 43)"});for(const child of svg.childNodes)group.append(child.cloneNode(true));out.append(group);
+  series.forEach((s,i)=>{const x=30+(i%2)*455,y=H+67+Math.floor(i/2)*22,color=s.color||COLORS[i%COLORS.length];out.append(el("line",{x1:x,x2:x+24,y1:y-4,y2:y-4,stroke:color,"stroke-width":3}));out.append(el("text",{x:x+33,y,fill:"#c5d3df","font-size":12,"font-family":"system-ui"},s.name));});
+  lines.forEach((line,i)=>out.append(el("text",{x:30,y:H+81+rows*22+i*18,fill:"#b5c3d0","font-size":12,"font-family":"system-ui"},line)));
+  download(title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".svg",new XMLSerializer().serializeToString(out),"image/svg+xml");
+ });top.append(save);
 }

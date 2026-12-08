@@ -1,0 +1,64 @@
+{
+  "status": "executed_model_research_not_physical_qualification",
+  "seed": 50401,
+  "annular_gap_cases": 36,
+  "curve_points": 294,
+  "supported_curve_points": 124,
+  "closure_scenario_evaluations": 768,
+  "fine_grid_flow_relative_error": 1.525894626106792e-05,
+  "fine_grid_torque_relative_error": 1.1774673054791638e-09,
+  "paired_efficiency_sensitivity": [
+    {
+      "name": "banded_proxy",
+      "reference": "conventional_equal_blades",
+      "paired_supported_samples": 128,
+      "efficiency_delta_p05": -0.18221559860128775,
+      "efficiency_delta_median": -0.03935079768340777,
+      "efficiency_delta_p95": 0.06886146886441573,
+      "fraction_of_selected_scenarios_with_higher_efficiency": 0.2734375
+    },
+    {
+      "name": "small_splitters",
+      "reference": "conventional_equal_blades",
+      "paired_supported_samples": 128,
+      "efficiency_delta_p05": -0.21727604486869936,
+      "efficiency_delta_median": -0.11214641632077652,
+      "efficiency_delta_p95": -0.012282858873658513,
+      "fraction_of_selected_scenarios_with_higher_efficiency": 0.0234375
+    },
+    {
+      "name": "large_splitters",
+      "reference": "conventional_equal_blades",
+      "paired_supported_samples": 125,
+      "efficiency_delta_p05": -0.2611674326465637,
+      "efficiency_delta_median": -0.16419417981235201,
+      "efficiency_delta_p95": -0.06524080069884666,
+      "fraction_of_selected_scenarios_with_higher_efficiency": 0.0
+    },
+    {
+      "name": "conventional_equal_envelope",
+      "reference": "conventional_equal_blades",
+      "paired_supported_samples": 128,
+      "efficiency_delta_p05": 0.029879057387477616,
+      "efficiency_delta_median": 0.08026851237880503,
+      "efficiency_delta_p95": 0.11778665377694446,
+      "fraction_of_selected_scenarios_with_higher_efficiency": 1.0
+    },
+    {
+      "name": "conventional_equal_clearance",
+      "reference": "conventional_equal_blades",
+      "paired_supported_samples": 128,
+      "efficiency_delta_p05": 0.0075505209564493804,
+      "efficiency_delta_median": 0.046373604011011316,
+      "efficiency_delta_p95": 0.10098673638121777,
+      "fraction_of_selected_scenarios_with_higher_efficiency": 1.0
+    }
+  ],
+  "physical_ranking_established": false,
+  "limitations": [
+    "No prototype CAD or measured fan curve",
+    "No calibrated polar/loss coefficients",
+    "No blade-resolved CFD, aeroacoustics or rotor safety qualification",
+    "No shutoff/stall extrapolation"
+  ]
+}

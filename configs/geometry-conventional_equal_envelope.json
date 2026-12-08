@@ -1,0 +1,22 @@
+{
+  "outer_diameter_mm": 160,
+  "axial_length_mm": 60,
+  "hub_diameter_mm": 40,
+  "bore_diameter_mm": 8,
+  "band_thickness_mm": 2,
+  "housing_clearance_mm": 1,
+  "housing_wall_mm": 3,
+  "blade_count": 6,
+  "blade_thickness_mm": 2.4,
+  "twist_deg": 70,
+  "sweep_deg": 20,
+  "root_flare_mm": 0.8,
+  "root_flare_span_mm": 4,
+  "join_overlap_mm": 0.6,
+  "splitter_span_fraction": 0,
+  "splitter_count_per_passage": 0,
+  "banded": false,
+  "reference_mode": "equal_envelope",
+  "minimum_wall_mm": 0.8,
+  "minimum_clearance_mm": 0.25
+}

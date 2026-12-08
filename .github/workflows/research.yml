@@ -22,7 +22,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -33,14 +33,87 @@ jobs:
         run: python -m pip install -r requirements-lock.txt
       - name: Install research package
         run: python -m pip install --no-deps -e .
-      - name: Numerical, geometry and data tests
+      - name: Numerical, geometry, data and integration tests
         run: python -m unittest discover -s tests -v
-      - name: Execute reproducible numerical experiments
+      - name: Execute full reproducible research campaign
         run: python scripts/ci_numerics.py
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: numerical-evidence-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+  geometry:
+    name: Fused CAD qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq
+      - run: sudo apt-get install -y --no-install-recommends openscad
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - name: Execute all comparative fused solids and independent mesh audits
+        run: python -m archimedefan.geometry_experiments --output artifacts/geometry --fused
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: geometry-evidence-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
+  browser:
+    name: Browser laboratory (Chromium and Firefox)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium firefox
+      - name: Execute interactive workflows and artifact exports in both browsers
+        run: xvfb-run -a python scripts/qualify_browser.py --headful --browser both --output artifacts/browser
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: browser-evidence-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+  openfoam:
+    name: Independent OpenFOAM annular benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq
+      - run: sudo apt-get install -y --no-install-recommends openfoam
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - name: Execute independent solver, mesh checks and exact-solution comparison
+        run: python scripts/run_openfoam_annulus.py --output artifacts/openfoam
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: openfoam-evidence-${{ github.sha }}
           path: artifacts/
           if-no-files-found: warn
           retention-days: 30

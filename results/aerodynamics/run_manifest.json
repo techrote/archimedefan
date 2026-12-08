@@ -1,0 +1,32 @@
+{
+  "executed_at_utc": "2026-12-08T23:32:09.447416+00:00",
+  "entry_point": "archimedefan.aerodynamics.run_aero_campaign",
+  "arguments": {
+    "samples": 128,
+    "seed": 50401
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_sha256": {
+    "aerodynamics.py": "626e75e0d800bf0552f1401869f39910563e425f97d2ea82daad82418de21c1a",
+    "annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5",
+    "geometry.py": "df24b8b64b9868ab21436cd654c7e66a6464330659fcc735ea909fff08122543"
+  },
+  "output_sha256": {
+    "aerodynamics_summary.json": "833216644384fb0e9ddc090b8e8bf7f6ecc8a073f4146b411e4af029c8ba918c",
+    "closure_draws.csv": "1c0e19fe08de43d5947f49e9d41f1e66b0c9c5e82648efc083846e6c03959563",
+    "closure_sensitivity.csv": "3508d65031eb025069b4b26fa57bcb1fd3d08a426a913c1a8f0f9c41e4dd2ced",
+    "closure_sensitivity.json": "cc1bc143fac5bcc12ff932d375c6e534bbdb32b4ac7eb748f9e1eacf23c5f101",
+    "fan_scenarios.csv": "6dd5cc42aec3b9678cc744f5565a3351ff31b58bb08766a87ad252cde6b2ae85",
+    "fan_scenarios.json": "508c3f9cd6b9469fd00d35b6513987d3d3a72d9413ed45d99f65118214db286e",
+    "gap_convergence.csv": "68017ba624b18213a64e958797f54cd4a796603beaf07fd423e4574f3d51aaf8",
+    "gap_convergence.json": "8b83ff09fdcb3f93b0d9debd4190678edd5e40542d1e206a64616555589b183d",
+    "gap_sweep.csv": "84261792179da96921b91b479c8745862f8012ab29d16b2c1a6ea50ad667ad4f",
+    "gap_sweep.json": "71c1596205df8e19563704f62d8bdde7262c36b2c7053077d902e7ef50fe0ff0"
+  },
+  "physical_data_present": false,
+  "physical_rotor_qualification": false
+}

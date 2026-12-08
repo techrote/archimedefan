@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 import csv
 import io
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -407,6 +408,17 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
             warnings.append("A nonpositive input power prevents the corresponding fan-efficiency calculation.")
         if any((row["wire_to_air_static_efficiency"] or 0) > 1 or (row["shaft_static_efficiency"] or 0) > 1 for row in reduced):
             warnings.append("A static efficiency exceeds unity: check pressure/flow definitions, calibration and input-power measurement.")
+        for efficiency_name, power_name in (("wire_to_air_static_efficiency", "electrical_power_w"),
+                                            ("shaft_static_efficiency", "shaft_power_w")):
+            power_metric = metrics[power_name]
+            if metrics[efficiency_name]["estimate"] is None:
+                continue
+            power_uncertainty = power_metric.get("combined_standard_uncertainty")
+            if power_uncertainty is None:
+                power_uncertainty = power_metric.get("type_b_standard_uncertainty")
+            if power_uncertainty and power_metric["estimate"] <= 5 * power_uncertainty:
+                metrics[efficiency_name]["linearization_status"] = "requires_nonlinear_assessment"
+                warnings.append(f"{power_name} is close to its stated uncertainty scale; first-order {efficiency_name} uncertainty can be unreliable near the denominator boundary.")
         if config.flow_method == "orifice":
             cal = _calibration(config, "orifice_dp_pa")
             corrected_dp = [row["orifice_dp_pa"]*cal.scale+cal.offset for row in samples]
@@ -421,9 +433,26 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
                               for s, r in zip(samples, reduced)],
         })
     notice = "Synthetic example observations; no fan performance was measured." if kind == "synthetic" else "User-labelled measured observations; authenticity, calibration and rig conformity are not verified by this software."
+    active_sensors = set(required_numeric)
+    if any(row.get("torque_nm") is not None for row in rows):
+        active_sensors.add("torque_nm")
+    references = {sensor: _calibration(config, sensor).reference for sensor in sorted(active_sensors)}
+    missing_references = [sensor for sensor, reference in references.items()
+                          if reference.strip().lower() in {"not_supplied", "unprovided", "unknown"}]
+    if config.flow_calibration_reference.strip().lower() in {"not_supplied", "unprovided", "unknown"}:
+        missing_references.append("flow_measurement_method")
+    assumed_references = any(reference == "illustrative_assumption" for reference in references.values())
+    assumed_references = assumed_references or config.flow_calibration_reference == "illustrative_assumption_not_a_calibrated_rig"
+    evidence_status = ("incomplete_references" if missing_references else
+                       "illustrative_assumptions" if assumed_references or "illustrative" in config.calibration_basis.lower()
+                       else "references_supplied_not_independently_verified")
     report = {
         "schema_version": 1, "data_kind": kind, "notice": notice,
         "config": asdict(config), "calibration_session": next(iter(sessions)),
+        "calibration_evidence": {"status": evidence_status, "active_channel_references": references,
+                                 "flow_calibration_reference": config.flow_calibration_reference,
+                                 "missing_references": missing_references,
+                                 "interpretation": "Software records references; it does not verify certificates or establish that the budget covers all significant effects."},
         "calibration_model": {"parameter_names": names, "parameter_values": parameters.tolist(),
                               "covariance": covariance.tolist(),
                               "assumption": "The same calibration parameters apply to every row; other parameters independent unless explicit correlations supplied."},
@@ -436,6 +465,8 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
     }
     if "illustrative" in config.calibration_basis.lower():
         report["warnings"].append("The uncertainty budget is illustrative; replace it with actual instrument and calibration evidence before interpreting physical comparisons.")
+    if missing_references:
+        report["warnings"].append("Calibration references are missing for: " + ", ".join(missing_references) + ". A supplied zero uncertainty must not be interpreted as evidence of exact physical measurement.")
     json.dumps(report, allow_nan=False)
     return report
 
@@ -483,6 +514,10 @@ def compare_measurement_groups(
     result = {
         "data_kind": report["data_kind"], "notice": report["notice"],
         "reference_group": reference_group, "candidate_group": candidate_group,
+        "reference_identity": {key: a[key] for key in ("specimen_id", "point_id", "restriction_id")},
+        "candidate_identity": {key: b[key] for key in ("specimen_id", "point_id", "restriction_id")},
+        "calibration_session": report["calibration_session"],
+        "calibration_evidence": report.get("calibration_evidence"),
         "matching": matches, "same_restriction_id": a["restriction_id"] == b["restriction_id"],
         "require_same_restriction": require_same_restriction,
         "comparison_status": "matched_within_declared_tolerances" if eligible else "not_matched_no_ranking",
@@ -520,6 +555,8 @@ def compare_measurement_groups(
             "expanded_interval": [delta-expanded, delta+expanded] if expanded is not None else None,
             "type_b_if_calibrations_were_independent": math.hypot(ma["type_b_standard_uncertainty"], mb["type_b_standard_uncertainty"]),
         }
+        if ma.get("linearization_status") == "requires_nonlinear_assessment" or mb.get("linearization_status") == "requires_nonlinear_assessment":
+            result["metrics"][name]["linearization_status"] = "requires_nonlinear_assessment"
     result["interpretation"] = "Conditional difference estimate. Shared calibration may cancel partially; model/installation bias and coverage probability are not established. A synthetic comparison supports no physical ranking."
     return result
 
@@ -620,6 +657,106 @@ def synthetic_csv_text(seed: int = 20261208) -> str:
     return stream.getvalue()
 
 
+def measurement_uncertainty_study(samples: int = 65536, seed: int = 20261209) -> dict:
+    """Check first-order ratio propagation against assumed correlated draws.
+
+    This is a numerical teaching study of Type B calibration distributions.
+    Input distributions are explicitly assumed, not inferred from instruments.
+    Draws with a nonpositive power denominator are counted, never silently
+    discarded into a purported unconditional uncertainty estimate.
+    """
+    if isinstance(samples, bool) or not isinstance(samples, int) or not 128 <= samples <= 1000000:
+        raise ValueError("samples must be an integer from 128 to 1000000")
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+        raise ValueError("seed must be a non-negative integer")
+    nominal_config = MeasurementConfig(calibration_correlations=[
+        {"a": "voltage_v.scale", "b": "current_a.scale", "correlation": .6},
+        {"a": "static_pressure_pa.scale", "b": "volume_flow_m3_s.scale", "correlation": -.25},
+    ])
+    boundary_cals = {name: Calibration(reference="assigned_normal_distribution") for name in SENSORS}
+    boundary_cals["voltage_v"] = Calibration(1, 0, .002, .01, "assigned_normal_distribution")
+    boundary_cals["current_a"] = Calibration(1, 0, .005, .001, "assigned_normal_distribution")
+    boundary_config = MeasurementConfig(calibrations=boundary_cals,
+        calibration_correlations=[{"a": "voltage_v.scale", "b": "current_a.offset", "correlation": .6}],
+        calibration_basis="illustrative_assumed_correlated_normal_distributions")
+    cases = [
+        ("nominal_small_relative_uncertainty", nominal_config,
+         {"static_pressure_pa": 40., "volume_flow_m3_s": .03, "voltage_v": 12., "current_a": .5}),
+        ("power_denominator_near_zero", boundary_config,
+         {"static_pressure_pa": 1., "volume_flow_m3_s": .00001, "voltage_v": 12., "current_a": .001}),
+    ]
+    outputs = []
+    for index, (name, config, indications) in enumerate(cases):
+        repeats = [{"record_id": f"study-{name}-{i}", "data_kind": "synthetic",
+                    "specimen_id": "numerical_ratio_example", "point_id": name,
+                    "restriction_id": "no_physical_rig", "calibration_session": "assumed_distribution",
+                    "pair_id": f"repeat-{i}", "rpm": 1000., "torque_nm": None, **indications}
+                   for i in range(2)]
+        reduced = reduce_measurements(repeats, config)
+        metric = reduced["groups"][0]["metrics"]["wire_to_air_static_efficiency"]
+        power_metric = reduced["groups"][0]["metrics"]["electrical_power_w"]
+        names, means, covariance = _parameter_model(config)
+        sigmas = np.sqrt(np.diag(covariance))
+        active = sigmas > 0
+        correlation = covariance[np.ix_(active, active)] / np.outer(sigmas[active], sigmas[active])
+        factor = np.linalg.cholesky(correlation)
+        rng = np.random.default_rng(seed + index)
+        draws = np.broadcast_to(means, (samples, len(means))).copy()
+        draws[:, active] += (rng.standard_normal((samples, int(np.sum(active)))) @ factor.T) * sigmas[active]
+        channels = {}
+        for sensor in indications:
+            channels[sensor] = (indications[sensor] * draws[:, names.index(sensor+".scale")]
+                                + draws[:, names.index(sensor+".offset")])
+        power = channels["voltage_v"] * channels["current_a"]
+        positive = (channels["voltage_v"] > 0) & (channels["current_a"] > 0)
+        numerator = channels["static_pressure_pa"] * channels["volume_flow_m3_s"]
+        positive &= np.isfinite(power) & np.isfinite(numerator)
+        efficiencies = numerator[positive] / power[positive]
+        efficiencies = efficiencies[np.isfinite(efficiencies)]
+        invalid = samples - len(efficiencies)
+        standard = float(efficiencies.std(ddof=1)) if invalid == 0 else None
+        # Eight independent batches quantify Monte Carlo sampling variation,
+        # not physical uncertainty of the device or the assumed distributions.
+        batch_values = [float(chunk.std(ddof=1)) for chunk in np.array_split(efficiencies, 8)] if invalid == 0 else []
+        sampling_se = float(np.std(batch_values, ddof=1)/math.sqrt(8)) if batch_values else None
+        power_u = power_metric["type_b_standard_uncertainty"]
+        output = {
+            "name": name, "data_kind": "assumed_calibration_distribution_study",
+            "indicated_readings": indications, "config": asdict(config),
+            "draw_provenance": {"distribution": "multivariate_normal_calibration_parameters",
+                "generator": type(rng.bit_generator).__name__, "seed": seed+index, "samples": samples,
+                "parameter_names": names, "parameter_means": means.tolist(),
+                "parameter_covariance": covariance.tolist(),
+                "factorization": "Cholesky of active standardized correlation matrix",
+                "draws_sha256_float64_little_endian": hashlib.sha256(np.asarray(draws, dtype="<f8").tobytes()).hexdigest(),
+                "first_four_parameter_draws": draws[:4].tolist()},
+            "first_order_estimate": metric["estimate"],
+            "first_order_type_b_standard_uncertainty": metric["type_b_standard_uncertainty"],
+            "first_order_linearization_status": metric.get("linearization_status", "conditional_first_order"),
+            "nonpositive_power_denominator_draws": int(np.sum(power <= 0)),
+            "nonpositive_voltage_or_current_draws": int(np.sum(~((channels["voltage_v"] > 0) & (channels["current_a"] > 0)))),
+            "invalid_draws": invalid, "invalid_fraction_of_assumed_draws": invalid/samples,
+            "positive_power_within_one_standard_uncertainty_of_zero_fraction": float(np.mean((power > 0) & (power <= power_u))),
+            "near_zero_power_threshold_w": power_u,
+            "mc_standard_uncertainty_all_draws": standard,
+            "mc_dispersion_scope": "Finite sampled dispersion only. An unbounded normal approximation does not establish valid physical tails or existence of exact ratio moments.",
+            "mc_std_sampling_standard_error_estimate_eight_batches": sampling_se,
+            "relative_std_difference_from_first_order": (standard/metric["type_b_standard_uncertainty"]-1) if standard is not None else None,
+            "conditional_positive_power_efficiency_quantiles": {
+                "probabilities": [.05, .5, .95],
+                "values": np.quantile(efficiencies, [.05, .5, .95]).tolist() if len(efficiencies) else None,
+                "conditioning": "Only finite draws with positive voltage and current; not an unconditional coverage interval."},
+            "interpretation": ("All sampled denominators valid; compare numerical propagation methods under these assumed distributions."
+                if invalid == 0 else "Invalid denominators present. No unconditional Monte Carlo standard uncertainty is reported; truncating draws changes the question."),
+        }
+        outputs.append(output)
+    report = {"data_kind": "assumed_distribution_numerical_experiment", "samples_per_case": samples,
+        "cases": outputs,
+        "notice": "Calibration distributions are arbitrary declared assumptions. Fractions describe selected mathematical draws, not the probability of a real fan benefit or a physical coverage claim."}
+    json.dumps(report, allow_nan=False)
+    return report
+
+
 def measurement_demo(output_dir: str | Path, seed: int = 20261208) -> dict:
     """Generate, reduce and compare labelled synthetic observations reproducibly."""
     output = Path(output_dir)
@@ -634,6 +771,8 @@ def measurement_demo(output_dir: str | Path, seed: int = 20261208) -> dict:
     rng = np.random.default_rng(seed+1)
     signal = .15*np.sin(math.tau*50*t)+.05*np.sin(math.tau*200*t)+rng.normal(0,.01,len(t))
     report["synthetic_spectrum"] = time_series_spectrum(t, signal, rpm=3000, nperseg=2048)
+    report["uncertainty_linearization_study"] = measurement_uncertainty_study(seed=seed+1)
+    (output / "uncertainty_linearization_study.json").write_text(json.dumps(report["uncertainty_linearization_study"], indent=2, allow_nan=False)+"\n")
     (output / "measurement_reduction.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
     (output / "measurement_config.json").write_text(json.dumps(asdict(config), indent=2, allow_nan=False)+"\n")
     with (output / "synthetic_signal.csv").open("w", newline="") as stream:

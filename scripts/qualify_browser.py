@@ -1,0 +1,159 @@
+"""Execute real browser workflows, downloads, plots and responsive layout."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import threading
+import traceback
+import xml.etree.ElementTree as ET
+from playwright.sync_api import sync_playwright
+from archimedefan.io import provenance, write_json
+from archimedefan.webserver import LaboratoryServer
+
+
+def qualify(name, browser_type, base_url, output, headful=False):
+    path = output / name
+    path.mkdir(parents=True, exist_ok=True)
+    errors, steps = [], []
+    options = {"headless": not headful}
+    if name == "chromium":
+        options["args"] = ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    else:
+        options["firefox_user_prefs"] = {"webgl.force-enabled": True, "webgl.disabled": False}
+    browser = browser_type.launch(**options)
+    page = browser.new_page(viewport={"width": 1600, "height": 1000}, device_scale_factor=1)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    def ready(kind):
+        page.wait_for_function(
+            "(kind)=>{const e=document.querySelector('#'+kind+'-status');return e&&(e.textContent.includes('Calculation complete')||e.classList.contains('bad'));}",
+            arg=kind, timeout=90000)
+        status = page.locator("#"+kind+"-status").inner_text()
+        assert "Calculation complete" in status, kind+": "+status
+    result = {"browser": name, "status": "running", "steps": steps, "page_errors": errors,
+              "provenance": provenance(), "physical_qualification": False}
+    try:
+        page.goto(base_url, wait_until="networkidle")
+        ready("geometry")
+        version = page.locator("#geometry-view").evaluate("(c)=>{const g=c.getContext('webgl');return g?g.getParameter(g.VERSION):null;}")
+        assert version, "WebGL mesh rendering is unavailable"
+        result["webgl_version"] = version
+        before = page.locator("#geometry-view").evaluate("(c)=>c.toDataURL()")
+        page.get_by_role("button", name="Side", exact=True).click()
+        page.wait_for_timeout(150)
+        after = page.locator("#geometry-view").evaluate("(c)=>c.toDataURL()")
+        assert before != after, "Camera control did not change the rendered image"
+        page.get_by_role("button", name="Isometric", exact=True).click()
+        steps.append("WebGL mesh and camera control")
+        page.locator("#input-geometry-outer_diameter_mm").fill("180")
+        page.get_by_role("button", name="Update geometry", exact=True).click()
+        ready("geometry")
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Parameters JSON", exact=True).click()
+        downloaded = event.value
+        downloaded.save_as(path / "edited-geometry.json")
+        assert json.loads((path / "edited-geometry.json").read_text())["outer_diameter_mm"] == 180
+        steps.append("Edited geometry and exact parameter download")
+        page.screenshot(path=str(path / "geometry-desktop.png"), full_page=True)
+
+        for kind in ("aerodynamics", "gap", "structure"):
+            page.locator("#tab-"+kind).click()
+            ready(kind)
+            count = page.locator("#panel-"+kind+" svg[role=img]").count()
+            assert count == 2, f"{kind}: expected two numerical plots, got {count}"
+            page.screenshot(path=str(path / (kind+".png")), full_page=True)
+            with page.expect_download() as event:
+                page.locator("#panel-"+kind).get_by_role("button", name="Save SVG", exact=True).first.click()
+            svg_path = path / (kind+".svg")
+            event.value.save_as(svg_path)
+            document = ET.parse(svg_path)
+            ns = {"s": "http://www.w3.org/2000/svg"}
+            assert document.find("s:title", ns) is not None
+            assert document.find("s:desc", ns) is not None
+            metadata = document.find("s:metadata", ns)
+            assert metadata is not None
+            embedded = json.loads(metadata.text)
+            assert embedded["series"] and embedded["calculation"]
+            assert "provenance" in embedded["calculation"]
+            assert len(document.findall("s:text", ns)) >= 3, "Export lacks title, legend or scope"
+            steps.append(kind+": live calculation, plotted data, self-contained SVG")
+
+        page.locator("#tab-measurements").click()
+        page.get_by_role("button", name="Load synthetic example", exact=True).click()
+        ready("measurements")
+        assert "Synthetic" in page.locator("#panel-measurements .section-heading .badge").inner_text()
+        page.get_by_role("combobox", name="Reference group", exact=True).select_option("0")
+        page.get_by_role("combobox", name="Candidate group", exact=True).select_option("3")
+        page.get_by_role("button", name="Compare groups", exact=True).click()
+        ready("measurements")
+        assert "matched_within_declared_tolerances" in page.locator(".dataset-label").inner_text()
+        page.screenshot(path=str(path / "measurements.png"), full_page=True)
+        steps.append("Synthetic provenance, CSV reduction and covariance-aware group comparison")
+
+        page.locator("#measurement-csv").fill("record_id,data_kind\nbad,synthetic\n")
+        page.get_by_role("button", name="Reduce current dataset", exact=True).click()
+        page.wait_for_selector("#measurements-status.bad", timeout=30000)
+        assert "Calculation complete" not in page.locator("#measurements-status").inner_text()
+        steps.append("Invalid CSV rejected visibly")
+        page.locator("#tab-geometry").click()
+        page.locator("#input-geometry-band_thickness_mm").fill("0")
+        page.get_by_role("button", name="Update geometry", exact=True).click()
+        page.wait_for_selector("#geometry-status.bad", timeout=30000)
+        assert "Previous valid mesh retained" in page.locator(".view-top").inner_text()
+        steps.append("Invalid geometry rejected without pretending the old mesh is current")
+        page.locator("#input-geometry-band_thickness_mm").fill("2")
+        page.get_by_role("button", name="Update geometry", exact=True).click()
+        ready("geometry")
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(100)
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), "Page overflows mobile viewport"
+        page.screenshot(path=str(path / "geometry-mobile.png"), full_page=True)
+        steps.append("Responsive mobile layout")
+        assert not errors, "Browser errors: "+repr(errors)
+        result["status"] = "passed"
+    except Exception as exc:
+        result["status"] = "failed"
+        result["error"] = str(exc)
+        result["traceback"] = traceback.format_exc()
+        try:
+            page.screenshot(path=str(path / "failure.png"), full_page=True)
+        except Exception:
+            pass
+        raise
+    finally:
+        result["browser_version"] = browser.version
+        write_json(path / "browser-qualification.json", result)
+        browser.close()
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default="artifacts/browser")
+    parser.add_argument("--browser", choices=("chromium", "firefox", "both"), default="both")
+    parser.add_argument("--headful", action="store_true")
+    args = parser.parse_args()
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    server = LaboratoryServer(("127.0.0.1", 0))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    results, failed = [], []
+    try:
+        with sync_playwright() as playwright:
+            names = ("chromium", "firefox") if args.browser == "both" else (args.browser,)
+            for name in names:
+                try:
+                    results.append(qualify(name, getattr(playwright, name),
+                                           "http://127.0.0.1:"+str(server.server_port), output, args.headful))
+                except Exception as exc:
+                    failed.append({"browser": name, "error": str(exc)})
+                    print(name+": FAILED: "+str(exc), flush=True)
+    finally:
+        server.shutdown()
+        server.server_close()
+    write_json(output / "summary.json", {"passed": results, "failed": failed, "provenance": provenance()})
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

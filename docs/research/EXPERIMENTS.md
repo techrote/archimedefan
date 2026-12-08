@@ -158,6 +158,13 @@ a common scale uncertainty generally does not. This is not permission to
 declare unrelated instruments or changing zero drift fully correlated.
 One report requires a single explicitly identified calibration session.
 
+The output separately records calibration_evidence.status. Default examples
+remain illustrative_assumptions; missing references are explicitly identified.
+Even supplied references are marked not independently verified. Entering zero
+standard uncertainty with an absent calibration reference does not establish
+exact physical measurement. Comparison outputs retain specimen/point identities,
+the calibration session and evidence status.
+
 Matched pair_ids use the variation of paired differences. Otherwise independent
 group-mean Type A variances are added. Partial pairing is not silently promoted
 to a fully paired experiment. The alternative Type B uncertainty obtained by
@@ -171,6 +178,13 @@ orifice pressure, denominator singularities and large uncertainty can invalidate
 first-order propagation. The code rejects zero orifice pressure in uncertainty
 reduction and flags proximity to the pressure uncertainty scale. Unmodelled
 installation bias and prototype variability are not included.
+
+Efficiency ratios are also flagged when their denominator power is within five
+stated standard uncertainties of zero. This heuristic identifies an unreliable
+linearization, not a physical operating limit. Such a flag is retained in group
+comparisons. It does not make the other ratios physically validated. The
+orifice-flow Type B calculation has an independent analytical sensitivity check
+for pressure, density, coefficient, expansibility and both diameters.
 
 ## CSV, API and reproducibility
 
@@ -211,6 +225,38 @@ The deterministic teaching generator creates 48 synthetic rows, three
 hypothetical restrictions, two arbitrarily labelled specimens and eight paired
 blocks per point. Its seed is saved. It is deliberately not labelled a
 simulation of banded versus conventional fan performance.
+
+The campaign also executes measurement_uncertainty_study: two cases with 65,536
+assumed multivariate-normal calibration draws each. The covariance matrices,
+correlations, parameter names/means, PCG64 seeds, factorization, first four draws
+and a SHA-256 of all little-endian float64 parameter draws are recorded. These
+are analyst-assigned Type B distributions, not fitted instrument statistics.
+The approach illustrates distribution propagation discussed in [JCGM 101:2008,
+Supplement 1](https://www.bipm.org/en/doi/10.59161/jcgm101-2008); no conformance or
+physical coverage claim is made.
+
+At the nominal synthetic point, voltage/current scale errors have assigned
+correlation +0.6 and pressure/flow scale errors -0.25. First-order efficiency
+standard uncertainty was 0.0026967058; the executed sampled dispersion was
+0.0026981158, a relative difference of 0.0523%. An eight-batch estimate of Monte
+Carlo sampling variation was 0.00000784, so this discrepancy is small compared
+with the numerical sampling variation. No sampled denominator was invalid.
+
+The second mathematical case places current near its assumed zero uncertainty
+boundary, with a stated correlation between voltage scale and current offset.
+10,524 of 65,536 draws (16.06%) had an invalid input-power denominator, and a
+further 34.02% had positive power within one stated standard uncertainty of zero.
+The first-order ratio is correctly flagged for nonlinear assessment. No
+unconditional Monte Carlo standard uncertainty is reported for this case;
+quantiles of retained positive-power draws are explicitly conditional.
+
+These fractions describe the chosen mathematical draws only. Normal calibration
+approximations have unbounded tails; a finite sampled dispersion does not prove
+that an exact ratio moment exists or that those tails represent an instrument.
+A physical inference near zero requires a justified measurement model and
+input distribution, not rejection of inconvenient draws. This study verifies
+behaviour of the reduction method; it does not imply any rotor performance
+advantage.
 
 ## Spectra and what they do not measure
 

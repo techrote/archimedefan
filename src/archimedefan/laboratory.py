@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, replace
 from typing import Any
 
-from .io import configure, dumps, native
+from .io import configure, dumps, native, provenance
 from .research import evidence
 
 AERO_EDITABLE = (
@@ -94,7 +94,7 @@ def structure_operation(payload: dict) -> dict:
 
 
 def measurements_operation(payload: dict) -> dict:
-    from .measurements import MeasurementConfig, parse_measurements_csv, reduce_measurements
+    from .measurements import MeasurementConfig, parse_measurements_csv, reduce_measurements, compare_measurement_groups
     text = payload.get("csv")
     if not isinstance(text, str) or not text.strip():
         raise ValueError("A nonempty CSV string is required")
@@ -103,7 +103,13 @@ def measurements_operation(payload: dict) -> dict:
     rows = parse_measurements_csv(text)
     if len(rows) > 5000:
         raise ValueError("Interactive CSV input is limited to 5000 rows")
-    return reduce_measurements(rows, configure(MeasurementConfig, payload.get("config")))
+    report = reduce_measurements(rows, configure(MeasurementConfig, payload.get("config")))
+    if payload.get("comparison") is not None:
+        comparison = payload["comparison"]
+        if not isinstance(comparison, dict):
+            raise ValueError("Comparison parameters must be an object")
+        report["comparison"] = compare_measurement_groups(report, **comparison)
+    return report
 
 
 def dispatch(operation: str, payload: dict) -> dict:
@@ -116,7 +122,9 @@ def dispatch(operation: str, payload: dict) -> dict:
         raise ValueError("Unknown laboratory operation")
     if not isinstance(payload, dict):
         raise ValueError("Payload must be an object")
-    return native(operations[operation](payload))
+    result = native(operations[operation](payload))
+    result["provenance"] = provenance()
+    return result
 
 
 def export_download(payload: dict) -> tuple[bytes, str, str]:
