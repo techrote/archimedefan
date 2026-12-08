@@ -5,7 +5,7 @@ import unittest
 from dataclasses import replace
 from archimedefan.aerodynamics import (
     AeroConfig, evaluate_point, fan_curve, default_designs, matching_contract,
-    uncertainty_comparison, match_shaft_power, aero_from_geometry)
+    uncertainty_comparison, match_shaft_power, matched_power_comparison, aero_from_geometry)
 
 
 class AerodynamicsTests(unittest.TestCase):
@@ -113,6 +113,24 @@ class AerodynamicsTests(unittest.TestCase):
         match=match_shaft_power(c,.065,r["shaft_power_w"],(1000.,1400.))
         self.assertEqual(match["status"],"conditional_match")
         self.assertAlmostEqual(match["match"]["rpm"],1200.,places=5)
+
+    def test_duty_grid_matches_power_and_flow_but_not_speed(self):
+        designs=default_designs()
+        selected={name:designs[name] for name in ("banded_proxy","conventional_equal_blades")}
+        result=matched_power_comparison(selected,flows_m3_s=(.065,),power_factors=(1.,))
+        self.assertFalse(result["speed_is_matched"])
+        self.assertEqual(result["matched_rows"],2)
+        self.assertTrue(all(row["flow_m3_s"]==.065 for row in result["rows"]))
+        for row in result["rows"]:
+            self.assertLess(abs(row["shaft_power_residual_w"]),1e-7)
+        self.assertGreater(abs(result["rows"][0]["matched_rpm"]-result["rows"][1]["matched_rpm"]),1.)
+        json.dumps(result,allow_nan=False)
+
+    def test_duty_grid_keeps_unsupported_reference_rows(self):
+        result=matched_power_comparison(flows_m3_s=(0.,),power_factors=(1.,))
+        self.assertEqual(result["matched_rows"],0)
+        self.assertTrue(all(row["target_shaft_power_w"] is None for row in result["rows"]))
+        json.dumps(result,allow_nan=False)
 
     def test_impossible_equal_power_is_unavailable(self):
         r=match_shaft_power(AeroConfig(),.065,1e6,(1000.,1400.))

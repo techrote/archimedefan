@@ -7,7 +7,7 @@ time, package versions, model-source hashes and output hashes.
 
 ## Executed work
 
-- 26 aerodynamic/annular qualification tests passed, including independent
+- 28 aerodynamic/annular qualification tests passed, including independent
   analytical limits, conservation, invalid-input rejection, geometry matching,
   conditional-domain refusal and adverse bypass conditioning.
 - Six radial resolutions were executed for annular numerical convergence.
@@ -18,6 +18,9 @@ time, package versions, model-source hashes and output hashes.
 - 768 paired closure scenarios were executed: 128 shared draws across six
   designs, using seed 50401. The larger-splitter configuration had three
   unsupported samples at the selected delivered flow.
+- 54 comparisons at matched useful flow and shaft input were attempted; 51 had
+  supported roots. RPM was solved separately for each design and the largest
+  shaft-power matching residual was 1.17e-10 W.
 
 These counts are numerical research work. There were no physical tests,
 measured prototype polars, original rotor CAD, or certified operating values.
@@ -65,6 +68,18 @@ Reproduce an individual row with evaluate_point(default_designs()[name], .075).
 The complete declared-domain curves and null exclusions are retained in
 [fan_scenarios.json](../../results/aerodynamics/fan_scenarios.json) and
 [fan_scenarios.csv](../../results/aerodynamics/fan_scenarios.csv).
+
+The separate same-flow/same-shaft-power grid makes the matching distinction
+concrete. At 0.075 m3/s and model shaft input 1.48735 W, the banded configuration
+solved to 1170.63 rpm and 9.121 Pa, while the equal-blades reference solved to
+1200.00 rpm and 9.068 Pa. The conditional efficiency difference is about +0.27
+percentage points in that equal-power comparison, compared with +1.74 points
+at equal speed. Neither small difference is an empirical performance claim.
+
+All target definitions, differing solved speeds, exclusions and power residuals
+are retained in
+[matched_power_scenarios.json](../../results/aerodynamics/matched_power_scenarios.json)
+and [matched_power_scenarios.csv](../../results/aerodynamics/matched_power_scenarios.csv).
 
 ## What the closure sweep tells us
 
