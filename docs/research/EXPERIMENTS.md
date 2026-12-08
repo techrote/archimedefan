@@ -39,6 +39,11 @@ pressure as well as any RPM target. The code then retains the different
 restriction labels. RPM alone cannot enable this opt-out. Record the common
 measurement installation and actual throttle settings in the manifest.
 
+Matching uses point estimates only. The uncertainty of a match and bias from a
+remaining difference in RPM, flow or pressure are not propagated. A steep local
+curve can make a small tolerated mismatch consequential; use a justified local
+response model or tighter measured matching when that effect matters.
+
 ## Instrumentation and installation record
 
 A fan performance rig needs independently characterized flow and pressure
@@ -107,6 +112,12 @@ Derived quantities are
 P_{\rm air,static}=Q\Delta p_s,\quad
 P_{\rm shaft}=\tau\,2\pi n/60,\quad P_{\rm electric}=VI.
 \]
+
+The orifice equation returns upstream volume flow at the supplied density. Use
+flow and pressure referred to a documented compatible fan measurement boundary;
+no mass-to-volume, density-plane, compressibility or standard-volume conversion
+is inferred. A flowmeter reporting standard volume needs an explicit conversion
+and uncertainty budget before its values enter this physical-volume equation.
 
 Shaft static efficiency is \(P_{\rm air,static}/P_{\rm shaft}\).
 Wire-to-air static efficiency is \(P_{\rm air,static}/P_{\rm electric}\).
