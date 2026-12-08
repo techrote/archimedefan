@@ -21,6 +21,17 @@ from scipy.optimize import brentq
 from .annular_gap import AnnularGapConfig, exact_gap, gap_convergence, solve_annular_gap
 
 
+DEFAULT_CLOSURE_RANGES = {
+    "lift_slope_per_rad": (2.5, 6.0),
+    "profile_cd0": (0.025, 0.14),
+    "profile_cd2": (0.02, 0.08),
+    "tip_loss_coefficient": (0.0, 8.0),
+    "gap_entrance_loss_coefficient": (0.5, 5.0),
+    "ring_windage_multiplier": (1.0, 20.0),
+    "splitter_lift_effectiveness": (0.0, 1.0),
+}
+
+
 @dataclass(frozen=True)
 class AeroConfig:
     name: str = "banded_proxy"
@@ -513,7 +524,8 @@ def matched_power_comparison(configs:Mapping[str,AeroConfig]|None=None,*,
 
 
 def uncertainty_comparison(configs:Mapping[str,AeroConfig]|None=None,*,flow_m3_s:float=.075,
-                           samples:int=128,seed:int=50401)->dict:
+                           samples:int=128,seed:int=50401,
+                           closure_ranges:Mapping[str,Iterable[float]]|None=None)->dict:
     """Paired sensitivity draws, NOT confidence intervals or physical probability."""
     if isinstance(samples,bool) or not isinstance(samples,int) or not 8<=samples<=4096:
         raise ValueError("samples must be an integer between 8 and 4096")
@@ -524,10 +536,29 @@ def uncertainty_comparison(configs:Mapping[str,AeroConfig]|None=None,*,flow_m3_s
         raise ValueError("provide between 1 and 12 designs")
     for c in designs.values():
         validate_aero(c)
+    ranges=dict(DEFAULT_CLOSURE_RANGES)
+    if closure_ranges is not None:
+        if not isinstance(closure_ranges,Mapping):
+            raise ValueError("closure_ranges must be a mapping of known closure names to two ordered bounds")
+        unknown=set(closure_ranges)-set(ranges)
+        if unknown:
+            raise ValueError(f"Unknown closure range names: {sorted(map(str,unknown))}")
+        for key,bounds in closure_ranges.items():
+            if isinstance(bounds,(str,bytes)):
+                raise ValueError(f"{key} range must contain two finite numeric bounds")
+            try:
+                values=list(bounds)
+            except TypeError as exc:
+                raise ValueError(f"{key} range must contain two finite numeric bounds") from exc
+            if len(values)!=2 or any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in values) or not values[0]<values[1]:
+                raise ValueError(f"{key} range requires two finite strictly increasing bounds")
+            ranges[key]=tuple(float(x) for x in values)
+    # Endpoint validation covers the independent admissible intervals of these
+    # seven closures. Geometry and the incidence-domain rule are not sampled.
+    for c in designs.values():
+        for endpoint in (0,1):
+            validate_aero(replace(c,**{key:bounds[endpoint] for key,bounds in ranges.items()}))
     rng=np.random.default_rng(seed)
-    ranges={"lift_slope_per_rad":(2.5,6.),"profile_cd0":(.025,.14),"profile_cd2":(.02,.08),
-        "tip_loss_coefficient":(0.,8.),"gap_entrance_loss_coefficient":(.5,5.),
-        "ring_windage_multiplier":(1.,20.),"splitter_lift_effectiveness":(0.,1.)}
     draws,rows=[],[]
     for sample in range(samples):
         shared={key:float(rng.uniform(lo,hi)) for key,(lo,hi) in ranges.items()}
@@ -563,8 +594,74 @@ def uncertainty_comparison(configs:Mapping[str,AeroConfig]|None=None,*,flow_m3_s
         "matching":{name:matching_contract(c) for name,c in designs.items()},
         "comparison_basis":"Same delivered flow and paired closure draws; RPM and geometry are recorded per design and are not silently forced equal.",
         "ranges":ranges,"summaries":summaries,"paired":paired,"draws":draws,"rows":rows,
+        "sampling":{"distribution":"uniform","independent_between_parameters":True,
+            "shared_draws_across_designs":True,"range_basis":"analyst_selected_not_measured"},
         "physical_ranking_established":False,
         "interpretation":"Independent uniform draws over analyst-selected closure ranges. Quantiles/fractions describe this set only, not physical benefit probability or experimental uncertainty. Unsupported scenarios are counted and excluded, conditioning every summary."}
+
+
+def mechanism_tradeoff_map(*,banded_config:AeroConfig|None=None,
+                          reference_config:AeroConfig|None=None,flow_m3_s:float=.075,
+                          tip_loss_coefficients:Iterable[float]|None=None,
+                          windage_multipliers:Iterable[float]|None=None)->dict:
+    """Deterministic closure tradeoff at fixed flow/RPM, without sample weights.
+
+    This is not a map of physical benefit probability. Only two uncalibrated
+    coefficients change; every other model assumption is held at its recorded
+    value. The returned zero contour is conditional on precisely those values.
+    """
+    designs=default_designs()
+    band=designs["banded_proxy"] if banded_config is None else banded_config
+    ref=designs["conventional_equal_blades"] if reference_config is None else reference_config
+    for c in (band,ref):
+        validate_aero(c)
+    if not band.banded or ref.banded:
+        raise ValueError("provide one banded design and one free-tip reference")
+    if band.rpm!=ref.rpm or band.density_kg_m3!=ref.density_kg_m3 or band.dynamic_viscosity_pa_s!=ref.dynamic_viscosity_pa_s:
+        raise ValueError("tradeoff map requires equal RPM and fluid properties")
+    tips=list(np.linspace(0.,8.,17)) if tip_loss_coefficients is None else list(tip_loss_coefficients)
+    winds=list(np.linspace(1.,20.,20)) if windage_multipliers is None else list(windage_multipliers)
+    for name,values in (("tip_loss_coefficients",tips),("windage_multipliers",winds)):
+        if not 2<=len(values)<=101 or any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) or x<0 for x in values):
+            raise ValueError(f"{name} requires 2..101 finite nonnegative values")
+        if any(b<=a for a,b in zip(values,values[1:])):
+            raise ValueError(f"{name} must be strictly increasing")
+    band_points=[evaluate_point(replace(band,ring_windage_multiplier=float(w)),flow_m3_s) for w in winds]
+    ref_points=[evaluate_point(replace(ref,tip_loss_coefficient=float(k)),flow_m3_s) for k in tips]
+    rows,contour=[],[]
+    for ki,(tip,rp) in enumerate(zip(tips,ref_points)):
+        for wi,(wind,bp) in enumerate(zip(winds,band_points)):
+            supported=bp["supported"] and rp["supported"]
+            rows.append({"tip_loss_index":ki,"windage_index":wi,"tip_loss_coefficient":float(tip),
+                "ring_windage_multiplier":float(wind),"supported":supported,
+                "banded_static_efficiency":bp["static_efficiency"] if bp["supported"] else None,
+                "reference_static_efficiency":rp["static_efficiency"] if rp["supported"] else None,
+                "efficiency_delta":bp["static_efficiency"]-rp["static_efficiency"] if supported else None,
+                "banded_reason":bp["reason"],"reference_reason":rp["reason"]})
+        entry={"tip_loss_coefficient":float(tip),"ring_windage_multiplier":None,
+            "status":"outside_supported_grid","efficiency_delta_residual":None}
+        low,high=band_points[0],band_points[-1]
+        if rp["supported"] and low["supported"] and high["supported"]:
+            target=rp["static_efficiency"]
+            lo_delta,hi_delta=low["static_efficiency"]-target,high["static_efficiency"]-target
+            if lo_delta*hi_delta<=0:
+                def residual(wind):
+                    point=evaluate_point(replace(band,ring_windage_multiplier=float(wind)),flow_m3_s)
+                    if not point["supported"]:
+                        raise ValueError("Zero contour crossed unsupported model branch")
+                    return point["static_efficiency"]-target
+                root=brentq(residual,float(winds[0]),float(winds[-1]),xtol=1e-10)
+                entry.update({"ring_windage_multiplier":root,"status":"conditional_equal_efficiency",
+                    "efficiency_delta_residual":residual(root)})
+        contour.append(entry)
+    return {"model":"deterministic_ring_tip_loss_tradeoff_v1","flow_m3_s":flow_m3_s,"rpm":band.rpm,
+        "configurations":{"banded":asdict(band),"reference":asdict(ref)},
+        "matching":{"banded":matching_contract(band),"reference":matching_contract(ref)},
+        "comparison_basis":"Same delivered flow, RPM and fluid; exact geometry matching contracts recorded separately.",
+        "tip_loss_coefficients":[float(x) for x in tips],"windage_multipliers":[float(x) for x in winds],
+        "rows":rows,"zero_delta_contour":contour,"supported_rows":sum(r["supported"] for r in rows),
+        "physical_ranking_established":False,"scenario_weights":None,
+        "interpretation":"Deterministic change in two uncalibrated closures with all other assumptions fixed. The zero contour is conditional, not a measured break-even threshold, confidence bound or probability map."}
 
 
 def _write_json(path,value):
@@ -610,11 +707,16 @@ def run_aero_campaign(output_dir:str|Path,*,samples:int=128,seed:int=50401)->dic
     matched=matched_power_comparison()
     _write_json(out/"matched_power_scenarios.json",matched)
     _write_csv(out/"matched_power_scenarios.csv",[{k:v for k,v in row.items() if k!="matched_point"} for row in matched["rows"]])
+    tradeoff=mechanism_tradeoff_map()
+    _write_json(out/"mechanism_tradeoff.json",tradeoff)
+    _write_csv(out/"mechanism_tradeoff.csv",tradeoff["rows"])
+    _write_csv(out/"mechanism_zero_contour.csv",tradeoff["zero_delta_contour"])
     summary={"status":"executed_model_research_not_physical_qualification","seed":seed,
         "annular_gap_cases":len(cases),"curve_points":len(curve_rows),
         "supported_curve_points":sum(r["supported"] for r in curve_rows),
         "closure_scenario_evaluations":samples*len(curves["curves"]),
         "matched_power_grid_rows":len(matched["rows"]),"matched_power_supported_rows":matched["matched_rows"],
+        "mechanism_tradeoff_rows":len(tradeoff["rows"]),"mechanism_tradeoff_supported_rows":tradeoff["supported_rows"],
         "fine_grid_flow_relative_error":convergence["rows"][-1]["flow_relative_error"],
         "fine_grid_torque_relative_error":convergence["rows"][-1]["torque_relative_error"],
         "paired_efficiency_sensitivity":sensitivity["paired"],"physical_ranking_established":False,

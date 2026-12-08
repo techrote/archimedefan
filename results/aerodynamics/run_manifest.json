@@ -1,5 +1,5 @@
 {
-  "executed_at_utc": "2026-12-08T23:40:50.994569+00:00",
+  "executed_at_utc": "2026-12-08T23:52:37.800756+00:00",
   "entry_point": "archimedefan.aerodynamics.run_aero_campaign",
   "arguments": {
     "samples": 128,
@@ -11,15 +11,15 @@
     "scipy": "1.17.0"
   },
   "source_sha256": {
-    "aerodynamics.py": "b139029c9e80ada49527b0e1049663d17877199964df21dc699380ca20e19bf6",
+    "aerodynamics.py": "7f559c4a2d65da3761f0e1426ac037e2214ee848255ca843416155dfc1062581",
     "annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5",
     "geometry.py": "df24b8b64b9868ab21436cd654c7e66a6464330659fcc735ea909fff08122543"
   },
   "output_sha256": {
-    "aerodynamics_summary.json": "d971a1527b9671536d329a75c987bb8aaaf74caaec3db8a8233955499b792763",
+    "aerodynamics_summary.json": "fae90c77e4f52ad5ef54c3512b214c082681b4a5efb6eaf335f71bac49358ef8",
     "closure_draws.csv": "1c0e19fe08de43d5947f49e9d41f1e66b0c9c5e82648efc083846e6c03959563",
     "closure_sensitivity.csv": "3508d65031eb025069b4b26fa57bcb1fd3d08a426a913c1a8f0f9c41e4dd2ced",
-    "closure_sensitivity.json": "cc1bc143fac5bcc12ff932d375c6e534bbdb32b4ac7eb748f9e1eacf23c5f101",
+    "closure_sensitivity.json": "282e79ea70ebf4d4d89d7fbe8b18cfea113ad7e5a99f63f7ff849d8b7c07291e",
     "fan_scenarios.csv": "6dd5cc42aec3b9678cc744f5565a3351ff31b58bb08766a87ad252cde6b2ae85",
     "fan_scenarios.json": "508c3f9cd6b9469fd00d35b6513987d3d3a72d9413ed45d99f65118214db286e",
     "gap_convergence.csv": "68017ba624b18213a64e958797f54cd4a796603beaf07fd423e4574f3d51aaf8",
@@ -27,7 +27,10 @@
     "gap_sweep.csv": "84261792179da96921b91b479c8745862f8012ab29d16b2c1a6ea50ad667ad4f",
     "gap_sweep.json": "71c1596205df8e19563704f62d8bdde7262c36b2c7053077d902e7ef50fe0ff0",
     "matched_power_scenarios.csv": "e40f5250250521e93526da22264a924468bb532b7395b090f52d314eec951c56",
-    "matched_power_scenarios.json": "55d10f62892937b157a492f13565d9e91c6fbd9392e9b32527180fce15b8df4d"
+    "matched_power_scenarios.json": "55d10f62892937b157a492f13565d9e91c6fbd9392e9b32527180fce15b8df4d",
+    "mechanism_tradeoff.csv": "efeeb85a610716fc06084dde513e1701613b47feff9091f47f1bdd7f7a810890",
+    "mechanism_tradeoff.json": "f9d410e29ee0888cc3f9b004bcbbb74e26d75ee2fc4787ca28761f40686ea52d",
+    "mechanism_zero_contour.csv": "5c500c4b8ec5e0ba006980f639735e9b4b25aa8c8aba6dc0a96252c3d366f204"
   },
   "physical_data_present": false,
   "physical_rotor_qualification": false

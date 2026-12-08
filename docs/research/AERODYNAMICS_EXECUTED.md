@@ -7,7 +7,7 @@ time, package versions, model-source hashes and output hashes.
 
 ## Executed work
 
-- 28 aerodynamic/annular qualification tests passed, including independent
+- 32 aerodynamic/annular qualification tests passed, including independent
   analytical limits, conservation, invalid-input rejection, geometry matching,
   conditional-domain refusal and adverse bypass conditioning.
 - Six radial resolutions were executed for annular numerical convergence.
@@ -21,6 +21,9 @@ time, package versions, model-source hashes and output hashes.
 - 54 comparisons at matched useful flow and shaft input were attempted; 51 had
   supported roots. RPM was solved separately for each design and the largest
   shaft-power matching residual was 1.17e-10 W.
+- 340 deterministic tip-loss versus ring-windage scenarios were evaluated, all
+  supported at the selected flow. A conditional equal-efficiency contour was
+  solved separately; it is not an empirical loss threshold.
 
 These counts are numerical research work. There were no physical tests,
 measured prototype polars, original rotor CAD, or certified operating values.
@@ -89,6 +92,24 @@ difference ranged across both signs in the selected closure ensemble. Its
 points. These are scenario-set summaries, not confidence limits or estimated
 probabilities of physical benefit.
 
+The nominal windage multiplier of 3 lies near the low end of the selected
+uniform interval [1,20]. The nominal positive difference and the negative
+ensemble median consequently refer to different weightings of uncalibrated
+assumptions. Neither provides evidence for or against the physical ring.
+
+The deterministic mechanism map makes that dependence directly inspectable.
+With all other coefficients fixed at their nominal values and k_tip=3, the
+model's equal-efficiency windage multiplier is about 4.115. Choosing a multiplier
+below or above it reverses the conditional ranking. At zero assumed free-tip
+penalty, no zero contour exists in the plotted windage interval [1,20]. These
+numbers are consequences of the chosen closures, not measured design limits.
+
+The complete 340-node map and supported zero contour are recorded in
+[mechanism_tradeoff.json](../../results/aerodynamics/mechanism_tradeoff.json),
+[mechanism_tradeoff.csv](../../results/aerodynamics/mechanism_tradeoff.csv) and
+[mechanism_zero_contour.csv](../../results/aerodynamics/mechanism_zero_contour.csv).
+The public API permits other valid ranges and retains their exact definitions.
+
 The chosen default splitters did not receive an automatic improvement factor.
 Their extra area can create lift, blockage and drag; sufficiently ineffective
 splitters are an explicit loss. Their poorer result in this scenario set does
@@ -109,12 +130,15 @@ contracts and summaries are retained in
 
 ## Independent solver status
 
-The OpenFOAM runner and all six benchmark case templates were generated and
-their preparation path executed. This checkpoint alone has status
-prepared_not_executed for OpenFOAM; no independent OpenFOAM result is claimed
-until an actual run records executed_verification_pass or
-executed_verification_fail. The final integration's archived workflow results
-may supply that later evidence.
+The OpenFOAM runner and all six benchmark case templates were generated. The
+first CI attempt (run 48188908158) installed the distribution OpenFOAM package
+but stopped before meshing because its required etc environment was not
+sourced. That failure was diagnosed from the archived blockMesh log and the
+environment-discovery path was corrected with two regression tests. No fluid
+solution was produced in that attempt. An independent solver result is claimed
+only when an actual run records executed_verification_pass or
+executed_verification_fail; the final integration's archived workflow results
+provide the later execution status.
 
 See [model derivations and limitations](AERODYNAMICS.md) and the
 [OpenFOAM benchmark protocol](OPENFOAM_BENCHMARK.md).

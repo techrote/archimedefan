@@ -48,8 +48,9 @@ template alone does not qualify compatibility with a particular release.
 
 On an Ubuntu/Debian system where the distribution provides an OpenFOAM package,
 install that package using the system's normal package manager, then source its
-etc/bashrc if required. The script first uses existing PATH executables and
-then searches the standard installed-package bashrc locations. It does not
+etc/bashrc if required. The script requires both executable commands and the
+installed etc/controlDict configuration; PATH executables alone are insufficient.
+It then searches the standard installed-package bashrc locations. It does not
 download, install or execute a remotely fetched setup script.
 
 From a configured checkout:
