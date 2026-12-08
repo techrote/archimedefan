@@ -247,3 +247,22 @@ physical rotor qualification. Higher-fidelity CFD should first establish mesh
 quality, wall resolution, gap/entry geometry, turbulence and rotating-interface
 choices, numerical convergence and comparison with those measurements. A
 coarse three-dimensional picture alone would not answer those questions.
+
+## Executed grid with matched shaft input
+
+run_aero_campaign also executes matched_power_comparison: three useful-flow
+levels (0.050, 0.065 and 0.075 m3/s), three shaft-power factors (0.8, 1.0 and
+1.2 of the equal-blades reference at its documented baseline speed), and six
+designs. The resulting 54 attempted matches are saved in
+matched_power_scenarios.json and matched_power_scenarios.csv.
+
+Useful flow and shaft input are held equal within each comparison. RPM is
+solved separately for every design and is explicitly reported; RPM is **not**
+also matched. Unsupported reference states and missing/nonunique model roots
+remain unavailable. The archived grid records actual match counts, power
+residuals, full model configurations, target-selection basis and matching
+geometry contracts.
+
+These are conditional model duty comparisons. A solved speed is neither an
+operating recommendation nor a structurally qualified value. The equal-speed
+curves and the equal-shaft-power duty grid answer different model questions.

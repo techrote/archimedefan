@@ -448,6 +448,70 @@ def match_shaft_power(config:AeroConfig,flow_m3_s:float,target_power_w:float,
         "interpretation":"Same flow and shaft power under chosen closures; not an operating recommendation."}
 
 
+
+def matched_power_comparison(configs:Mapping[str,AeroConfig]|None=None,*,
+                             flows_m3_s:Iterable[float]=(.05,.065,.075),
+                             power_factors:Iterable[float]=(.8,1.,1.2),
+                             reference_name:str="conventional_equal_blades",
+                             rpm_bounds:tuple[float,float]=(600.,2400.))->dict:
+    """Same useful flow and shaft input; each design has a different solved RPM.
+
+    Targets are factors of the reference's shaft power at its stated baseline
+    RPM. Those baseline conditions select a numerical duty grid; neither the
+    targets nor solved speeds are recommended physical operating conditions.
+    """
+    designs=default_designs() if configs is None else dict(configs)
+    if not designs or len(designs)>12 or reference_name not in designs:
+        raise ValueError("provide 1..12 designs including the named reference")
+    flows,factors=list(flows_m3_s),list(power_factors)
+    if not 1<=len(flows)<=12 or not 1<=len(factors)<=8:
+        raise ValueError("provide 1..12 flow values and 1..8 power factors")
+    if any(isinstance(f,bool) or not isinstance(f,(int,float)) or not math.isfinite(f) or f<=0 for f in factors):
+        raise ValueError("power factors must be finite positive values")
+    for c in designs.values():
+        validate_aero(c)
+    rows=[]
+    for flow_index,flow in enumerate(flows):
+        reference=evaluate_point(designs[reference_name],flow)
+        for factor_index,factor in enumerate(factors):
+            target=reference["shaft_power_w"]*factor if reference["supported"] else None
+            for name,c in designs.items():
+                match=match_shaft_power(c,flow,target,rpm_bounds) if target is not None else {
+                    "status":"unavailable","match":None,"reason":"Reference baseline is outside the supported model domain."}
+                point=match.get("match")
+                rows.append({"flow_index":flow_index,"power_factor_index":factor_index,
+                    "name":name,"reference_name":reference_name,"flow_m3_s":flow,"power_factor":factor,
+                    "reference_baseline_rpm":designs[reference_name].rpm,"target_shaft_power_w":target,
+                    "status":match["status"],"matched_rpm":point["rpm"] if point else None,
+                    "pressure_pa":point["pressure_pa"] if point else None,
+                    "shaft_power_w":point["shaft_power_w"] if point else None,
+                    "static_efficiency":point["static_efficiency"] if point else None,
+                    "shaft_power_residual_w":point["shaft_power_w"]-target if point else None,
+                    "reason":match.get("reason",match.get("interpretation","")),
+                    "matched_point":point})
+    paired=[]
+    by_id={(row["flow_index"],row["power_factor_index"],row["name"]):row for row in rows}
+    for row in rows:
+        if row["name"]==reference_name:
+            continue
+        ref=by_id[(row["flow_index"],row["power_factor_index"],reference_name)]
+        if row["matched_point"] is not None and ref["matched_point"] is not None:
+            paired.append({"name":row["name"],"reference":reference_name,
+                "flow_m3_s":row["flow_m3_s"],"target_shaft_power_w":row["target_shaft_power_w"],
+                "design_rpm":row["matched_rpm"],"reference_rpm":ref["matched_rpm"],
+                "pressure_delta_pa":row["pressure_pa"]-ref["pressure_pa"],
+                "static_efficiency_delta":row["static_efficiency"]-ref["static_efficiency"]})
+    return {"model":"matched_shaft_input_conditional_scenarios_v1",
+        "comparison_basis":"Same useful volumetric flow and shaft input power; RPM solved separately for every design.",
+        "speed_is_matched":False,"reference_name":reference_name,
+        "search_rpm_bounds":list(rpm_bounds),"flows_m3_s":flows,"power_factors":factors,
+        "configurations":{name:asdict(c) for name,c in designs.items()},
+        "matching":{name:matching_contract(c) for name,c in designs.items()},
+        "rows":rows,"paired":paired,"matched_rows":sum(r["matched_point"] is not None for r in rows),
+        "physical_ranking_established":False,
+        "interpretation":"Conditional matches under uncalibrated closures. Solved RPMs are numerical outputs, not verified operating limits or recommendations. Unsupported roots remain unavailable."}
+
+
 def uncertainty_comparison(configs:Mapping[str,AeroConfig]|None=None,*,flow_m3_s:float=.075,
                            samples:int=128,seed:int=50401)->dict:
     """Paired sensitivity draws, NOT confidence intervals or physical probability."""
@@ -543,10 +607,14 @@ def run_aero_campaign(output_dir:str|Path,*,samples:int=128,seed:int=50401)->dic
     _write_json(out/"closure_sensitivity.json",sensitivity)
     _write_csv(out/"closure_sensitivity.csv",sensitivity["rows"])
     _write_csv(out/"closure_draws.csv",sensitivity["draws"])
+    matched=matched_power_comparison()
+    _write_json(out/"matched_power_scenarios.json",matched)
+    _write_csv(out/"matched_power_scenarios.csv",[{k:v for k,v in row.items() if k!="matched_point"} for row in matched["rows"]])
     summary={"status":"executed_model_research_not_physical_qualification","seed":seed,
         "annular_gap_cases":len(cases),"curve_points":len(curve_rows),
         "supported_curve_points":sum(r["supported"] for r in curve_rows),
         "closure_scenario_evaluations":samples*len(curves["curves"]),
+        "matched_power_grid_rows":len(matched["rows"]),"matched_power_supported_rows":matched["matched_rows"],
         "fine_grid_flow_relative_error":convergence["rows"][-1]["flow_relative_error"],
         "fine_grid_torque_relative_error":convergence["rows"][-1]["torque_relative_error"],
         "paired_efficiency_sensitivity":sensitivity["paired"],"physical_ranking_established":False,

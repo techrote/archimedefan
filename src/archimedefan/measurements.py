@@ -459,6 +459,7 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
         "groups": output_groups,
         "interpretation": "Expanded uncertainty uses the stated coverage factor; coverage probability is not established. Repeat independence and the uncertainty budget must be justified separately.",
         "warnings": ["Static-pressure air power is Q times static-pressure rise; it is not total-pressure fluid power.",
+            "Q and pressure must use a documented compatible fan measurement boundary; no density or reference-plane conversion is inferred.",
                      "Wire-to-air efficiency includes motor/controller losses and is not aerodynamic shaft efficiency.",
                      "Electrical power is mean of per-repeat V*I. For ripple or PWM, supply a synchronized power measurement; products of unrelated averages are inadequate.",
                      "No ISO/AMCA conformance is established; pressure tap layout, leakage, flow calibration and installation effects remain external requirements."]
@@ -518,7 +519,9 @@ def compare_measurement_groups(
         "candidate_identity": {key: b[key] for key in ("specimen_id", "point_id", "restriction_id")},
         "calibration_session": report["calibration_session"],
         "calibration_evidence": report.get("calibration_evidence"),
-        "matching": matches, "same_restriction_id": a["restriction_id"] == b["restriction_id"],
+        "matching": matches,
+        "matching_basis": "Point estimates within stated tolerances. Uncertainty of the match and slope-related bias from residual mismatch are not propagated.",
+        "same_restriction_id": a["restriction_id"] == b["restriction_id"],
         "require_same_restriction": require_same_restriction,
         "comparison_status": "matched_within_declared_tolerances" if eligible else "not_matched_no_ranking",
         "metrics": {},

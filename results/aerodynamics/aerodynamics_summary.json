@@ -5,6 +5,8 @@
   "curve_points": 294,
   "supported_curve_points": 124,
   "closure_scenario_evaluations": 768,
+  "matched_power_grid_rows": 54,
+  "matched_power_supported_rows": 51,
   "fine_grid_flow_relative_error": 1.525894626106792e-05,
   "fine_grid_torque_relative_error": 1.1774673054791638e-09,
   "paired_efficiency_sensitivity": [
