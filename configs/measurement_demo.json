@@ -1,0 +1,69 @@
+{
+  "flow_method": "calibrated_volume",
+  "air_density_kg_m3": 1.2041,
+  "air_density_standard_uncertainty_kg_m3": 0.012,
+  "orifice_diameter_m": 0.05,
+  "orifice_diameter_standard_uncertainty_m": 0.00005,
+  "duct_diameter_m": 0.1,
+  "duct_diameter_standard_uncertainty_m": 0.00005,
+  "discharge_coefficient": 0.61,
+  "discharge_coefficient_standard_uncertainty": 0.0122,
+  "expansibility": 1,
+  "expansibility_standard_uncertainty": 0.002,
+  "calibrations": {
+    "rpm": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.001,
+      "standard_uncertainty_offset": 0.5,
+      "reference": "illustrative_assumption"
+    },
+    "static_pressure_pa": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.005,
+      "standard_uncertainty_offset": 0.2,
+      "reference": "illustrative_assumption"
+    },
+    "volume_flow_m3_s": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.01,
+      "standard_uncertainty_offset": 0.0001,
+      "reference": "illustrative_assumption"
+    },
+    "orifice_dp_pa": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.005,
+      "standard_uncertainty_offset": 0.1,
+      "reference": "illustrative_assumption"
+    },
+    "voltage_v": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.002,
+      "standard_uncertainty_offset": 0.01,
+      "reference": "illustrative_assumption"
+    },
+    "current_a": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.005,
+      "standard_uncertainty_offset": 0.001,
+      "reference": "illustrative_assumption"
+    },
+    "torque_nm": {
+      "scale": 1,
+      "offset": 0,
+      "standard_uncertainty_scale": 0.01,
+      "standard_uncertainty_offset": 0.00005,
+      "reference": "illustrative_assumption"
+    }
+  },
+  "calibration_correlations": [],
+  "calibration_basis": "illustrative_assumed_standard_uncertainties",
+  "flow_calibration_reference": "illustrative_assumption_not_a_calibrated_rig",
+  "repeat_basis": "independent_settled_repeats",
+  "coverage_factor": 2
+}

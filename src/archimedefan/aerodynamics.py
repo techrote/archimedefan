@@ -1,0 +1,498 @@
+"""Energy-accounted blade-element scenarios; no calibrated rotor prediction.
+
+Polar, tip-loss, splitter-effectiveness, entrance and windage coefficients are
+analyst-selected closures. Unsupported incidence/stall states return null
+performance quantities. This is not blade-resolved CFD or structural evidence.
+"""
+from __future__ import annotations
+from dataclasses import asdict, dataclass, replace
+from functools import lru_cache
+import csv
+import json
+import math
+from pathlib import Path
+from typing import Iterable, Mapping
+import numpy as np
+from scipy.optimize import brentq
+from .annular_gap import AnnularGapConfig, exact_gap, gap_convergence, solve_annular_gap
+
+
+@dataclass(frozen=True)
+class AeroConfig:
+    name: str = "banded_proxy"
+    hub_radius_m: float = 0.020
+    tip_radius_m: float = 0.078
+    ring_outer_radius_m: float = 0.080
+    housing_radius_m: float = 0.081
+    axial_length_m: float = 0.060
+    blade_count: int = 6
+    blade_thickness_m: float = 0.0024
+    twist_deg: float = 70.0
+    banded: bool = True
+    splitter_count_per_passage: int = 0
+    splitter_span_fraction: float = 0.20
+    rpm: float = 1200.0
+    density_kg_m3: float = 1.20
+    dynamic_viscosity_pa_s: float = 1.81e-5
+    lift_slope_per_rad: float = 4.0
+    profile_cd0: float = 0.06
+    profile_cd2: float = 0.04
+    incidence_limit_deg: float = 12.0
+    splitter_lift_effectiveness: float = 0.65
+    tip_loss_coefficient: float = 3.0
+    gap_entrance_loss_coefficient: float = 1.5
+    ring_windage_multiplier: float = 3.0
+    radial_stations: int = 32
+
+
+def _open_area(c: AeroConfig) -> float:
+    span = c.tip_radius_m-c.hub_radius_m
+    solid = c.blade_count*c.blade_thickness_m*span*(1+c.splitter_count_per_passage*c.splitter_span_fraction)
+    return math.pi*(c.tip_radius_m**2-c.hub_radius_m**2)-solid
+
+
+def validate_aero(c: AeroConfig) -> None:
+    if not isinstance(c, AeroConfig):
+        raise TypeError("config must be AeroConfig")
+    if not isinstance(c.name, str) or not c.name or len(c.name) > 120:
+        raise ValueError("name must be a nonempty string of at most 120 characters")
+    if not isinstance(c.banded, bool):
+        raise ValueError("banded must be boolean")
+    ints = {"blade_count": (1,100), "splitter_count_per_passage": (0,3), "radial_stations": (8,128)}
+    for key, (lo,hi) in ints.items():
+        value = getattr(c,key)
+        if isinstance(value,bool) or not isinstance(value,int) or not lo <= value <= hi:
+            raise ValueError(f"{key} must be an integer between {lo} and {hi}")
+    for key,value in asdict(c).items():
+        if key in ints or key in ("name","banded"):
+            continue
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or abs(value)>1e12:
+            raise ValueError(f"{key} must be finite and within the numerical implementation range")
+    for key in ("hub_radius_m","tip_radius_m","ring_outer_radius_m","housing_radius_m","axial_length_m","blade_thickness_m","density_kg_m3","dynamic_viscosity_pa_s"):
+        if getattr(c,key) < 1e-12:
+            raise ValueError(f"{key} must be at least 1e-12 in this numerical implementation")
+    if not c.hub_radius_m < c.tip_radius_m < c.housing_radius_m:
+        raise ValueError("require 0 < hub_radius_m < tip_radius_m < housing_radius_m")
+    if c.banded and not c.tip_radius_m < c.ring_outer_radius_m < c.housing_radius_m:
+        raise ValueError("banded geometry requires blade tip < ring outside < housing")
+    if not 1 <= c.twist_deg <= 170:
+        raise ValueError("twist_deg must lie between 1 and 170 for this helical proxy")
+    if c.rpm < 0:
+        raise ValueError("reverse rotation is outside this model")
+    if not 0 < c.splitter_span_fraction <= .8:
+        raise ValueError("splitter_span_fraction must lie in (0, 0.8]")
+    if c.splitter_count_per_passage and not c.banded:
+        raise ValueError("outer-root splitters require the rotating band")
+    if not 0 <= c.splitter_lift_effectiveness <= 1:
+        raise ValueError("splitter_lift_effectiveness must lie in [0,1]")
+    if not 0 < c.lift_slope_per_rad <= 2*math.pi:
+        raise ValueError("lift_slope_per_rad must lie in (0,2*pi]")
+    if not 0 < c.incidence_limit_deg <= 20:
+        raise ValueError("incidence_limit_deg must lie in (0,20]")
+    for key in ("profile_cd0","profile_cd2","tip_loss_coefficient","gap_entrance_loss_coefficient","ring_windage_multiplier"):
+        if getattr(c,key)<0:
+            raise ValueError(f"{key} must be nonnegative")
+    if _open_area(c)<=0 or c.blade_count*c.blade_thickness_m >= math.tau*c.hub_radius_m:
+        raise ValueError("blade circumferential thickness closes the flow passage")
+    splitter_root=c.tip_radius_m-c.splitter_span_fraction*(c.tip_radius_m-c.hub_radius_m)
+    if c.blade_count*(1+c.splitter_count_per_passage)*c.blade_thickness_m >= math.tau*splitter_root:
+        raise ValueError("splitter circumferential thickness closes its innermost passage")
+
+
+def aero_from_geometry(geometry: Mapping | object, *, rpm: float=1200., **overrides) -> AeroConfig:
+    """Translate explicit mm geometry. RPM is magnitude in the pumping sense.
+
+    For theta increasing with z, the pumping rotation for +z is negative theta.
+    This model uses speed magnitudes and does not infer a motor's wiring.
+    """
+    g=dict(geometry) if isinstance(geometry,Mapping) else asdict(geometry)
+    outer=float(g.get("outer_diameter_mm",160.))/2000
+    band=float(g.get("band_thickness_mm",2.))/1000
+    banded=g.get("banded",g.get("band_enabled",True))
+    if not isinstance(banded,bool):
+        raise ValueError("geometry banded flag must be boolean")
+    tip=float(g["blade_tip_radius_mm"])/1000 if "blade_tip_radius_mm" in g else outer-band
+    housing=float(g["housing_inner_radius_mm"])/1000 if "housing_inner_radius_mm" in g else outer+float(g.get("housing_gap_mm",1.))/1000
+    data=dict(name=g.get("name","edited_geometry_proxy"),
+        hub_radius_m=float(g.get("hub_diameter_mm",40.))/2000, tip_radius_m=tip,
+        ring_outer_radius_m=outer,housing_radius_m=housing,axial_length_m=float(g.get("axial_length_mm",60.))/1000,
+        blade_count=g.get("blade_count",6),blade_thickness_m=float(g.get("blade_thickness_mm",2.4))/1000,
+        twist_deg=g.get("twist_deg",70.),banded=banded,
+        splitter_count_per_passage=g.get("splitter_count_per_passage",g.get("splitters_per_passage",0)),
+        splitter_span_fraction=g.get("splitter_span_fraction",.2),rpm=rpm)
+    data.update(overrides)
+    config=AeroConfig(**data)
+    validate_aero(config)
+    return config
+
+
+config_from_geometry=aero_from_geometry
+
+
+def default_designs(rpm: float=1200.) -> dict[str,AeroConfig]:
+    b=AeroConfig(rpm=rpm)
+    return {
+        "banded_proxy":b,
+        "small_splitters":replace(b,name="small_splitters",splitter_count_per_passage=1,splitter_span_fraction=.2),
+        "large_splitters":replace(b,name="large_splitters",splitter_count_per_passage=1,splitter_span_fraction=.4),
+        "conventional_equal_blades":replace(b,name="conventional_equal_blades",banded=False),
+        "conventional_equal_envelope":replace(b,name="conventional_equal_envelope",banded=False,tip_radius_m=.080),
+        "conventional_equal_clearance":replace(b,name="conventional_equal_clearance",banded=False,housing_radius_m=.079)}
+
+
+def matching_contract(c:AeroConfig)->dict:
+    validate_aero(c)
+    area=math.pi*(c.tip_radius_m**2-c.hub_radius_m**2)
+    return {"name":c.name,"rpm":c.rpm,"hub_radius_m":c.hub_radius_m,"blade_tip_radius_m":c.tip_radius_m,
+        "housing_radius_m":c.housing_radius_m,"swept_annulus_m2":area,"open_flow_area_m2":_open_area(c),
+        "axial_solid_blockage_fraction":1-_open_area(c)/area,
+        "blade_free_tip_gap_m":None if c.banded else c.housing_radius_m-c.tip_radius_m,
+        "ring_housing_gap_m":c.housing_radius_m-c.ring_outer_radius_m if c.banded else None,
+        "ring_present":c.banded,"not_a_measured_prototype_geometry":True}
+
+
+@lru_cache(maxsize=128)
+def _gauss(n):
+    return np.polynomial.legendre.leggauss(n)
+
+
+def _radial_quadrature(c):
+    lo,hi=c.hub_radius_m,c.tip_radius_m
+    if c.splitter_count_per_passage:
+        split=hi-c.splitter_span_fraction*(hi-lo)
+        segments=[(lo,split,0),(split,hi,c.blade_count*c.splitter_count_per_passage)]
+    else:
+        segments=[(lo,hi,0)]
+    radii,weights,counts=[],[],[]
+    for a,b,count in segments:
+        n=max(4,round(c.radial_stations*(b-a)/(hi-lo)))
+        x,w=_gauss(n)
+        radii.extend((.5*(a+b)+.5*(b-a)*x).tolist())
+        weights.extend((.5*(b-a)*w).tolist())
+        counts.extend([count]*n)
+    return radii,weights,counts
+
+
+def _core(c,gross_flow,*,profiles=False):
+    area=_open_area(c)
+    axial=gross_flow/area
+    omega=c.rpm*math.tau/60
+    radii,weights,split_counts=_radial_quadrature(c)
+    twist,limit=math.radians(c.twist_deg),math.radians(c.incidence_limit_deg)
+    force=torque=profile_power=swirl_power=0.
+    min_alpha,max_alpha,max_solid=math.inf,-math.inf,0.
+    min_re,max_re,max_mach,max_residual=math.inf,0.,0.,0.
+    station_rows=[]
+    for radius,weight,split_count in zip(radii,weights,split_counts):
+        chord=math.hypot(c.axial_length_m,radius*twist)
+        beta=math.atan2(c.axial_length_m,radius*twist)
+        u=omega*radius
+        width=math.tau*radius-(c.blade_count+split_count)*c.blade_thickness_m
+        def terms(swirl):
+            tangent=u-.5*swirl
+            speed=math.hypot(axial,tangent)
+            phi=math.atan2(axial,tangent)
+            alpha=beta-phi
+            # Clipping only allows root finding. Out-of-domain converged points
+            # are discarded by evaluate_point, never published as fan curves.
+            cl=c.lift_slope_per_rad*max(-limit,min(limit,alpha))
+            scl=c.splitter_lift_effectiveness*cl
+            lift=c.blade_count*cl+split_count*scl
+            drag=c.blade_count*(c.profile_cd0+c.profile_cd2*cl*cl)+split_count*(c.profile_cd0+c.profile_cd2*scl*scl)
+            ct=lift*math.sin(phi)+drag*math.cos(phi)
+            ca=lift*math.cos(phi)-drag*math.sin(phi)
+            predicted=.5*speed*speed*chord*ct/(axial*width)
+            return speed,phi,alpha,ca,ct,drag,predicted
+        f0=-terms(0.)[-1]
+        f1=2*u-terms(2*u)[-1]
+        if f0>0 or f1<0:
+            return {"root_failed":True}
+        swirl=0. if f0==0 else brentq(lambda s:s-terms(s)[-1],0,2*u,xtol=1e-11,rtol=1e-12)
+        speed,phi,alpha,normal,tangential,drag,predicted=terms(swirl)
+        factor=.5*c.density_kg_m3*speed*speed*chord
+        force+=factor*normal*weight
+        torque+=factor*tangential*radius*weight
+        profile_power+=factor*drag*speed*weight
+        local_mass=c.density_kg_m3*axial*width*weight
+        swirl_power+=.5*local_mass*swirl*swirl
+        alpha_deg=math.degrees(alpha)
+        min_alpha,max_alpha=min(min_alpha,alpha_deg),max(max_alpha,alpha_deg)
+        solidity=(c.blade_count+split_count)*chord/(math.tau*radius)
+        max_solid=max(max_solid,solidity)
+        reynolds=c.density_kg_m3*speed*chord/c.dynamic_viscosity_pa_s
+        min_re,max_re=min(min_re,reynolds),max(max_re,reynolds)
+        max_mach=max(max_mach,speed/343)
+        max_residual=max(max_residual,abs(swirl-predicted))
+        if profiles:
+            station_rows.append({"radius_m":radius,"beta_deg":math.degrees(beta),"incidence_deg":alpha_deg,
+                "exit_swirl_m_s":swirl,"solidity":solidity,"chord_m":chord,"reynolds":reynolds,
+                "local_splitter_count":split_count})
+    pressure=force/area
+    power=torque*omega
+    fraction=0. if c.banded else -math.expm1(-c.tip_loss_coefficient*(c.housing_radius_m-c.tip_radius_m)/(c.tip_radius_m-c.hub_radius_m))
+    tip_loss=max(0.,pressure)*fraction
+    return {"root_failed":False,"pressure_pa":pressure-tip_loss,"blade_power_w":power,
+        "tip_loss_power_w":gross_flow*tip_loss,"swirl_power_w":swirl_power,"profile_loss_power_w":profile_power,
+        "core_energy_residual_w":power-gross_flow*pressure-swirl_power-profile_power,
+        "min_incidence_deg":min_alpha,"max_incidence_deg":max_alpha,"max_solidity":max_solid,
+        "min_reynolds":min_re,"max_reynolds":max_re,"max_relative_mach":max_mach,
+        "swirl_root_residual_m_s":max_residual,"stations":station_rows}
+
+
+def _gap_closure(c):
+    base=exact_gap(AnnularGapConfig(inner_radius_m=c.ring_outer_radius_m,outer_radius_m=c.housing_radius_m,
+        length_m=c.axial_length_m,density_kg_m3=c.density_kg_m3,dynamic_viscosity_pa_s=c.dynamic_viscosity_pa_s,
+        rpm=c.rpm,delta_pressure_pa=1.))
+    resistance=1/base["flow_m3_s"]
+    area=math.pi*(c.housing_radius_m**2-c.ring_outer_radius_m**2)
+    quadratic=.5*c.density_kg_m3*c.gap_entrance_loss_coefficient/area**2
+    return resistance,quadratic,base["rotation_dissipation_w"]*c.ring_windage_multiplier
+
+
+def _leakage(pressure,resistance,quadratic):
+    p=max(pressure,0.)
+    return 2*p/(resistance+math.sqrt(resistance*resistance+4*quadratic*p))
+
+
+_PERFORMANCE_FIELDS=("pressure_pa","shaft_power_w","air_power_w","static_efficiency","gross_flow_m3_s",
+    "leakage_flow_m3_s","swirl_power_w","profile_loss_power_w","tip_loss_power_w","ring_windage_power_w",
+    "bypass_loss_power_w","energy_balance_relative","flow_coefficient","pressure_coefficient","power_coefficient")
+
+
+def evaluate_point(config:AeroConfig,flow_m3_s:float,*,include_profiles:bool=False)->dict:
+    validate_aero(config)
+    if isinstance(flow_m3_s,bool) or not isinstance(flow_m3_s,(int,float)) or not math.isfinite(flow_m3_s) or not 0<=flow_m3_s<=1e12:
+        raise ValueError("flow_m3_s must be finite and nonnegative within the numerical implementation range")
+    c=config
+    result={"model":"uncalibrated_helical_blade_element_scenario_v1","name":c.name,"rpm":c.rpm,
+        "flow_m3_s":flow_m3_s,"supported":False,"status":"outside_model_domain",
+        **{k:None for k in _PERFORMANCE_FIELDS},
+        "flags":["uncalibrated_polar_and_losses","no_blade_resolved_CFD","no_measured_fan_curve",
+                 "no_acoustic_prediction","not_a_rotor_safety_assessment"]}
+    if flow_m3_s==0 or c.rpm==0:
+        if flow_m3_s==0 and c.rpm==0:
+            result.update(status="stopped",pressure_pa=0.,shaft_power_w=0.,air_power_w=0.,gross_flow_m3_s=0.,leakage_flow_m3_s=0.)
+            result["reason"]="Stopped state; no fan performance or efficiency is inferred."
+        else:
+            result["reason"]="Shutoff, passive forced flow, and zero-throughflow recirculation are outside this model."
+        return result
+    gross,ring_power=flow_m3_s,0.
+    if c.banded:
+        resistance,quadratic,ring_power=_gap_closure(c)
+        def mass_residual(q):
+            core=_core(c,q)
+            if core["root_failed"]:
+                return q-flow_m3_s
+            return q-flow_m3_s-_leakage(core["pressure_pa"],resistance,quadratic)
+        upper=flow_m3_s+max(flow_m3_s,1e-4)
+        if mass_residual(flow_m3_s)<0:
+            if mass_residual(upper)<=0:
+                result["reason"]="No bracket for the positive-flow bypass balance."
+                return result
+            gross=brentq(mass_residual,flow_m3_s,upper,xtol=1e-12,rtol=1e-10)
+    core=_core(c,gross,profiles=include_profiles)
+    if core["root_failed"]:
+        result["reason"]="No positive motoring swirl solution; windmilling/reverse-torque branches are not modelled."
+        return result
+    result["diagnostics"]={k:core[k] for k in ("min_incidence_deg","max_incidence_deg","max_solidity",
+        "min_reynolds","max_reynolds","max_relative_mach","swirl_root_residual_m_s")}
+    if core["max_solidity"]>1:
+        result["flags"].append("high_solidity_cascade_effects_unvalidated")
+    if max(abs(core["min_incidence_deg"]),abs(core["max_incidence_deg"]))>c.incidence_limit_deg+1e-8:
+        result["reason"]="At least one station exceeds the declared incidence domain; no stalled extrapolation is returned."
+        return result
+    if core["max_relative_mach"]>=.3:
+        result["reason"]="Relative Mach number exceeds the incompressible screening domain."
+        return result
+    if core["pressure_pa"]<=0 or core["blade_power_w"]<=0:
+        result["reason"]="Nonpositive-pressure or nonmotoring branch; outside this pressure-producing scenario."
+        return result
+    pressure=core["pressure_pa"]
+    leaked=gross-flow_m3_s
+    shaft=core["blade_power_w"]+ring_power
+    air=pressure*flow_m3_s
+    bypass=pressure*leaked
+    ledger=air+bypass+core["swirl_power_w"]+core["profile_loss_power_w"]+core["tip_loss_power_w"]+ring_power
+    speed=c.rpm*math.tau/60*c.tip_radius_m
+    annulus=math.pi*(c.tip_radius_m**2-c.hub_radius_m**2)
+    result.update(supported=True,status="conditional_scenario_only",pressure_pa=pressure,
+        shaft_power_w=shaft,air_power_w=air,static_efficiency=air/shaft,gross_flow_m3_s=gross,
+        leakage_flow_m3_s=leaked,swirl_power_w=core["swirl_power_w"],profile_loss_power_w=core["profile_loss_power_w"],
+        tip_loss_power_w=core["tip_loss_power_w"],ring_windage_power_w=ring_power,bypass_loss_power_w=bypass,
+        energy_balance_relative=abs(shaft-ledger)/shaft,flow_coefficient=flow_m3_s/(annulus*speed),
+        pressure_coefficient=pressure/(c.density_kg_m3*speed*speed),
+        power_coefficient=shaft/(c.density_kg_m3*annulus*speed**3))
+    if include_profiles:
+        result["stations"]=core["stations"]
+    result["reason"]="Solution within chosen incidence domain; empirical validity is not established."
+    return result
+
+
+def fan_curve(config:AeroConfig,flows_m3_s:Iterable[float]|None=None,*,n_points:int=49)->dict:
+    validate_aero(config)
+    if isinstance(n_points,bool) or not isinstance(n_points,int) or not 3<=n_points<=501:
+        raise ValueError("n_points must be an integer between 3 and 501")
+    if flows_m3_s is None:
+        pitch=config.rpm*math.tau/60*config.axial_length_m/math.radians(config.twist_deg)
+        flows=np.linspace(.05,1.15,n_points)*_open_area(config)*pitch
+    else:
+        flows=list(flows_m3_s)
+        if len(flows)>501:
+            raise ValueError("at most 501 flow points are supported")
+    rows=[evaluate_point(config,float(q)) for q in flows]
+    return {"config":asdict(config),"matching":matching_contract(config),"rows":rows,
+        "supported_points":sum(r["supported"] for r in rows),
+        "interpretation":"Conditional scenarios, not measured or validated fan curves; unsupported points remain null."}
+
+
+def compare_designs(configs:Mapping[str,AeroConfig]|None=None,flows_m3_s:Iterable[float]|None=None,
+                    *,rpm:float=1200.,n_points:int=49)->dict:
+    designs=default_designs(rpm) if configs is None else dict(configs)
+    if not designs or len(designs)>12:
+        raise ValueError("provide between 1 and 12 designs")
+    if isinstance(n_points,bool) or not isinstance(n_points,int) or not 3<=n_points<=501:
+        raise ValueError("n_points must be an integer between 3 and 501")
+    flows=list(flows_m3_s) if flows_m3_s is not None else None
+    if flows is None:
+        reference=next(iter(designs.values()))
+        validate_aero(reference)
+        pitch=reference.rpm*math.tau/60*reference.axial_length_m/math.radians(reference.twist_deg)
+        flows=(np.linspace(.05,1.15,n_points)*_open_area(reference)*pitch).tolist()
+    return {"model":"comparative_conditional_scenarios_v1",
+        "comparison_basis":"same delivered volumetric-flow samples; per-design RPM and matching geometry explicit",
+        "curves":{name:fan_curve(c,flows) for name,c in designs.items()},"physical_ranking_established":False}
+
+
+def match_shaft_power(config:AeroConfig,flow_m3_s:float,target_power_w:float,
+                      rpm_bounds:tuple[float,float]=(300.,3000.))->dict:
+    """Bounds are numerical search bounds, not verified operating limits."""
+    validate_aero(config)
+    if isinstance(target_power_w,bool) or not math.isfinite(target_power_w) or target_power_w<=0:
+        raise ValueError("target_power_w must be finite and positive")
+    if len(rpm_bounds)!=2 or not all(math.isfinite(x) for x in rpm_bounds) or not 0<rpm_bounds[0]<rpm_bounds[1]:
+        raise ValueError("rpm_bounds must contain two increasing finite positive values")
+    samples=[(float(rpm),evaluate_point(replace(config,rpm=float(rpm)),flow_m3_s))
+        for rpm in np.linspace(*rpm_bounds,33)]
+    brackets=[]
+    for (a,ra),(b,rb) in zip(samples,samples[1:]):
+        if ra["supported"] and rb["supported"]:
+            pa,pb=ra["shaft_power_w"],rb["shaft_power_w"]
+            if pa<=target_power_w<=pb and pb>pa:
+                brackets.append((a,b))
+    if len(brackets)!=1:
+        return {"status":"unavailable","match":None,"target_power_w":target_power_w,"flow_m3_s":flow_m3_s,
+            "reason":"No unique increasing supported shaft-power bracket in the numerical search interval."}
+    def residual(rpm):
+        point=evaluate_point(replace(config,rpm=float(rpm)),flow_m3_s)
+        if not point["supported"]:
+            raise ValueError("Power search crossed an unsupported branch")
+        return point["shaft_power_w"]-target_power_w
+    rpm=brentq(residual,*brackets[0],xtol=1e-7)
+    return {"status":"conditional_match","target_power_w":target_power_w,"flow_m3_s":flow_m3_s,
+        "match":evaluate_point(replace(config,rpm=rpm),flow_m3_s),
+        "interpretation":"Same flow and shaft power under chosen closures; not an operating recommendation."}
+
+
+def uncertainty_comparison(configs:Mapping[str,AeroConfig]|None=None,*,flow_m3_s:float=.075,
+                           samples:int=128,seed:int=50401)->dict:
+    """Paired sensitivity draws, NOT confidence intervals or physical probability."""
+    if isinstance(samples,bool) or not isinstance(samples,int) or not 8<=samples<=4096:
+        raise ValueError("samples must be an integer between 8 and 4096")
+    if isinstance(seed,bool) or not isinstance(seed,int) or seed<0:
+        raise ValueError("seed must be a nonnegative integer")
+    designs=default_designs() if configs is None else dict(configs)
+    if not designs or len(designs)>12:
+        raise ValueError("provide between 1 and 12 designs")
+    for c in designs.values():
+        validate_aero(c)
+    rng=np.random.default_rng(seed)
+    ranges={"lift_slope_per_rad":(2.5,6.),"profile_cd0":(.025,.14),"profile_cd2":(.02,.08),
+        "tip_loss_coefficient":(0.,8.),"gap_entrance_loss_coefficient":(.5,5.),
+        "ring_windage_multiplier":(1.,20.),"splitter_lift_effectiveness":(0.,1.)}
+    draws,rows=[],[]
+    for sample in range(samples):
+        shared={key:float(rng.uniform(lo,hi)) for key,(lo,hi) in ranges.items()}
+        draws.append({"sample":sample,**shared})
+        for name,c in designs.items():
+            point=evaluate_point(replace(c,**shared),flow_m3_s)
+            rows.append({"sample":sample,"name":name,"supported":point["supported"],
+                "pressure_pa":point["pressure_pa"],"shaft_power_w":point["shaft_power_w"],
+                "static_efficiency":point["static_efficiency"],"reason":point["reason"]})
+    summaries={}
+    for name in designs:
+        valid=[r for r in rows if r["name"]==name and r["supported"]]
+        summaries[name]={"supported_samples":len(valid),"total_samples":samples,
+            **{quantity:{"p05":float(np.quantile([r[quantity] for r in valid],.05)),
+                         "median":float(np.median([r[quantity] for r in valid])),
+                         "p95":float(np.quantile([r[quantity] for r in valid],.95))} if valid else None
+               for quantity in ("pressure_pa","shaft_power_w","static_efficiency")}}
+    reference="conventional_equal_blades" if "conventional_equal_blades" in designs else next(iter(designs))
+    by_id={(r["sample"],r["name"]):r for r in rows}
+    paired=[]
+    for name in designs:
+        if name==reference:
+            continue
+        delta=[by_id[(i,name)]["static_efficiency"]-by_id[(i,reference)]["static_efficiency"]
+            for i in range(samples) if by_id[(i,name)]["supported"] and by_id[(i,reference)]["supported"]]
+        paired.append({"name":name,"reference":reference,"paired_supported_samples":len(delta),
+            "efficiency_delta_p05":float(np.quantile(delta,.05)) if delta else None,
+            "efficiency_delta_median":float(np.median(delta)) if delta else None,
+            "efficiency_delta_p95":float(np.quantile(delta,.95)) if delta else None,
+            "fraction_of_selected_scenarios_with_higher_efficiency":sum(x>0 for x in delta)/len(delta) if delta else None})
+    return {"model":"paired_closure_sensitivity_v1","seed":seed,"samples":samples,"flow_m3_s":flow_m3_s,
+        "ranges":ranges,"summaries":summaries,"paired":paired,"draws":draws,"rows":rows,
+        "physical_ranking_established":False,
+        "interpretation":"Independent uniform draws over analyst-selected closure ranges. Quantiles/fractions describe this set only, not physical benefit probability or experimental uncertainty. Unsupported scenarios are counted and excluded, conditioning every summary."}
+
+
+def _write_json(path,value):
+    Path(path).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+
+
+def _write_csv(path,rows):
+    if rows:
+        with Path(path).open("w",newline="",encoding="utf-8") as handle:
+            writer=csv.DictWriter(handle,fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+
+def run_aero_campaign(output_dir:str|Path,*,samples:int=128,seed:int=50401)->dict:
+    out=Path(output_dir)
+    out.mkdir(parents=True,exist_ok=True)
+    convergence=gap_convergence()
+    _write_json(out/"gap_convergence.json",convergence)
+    _write_csv(out/"gap_convergence.csv",convergence["rows"])
+    cases=[]
+    for gap_mm in (.25,.5,1.,2.):
+        for rpm in (300.,900.,1800.):
+            for pressure in (10.,50.,150.):
+                cfg=AnnularGapConfig(outer_radius_m=.080+gap_mm/1000,rpm=rpm,delta_pressure_pa=pressure,cells=128)
+                r=solve_annular_gap(cfg,include_profiles=False)
+                cases.append({"gap_mm":gap_mm,"rpm":rpm,"pressure_pa":pressure,"flow_m3_s":r["flow_m3_s"],
+                    "inner_rotation_power_w":r["inner_rotation_power_w"],"axial_reynolds":r["axial_reynolds_hydraulic_diameter"],
+                    "rotational_reynolds":r["rotational_reynolds_inner_gap"],
+                    "flow_relative_error":r["verification"]["flow_relative_error"],"status":r["status"]})
+    _write_json(out/"gap_sweep.json",{"rows":cases,"interpretation":"36 laminar base-flow cases; no validation of real gap flow, entrance, instability or turbulence."})
+    _write_csv(out/"gap_sweep.csv",cases)
+    curves=compare_designs(n_points=49)
+    _write_json(out/"fan_scenarios.json",curves)
+    fields=("name","rpm","flow_m3_s","supported","status","pressure_pa","shaft_power_w",
+        "static_efficiency","leakage_flow_m3_s","energy_balance_relative")
+    curve_rows=[{k:row[k] for k in fields} for curve in curves["curves"].values() for row in curve["rows"]]
+    _write_csv(out/"fan_scenarios.csv",curve_rows)
+    sensitivity=uncertainty_comparison(samples=samples,seed=seed)
+    _write_json(out/"closure_sensitivity.json",sensitivity)
+    _write_csv(out/"closure_sensitivity.csv",sensitivity["rows"])
+    _write_csv(out/"closure_draws.csv",sensitivity["draws"])
+    summary={"status":"executed_model_research_not_physical_qualification","seed":seed,
+        "annular_gap_cases":len(cases),"curve_points":len(curve_rows),
+        "supported_curve_points":sum(r["supported"] for r in curve_rows),
+        "closure_scenario_evaluations":samples*len(curves["curves"]),
+        "fine_grid_flow_relative_error":convergence["rows"][-1]["flow_relative_error"],
+        "fine_grid_torque_relative_error":convergence["rows"][-1]["torque_relative_error"],
+        "paired_efficiency_sensitivity":sensitivity["paired"],"physical_ranking_established":False,
+        "limitations":["No prototype CAD or measured fan curve","No calibrated polar/loss coefficients",
+            "No blade-resolved CFD, aeroacoustics or rotor safety qualification","No shutoff/stall extrapolation"]}
+    _write_json(out/"aerodynamics_summary.json",summary)
+    return summary
