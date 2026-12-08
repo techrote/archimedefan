@@ -27,10 +27,13 @@ class AeroConfig:
     axial_length_m: float = 0.060
     blade_count: int = 6
     blade_thickness_m: float = 0.0024
+    root_flare_m: float = 0.0008
+    root_flare_span_m: float = 0.004
+    sweep_deg: float = 20.0
     twist_deg: float = 70.0
     banded: bool = True
     splitter_count_per_passage: int = 0
-    splitter_span_fraction: float = 0.20
+    splitter_span_fraction: float = 0.0
     rpm: float = 1200.0
     density_kg_m3: float = 1.20
     dynamic_viscosity_pa_s: float = 1.81e-5
@@ -45,9 +48,20 @@ class AeroConfig:
     radial_stations: int = 32
 
 
+def _thickness(c, r, splitter=False):
+    def bump(distance):
+        x=max(0.,min(1.,1-max(0.,distance)/c.root_flare_span_m))
+        return x*x*(3-2*x)
+    return c.blade_thickness_m+c.root_flare_m*(bump(c.tip_radius_m-r)+(0. if splitter else bump(r-c.hub_radius_m)))
+
+
 def _open_area(c: AeroConfig) -> float:
-    span = c.tip_radius_m-c.hub_radius_m
-    solid = c.blade_count*c.blade_thickness_m*span*(1+c.splitter_count_per_passage*c.splitter_span_fraction)
+    span=c.tip_radius_m-c.hub_radius_m
+    main=c.blade_thickness_m*span+c.root_flare_m*c.root_flare_span_m
+    ss=c.splitter_span_fraction*span
+    x=min(ss/c.root_flare_span_m,1.)
+    split=c.blade_thickness_m*ss+c.root_flare_m*c.root_flare_span_m*(x-x**3+.5*x**4)
+    solid=c.blade_count*(main+c.splitter_count_per_passage*split)
     return math.pi*(c.tip_radius_m**2-c.hub_radius_m**2)-solid
 
 
@@ -68,7 +82,7 @@ def validate_aero(c: AeroConfig) -> None:
             continue
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or abs(value)>1e12:
             raise ValueError(f"{key} must be finite and within the numerical implementation range")
-    for key in ("hub_radius_m","tip_radius_m","ring_outer_radius_m","housing_radius_m","axial_length_m","blade_thickness_m","density_kg_m3","dynamic_viscosity_pa_s"):
+    for key in ("hub_radius_m","tip_radius_m","ring_outer_radius_m","housing_radius_m","axial_length_m","blade_thickness_m","root_flare_span_m","density_kg_m3","dynamic_viscosity_pa_s"):
         if getattr(c,key) < 1e-12:
             raise ValueError(f"{key} must be at least 1e-12 in this numerical implementation")
     if not c.hub_radius_m < c.tip_radius_m < c.housing_radius_m:
@@ -79,8 +93,12 @@ def validate_aero(c: AeroConfig) -> None:
         raise ValueError("twist_deg must lie between 1 and 170 for this helical proxy")
     if c.rpm < 0:
         raise ValueError("reverse rotation is outside this model")
-    if not 0 < c.splitter_span_fraction <= .8:
-        raise ValueError("splitter_span_fraction must lie in (0, 0.8]")
+    if not 0 <= c.splitter_span_fraction <= .8 or (c.splitter_count_per_passage and c.splitter_span_fraction == 0):
+        raise ValueError("splitter_span_fraction must be in [0,0.8], and positive for active splitters")
+    if c.root_flare_m < 0 or c.root_flare_span_m > (c.tip_radius_m-c.hub_radius_m)/2:
+        raise ValueError("nonnegative root collars must not overlap")
+    if abs(c.sweep_deg)>80:
+        raise ValueError("sweep_deg must lie in [-80,80] for this proxy")
     if c.splitter_count_per_passage and not c.banded:
         raise ValueError("outer-root splitters require the rotating band")
     if not 0 <= c.splitter_lift_effectiveness <= 1:
@@ -92,10 +110,10 @@ def validate_aero(c: AeroConfig) -> None:
     for key in ("profile_cd0","profile_cd2","tip_loss_coefficient","gap_entrance_loss_coefficient","ring_windage_multiplier"):
         if getattr(c,key)<0:
             raise ValueError(f"{key} must be nonnegative")
-    if _open_area(c)<=0 or c.blade_count*c.blade_thickness_m >= math.tau*c.hub_radius_m:
+    if _open_area(c)<=0 or c.blade_count*(c.blade_thickness_m+c.root_flare_m) >= math.tau*c.hub_radius_m:
         raise ValueError("blade circumferential thickness closes the flow passage")
     splitter_root=c.tip_radius_m-c.splitter_span_fraction*(c.tip_radius_m-c.hub_radius_m)
-    if c.blade_count*(1+c.splitter_count_per_passage)*c.blade_thickness_m >= math.tau*splitter_root:
+    if c.blade_count*(1+c.splitter_count_per_passage)*(c.blade_thickness_m+c.root_flare_m) >= math.tau*splitter_root:
         raise ValueError("splitter circumferential thickness closes its innermost passage")
 
 
@@ -105,21 +123,22 @@ def aero_from_geometry(geometry: Mapping | object, *, rpm: float=1200., **overri
     For theta increasing with z, the pumping rotation for +z is negative theta.
     This model uses speed magnitudes and does not infer a motor's wiring.
     """
-    g=dict(geometry) if isinstance(geometry,Mapping) else asdict(geometry)
-    outer=float(g.get("outer_diameter_mm",160.))/2000
-    band=float(g.get("band_thickness_mm",2.))/1000
-    banded=g.get("banded",g.get("band_enabled",True))
-    if not isinstance(banded,bool):
-        raise ValueError("geometry banded flag must be boolean")
-    tip=float(g["blade_tip_radius_mm"])/1000 if "blade_tip_radius_mm" in g else outer-band
-    housing=float(g["housing_inner_radius_mm"])/1000 if "housing_inner_radius_mm" in g else outer+float(g.get("housing_gap_mm",1.))/1000
-    data=dict(name=g.get("name","edited_geometry_proxy"),
-        hub_radius_m=float(g.get("hub_diameter_mm",40.))/2000, tip_radius_m=tip,
-        ring_outer_radius_m=outer,housing_radius_m=housing,axial_length_m=float(g.get("axial_length_mm",60.))/1000,
-        blade_count=g.get("blade_count",6),blade_thickness_m=float(g.get("blade_thickness_mm",2.4))/1000,
-        twist_deg=g.get("twist_deg",70.),banded=banded,
-        splitter_count_per_passage=g.get("splitter_count_per_passage",g.get("splitters_per_passage",0)),
-        splitter_span_fraction=g.get("splitter_span_fraction",.2),rpm=rpm)
+    from .geometry import GeometryConfig, require_valid, radii_mm
+    g=GeometryConfig.from_mapping(geometry) if isinstance(geometry,Mapping) else geometry
+    if not isinstance(g,GeometryConfig):
+        raise ValueError("Aerodynamic scenarios currently support the helical GeometryConfig family only")
+    require_valid(g)
+    rr=radii_mm(g)
+    if abs(g.twist_deg)<1:
+        raise ValueError("Zero/near-zero helical twist has no supported pumping blade-element model")
+    data=dict(name="edited_geometry_proxy",hub_radius_m=rr["hub"]/1000,
+        tip_radius_m=rr["blade_tip"]/1000,ring_outer_radius_m=rr["band_outer"]/1000,
+        housing_radius_m=rr["housing_inner"]/1000,axial_length_m=g.axial_length_mm/1000,
+        blade_count=g.blade_count,blade_thickness_m=g.blade_thickness_mm/1000,
+        root_flare_m=g.root_flare_mm/1000,root_flare_span_m=g.root_flare_span_mm/1000,
+        sweep_deg=g.sweep_deg,twist_deg=abs(g.twist_deg),banded=g.banded,
+        splitter_count_per_passage=g.splitter_count_per_passage,
+        splitter_span_fraction=g.splitter_span_fraction,rpm=rpm)
     data.update(overrides)
     config=AeroConfig(**data)
     validate_aero(config)
@@ -158,13 +177,16 @@ def _gauss(n):
 
 def _radial_quadrature(c):
     lo,hi=c.hub_radius_m,c.tip_radius_m
+    split=hi-c.splitter_span_fraction*(hi-lo)
+    cuts={lo,hi,lo+c.root_flare_span_m,hi-c.root_flare_span_m}
     if c.splitter_count_per_passage:
-        split=hi-c.splitter_span_fraction*(hi-lo)
-        segments=[(lo,split,0),(split,hi,c.blade_count*c.splitter_count_per_passage)]
-    else:
-        segments=[(lo,hi,0)]
+        cuts.add(split)
+    cuts=sorted(cuts)
     radii,weights,counts=[],[],[]
-    for a,b,count in segments:
+    for a,b in zip(cuts,cuts[1:]):
+        if b<=a:
+            continue
+        count=c.blade_count*c.splitter_count_per_passage if (a+b)/2>split else 0
         n=max(4,round(c.radial_stations*(b-a)/(hi-lo)))
         x,w=_gauss(n)
         radii.extend((.5*(a+b)+.5*(b-a)*x).tolist())
@@ -187,7 +209,7 @@ def _core(c,gross_flow,*,profiles=False):
         chord=math.hypot(c.axial_length_m,radius*twist)
         beta=math.atan2(c.axial_length_m,radius*twist)
         u=omega*radius
-        width=math.tau*radius-(c.blade_count+split_count)*c.blade_thickness_m
+        width=math.tau*radius-c.blade_count*_thickness(c,radius)-split_count*_thickness(c,radius,True)
         def terms(swirl):
             tangent=u-.5*swirl
             speed=math.hypot(axial,tangent)
@@ -268,7 +290,7 @@ def evaluate_point(config:AeroConfig,flow_m3_s:float,*,include_profiles:bool=Fal
         "flow_m3_s":flow_m3_s,"supported":False,"status":"outside_model_domain",
         **{k:None for k in _PERFORMANCE_FIELDS},
         "flags":["uncalibrated_polar_and_losses","no_blade_resolved_CFD","no_measured_fan_curve",
-                 "no_acoustic_prediction","not_a_rotor_safety_assessment"]}
+                 "no_acoustic_prediction","not_a_rotor_safety_assessment","radial_sweep_and_3D_secondary_flow_unresolved"]}
     if flow_m3_s==0 or c.rpm==0:
         if flow_m3_s==0 and c.rpm==0:
             result.update(status="stopped",pressure_pa=0.,shaft_power_w=0.,air_power_w=0.,gross_flow_m3_s=0.,leakage_flow_m3_s=0.)
@@ -373,6 +395,10 @@ def match_shaft_power(config:AeroConfig,flow_m3_s:float,target_power_w:float,
         raise ValueError("rpm_bounds must contain two increasing finite positive values")
     samples=[(float(rpm),evaluate_point(replace(config,rpm=float(rpm)),flow_m3_s))
         for rpm in np.linspace(*rpm_bounds,33)]
+    exact_matches=[point for _,point in samples if point["supported"] and abs(point["shaft_power_w"]-target_power_w)<=1e-10*max(1.,target_power_w)]
+    if len(exact_matches)==1:
+        return {"status":"conditional_match","target_power_w":target_power_w,"flow_m3_s":flow_m3_s,
+            "match":exact_matches[0],"interpretation":"A sampled model match, not an operating recommendation."}
     brackets=[]
     for (a,ra),(b,rb) in zip(samples,samples[1:]):
         if ra["supported"] and rb["supported"]:

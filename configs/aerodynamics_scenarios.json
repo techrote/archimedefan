@@ -1,0 +1,50 @@
+{
+  "kind": "uncalibrated_closure_scenarios",
+  "geometry_source": "configs/geometry_default.json (or geometry.GeometryConfig defaults)",
+  "rpm": 1200,
+  "flow_m3_s": 0.075,
+  "seed": 50401,
+  "samples": 128,
+  "note": "RPM and all closure values are numerical research inputs, not operating limits. Uniform scenario ranges are not probability distributions learned from measurements.",
+  "baseline": {
+    "lift_slope_per_rad": 4,
+    "profile_cd0": 0.06,
+    "profile_cd2": 0.04,
+    "incidence_limit_deg": 12,
+    "splitter_lift_effectiveness": 0.65,
+    "tip_loss_coefficient": 3,
+    "gap_entrance_loss_coefficient": 1.5,
+    "ring_windage_multiplier": 3,
+    "radial_stations": 32
+  },
+  "sensitivity_ranges": {
+    "lift_slope_per_rad": [
+      2.5,
+      6
+    ],
+    "profile_cd0": [
+      0.025,
+      0.14
+    ],
+    "profile_cd2": [
+      0.02,
+      0.08
+    ],
+    "tip_loss_coefficient": [
+      0,
+      8
+    ],
+    "gap_entrance_loss_coefficient": [
+      0.5,
+      5
+    ],
+    "ring_windage_multiplier": [
+      1,
+      20
+    ],
+    "splitter_lift_effectiveness": [
+      0,
+      1
+    ]
+  }
+}
