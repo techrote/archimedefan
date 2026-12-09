@@ -1,0 +1,45 @@
+{
+  "status": "executed_verification_pass",
+  "source_study": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/mrf-frame-qualified",
+  "archive": "annular_mrf_evidence.zip",
+  "archive_sha256": "97602d9dedbfaa94f556212ab57fe4ecfabff8c80e9126a9de9e7f8d938c9d74",
+  "archive_bytes": 15076518,
+  "archived_file_count": 197,
+  "omitted_derived_duplicate": "verification_profiles.csv can be regenerated from archived actual mesh, fields and source",
+  "all_actual_final_fields_and_mesh_retained": true,
+  "summary_sha256": "4603240b3d763ae10721684a99b8009629d5eafb647eb6e21b05ba58fb40a9db",
+  "source_sha256": {
+    "scripts/run_openfoam_mrf_annulus.py": "77b3243eb29c83bbdc53ea9b876c6b5642955805a24b43a34628ca179e1bcc85",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "e95811e6d9a50f698c2399c395f4f7e577ed3117bf5dfd904bbe65bad7a2ffec",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "not_a_fan_prediction": true,
+  "physical_rotor_qualified": false,
+  "durable_frame_archives": [
+    {
+      "archive": "annular_mrf_frame0_evidence.zip",
+      "frame_rpm": 0.0,
+      "sha256": "8fbb22c42121f03950cbb81d66312496b56d7ce180e5aa2c928156a250be12af",
+      "bytes": 7531211,
+      "cases": [
+        "n16_a128_frame0",
+        "n32_a256_frame0",
+        "n8_a64_frame0"
+      ],
+      "complete_case_inputs_mesh_logs_final_fields": true
+    },
+    {
+      "archive": "annular_mrf_frame10_evidence.zip",
+      "frame_rpm": 10.0,
+      "sha256": "76b23d07cc4ebee54eb9b9e2b1d09a31a8d8be7783e1ef009e5fc610181766bb",
+      "bytes": 7572778,
+      "cases": [
+        "n16_a128_frame10",
+        "n32_a256_frame10",
+        "n8_a64_frame10"
+      ],
+      "complete_case_inputs_mesh_logs_final_fields": true
+    }
+  ]
+}

@@ -156,3 +156,31 @@ def completed_viscous_iterations(log):
             result.append({"alpha": alpha, "final_rms": residual})
             residual = None; alpha = None
     return result
+
+
+def transition_geometry_check(row, coordinates, tolerance=.002):
+    """Check printed transition x/c against its fractional contour-node index.
+
+    This output-schema check allows printed rounding and linear versus spline
+    interpolation. It is not a physical transition-accuracy tolerance. Column
+    names are used exactly as written; no version-dependent swap is attempted.
+    """
+    xy = np.asarray(coordinates, dtype=float)
+    if xy.ndim != 2 or xy.shape[1] != 2 or len(xy) < 3 or not np.isfinite(xy).all():
+        raise ValueError("Finite saved panel coordinates are required")
+    if not math.isfinite(tolerance) or not 0 < tolerance <= .01:
+        raise ValueError("Output-contract tolerance must be positive and at most0.01chord")
+    checks = {}
+    for side in ("Top", "Bot"):
+        x, index = row.get(side+"_Xtr"), row.get(side+"_Itr")
+        valid = (isinstance(x,(int,float)) and isinstance(index,(int,float))
+                 and math.isfinite(x) and math.isfinite(index)
+                 and 0 <= x <= 1.0001 and 1 <= index <= len(xy))
+        expected = float(np.interp(index, np.arange(1,len(xy)+1), xy[:,0])) if valid else None
+        mismatch = abs(x-expected) if valid else None
+        checks[side] = {"transition_x_over_c":x,"fractional_contour_node_index":index,
+                        "interpolated_panel_x_over_c":expected,"absolute_mismatch":mismatch,
+                        "status":"pass" if valid and mismatch <= tolerance else "fail"}
+    return {"status":"pass" if all(v["status"]=="pass" for v in checks.values()) else "fail",
+            "absolute_x_over_c_tolerance":tolerance,"sides":checks,
+            "scope":"Output-column consistency only; no physical transition validation or automatic column remapping."}

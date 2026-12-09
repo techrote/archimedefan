@@ -1,0 +1,33 @@
+{
+  "status": "executed_dimensionless_mechanism_study",
+  "tests": {
+    "module": "tests/test_tip_coupling.py",
+    "count": 6,
+    "result": "passed"
+  },
+  "source_sha256": {
+    "src/archimedefan/tip_coupling.py": "6f947220acb5181219390c43d64bd03bbb1a24501cf8ae9412495fe38e1a450e",
+    "tests/test_tip_coupling.py": "4fedffc2e3f16510afd2ff9f6bfd5b441c3d58ab625a5c720e8ac09baa0b7676"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "scenario_count": 20,
+  "maximum_verification_residuals": {
+    "coupling_translation_tilt_null_residual": 3.751465961251837e-16,
+    "projection_idempotence_residual": 6.65556442241655e-16,
+    "projection_symmetry_residual": 0.0,
+    "generalized_eigen_relative_residual": 7.221961719876889e-16,
+    "mass_orthonormality_residual": 1.8396539428166637e-15,
+    "eigenvalues_max_relative_error_vs_closed_form": 9.103828801926284e-15,
+    "static_max_relative_error_vs_closed_form": 7.600009811426641e-15,
+    "coupling_force_net_and_tilt_moment_residual": 3.525408282987524e-14
+  },
+  "artifacts": {
+    "free_coupling_counterexample.svg": "17fc3a7a21b208645a0f2498eca5275a16ea065bd6d04c42ff0f60392b5a571e",
+    "coupling_scenarios.csv": "8967c0a0c456b3bf0a5d1421b96447a27cf3c64dbd940bd072f4e7c4d2390056",
+    "coupling_study.json": "dde759475381f8d0a642615ee2b5189d466bb13909d85ab2e37d03d4cd477874"
+  }
+}

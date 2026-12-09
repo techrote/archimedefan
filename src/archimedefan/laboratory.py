@@ -22,6 +22,7 @@ def bootstrap() -> dict:
     from .structure import AnnulusConfig
     from .measurements import MeasurementConfig, measurement_schema, synthetic_csv_text
     from .experimental_design import ExperimentDesignConfig
+    from .tip_coupling import TipCouplingConfig
     base = GeometryConfig()
     defaults = asdict(AeroConfig())
     return {
@@ -39,6 +40,7 @@ def bootstrap() -> dict:
         "measurement_schema": measurement_schema(),
         "synthetic_csv": synthetic_csv_text(),
         "planning": asdict(ExperimentDesignConfig()),
+        "tip_coupling": asdict(TipCouplingConfig()),
     }
 
 
@@ -167,6 +169,13 @@ def structure_operation(payload: dict) -> dict:
     return solve_rotating_annulus(configure(AnnulusConfig, settings), elements=elements)
 
 
+def tip_coupling_operation(payload: dict) -> dict:
+    from .tip_coupling import TipCouplingConfig, solve_tip_coupling
+    if set(payload) - {"config"}:
+        raise ValueError("The dimensionless coupling counterexample accepts only its separate config; no rotor geometry, material or speed mapping is identified")
+    return solve_tip_coupling(configure(TipCouplingConfig, payload.get("config")))
+
+
 def measurements_operation(payload: dict) -> dict:
     from .measurements import MeasurementConfig, parse_measurements_csv, reduce_measurements, compare_measurement_groups
     text = payload.get("csv")
@@ -206,6 +215,7 @@ def dispatch(operation: str, payload: dict) -> dict:
         "sensitivity": sensitivity_operation, "matched_power": matched_power_operation,
         "planning": planning_operation, "matched_duty": matched_duty_operation,
         "solver_evidence": solver_evidence_operation,
+        "tip_coupling": tip_coupling_operation,
     }
     if operation not in operations:
         raise ValueError("Unknown laboratory operation")

@@ -25,7 +25,7 @@ import numpy as np
 
 from archimedefan.airfoil_sections import (
     completed_viscous_iterations, joukowski_coordinates, joukowski_lift,
-    joukowski_pressure, planar_section, pressure_force, read_polar,
+    joukowski_pressure, planar_section, pressure_force, read_polar, transition_geometry_check,
 )
 from archimedefan.io import native, sha256_file
 
@@ -36,7 +36,8 @@ VERIFICATION_GATES = {"finest_lift_relative_error": .002, "finest_cp_relative_l2
                       "finest_pressure_drag_absolute": .0002,
                       "zero_lift_absolute": .0001, "odd_lift_absolute": .0001}
 VISCOUS_GATES = {"final_rms_max": .0001, "drag_positive": True,
-                 "transition_coordinates_range": [0.,1.0001]}
+                 "transition_coordinates_range": [0.,1.0001],
+                 "transition_index_geometry_absolute_x_over_c": .002}
 
 
 def save(path, value):
@@ -106,7 +107,7 @@ def execute_case(binary, root, coordinates, name, panels, angles, protocol, grap
             returncode = None; timed_out = True
     text = (root/"xfoil.log").read_text(errors="replace")
     polar = read_polar(root/"polar.dat")
-    actual_panels = None
+    actual_panels = None; panelled = None
     if (root/"panelled.dat").is_file():
         try:
             panelled=np.loadtxt(root/"panelled.dat",skiprows=1)
@@ -127,7 +128,7 @@ def execute_case(binary, root, coordinates, name, panels, angles, protocol, grap
         if not all(input_checks.values()): reasons.append("applied_panel_or_flow_inputs_unverified")
         if len(matching) != 1: reasons.append("requested_point_missing_or_duplicate_in_saved_polar")
         row = matching[0] if len(matching)==1 else None
-        residual = None
+        residual = None; transition_contract = None
         if row is not None and reynolds is not None:
             iterations = [r for r in iteration_records if r["alpha"] is not None and abs(r["alpha"]-angle)<1e-6]
             if len(iterations)==1: residual = iterations[0]["final_rms"]
@@ -136,8 +137,13 @@ def execute_case(binary, root, coordinates, name, panels, angles, protocol, grap
             if row["CD"] <= 0: reasons.append("nonpositive_viscous_drag")
             if any(k not in row or not 0<=row[k]<=1.0001 for k in ("Top_Xtr","Bot_Xtr")):
                 reasons.append("transition_coordinate_missing_or_outside_airfoil")
+            if actual_panels is not None:
+                transition_contract = transition_geometry_check(row,panelled,VISCOUS_GATES["transition_index_geometry_absolute_x_over_c"])
+            if transition_contract is None or transition_contract["status"] != "pass":
+                reasons.append("transition_columns_inconsistent_with_saved_panel_geometry")
         records.append({"alpha_deg":angle,"status":"accepted_numerical_point" if not reasons else "unavailable",
-                        "reasons":reasons,"polar_row":row,"final_rms":residual})
+                        "reasons":reasons,"polar_row":row,"final_rms":residual,
+                        "transition_output_contract":transition_contract})
     receipt = {"name":name,"panels_requested":panels,"reynolds":reynolds,"ncrit":ncrit,
                "angles_requested_deg":angles,"returncode":returncode,"timed_out":timed_out,
                "elapsed_s":time.perf_counter()-started,"graphics_enabled":graphics,"points":records,

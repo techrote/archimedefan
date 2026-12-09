@@ -420,6 +420,13 @@ def end_boundary_fluxes(case: Path,folder: Path,c: AnnularGapConfig,angle_deg: f
         r=np.hypot(centres[:,0],centres[:,1])
         swirl=(-velocity[:,0]*centres[:,1]+velocity[:,1]*centres[:,0])/r
         radial=(velocity[:,0]*centres[:,0]+velocity[:,1]*centres[:,1])/r
+        area_vectors=patch['area_vectors']
+        areas=np.linalg.norm(area_vectors,axis=1)
+        normal=area_vectors/areas[:,None]
+        normal_velocity=np.einsum('ij,ij->i',velocity,normal)
+        velocity_flux=normal_velocity*areas
+        flux_scale=max(float(np.sum(np.abs(phi))),1e-30)
+        reconstructed=velocity+(phi/areas-normal_velocity)[:,None]*normal
         factor=.5*c.density_kg_m3*scale
         rows[name]={
             'outward_volume_flux_m3_s':float(np.sum(phi)*scale),
@@ -428,16 +435,61 @@ def end_boundary_fluxes(case: Path,folder: Path,c: AnnularGapConfig,angle_deg: f
             'outward_axial_kinetic_power_w':float(factor*np.dot(velocity[:,2]**2,phi)),
             'outward_swirl_kinetic_power_w':float(factor*np.dot(swirl**2,phi)),
             'outward_radial_kinetic_power_w':float(factor*np.dot(radial**2,phi)),
+            'boundary_U_dot_Sf_minus_phi_l1_over_flux':float(np.sum(np.abs(velocity_flux-phi))/flux_scale),
+            'boundary_U_dot_Sf_minus_phi_net_over_flux':float(np.sum(velocity_flux-phi)/flux_scale),
+            'outward_kinetic_power_with_phi_normal_velocity_w':float(factor*np.dot(np.sum(reconstructed**2,axis=1),phi)),
             'outward_angular_momentum_flux_nm':float(c.density_kg_m3*scale*np.dot(r*swirl,phi))}
     return {'sign_convention':'Outward from the computational domain; inlet transport is normally negative',
         'full_annulus_scaling':'Actual wedge face fluxes multiplied by2pi/wedge_angle',
         'patches':rows,'net_outward_pressure_work_w':sum(row['outward_pressure_work_w'] for row in rows.values()),
         'net_outward_convective_kinetic_power_w':sum(row['outward_convective_kinetic_power_w'] for row in rows.values()),
         'energy_balance_complete':False,
+        'advecting_flux':'Actual pressure-corrected solver phi; the written boundary U normal component need not reproduce phi exactly on a collocated mesh',
+        'velocity_basis':'Written boundary U; an alternate normal velocity reconstructed from phi/face_area is supplied only as a postprocessing consistency diagnostic',
         'not_included':'Rotating-wall work, viscous dissipation and viscous stress work at open end planes; no efficiency or windage is inferred from these flux terms'}
 
 
-def inspect_entry(case: Path,c: AnnularGapConfig,geometry: dict,angle_deg: float) -> dict:
+def initialise_from_coarse(case: Path,c: AnnularGapConfig,manifest: dict,source: Path,env: dict,timeout: int) -> None:
+    """Use official mapFields for startup only, preserving exact target BCs."""
+    source=source.resolve()
+    source_manifest=json.loads((source/'case_manifest.json').read_text())
+    source_audit=json.loads((source/'convergence_audit.json').read_text())
+    if not source_audit.get('pass'):
+        raise ValueError('Coarse initialization requires a completed passing convergence audit')
+    source_config=dict(source_manifest['config'])
+    target_config=asdict(c)
+    source_config.pop('cells',None)
+    target_config.pop('cells',None)
+    if source_config!=target_config or any(source_manifest.get(key)!=manifest.get(key)
+        for key in ('entry_geometry','upstream_chamber','downstream_chamber','wedge_angle_deg')):
+        raise ValueError('Coarse initialization must have identical physical inputs and domain/BC contract')
+    source_time=base.latest_time(source)
+    if float(source_time.name)!=source_audit['snapshot_iterations'][-1]:
+        raise ValueError('Latest coarse fields do not match the accepted audit')
+    originals={name:(case/'0'/name).read_text() for name in ('U','p')}
+    base.run_command(case,['mapFields',str(source),'-consistent','-sourceTime',source_time.name,
+                           '-mapMethod','interpolate'],env,timeout=timeout)
+    expression=r'\binternalField\s+.*?;\s*(?=boundaryField\s*\{)'
+    for name in ('U','p'):
+        mapped=(case/'0'/name).read_text()
+        old=re.search(expression,originals[name],re.S)
+        new=re.search(expression,mapped,re.S)
+        if not old or not new:
+            raise ValueError('Cannot isolate mapped internal fields while preserving exact target boundary data')
+        restored=originals[name][:old.start()]+new.group(0)+originals[name][old.end():]
+        (case/'0'/name).write_text(restored)
+    manifest['initial_guess']={'method':'OpenFOAM1912 mapFields interpolate from a converged coarser case; no volume-conservative interpolation claim',
+        'startup_only':True,'target_boundary_data':'Original target BCs restored; only mapped internal U and p are retained',
+        'source_case':str(source),'source_time':source_time.name,
+        'source_manifest_sha256':hashlib.sha256((source/'case_manifest.json').read_bytes()).hexdigest(),
+        'source_convergence_audit_sha256':hashlib.sha256((source/'convergence_audit.json').read_bytes()).hexdigest(),
+        'source_field_sha256':{name:hashlib.sha256((source_time/name).read_bytes()).hexdigest() for name in ('U','p')}}
+    for name in manifest['inputs_sha256']:
+        manifest['inputs_sha256'][name]=hashlib.sha256((case/name).read_bytes()).hexdigest()
+    (case/'case_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+
+
+def inspect_entry(case: Path,c: AnnularGapConfig,geometry: dict,angle_deg: float,*,write_profiles: bool=True) -> dict:
     folder=base.latest_time(case)
     centres,volumes=geometry["centres"],geometry["volumes"]
     velocity=base.read_vector_field(folder/"U")
@@ -491,11 +543,12 @@ def inspect_entry(case: Path,c: AnnularGapConfig,geometry: dict,angle_deg: float
     gradient_ratio=gradient/reference_gradient
     ratio=c.length_m/(c.outer_radius_m-c.inner_radius_m)
     long_recovery=(tail_error<.01 and abs(gradient_ratio-1)<.01) if ratio>=50 else None
-    np.savetxt(case/"section_development.csv",sections,delimiter=",",comments="",
-        header="z_m,area_weighted_static_pressure_pa,axial_L2_vs_matched_flow_developed_profile,swirl_L2_vs_Couette,max_radial_speed_m_s")
-    order=np.lexsort((r,centres[:,2]))
-    np.savetxt(case/"cell_profiles.csv",np.column_stack((centres[:,2],r,velocity[:,2],swirl,radial,pressure,volumes))[order],
-        delimiter=",",comments="",header="z_m,radius_m,axial_m_s,azimuthal_m_s,radial_m_s,static_pressure_pa,cell_volume_m3")
+    if write_profiles:
+        np.savetxt(case/"section_development.csv",sections,delimiter=",",comments="",
+            header="z_m,area_weighted_static_pressure_pa,axial_L2_vs_matched_flow_developed_profile,swirl_L2_vs_Couette,max_radial_speed_m_s")
+        order=np.lexsort((r,centres[:,2]))
+        np.savetxt(case/"cell_profiles.csv",np.column_stack((centres[:,2],r,velocity[:,2],swirl,radial,pressure,volumes))[order],
+            delimiter=",",comments="",header="z_m,radius_m,axial_m_s,azimuthal_m_s,radial_m_s,static_pressure_pa,cell_volume_m3")
     area=math.pi*(c.outer_radius_m**2-c.inner_radius_m**2)
     reynolds=c.density_kg_m3*flow/area*2*(c.outer_radius_m-c.inner_radius_m)/c.dynamic_viscosity_pa_s
     inlet_radial_equilibrium_span=0.
@@ -530,7 +583,7 @@ def inspect_entry(case: Path,c: AnnularGapConfig,geometry: dict,angle_deg: float
 def execute_entry(case: Path,c: AnnularGapConfig,*,angle_deg: float,iterations: int,timeout: int,
                   relaxation: float,env: dict|None,inlet_geometry: str='annular_chamber',
                   upstream_length_over_gap: float=10.,downstream_length_over_gap: float=10.,
-                  chamber_width_ratio: int=5) -> dict:
+                  chamber_width_ratio: int=5,initial_source: Path|None=None) -> dict:
     if case.exists() and any(p.is_dir() and p.name.replace('.','',1).isdigit() and float(p.name)>0 for p in case.iterdir()):
         raise ValueError('Refusing to overwrite prior executed states; choose a new output directory')
     manifest=write_entry_case(case,c,c.cells,angle_deg=angle_deg,iterations=iterations,momentum_relaxation=relaxation,
@@ -551,6 +604,8 @@ def execute_entry(case: Path,c: AnnularGapConfig,*,angle_deg: float,iterations: 
     if abs(float(np.sum(geometry["volumes"]))/expected-1)>1e-9:
         raise RuntimeError("Executed mesh-volume integral failed independent wedge check")
     initialise_fields(case,c,geometry,manifest)
+    if initial_source is not None:
+        initialise_from_coarse(case,c,manifest,initial_source,env,timeout)
     solver_log=base.run_command(case,["simpleFoam"],env,timeout=timeout)
     convergence=convergence_audit(case,c,solver_log)
     row=inspect_entry(case,c,geometry,angle_deg)
@@ -573,6 +628,8 @@ def main() -> int:
     parser.add_argument('--upstream-length-over-gap',type=float,default=10.)
     parser.add_argument('--downstream-length-over-gap',type=float,default=10.)
     parser.add_argument('--chamber-width-ratio',type=int,default=5)
+    parser.add_argument('--initial-from-study',type=Path)
+    parser.add_argument('--initial-source-cells',type=int,default=16)
     parser.add_argument("--generate-only",action="store_true")
     args=parser.parse_args()
     if any(n<8 or n>64 for n in args.cells) or len(args.cells)>3 or any(b<=a for a,b in zip(args.cells,args.cells[1:])):
@@ -615,7 +672,8 @@ def main() -> int:
                 row=execute_entry(case,replace(cases[name],cells=cells),angle_deg=args.wedge_angle_deg,
                     iterations=args.iterations,timeout=args.timeout,relaxation=args.momentum_relaxation,env=env,inlet_geometry=args.entry_geometry,
                     upstream_length_over_gap=args.upstream_length_over_gap,downstream_length_over_gap=args.downstream_length_over_gap,
-                    chamber_width_ratio=args.chamber_width_ratio)
+                    chamber_width_ratio=args.chamber_width_ratio,
+                    initial_source=args.initial_from_study/name/f'n{args.initial_source_cells}' if args.initial_from_study else None)
             except (OSError,RuntimeError,ValueError,base.subprocess.TimeoutExpired) as error:
                 failed=True
                 row={"status":"execution_failed","radial_cells":cells,"error":str(error)}

@@ -67,6 +67,13 @@ flux and angular-momentum flux at both boundaries. Those terms are not a
 closed energy ledger: wall work, dissipation and viscous stress work at the
 open planes are not included, and no efficiency is calculated.
 
+The advecting volume flux is the solver's pressure-corrected `phi`. On this
+collocated discretisation, saved boundary `U` dotted with the face area need
+not reproduce `phi` exactly. The reduction reports their signed and absolute
+differences and an alternate kinetic flux using `phi/area` for the normal
+velocity. This is a postprocessing consistency diagnostic, not an additional
+physical energy source or a replacement for actual `phi` conservation.
+
 Uniform static pressure and a Couette swirl profile do not prescribe radial
 equilibrium at the inlet: equilibrium would require dp/dr = rho·u_theta²/r.
 For the chosen 80–85 mm chamber and 10 RPM diagnostic case, that omitted
@@ -98,6 +105,22 @@ dictionary inputs, the initial fields after mesh-dependent inlet construction,
 the actual mesh and the runtime are saved. Every campaign snapshots its
 source files. New studies require a fresh output directory so a rerun cannot
 overwrite an older receipt.
+
+An optional `--initial-from-study` uses the installed OpenFOAM 1912
+`mapFields -mapMethod interpolate` utility to initialize a refined case from
+a previously converged case with identical physical inputs and boundaries.
+Only mapped internal `U` and `p` are retained; the exact target boundary data
+are restored. Source field/audit hashes and the mapper log are recorded. This
+is a startup aid, with no volume-conservative interpolation claim. The refined
+case must still execute its own solver and pass every convergence/flux gate.
+The N8-to-N16 startup check reproduced the independently initialized N16
+flow to approximately 4.2e-11 relative after solving.
+
+The actual 26,624-cell mesh audit was also repeated with compact cell-local
+topology bookkeeping. It retains all closedness, convexity and signed-volume
+checks while avoiding a global Python edge dictionary; the measured peak RSS
+for that read-only audit was about 58 MiB. Earlier interrupted preparations
+are retained separately and are not reported as solved fine-grid cases.
 
 The first zero-swirl pilot reached a roundoff-only circumferential component
 of approximately 4e-16 m/s. Its normalized residual remained large despite

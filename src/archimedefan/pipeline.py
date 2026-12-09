@@ -31,12 +31,14 @@ def run_campaign(output_dir, *, samples=128, seed=50401, fused=False):
         from .measurements import measurement_demo
         from .experimental_design import experimental_design_study
         from .duty_matching import duty_matching_campaign
+        from .tip_coupling import tip_coupling_campaign
         tasks = [
             ("geometry", lambda: run_geometry_campaign(output / "geometry", fused=fused)),
             ("geometry_sweep", lambda: run_geometry_sweep(output / "geometry_sweep", fused=fused)),
             ("aerodynamics", lambda: run_aero_campaign(output / "aerodynamics", samples=samples, seed=seed)),
             ("duty_matching", lambda: duty_matching_campaign(output / "duty_matching")),
             ("structure", lambda: structural_campaign(output / "structure")),
+            ("tip_coupling", lambda: tip_coupling_campaign(output / "tip_coupling")),
             ("measurements", lambda: measurement_demo(output / "measurements")),
             ("experimental_design", lambda: experimental_design_study(output / "experimental_design")),
         ]

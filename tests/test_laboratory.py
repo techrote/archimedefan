@@ -81,6 +81,15 @@ class LaboratoryIntegration(unittest.TestCase):
         with self.assertRaises(ValueError):
             dispatch("gap", {"config": {"cells": True}})
 
+    def test_dimensionless_coupling_does_not_accept_a_hidden_rotor_mapping(self):
+        result = dispatch("tip_coupling", {"config": bootstrap()["tip_coupling"]})
+        self.assertEqual(result["data_kind"], "dimensionless_mechanism_counterexample")
+        self.assertLess(min(result["normalized_omega"]), 1)
+        self.assertGreater(max(result["normalized_omega"]), 1)
+        for extra in ({"geometry": {}}, {"rpm": 1000}, {"config": {"young_modulus_pa": 2e9}}):
+            with self.assertRaises(ValueError):
+                dispatch("tip_coupling", extra)
+
     def test_planning_exposes_assigned_floor_and_unreachable_effect(self):
         result = dispatch("planning", {"config": bootstrap()["planning"]})
         self.assertEqual(result["data_kind"], "assumed_experimental_design")

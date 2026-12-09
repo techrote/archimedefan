@@ -12,6 +12,17 @@ from archimedefan.airfoil_sections import (
 
 
 class SectionVerification(unittest.TestCase):
+    def test_fractional_transition_indices_detect_an_interleaved_output_header(self):
+        from archimedefan.airfoil_sections import transition_geometry_check
+        xy=np.array([[1,0],[.5,.05],[0,0],[.5,-.05],[1,0]])
+        correct={"Top_Xtr":.9,"Bot_Xtr":.9,"Top_Itr":1.2,"Bot_Itr":4.8}
+        self.assertEqual(transition_geometry_check(correct,xy)["status"],"pass")
+        wrong={"Top_Xtr":.9,"Bot_Xtr":1.2,"Top_Itr":.9,"Bot_Itr":4.8}
+        self.assertEqual(transition_geometry_check(wrong,xy)["status"],"fail")
+        # Finite, individually in-range columns can still disagree geometrically.
+        inconsistent={**correct,"Top_Xtr":.5}
+        self.assertEqual(transition_geometry_check(inconsistent,xy)["status"],"fail")
+
     def test_cad_generating_sections_preserve_blunt_edges_and_symmetry(self):
         for name, te, chord in [("cad_root",.04,20),("cad_mid",.8/24,24),("cad_tip",.8/28,28)]:
             xy, meta = planar_section(name)

@@ -100,6 +100,29 @@ def qualify(name, browser_type, base_url, output, headful=False):
             assert len(document.findall("s:text", ns)) >= 3, "Export lacks title, legend or scope"
             steps.append(kind+": live calculation, plotted data, self-contained SVG")
 
+        page.locator("#tab-structure").click()
+        page.get_by_role("button", name="Calculate dimensionless coupling", exact=True).click()
+        page.wait_for_function("()=>document.querySelector('#tip-coupling-status').textContent.includes('Dimensionless calculation complete')", timeout=30000)
+        assert page.locator("#tip-coupling-output svg[role=img]").count() == 2
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Download coupling JSON", exact=True).click()
+        event.value.save_as(path / "tip-coupling.json")
+        coupling = json.loads((path / "tip-coupling.json").read_text())
+        assert coupling["data_kind"] == "dimensionless_mechanism_counterexample"
+        assert min(coupling["normalized_omega"]) < 1 < max(coupling["normalized_omega"])
+        page.locator("#tip-coupling-coupling_ratio").fill("0.25")
+        assert page.locator("#tip-coupling-output").inner_text().strip() == ""
+        page.get_by_role("button", name="Calculate dimensionless coupling", exact=True).click()
+        page.wait_for_function("()=>document.querySelector('#tip-coupling-status').textContent.includes('Dimensionless calculation complete')", timeout=30000)
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Download coupling JSON", exact=True).click()
+        event.value.save_as(path / "tip-coupling-low-stiffness.json")
+        coupling = json.loads((path / "tip-coupling-low-stiffness.json").read_text())
+        assert max(coupling["normalized_omega"]) < 1
+        page.screenshot(path=str(path / "dimensionless-coupling.png"), full_page=True)
+        steps.append("Separate dimensionless free coupling: stiffness and mass can lower every mode; edited results clear")
+
+        page.locator("#tab-planning").click()
         page.locator("#input-planning-differential_floor_standard_uncertainty").fill("0.006")
         page.get_by_role("button", name="Calculate conditional design", exact=True).click()
         ready("planning")

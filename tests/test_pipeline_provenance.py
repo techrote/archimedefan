@@ -15,7 +15,7 @@ class CampaignProvenance(unittest.TestCase):
             "geometry_experiments.run_geometry_campaign", "geometry_sweep.run_geometry_sweep",
             "aerodynamics.run_aero_campaign", "duty_matching.duty_matching_campaign",
             "structure.structural_campaign", "measurements.measurement_demo",
-            "experimental_design.experimental_design_study", "figures.campaign_figures",
+            "experimental_design.experimental_design_study", "tip_coupling.tip_coupling_campaign", "figures.campaign_figures",
         )
         with tempfile.TemporaryDirectory() as temp, ExitStack() as stack:
             for name in task_paths:
