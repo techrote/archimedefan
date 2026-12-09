@@ -2,6 +2,12 @@
   "data_kind": "preregistration_template_not_authorization",
   "status": "requires_completed_physical_qualification_and_measurement_plan",
   "primary_estimand": "candidate_minus_reference_static_shaft_efficiency",
+  "pressure_observable": {
+    "kind": "static_to_static",
+    "equation": "p_static(outlet) - p_static(inlet)",
+    "standardized_fan_efficiency_established": false,
+    "required_station_record": "Identify static-tap planes, flow/density reference and delivered-flow mapping before collection; no automatic conversion to outlet-static minus inlet-total pressure."
+  },
   "comparison_mode": "matched_rpm_and_flow",
   "primary_contrasts": 1,
   "minimum_detectable_difference": 0.01,

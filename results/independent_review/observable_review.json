@@ -1,0 +1,102 @@
+{
+  "data_kind": "executed_observable_semantics_review",
+  "reviewed_integration_commit": "f0df28042cd266ec1321b5be26680ebd10962e1f",
+  "reviewed_geometry_area_commit": "fd318773e5eca2e34f5c4e941122dd26e37d4fac",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "test_results": [
+    {
+      "module": "tests/test_measurements.py",
+      "tests": 26,
+      "result": "passed"
+    },
+    {
+      "module": "tests/test_experimental_design.py",
+      "tests": 9,
+      "result": "passed"
+    }
+  ],
+  "numerical_comparison_to_prior_outputs": {
+    "measurement_group_numerics_unchanged": true,
+    "measurement_covariance_unchanged": true,
+    "measurement_comparison_numerics_unchanged": true,
+    "nonlinear_ratio_numerics_unchanged_excluding_new_station_descriptors": true,
+    "design_probability_curves_unchanged": true,
+    "design_uncertainty_components_unchanged": true,
+    "design_monte_carlo_results_unchanged": true
+  },
+  "comparison_receipt": "Six exact numerical comparisons passed during campaign regeneration. The nonlinear-study comparison initially differed only by four added station descriptors; a separate exact-source f0df recomputation confirmed all numerical content unchanged after excluding those descriptors.",
+  "nonlinear_metadata_differences": [
+    {
+      "path": "/cases/0/config/pressure_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/0/config/flow_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/1/config/pressure_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/1/config/flow_station_reference",
+      "kind": "added"
+    }
+  ],
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -p test_measurements.py -v",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -p test_experimental_design.py -v",
+    "from archimedefan.measurements import measurement_demo; measurement_demo(\"results/measurements\")",
+    "from archimedefan.experimental_design import experimental_design_study; experimental_design_study(\"results/experimental_design\")"
+  ],
+  "source_and_document_sha256": {
+    "src/archimedefan/measurements.py": "5211551a80f6f8b64bc184e4ad58712b95d4ac5322cafadd97a23904a0b926d9",
+    "src/archimedefan/experimental_design.py": "da08634060f8d46ddad7105852e73c7fac9bc52bf5149db1d47c108e19a0d8a3",
+    "tests/test_measurements.py": "6616217d371ff13b8489b9c5eebc84f09009f44ba3f14b5e662574e84328dd5a",
+    "tests/test_experimental_design.py": "7084d1f8d510f2dfd1530629c135951760be83b41137a94f32cde9c31fa06867",
+    "docs/research/EXPERIMENTS.md": "06c20c41896e1312ef06f9b60629390938f9f4cdde513f10d76dafdddeb893dc",
+    "docs/research/EXPERIMENT_DESIGN.md": "da400aa8efba1fc5d67bc0c09d318fa734e4e647ad3c3c7705726da5c926167a",
+    "docs/research/EXPERIMENT_REVIEW.md": "577f34c33c2f3829e25f454b472bc29a0dd270ca8b17def51e16453eb2a67bfd",
+    "configs/measurement_demo.json": "84ecd44f5f49dffcb331f103dc08663d31e0231ee154656c98a67d1244d6e9be",
+    "configs/measurement_run_manifest.template.json": "81949b8431ed35c72cf666506f9b58aa8420c2adbeedef4f4f9d92065ad3bc98"
+  },
+  "output_sha256": {
+    "results/measurements/measurement_reduction.json": "756d2c12c7a7dfb5642505a83d016575419ecc681cf245fcae3704e6f725d617",
+    "results/measurements/measurement_config.json": "aa863da3c2fba133848eb404c7ac58df9db8ba06d0c2070e0888c02d442c8264",
+    "results/experimental_design/design_study.json": "4520d4f3c5ffb3f1415f99ac59cbb3a85791d45ae338a4820a424e03cf43e1a3",
+    "results/experimental_design/preregistration_template.json": "b54d09608e5355fca1ecdabe3ef36d60c72f094033ccbfb9e881652a94fe72fe",
+    "results/experimental_design/execution_receipt.json": "d42b5e7dc89662a33e1def8a48f7c2719cadbcebe989847c475f1681852de41f"
+  },
+  "observable_contract_example": {
+    "pressure": {
+      "kind": "static_to_static",
+      "equation": "p_static(outlet) - p_static(inlet)",
+      "input_column": "static_pressure_pa",
+      "station_reference": "not_supplied",
+      "station_reference_status": "not_supplied",
+      "standardized_fan_static_pressure_established": false,
+      "distinction": "Outlet static minus inlet total pressure is a different observable. No inlet kinetic-pressure subtraction is inferred."
+    },
+    "flow": {
+      "reference": "not_supplied",
+      "station_reference_status": "not_supplied",
+      "method_quantity": "volume_flow_at_supplied_calibration_reference",
+      "delivered_fan_flow_equivalence": "not_verified",
+      "geometric_flow_allocation": "none",
+      "scope": "No density/reference-plane conversion or split between blade-passage, bypass and net housing flow is inferred from geometric areas."
+    },
+    "efficiency": {
+      "shaft_equation": "Q * (p_static(outlet) - p_static(inlet)) / (torque * omega)",
+      "electrical_equation": "Q * (p_static(outlet) - p_static(inlet)) / (voltage * current)",
+      "aggregation": "Mean of per-repeat derived quantities; not a ratio formed from unrelated group averages.",
+      "legacy_metric_names": true,
+      "standardized_fan_efficiency_established": false
+    },
+    "comparison_scope": "Pressure and flow stations, density reference, leakage boundary and kinetic-energy accounting must be mapped before comparing rig observations with a model or a published fan curve. Equal geometric area alone does not establish that mapping."
+  },
+  "scope": "Schema/metadata and protocol review; no new rotor performance evidence, structural qualification or CFD solve."
+}

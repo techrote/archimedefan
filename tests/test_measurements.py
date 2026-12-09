@@ -13,7 +13,7 @@ import numpy as np
 
 from archimedefan.measurements import (
     Calibration, MeasurementConfig, CSV_COLUMNS, SENSORS, compare_measurement_groups,
-    demo_rows, measurement_demo, orifice_volume_flow, parse_measurements_csv,
+    demo_rows, measurement_demo, measurement_schema, orifice_volume_flow, parse_measurements_csv,
     reduce_measurements, synthetic_csv_text, time_series_spectrum,
 )
 from archimedefan.uncertainty import (
@@ -69,6 +69,36 @@ class UncertaintyTests(unittest.TestCase):
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_pressure_observable_keeps_static_taps_distinct_from_fan_static(self):
+        rows = [row(specimen, i, static_pressure_pa=40.0+(specimen == "B"))
+                for specimen in ("A", "B") for i in range(2)]
+        config = replace(MeasurementConfig(),
+                         pressure_station_reference="rig-A: inlet taps S1 and outlet taps S2",
+                         flow_station_reference="meter-F1, local actual volume")
+        report = reduce_measurements(rows, config)
+        contract = report["observable_contract"]
+        self.assertEqual(contract["pressure"]["kind"], "static_to_static")
+        self.assertFalse(contract["pressure"]["standardized_fan_static_pressure_established"])
+        self.assertIn("not_independently_verified", contract["pressure"]["station_reference_status"])
+        self.assertFalse(contract["efficiency"]["standardized_fan_efficiency_established"])
+        self.assertEqual(contract["flow"]["geometric_flow_allocation"], "none")
+        self.assertEqual(contract["flow"]["delivered_fan_flow_equivalence"], "not_verified")
+        # Station labels cannot silently subtract a dynamic pressure or change Q.
+        self.assertAlmostEqual(report["groups"][0]["metrics"]["air_power_static_w"]["estimate"], 1.2)
+        comparison = compare_measurement_groups(report, 0, 1)
+        self.assertEqual(comparison["observable_contract"], contract)
+        self.assertAlmostEqual(comparison["metrics"]["air_power_static_w"]["difference_candidate_minus_reference"], .03)
+        self.assertEqual(measurement_schema()["observable_contract"]["pressure"]["station_reference_status"], "not_supplied")
+
+    def test_station_descriptors_are_explicit_and_do_not_verify_boundary(self):
+        rows = [row(repeat=i) for i in range(2)]
+        report = reduce_measurements(rows)
+        self.assertEqual(report["observable_contract"]["flow"]["station_reference_status"], "not_supplied")
+        for field in ("pressure_station_reference", "flow_station_reference"):
+            for invalid in ("", "  ", None, 5):
+                with self.subTest(field=field, invalid=invalid), self.assertRaises(ValueError):
+                    reduce_measurements(rows, replace(MeasurementConfig(), **{field: invalid}))
+
     def test_power_uses_mean_of_products(self):
         rows = [row(repeat=0,voltage_v=10.,current_a=.3),
                 row(repeat=1,voltage_v=14.,current_a=.7)]

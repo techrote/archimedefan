@@ -80,6 +80,8 @@ class MeasurementConfig:
     calibration_correlations: list[dict] = field(default_factory=list)
     calibration_basis: str = "illustrative_assumed_standard_uncertainties"
     flow_calibration_reference: str = "illustrative_assumption_not_a_calibrated_rig"
+    pressure_station_reference: str = "not_supplied"
+    flow_station_reference: str = "not_supplied"
     repeat_basis: str = "independent_settled_repeats"
     coverage_factor: float = 2.0
 
@@ -140,9 +142,49 @@ def validate_measurement_config(config: MeasurementConfig) -> None:
         raise ValueError("calibrations must use known sensor names")
     for sensor in SENSORS:
         _calibration(config, sensor)
-    for name in ("calibration_basis", "flow_calibration_reference"):
+    for name in ("calibration_basis", "flow_calibration_reference",
+                 "pressure_station_reference", "flow_station_reference"):
         if not isinstance(getattr(config, name), str) or not getattr(config, name).strip():
-            raise ValueError(f"{name} must identify the uncertainty budget or its missing evidence")
+            raise ValueError(f"{name} must identify its evidence or explicitly say not_supplied")
+
+
+def measurement_observable_contract(config: MeasurementConfig = MeasurementConfig()) -> dict:
+    """Name the actual equations without implying standard fan-test observables.
+
+    Descriptors record the caller's station mapping; their presence is not
+    verification. No pressure, kinetic-energy or density conversion is made.
+    """
+    def status(reference: str) -> str:
+        return ("not_supplied" if reference.strip().lower() in {"not_supplied", "unprovided", "unknown"}
+                else "description_supplied_not_independently_verified")
+    return {
+        "pressure": {
+            "kind": "static_to_static",
+            "equation": "p_static(outlet) - p_static(inlet)",
+            "input_column": "static_pressure_pa",
+            "station_reference": config.pressure_station_reference,
+            "station_reference_status": status(config.pressure_station_reference),
+            "standardized_fan_static_pressure_established": False,
+            "distinction": "Outlet static minus inlet total pressure is a different observable. No inlet kinetic-pressure subtraction is inferred.",
+        },
+        "flow": {
+            "reference": config.flow_station_reference,
+            "station_reference_status": status(config.flow_station_reference),
+            "method_quantity": ("volume_flow_at_flow_element_upstream_density" if config.flow_method == "orifice"
+                                else "volume_flow_at_supplied_calibration_reference"),
+            "delivered_fan_flow_equivalence": "not_verified",
+            "geometric_flow_allocation": "none",
+            "scope": "No density/reference-plane conversion or split between blade-passage, bypass and net housing flow is inferred from geometric areas.",
+        },
+        "efficiency": {
+            "shaft_equation": "Q * (p_static(outlet) - p_static(inlet)) / (torque * omega)",
+            "electrical_equation": "Q * (p_static(outlet) - p_static(inlet)) / (voltage * current)",
+            "aggregation": "Mean of per-repeat derived quantities; not a ratio formed from unrelated group averages.",
+            "legacy_metric_names": True,
+            "standardized_fan_efficiency_established": False,
+        },
+        "comparison_scope": "Pressure and flow stations, density reference, leakage boundary and kinetic-energy accounting must be mapped before comparing rig observations with a model or a published fan curve. Equal geometric area alone does not establish that mapping.",
+    }
 
 
 def measurement_schema() -> dict:
@@ -155,7 +197,8 @@ def measurement_schema() -> dict:
         "optional_numeric": ["torque_nm"],
         "data_kind_values": ["synthetic", "measured"],
         "row_definition": "One independently settled repeat, not a raw DAQ sample.",
-        "pressure_definition": "Signed static-pressure rise between documented tap planes; not total pressure.",
+        "pressure_definition": "Signed static-to-static rise: p_static(outlet) - p_static(inlet). Not outlet static minus inlet total pressure.",
+        "observable_contract": measurement_observable_contract(),
         "torque_definition": "Shaft torque at the rotor after drivetrain losses; omit if not measured.",
         "calibration_session": "One session and shared instruments per reduction; split unrelated calibrations.",
     }
@@ -449,6 +492,7 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
     report = {
         "schema_version": 1, "data_kind": kind, "notice": notice,
         "config": asdict(config), "calibration_session": next(iter(sessions)),
+        "observable_contract": measurement_observable_contract(config),
         "calibration_evidence": {"status": evidence_status, "active_channel_references": references,
                                  "flow_calibration_reference": config.flow_calibration_reference,
                                  "missing_references": missing_references,
@@ -458,7 +502,7 @@ def reduce_measurements(rows: Sequence[Mapping[str, Any]], config: MeasurementCo
                               "assumption": "The same calibration parameters apply to every row; other parameters independent unless explicit correlations supplied."},
         "groups": output_groups,
         "interpretation": "Expanded uncertainty uses the stated coverage factor; coverage probability is not established. Repeat independence and the uncertainty budget must be justified separately.",
-        "warnings": ["Static-pressure air power is Q times static-pressure rise; it is not total-pressure fluid power.",
+        "warnings": ["Legacy static-efficiency keys use static-to-static tap pressure rise. They are not standardized fan-static efficiency or total-pressure efficiency.",
             "Q and pressure must use a documented compatible fan measurement boundary; no density or reference-plane conversion is inferred.",
                      "Wire-to-air efficiency includes motor/controller losses and is not aerodynamic shaft efficiency.",
                      "Electrical power is mean of per-repeat V*I. For ripple or PWM, supply a synchronized power measurement; products of unrelated averages are inadequate.",
@@ -519,6 +563,7 @@ def compare_measurement_groups(
         "candidate_identity": {key: b[key] for key in ("specimen_id", "point_id", "restriction_id")},
         "calibration_session": report["calibration_session"],
         "calibration_evidence": report.get("calibration_evidence"),
+        "observable_contract": report.get("observable_contract", {"status": "not_supplied_in_report"}),
         "matching": matches,
         "matching_basis": "Point estimates within stated tolerances. Uncertainty of the match and slope-related bias from residual mismatch are not propagated.",
         "same_restriction_id": a["restriction_id"] == b["restriction_id"],
