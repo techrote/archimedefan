@@ -1,0 +1,18 @@
+{
+  "geometry_validity.svg": {
+    "bytes": 9537,
+    "sha256": "f5d1ae0ff4ef2253f80516d70d5ed70aa1295b6ca1ddd079daca35638b4d739c"
+  },
+  "sweep_cases.csv": {
+    "bytes": 977607,
+    "sha256": "0946579138ab9de11757f98c990bfd2d1b4ec4592c1d8bc84b5c90d5d080473d"
+  },
+  "sweep_fused_witness.json": {
+    "bytes": 66980,
+    "sha256": "0bbb6011f9db270678fe36ed823cab3dd848ead737ced37e76f8e3451471100d"
+  },
+  "sweep_summary.json": {
+    "bytes": 14973,
+    "sha256": "78e2e971fa025f4e3df1e5cc2f967c29f5b3e452b2729edb5599b70d8397f36a"
+  }
+}

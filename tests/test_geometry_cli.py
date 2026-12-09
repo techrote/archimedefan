@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 from archimedefan.cad import qualified_stl_export
@@ -28,5 +29,16 @@ class QualifiedExportInterfaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):qualified_stl_export(wrapper,Path(d)/"r.stl",family="helical")
             with self.assertRaises(ValueError):qualified_stl_export({"geometry_family":"unknown","config":{}},Path(d)/"r.stl")
+
+    def test_timeout_writes_failed_audit_without_reusing_old_stl(self):
+        with tempfile.TemporaryDirectory() as d:
+            target=Path(d)/"r.stl";target.write_bytes(b"previous artifact")
+            with patch("archimedefan.cad.render_openscad",side_effect=subprocess.TimeoutExpired("openscad",300)):
+                r=qualified_stl_export({},target,radial_segments=3,axial_segments=4,circumferential_segments=12)
+            self.assertEqual(r["geometry_status"],"fail")
+            self.assertEqual(r["render_status"],"failed")
+            self.assertNotIn("stl_sha256",r)
+            self.assertEqual(target.read_bytes(),b"previous artifact")
+            self.assertEqual(json.loads(target.with_suffix(".audit.json").read_text())["geometry_status"],"fail")
 
 if __name__=="__main__":unittest.main()
