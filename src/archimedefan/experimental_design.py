@@ -381,6 +381,12 @@ def preregistration_template(plan: dict, seed: int = 20261210) -> dict:
     """Inspectable analysis commitment template without physical setpoints."""
     seed = _integer(seed, "seed", 0, 2**63-1)
     n = plan["decision"]["required_independent_paired_blocks"]
+    mode = plan["matching"]["mode"]
+    speed_cell = {"matching": ["RPM", "delivered_volume_flow"],
+                  "response": "pressure and shaft power at matched speed/flow; static shaft efficiency"}
+    power_cell = {"matching": ["shaft_power", "delivered_volume_flow"],
+                  "response": "pressure and static shaft efficiency at matched power/flow; actual RPM is an outcome"}
+    primary_cell, secondary_cell = (speed_cell, power_cell) if mode == "matched_rpm_and_flow" else (power_cell, speed_cell)
     rng = np.random.default_rng(seed)
     # Illustrative ordering only; the search bound is not an operation count.
     orders = ["AB" if i % 2 == 0 else "BA" for i in range(n or 0)]
@@ -389,6 +395,7 @@ def preregistration_template(plan: dict, seed: int = 20261210) -> dict:
         "data_kind": "preregistration_template_not_authorization",
         "status": "requires_completed_physical_qualification_and_measurement_plan",
         "primary_estimand": plan["decision"]["estimand"],
+        "comparison_mode": mode,
         "primary_contrasts": plan["config"]["primary_contrasts"],
         "minimum_detectable_difference": plan["decision"]["minimum_detectable_difference"],
         "planned_independent_paired_blocks_per_primary_cell": n,
@@ -397,10 +404,10 @@ def preregistration_template(plan: dict, seed: int = 20261210) -> dict:
                           "basis": "Balanced AB/BA order, shuffled across independent blocks; odd N has one extra AB."},
         "physical_setpoints": None,
         "setpoint_rule": "Select attainable speed/flow/power targets only from separately qualified hardware and rig conditions; register them before comparison data collection.",
-        "primary_cell": {"matching": ["RPM", "delivered_volume_flow"], "tolerances": "specify from actual instrumentation and allowable matching bias before collection",
+        "primary_cell": {**primary_cell, "tolerances": "specify from actual instrumentation and allowable matching bias before collection",
                          "reference_geometry": "equal blades and declared common housing; record other references separately"},
         "secondary_cells": [
-            {"matching": ["shaft_power", "delivered_volume_flow"], "response": "pressure and static shaft efficiency; actual RPM is an outcome"},
+            secondary_cell,
             {"matching": ["RPM", "restriction_setting"], "response": "installed-system pressure, flow and shaft power; a different estimand"},
         ],
         "sweep_registration": "Register a primary duty cell plus distinct throttle and qualified speed levels for secondary mechanism fitting; do not pool different duties as repeat rows.",

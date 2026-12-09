@@ -12,7 +12,7 @@ from archimedefan.experimental_design import (
     ExperimentDesignConfig, contrast_uncertainty, efficiency_and_gradient,
     experimental_design_study, gaussian_two_sided_power,
     mechanism_identifiability, paired_observation_covariance,
-    plan_paired_efficiency_experiment, repeat_only_paired_t_power,
+    plan_paired_efficiency_experiment, preregistration_template, repeat_only_paired_t_power,
 )
 from archimedefan.uncertainty import numerical_jacobian
 
@@ -94,6 +94,13 @@ class ExperimentalDesignTests(unittest.TestCase):
         p = plan_paired_efficiency_experiment(replace(changed, matching_mode='matched_shaft_power_and_flow'))
         self.assertIn('shaft_power_w', p['matching']['quantities'])
         self.assertAlmostEqual(p['uncertainty']['candidate_efficiency'], .41, places=14)
+        template = preregistration_template(p)
+        self.assertEqual(template['comparison_mode'], 'matched_shaft_power_and_flow')
+        self.assertEqual(template['primary_cell']['matching'], ['shaft_power', 'delivered_volume_flow'])
+        self.assertEqual(template['secondary_cells'][0]['matching'], ['RPM', 'delivered_volume_flow'])
+        speed_template = preregistration_template(plan_paired_efficiency_experiment(c))
+        self.assertEqual(speed_template['primary_cell']['matching'], ['RPM', 'delivered_volume_flow'])
+        self.assertEqual(speed_template['secondary_cells'][0]['matching'], ['shaft_power', 'delivered_volume_flow'])
 
     def test_invalid_and_nonlinear_planning_inputs_are_refused(self):
         c = ExperimentDesignConfig()

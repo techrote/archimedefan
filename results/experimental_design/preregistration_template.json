@@ -2,6 +2,7 @@
   "data_kind": "preregistration_template_not_authorization",
   "status": "requires_completed_physical_qualification_and_measurement_plan",
   "primary_estimand": "candidate_minus_reference_static_shaft_efficiency",
+  "comparison_mode": "matched_rpm_and_flow",
   "primary_contrasts": 1,
   "minimum_detectable_difference": 0.01,
   "planned_independent_paired_blocks_per_primary_cell": 31,
@@ -51,6 +52,7 @@
       "RPM",
       "delivered_volume_flow"
     ],
+    "response": "pressure and shaft power at matched speed/flow; static shaft efficiency",
     "tolerances": "specify from actual instrumentation and allowable matching bias before collection",
     "reference_geometry": "equal blades and declared common housing; record other references separately"
   },
@@ -60,7 +62,7 @@
         "shaft_power",
         "delivered_volume_flow"
       ],
-      "response": "pressure and static shaft efficiency; actual RPM is an outcome"
+      "response": "pressure and static shaft efficiency at matched power/flow; actual RPM is an outcome"
     },
     {
       "matching": [
