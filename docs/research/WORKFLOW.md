@@ -77,6 +77,9 @@ The ZIP contains `source/`, `evidence/` and `bundle-manifest.json`. Extracted so
 can run without Git. Package provenance does not attribute an ancestor checkout's
 revision to an extracted folder. Internal checks detect inconsistent recorded
 bytes; the self-contained manifest is not an authenticated signature.
+Large CFD archives are streamed with bounded memory. The builder hashes the
+exact bytes written and rejects changes to numerical source or campaign files
+during packaging before publishing its output.
 
 ## Editable geometry
 
@@ -187,6 +190,32 @@ Generated SVGs carry title, units, legend, scope and embedded calculation/source
 metadata. Export the complete JSON alongside a figure when discussing a result.
 The claim ledger in [EVIDENCE.md](EVIDENCE.md) distinguishes geometric consequences,
 related external experiments, uncalibrated scenarios and unanswered questions.
+
+## Reproduce a continuation without an expiring CI download
+
+The original rejected lower-flow cases are retained as complete segmented
+archives in the repository. After installing the numerical environment and the
+documented Linux OpenFOAM dependencies, this example reconstructs one exact
+predecessor and executes the declared single continuation:
+
+```sh
+python scripts/reassemble_force_evidence.py --manifest results/cfd_rotor/raw_lowq482142/banded_q0003/manifest.json --output artifacts/banded-q0003-original.zip
+python -m zipfile -e artifacts/banded-q0003-original.zip artifacts/banded-q0003-original
+python scripts/fetch_openfoam_maintenance.py --output artifacts/runtime
+python scripts/resume_openfoam_rotor.py --source-case artifacts/banded-q0003-original/evidence/artifacts/rotor/flow --output artifacts/banded-q0003-continued --project-directory artifacts/runtime/prefix/usr/lib/openfoam/openfoam1912 --qualification-json results/cfd_toolchain/ci_48209636657/force_qualification.json --timeout 1800
+```
+
+Use fresh output paths. This runs 1,000 additional iterations, from the preserved
+2,000 state to the fixed endpoint 3,000. It retains the original rejected status,
+checks the qualified runtime and exact input/mesh/field hashes, and preserves a
+separate immutable starting-state copy. It does not relax the original gates
+or automatically extend again. A new execution must pass its own checks; the
+stored historical pass is not assigned to a reproduction automatically.
+
+Run the separate native audit only after the continued flow passes, following
+[the continuation protocol](OPENFOAM_ROTOR_CONTINUATION.md). The same archived
+predecessor can be inspected without executing a solver. See [archive
+reconstruction and integrity](NUMERICAL_EVIDENCE_ARCHIVES.md) for all cases.
 
 ## Fixed useful flow and model pressure
 

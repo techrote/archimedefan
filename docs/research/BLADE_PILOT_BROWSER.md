@@ -39,8 +39,8 @@ records the exact source and index hashes. No new flow solver was run.
 The fixed index and byte-identical original case manifests are committed with
 the reader. Their prepared-manifest status is retained as historical input
 metadata; execution status comes from the linked actual reduction and native
-replay receipts. Real-browser interaction checks are prepared for CI; their
-execution status must be read from the corresponding browser receipt.
+replay receipts. Real-browser execution is recorded below and in its archived
+qualification receipts.
 
 The focused unit suite covers source-pinned index changes, same-length
 evidence tampering, a missing indexed file, numeric/schema rejection after a
@@ -61,3 +61,27 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
 python scripts/qualify_browser.py --focus blade-pilot --browser both \
   --output artifacts/browser-blade-pilot
 ~~~
+
+
+## Executed real-browser qualification
+
+Both Chromium and Firefox passed the complete interactive qualification on
+commit `5edd42e65ad2262ca380f49e8108218f37e2dd79` in
+[run 48219482775](https://github.com/techrote/archimedefan/actions/runs/48219482775),
+including every new blade-card check and the unchanged 390-pixel mobile
+viewport gate. Both browsers reported zero page errors. Their exact receipts
+and the verified artifact digest are retained under
+`results/browser/blade_pilot_ci_5edd42e/`. All five jobs in that workflow passed;
+this browser receipt records interface behavior rather than CFD validation.
+
+The earlier run 48218461581 failed because the single-column CSS grid retained
+an intrinsic minimum width inherited from the wide tables. The correction
+allows the content item to shrink and sets a zero-minimum grid track. Tables
+scroll within their existing containers; the body is not clipped and the mobile
+test was not relaxed. The successful mobile screenshot was visually inspected:
+the card, scope labels and export button remain inside the viewport.
+
+The downloaded browser artifact matched its published SHA-256 and all 53 ZIP
+members passed CRC checking. It retains desktop/mobile screenshots, exact JSON
+exports and browser/source provenance, so the successful interface state can be
+reviewed without rerunning a flow solver.

@@ -142,7 +142,7 @@ def audit(case):
     return {"case": str(case), "mesh_cells": cells, "signed_omega_rad_s": manifest["signed_omega_rad_s"],
             "all_input_and_mesh_hashes_match": True,
             "original_execution_receipt_status": json.loads((case/"rotor_study.json").read_text())["status"],
-            "explicit_reduction_correction": "Original reduction failed on an omitted inlet p value. Only its declared zeroGradient condition is evaluated as p_face=p_owner using actual addressing; original files are unchanged.",
+            "pressure_boundary_evaluation": "Only the declared zeroGradient inlet pressure condition is evaluated as p_face=p_owner using actual addressing. No generic missing-value fallback is used; original files are unchanged.",
             "terminal_states": [old, new], "metrics": metrics, "criteria_from_original_manifest": criteria,
             "independent_iteration_checks": checks, "all_original_iteration_checks_pass": all(checks.values()),
             "maximum_residual_last20": residuals, "significant_components": active,

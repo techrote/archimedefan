@@ -1,0 +1,77 @@
+{
+  "path_scope": "Paths relative to the supplied extraction root; point them at separately preserved exact original and continued archives",
+  "accepted": [
+    {
+      "id": "banded_q0006_accepted_original",
+      "stage": "original2000_with_read_only_corrected_reduction",
+      "case": "baseline/banded/flow",
+      "reduction": "baseline/banded/reduction/flow_reduction.json",
+      "native": "baseline/banded/native/native_wall_audit.json"
+    },
+    {
+      "id": "banded_q0001_accepted_3000",
+      "stage": "separate2000_to3000_continuation",
+      "original_rejected_attempt_id": "banded_q0001_rejected_2000",
+      "case": "continued/banded_q0001/flow",
+      "reduction": "continued/banded_q0001/flow/flow_reduction.json",
+      "native": "continued/banded_q0001/native_target/native_wall_audit.json"
+    },
+    {
+      "id": "banded_q0003_accepted_3000",
+      "stage": "separate2000_to3000_continuation",
+      "original_rejected_attempt_id": "banded_q0003_rejected_2000",
+      "case": "continued/banded_q0003/flow",
+      "reduction": "continued/banded_q0003/flow/flow_reduction.json",
+      "native": "continued/banded_q0003/native_target/native_wall_audit.json"
+    },
+    {
+      "id": "same_blade_free_tip_q0006_accepted_original",
+      "stage": "original2000_with_read_only_corrected_reduction",
+      "case": "baseline/same_blade_free_tip/flow",
+      "reduction": "baseline/same_blade_free_tip/reduction/flow_reduction.json",
+      "native": "baseline/same_blade_free_tip/native/native_wall_audit.json"
+    },
+    {
+      "id": "same_blade_free_tip_q0001_accepted_3000",
+      "stage": "separate2000_to3000_continuation",
+      "original_rejected_attempt_id": "same_blade_free_tip_q0001_rejected_2000",
+      "case": "continued/free_q0001/flow",
+      "reduction": "continued/free_q0001/flow/flow_reduction.json",
+      "native": "continued/free_q0001/native_target/native_wall_audit.json"
+    },
+    {
+      "id": "same_blade_free_tip_q0003_accepted_3000",
+      "stage": "separate2000_to3000_continuation",
+      "original_rejected_attempt_id": "same_blade_free_tip_q0003_rejected_2000",
+      "case": "continued/free_q0003/flow",
+      "reduction": "continued/free_q0003/flow/flow_reduction.json",
+      "native": "continued/free_q0003/native_target/native_wall_audit.json"
+    }
+  ],
+  "rejected_originals": [
+    {
+      "id": "banded_q0001_rejected_2000",
+      "stage": "original2000_rejected",
+      "case": "original/banded_q0001/flow",
+      "reduction": "original/banded_q0001/flow/flow_reduction.json"
+    },
+    {
+      "id": "banded_q0003_rejected_2000",
+      "stage": "original2000_rejected",
+      "case": "original/banded_q0003/flow",
+      "reduction": "original/banded_q0003/flow/flow_reduction.json"
+    },
+    {
+      "id": "same_blade_free_tip_q0001_rejected_2000",
+      "stage": "original2000_rejected",
+      "case": "original/free_q0001/flow",
+      "reduction": "original/free_q0001/flow/flow_reduction.json"
+    },
+    {
+      "id": "same_blade_free_tip_q0003_rejected_2000",
+      "stage": "original2000_rejected",
+      "case": "original/free_q0003/flow",
+      "reduction": "original/free_q0003/flow/flow_reduction.json"
+    }
+  ]
+}

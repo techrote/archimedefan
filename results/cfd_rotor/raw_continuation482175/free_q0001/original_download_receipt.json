@@ -1,0 +1,9 @@
+{
+  "artifact_id": 16244985678,
+  "outer_sha256": "f493e38f31f9d68a7756864e1f288aa705baacfca0a6d46a06423638e286d208",
+  "outer_bytes": 42870898,
+  "inner_sha256": "21749f3c17455921043716bea19a50679f20888aaf1253a3d16c0f4754e4cfc2",
+  "outer_and_inner_crc_pass": true,
+  "source_run_id": 48217576009,
+  "source_head_sha": "7d0aae1ae83c61343208bba232264fddb6b8876c"
+}

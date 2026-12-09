@@ -1,0 +1,197 @@
+{
+  "data_kind": "executed_independent_rotor_axial_partition_audit",
+  "thresholds": {
+    "plane_vertex_z_tolerance_m": 1e-11,
+    "radial_vertex_tolerance_m": 1e-10,
+    "face_centroid_difference_m": 1e-12,
+    "face_area_relative_difference": 1e-10,
+    "face_flux_absolute_difference_m3_s": 1e-19,
+    "bin_flux_absolute_difference_m3_s": 1e-18,
+    "total_flow_relative_difference": 1e-06
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "audit_rotor_axial_partition.py": "5256b6cbfa623dda03f71a430e3f4f341bb6266694d8237ce887a1fc6d68b159",
+    "audit_openfoam_evidence.py": "e908cea8ec21286204c7ef720a7f4c93192cf0640f7e86757daa1fce4cddc3a6",
+    "audit_openfoam_entry_evidence.py": "132c27aa11c6b9752e1329206116fe4e44a6237196e3edd35448c5786ac63047"
+  },
+  "cases": [
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/banded/extracted/artifacts/rotor/flow",
+      "primary_partition_sha256": "cbc474ec0bd0773baa515c12ea85f8271fd93197062bdd98d5720eeca729df9f",
+      "primary_face_csv_sha256": "7c2f3173b7f93423c719030deef21077efbc2ba6204baaeaf5f95bb13868366e",
+      "original_file_sha256": {
+        "case_manifest.json": "49a56fa24e8928672db4b4124d2a8f9a14ee20cad1b7fd72de4c05f0e57551b9",
+        "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+        "2000/phi": "fb1d7528b0c722c8effa8324e0fbcd2bccc39ecd759629b8e448d04bff455104",
+        "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0",
+        "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+        "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+        "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762"
+      },
+      "original_MRFProperties_sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33",
+      "all_original_input_and_mesh_hashes_match": true,
+      "plane_z_m": 0.0,
+      "selected_internal_faces": 624,
+      "owner_neighbour_orientation_checks": {
+        "below_plane": 624,
+        "above_plane": 0
+      },
+      "comparison_errors": {
+        "face_centroid_max_difference_m": 3.169442239234625e-14,
+        "face_area_max_relative_difference": 1.2305712004945235e-12,
+        "face_flux_max_absolute_difference_m3_s": 0.0
+      },
+      "radial_bins": {
+        "blade_passage": {
+          "nominal_vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "actual_face_count": 528,
+          "actual_polygon_area_full_annulus_m2": 0.016995908350925928,
+          "net_axial_flow_m3_s": 0.0005999419058791678,
+          "positive_axial_flow_m3_s": 0.0005999419058791678,
+          "reverse_axial_flow_m3_s": 0.0,
+          "faces_with_reverse_axial_flux": 0,
+          "net_fraction_of_delivery": 0.9999031764652797,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 4.065562122661931e-06,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 22
+        },
+        "tip_to_ring_outer": {
+          "nominal_vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "actual_face_count": 0,
+          "actual_polygon_area_full_annulus_m2": 0.0,
+          "net_axial_flow_m3_s": 0.0,
+          "positive_axial_flow_m3_s": 0.0,
+          "reverse_axial_flow_m3_s": 0.0,
+          "faces_with_reverse_axial_flux": 0,
+          "net_fraction_of_delivery": 0.0,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 0.0,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 0
+        },
+        "ring_outer_to_housing": {
+          "nominal_vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "actual_face_count": 96,
+          "actual_polygon_area_full_annulus_m2": 0.00050561693792998,
+          "net_axial_flow_m3_s": 5.8094077301543026e-08,
+          "positive_axial_flow_m3_s": 5.8094077301543026e-08,
+          "reverse_axial_flow_m3_s": 0.0,
+          "faces_with_reverse_axial_flux": 0,
+          "net_fraction_of_delivery": 9.682346216923839e-05,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 2.0958731635156713e-05,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 24
+        }
+      },
+      "independent_total_axial_flow_m3_s": 0.0005999999999564693,
+      "declared_delivered_flow_m3_s": 0.0006,
+      "cut_over_declared_delivery_minus_one": -7.255096523550719e-11,
+      "cut_over_actual_outlet_minus_one": 1.205551214411571e-10,
+      "absolute_frame_normal_correction_m3_s": 0.0,
+      "outside_blade_tip_net_fraction_of_delivery": 9.682346216923839e-05,
+      "status": "executed_independent_axial_partition_audit_pass",
+      "bin_scope": "Actual polygonal vertex-ring topology. Curved circular boundaries are not reconstructed; the chordal inner-edge undershoot is quantified separately and is not a flow error estimate.",
+      "observable_scope": "Signed axial throughflow/reversal on one saved plane. No pressure-side tip leakage, trajectory reingestion, energy budget or physical benefit is identified.",
+      "flow_solver_executed": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/same_blade_free_tip/extracted/artifacts/rotor/flow",
+      "primary_partition_sha256": "e392ded62d44119ccb4097e1bcea93bfab2b2c2275dd7fb0b08f74600521340c",
+      "primary_face_csv_sha256": "dccea9c5e335fcd302cba0ab3f6eac200585aa8325fc2450de4bd9d9ffed8fb9",
+      "original_file_sha256": {
+        "case_manifest.json": "4b3023a7932aafa41ad4cf65c490ea852a572b5f5d9c8572af863c9a569a17c5",
+        "mesh_manifest.json": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54",
+        "2000/phi": "016875cca48bf75ac349bcb752136a8f25674d6aa1ed097694f63b3a607f5aa6",
+        "constant/polyMesh/points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436",
+        "constant/polyMesh/faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+        "constant/polyMesh/owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+        "constant/polyMesh/neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084"
+      },
+      "original_MRFProperties_sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33",
+      "all_original_input_and_mesh_hashes_match": true,
+      "plane_z_m": 0.0,
+      "selected_internal_faces": 816,
+      "owner_neighbour_orientation_checks": {
+        "below_plane": 816,
+        "above_plane": 0
+      },
+      "comparison_errors": {
+        "face_centroid_max_difference_m": 3.169442239234625e-14,
+        "face_area_max_relative_difference": 1.2305712004945235e-12,
+        "face_flux_max_absolute_difference_m3_s": 0.0
+      },
+      "radial_bins": {
+        "blade_passage": {
+          "nominal_vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "actual_face_count": 528,
+          "actual_polygon_area_full_annulus_m2": 0.016995908350925928,
+          "net_axial_flow_m3_s": 0.0005888966369985765,
+          "positive_axial_flow_m3_s": 0.0005888966369985765,
+          "reverse_axial_flow_m3_s": 0.0,
+          "faces_with_reverse_axial_flux": 0,
+          "net_fraction_of_delivery": 0.9814943949976276,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 4.065562122661931e-06,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 22
+        },
+        "tip_to_ring_outer": {
+          "nominal_vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "actual_face_count": 192,
+          "actual_polygon_area_full_annulus_m2": 0.0009923914854094236,
+          "net_axial_flow_m3_s": 9.736162521920065e-06,
+          "positive_axial_flow_m3_s": 9.743775303146414e-06,
+          "reverse_axial_flow_m3_s": 7.612781226347463e-09,
+          "faces_with_reverse_axial_flux": 9,
+          "net_fraction_of_delivery": 0.016226937536533443,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 2.0393168430790642e-05,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 24
+        },
+        "ring_outer_to_housing": {
+          "nominal_vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "actual_face_count": 96,
+          "actual_polygon_area_full_annulus_m2": 0.00050561693792998,
+          "net_axial_flow_m3_s": 1.367200436049292e-06,
+          "positive_axial_flow_m3_s": 1.3703788912467759e-06,
+          "reverse_axial_flow_m3_s": 3.1784551974841574e-09,
+          "faces_with_reverse_axial_flux": 6,
+          "net_fraction_of_delivery": 0.0022786673934154867,
+          "maximum_polygon_undershoot_of_nominal_inner_circle_m": 2.0958731635156713e-05,
+          "faces_whose_polygon_enters_inside_nominal_inner_circle": 24
+        }
+      },
+      "independent_total_axial_flow_m3_s": 0.0005999999999565459,
+      "declared_delivered_flow_m3_s": 0.0006,
+      "cut_over_declared_delivery_minus_one": -7.242340060997776e-11,
+      "cut_over_actual_outlet_minus_one": 1.2142198357878442e-10,
+      "absolute_frame_normal_correction_m3_s": 0.0,
+      "outside_blade_tip_net_fraction_of_delivery": 0.01850560492994893,
+      "status": "executed_independent_axial_partition_audit_pass",
+      "bin_scope": "Actual polygonal vertex-ring topology. Curved circular boundaries are not reconstructed; the chordal inner-edge undershoot is quantified separately and is not a flow error estimate.",
+      "observable_scope": "Signed axial throughflow/reversal on one saved plane. No pressure-side tip leakage, trajectory reingestion, energy budget or physical benefit is identified.",
+      "flow_solver_executed": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    }
+  ]
+}

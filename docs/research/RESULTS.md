@@ -119,11 +119,11 @@ Two independently usable committed ZIPs retain all six actual meshes, dictionari
 
 ### Finite-end annular study
 
-The finite-end experiment replaces axial periodicity with two explicit chambers and a narrow throat. It introduces contraction, expansion, developing flow and boundary placement, while preserving controlled laminar inputs. It does not contain actual rotating ring end faces, blades or reingestion into a rotor.
+The finite-end experiment replaces axial periodicity with two explicit chambers and a narrow throat. It introduces contraction, expansion, developing flow and boundary placement under declared laminar inputs. The pressure difference is specified as Δp = G L_throat, so changing throat length at fixed G also changes the imposed pressure difference. It does not contain actual rotating ring end faces, blades or reingestion into a rotor.
 
 The declared 12-case intermediate grid has eight cases passing the iterative/conservation/boundary gates. Four higher-flow long-throat cases fail the outlet reverse-flow criterion, despite small iterative residuals. Their reverse fractions span approximately 0.072–0.347%, above the declared 0.01% limit. They remain failed boundary cases; their criterion is not relaxed.
 
-For the short-throat low-forcing pair, the rotation-associated flow contrasts are approximately−0.0171635%,−0.0102801% and−0.0103440% on the three grids. The last contrast changes by about 0.6185% of its finest magnitude, but the sequence is non-monotonic, so no observed order or asymptotic error bound is assigned to it. Absolute flow still changes by about 1.084% from the intermediate to fine grid; that absolute shift is not the paired contrast’s error bar. The fine rotating run was interrupted at a retained complete state, then completed its original 6000-iteration budget in a fresh restart directory. An independent audit verifies the predecessor and copied restart hashes as well as the final mesh, flux and state gates. No physical rotation effect is established.
+For the short-throat low-forcing pair, the rotation-associated flow contrasts are approximately −0.0171635%, −0.0102801% and−0.0103440% on the three grids. The last contrast changes by about 0.6185% of its finest magnitude, but the sequence is non-monotonic, so no observed order or asymptotic error bound is assigned to it. Absolute flow still changes by about 1.084% from the intermediate to fine grid; that absolute shift is not the paired contrast’s error bar. The fine rotating run was interrupted at a retained complete state, then completed its original 6000-iteration budget in a fresh restart directory. An independent audit verifies the predecessor and copied restart hashes as well as the final mesh, flux and state gates. No physical rotation effect is established.
 
 The completed collection contains 22 executed final-study cases: 18 accepted and four original reverse-outlet rejections. Four additional followups passed the unchanged independent gates. The long low-pressure final-grid absolute-flow shift is 0.637255%, with descriptive order 1.91968. Halving the short low-pressure wedge changes absolute flow by −0.000411573%, but the corresponding zero-RPM pair was not executed, so that result does not qualify angular sensitivity of the much smaller rotation-associated contrast. Extending the short high-pressure downstream chamber changes flow by −0.941561%. That alteration changes physical resistance, boundary position and chamber cell spacing together; it is not an isolated boundary-error estimate. An accepted extended long high-pressure case does not erase the rejected original domain.
 
@@ -154,17 +154,52 @@ The output observable is terminal area-mean static-to-static pressure, including
 
 The old Debian OpenFOAM package failed before iteration when native force function objects initialized. An unmodified official maintained v1912.260127 runtime resolves that execution defect. Its force/torque channel passed all eight analytic annular cases, including both coordinate frames and reversed physical/frame rotation. Finest relative torque and axial shear-force errors are approximately 2.99e-6 and 6.91e-6. The replayed native rotor loads pass the same-runtime checks; shaft efficiency remains withheld because the relevant spatial and energy accounting are incomplete. See [mesh specification](CFD_MESH_SPEC.md) and [pilot protocol](OPENFOAM_ROTOR_PILOT.md).
 
+### Accepted coarse pressure-flow comparison
+
+Four additional 2,000-iteration runs at 0.1 and 0.3 L/s completed their solver budgets but failed the unchanged velocity-change and residual criteria. The failures and their full fields remain preserved. Their steadily decreasing residuals motivated one explicitly separate continuation from each saved 2,000 state to a fixed endpoint of 3,000. No model, mesh, boundary condition, convergence threshold or output cadence changed. Each continuation retained an immutable starting-state copy and checked that the original predecessor files were unchanged.
+
+All four continuations passed the original flow gates, the qualified native wall/force replay audit and the separate load-change screen. The additional solves took 281–322 seconds each. Their maximum final-20 pressure residual is 6.14e-9, largest velocity L-infinity state change 1.20e-6, and all-cell flux L1/Q below 7.1e-11. These quantities describe iterative consistency, not spatial or physical accuracy.
+
+The resulting six accepted coarse diagnostics share the same 10 RPM magnitude, fluid properties, terminal planes and per-variant mesh. Pressure includes the modeled ducts. Positive shaft input uses the native fluid-on-solid moment with the signed −ΩMz convention.
+
+| Total housing Q [L/s] | Banded terminal rise [mPa] | Free-tip terminal rise [mPa] | Banded shaft input [µW] | Free-tip shaft input [µW] |
+|---|---:|---:|---:|---:|
+| 0.1 | +0.690222 | +0.973727 | 5.020609 | 1.516959 |
+| 0.3 | -0.340822 | +0.119456 | 4.842780 | 1.432012 |
+| 0.6 | -2.249571 | -1.392560 | 4.601712 | 1.119152 |
+
+At all three sampled conditions, the accepted coarse banded solution has lower terminal pressure rise and higher shaft input than the same-blade/housing control. Both designs have positive terminal pressure rise at 0.1 L/s. This is a conditional result of the present coarse laminar periodic model. It does not establish a prototype ranking, a turbulent-regime result, a spatial error interval or fan efficiency, and it does not validate the separate 1,200 RPM reduced-model table. The original rejected attempts are not relabeled as successful. See [the fixed continuation protocol](OPENFOAM_ROTOR_CONTINUATION.md).
+
+![Actual accepted coarse pressure and shaft-input diagnostics](../../results/openfoam_rotor/coarse_comparison/coarse_comparison.svg)
+
+Markers identify executed accepted states; dotted lines only guide the eye. No shutoff point, continuous fan characteristic or spatial error band is fitted.
+
+### Axial throughflow at the rotor midplane
+
+A separate read-only reduction sums actual internal face flux on the aligned z=0 plane. Each face is oriented toward +z. The rotating-frame normal correction is zero on this plane, and the complete plane flux closes delivered flow within 4.45e-10 relative across the four inspected states. An independent reducer reproduces every selected face, its orientation, radial-bin assignment and flux.
+
+| Total housing flow [L/s] | Banded net outside-tip axial flux / delivery [%] | Free-tip net outside-tip axial flux / delivery [%] |
+|---|---:|---:|
+| 0.1 | −0.047289 | +1.499261 |
+| 0.6 | +0.009682 | +1.850560 |
+
+At 0.1 L/s every banded outer-gap face on this plane carries reverse axial flow, totaling about 0.04729 mL/s. The free-tip outside region simultaneously carries about 2.79876 mL/s forward and 1.29950 mL/s backward, leaving the positive net shown above. Both blade-passage cuts also contain opposing contributions. The reader retains forward, reverse and net quantities separately, so cancellation is visible.
+
+The bins follow the actual polygonal vertex rings: 20–78 mm blade passage, 78–80 mm former band region, and 80–81 mm outer gap. The banded middle bin is solid. These are mesh-topology bins, not exact circular-radius clipping; polygon edges extend roughly 20–21 micrometres inside the corresponding nominal inner circles. That geometric observation is not a flow-error estimate.
+
+The band therefore does not eliminate axial gap exchange in these computed states. This cut does not identify pressure-side-to-suction-side tip leakage, trace parcel reingestion or establish instability. The contrast between outside-tip fractions is not a leakage-reduction percentage or an efficiency gain. See [the full accepted-flow record](OPENFOAM_ROTOR_RESULTS.md) and [independent plane audit](ROTOR_AXIAL_PARTITION_AUDIT.md).
+
 ## Conventional generating-section study
 
-The separate axial CAD uses a modified symmetric NACA thickness polynomial with a fixed 0.8 mm trailing edge. The root, midspan and tip generating sections therefore have trailing-edge thickness/chord ratios 4.000%,3.333% and 2.857%, compared with 0.252% for the finite-edge NACA 0012 reference. These sections are not ordinary NACA 0012 profiles.
+The separate axial CAD uses a modified symmetric NACA thickness polynomial with a fixed 0.8 mm trailing edge. The root, midspan and tip generating sections therefore have trailing-edge thickness/chord ratios 4.000%, 3.333% and 2.857%, compared with 0.252% for the finite-edge NACA 0012 reference. These sections are not ordinary NACA 0012 profiles.
 
 XFOIL receives the planar generating sections before pitch, sweep and cylindrical wrapping. Chord/radius reaches 1.0 at the root, so the planar geometry is particularly different from the wrapped root surface. Cascade effects, spanwise flow, rotation, finite span, tip leakage and housing interaction are absent. These polars do not calibrate the broad helical fan model.
 
-Before the viscous cases, the external solver is checked against an exact symmetric Joukowski solution at 0°,±2° and±4°, using 80,160 and 320 panel nodes. The finest stock 6.99 result has maximum relative lift error 0.04789%, pressure-field L2 error 0.26390%, pressure-integrated lift error 0.03807% and absolute pressure-drag coefficient 5.98e-5. All declared fine-grid gates pass. XFOIL's identically zero inviscid CD column is not used as validation; actual saved Cp is integrated on the saved polygon.
+Before the viscous cases, the external solver is checked against an exact symmetric Joukowski solution at 0°, ±2° and ±4°, using 80, 160 and 320 panel nodes. The finest stock 6.99 result has maximum relative lift error 0.04789%, pressure-field L2 error 0.26390%, pressure-integrated lift error 0.03807% and absolute pressure-drag coefficient 5.98e-5. All declared fine-grid gates pass. XFOIL's identically zero inviscid CD column is not used as validation; actual saved Cp is integrated on the saved polygon.
 
-The declared viscous grid has four profiles, four Reynolds numbers (10000,20000,50000,100000), two Ncrit assumptions (1 and 9), three panel counts, and two independent continuation branches 0→±2→±4°. It executes 192 curves and 576 requested point records. Stock 6.99 completed all 576 under the stated iteration, input, finite-value and output-schema checks. This is numerical completion, not validation of transition or separated blunt-edge flow.
+The declared viscous grid has four profiles, four Reynolds numbers (10000, 20000, 50000, 100000), two Ncrit assumptions (1 and 9), three panel counts, and two independent continuation branches 0→±2→±4°. It executes 192 curves and 576 requested point records. Stock 6.99 completed all 576 under the stated iteration, input, finite-value and output-schema checks. This is numerical completion, not validation of transition or separated blunt-edge flow.
 
-Last-two-level drag changes range from 0 to about 0.395% for NACA 0012,0.128% for the root generating section,0.125% for midspan and 0.068% for the tip. Maximum absolute lift changes are about 0.0029,0.0017,0.0010 and 0.0018 respectively. Printed coefficient precision limits the smallest differences; a displayed zero change is not proof of zero error. No Richardson error bound is assigned to this panel study.
+Last-two-level drag changes range from 0 to about 0.395% for NACA 0012, 0.128% for the root generating section, 0.125% for midspan and 0.068% for the tip. Maximum absolute lift changes are about 0.0029, 0.0017, 0.0010 and 0.0018 respectively. Printed coefficient precision limits the smallest differences; a displayed zero change is not proof of zero error. No Richardson error bound is assigned to this panel study.
 
 Results depend materially on transition assumptions. For example, the root generating section's calculated drag change relative to NACA 0012 changes sign across Reynolds number, Ncrit and incidence. It would be inappropriate to turn this into a general recommendation for a thicker trailing edge. The numerical study makes the geometric difference and closure sensitivity inspectable.
 
@@ -174,9 +209,9 @@ See [the section study method](XFOIL_SECTIONS.md), its exact verification equati
 
 ## Structural screening and stiffness–mass competition
 
-The structural FE model is an ideal homogeneous isotropic rotating annulus, independently checked against its closed solution in plane stress and plane strain. The study includes 30 convergence cases,30 explicit boundary/material/dimension scenarios and 4096 assigned uncertainty draws. The two elastic idealizations expose different constraints; neither is asserted to bound the full printed rotor.
+The structural FE model is an ideal homogeneous isotropic rotating annulus, independently checked against its closed solution in plane stress and plane strain. The study includes 30 convergence cases, 30 explicit boundary/material/dimension scenarios and 4096 assigned uncertainty draws. The two elastic idealizations expose different constraints; neither is asserted to bound the full printed rotor.
 
-For the illustrative 78–80 mm radius,60 mm long annulus with assumed density 1270 kg/m³, Young modulus 2 GPa, Poisson ratio 0.38 and a purely numerical 1000 RPM input, the ring mass is about 75.647 g, polar moment 0.000472189 kg m² and rotational energy 2.589 J. Ideal peak hoop stress is about 88.45 kPa and radial expansion 3.45 micrometres. The default stress/displacement values use plane stress with free radial faces and centrifugal self-loading. The 60 mm axial extent scales mass and force; no three-dimensional joint mesh or CFD load transfer is included. These low ideal values cannot establish a strength margin: actual blade-root and ring-joint loads, retention, anisotropy, flaws, fatigue, creep, fracture and containment are absent. No allowable strength or safe RPM exists in the software.
+For the illustrative 78–80 mm radius, 60 mm long annulus with assumed density 1270 kg/m³, Young modulus 2 GPa, Poisson ratio 0.38 and a purely numerical 1000 RPM input, the ring mass is about 75.647 g, polar moment 0.000472189 kg m² and rotational energy 2.589 J. Ideal peak hoop stress is about 88.45 kPa and radial expansion 3.45 micrometres. The default stress/displacement values use plane stress with free radial faces and centrifugal self-loading. The 60 mm axial extent scales mass and force; no three-dimensional joint mesh or CFD load transfer is included. These low ideal values cannot establish a strength margin: actual blade-root and ring-joint loads, retention, anisotropy, flaws, fatigue, creep, fracture and containment are absent. No allowable strength or safe RPM exists in the software.
 
 A separate dimensionless tip-coupling model addresses the claim that a band must improve vibration behaviour. Its free coupling matrix preserves collective translation and two tilt patterns; it does not replace the band with a fixed support. With assigned coupling ratio 4 and added effective-mass ratio 1, three frequency ratios are 0.7071 and three are 1.5811 relative to the uncoupled reference. Differential compliance falls to 0.2, while the single loaded-tip displacement ratio is 0.6.
 

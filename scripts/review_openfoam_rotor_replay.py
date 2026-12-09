@@ -59,7 +59,7 @@ def physical_control(text):
     return re.sub(r"\s+", "", text.replace(force, normalized, 1))
 
 
-def review(path, qualification_path, replay_verification_path):
+def review(path, qualification_path, replay_verification_path, *, original_case=None, runtime_executable=None):
     receipt = json.loads(path.read_text())
     qualification = json.loads(qualification_path.read_text())
     verification = json.loads(replay_verification_path.read_text())
@@ -72,7 +72,8 @@ def review(path, qualification_path, replay_verification_path):
                       ("libOpenFOAM_sha256", "libOpenFOAM.so")):
         require(receipt["runtime"][key] == qualification["runtime"][key] == verification["runtime_sha256"][vkey],
                 "Replay/qualification runtime identity mismatch")
-    original = Path(receipt["original_case"])
+    recorded_original = receipt["original_case"]
+    original = Path(original_case) if original_case is not None else Path(recorded_original)
     copied = path.parent/"postprocess_case"
     manifest = json.loads((original/"case_manifest.json").read_text())
     omega = manifest["signed_omega_rad_s"]
@@ -94,7 +95,8 @@ def review(path, qualification_path, replay_verification_path):
             not re.search(r"Solving for (Ux|Uy|Uz|p), Initial residual", log_text),
             "Replay did not follow the saved-field laminar-stress path")
     command = receipt["force_replay"]["command"]
-    executable = Path(command[0]); library = executable.parent.parent/"lib"
+    executable = Path(runtime_executable) if runtime_executable is not None else Path(command[0])
+    library = executable.parent.parent/"lib"
     for executable_path, key in ((executable, "simpleFoam_sha256"), (library/"libforces.so", "libforces_sha256"),
                                  (library/"libOpenFOAM.so", "libOpenFOAM_sha256")):
         require(sha256(executable_path) == receipt["runtime"][key], "Recorded executable/library changed")
@@ -170,6 +172,9 @@ def review(path, qualification_path, replay_verification_path):
         require(abs(value-receipt["native_loads"][key]) <= THRESHOLDS["reported_load_relative_difference"]*max(abs(value), 1e-30),
                 "Independent signed/scaled load disagrees: "+key)
     return {"native_audit": str(path), "native_audit_sha256": sha256(path), "original_case": str(original),
+            "recorded_original_case": recorded_original, "recorded_runtime_executable": command[0],
+            "audited_runtime_executable": str(executable),
+            "relocation_scope": "Optional explicit archive paths only; every recorded original/copied input, field and selected binary/library hash is still required to match. Receipts are never rewritten.",
             "status": "executed_independent_replay_review_pass", "qualification_sha256": sha256(qualification_path),
             "saved_field_verification_sha256": sha256(replay_verification_path),
             "original_and_copied_recorded_inputs_and_fields_unchanged": True,
@@ -189,16 +194,22 @@ def main():
     parser.add_argument("native_audits", type=Path, nargs="+")
     parser.add_argument("--qualification", type=Path, required=True)
     parser.add_argument("--saved-field-verification", type=Path, required=True)
+    parser.add_argument("--original-cases", type=Path, nargs="+", help="Explicit relocated case roots in native-audit order; all recorded hashes remain mandatory")
+    parser.add_argument("--runtime-executable", type=Path, help="Relocated byte-identical simpleFoam; adjacent libforces/libOpenFOAM are also hashed, not executed")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.original_cases is not None and len(args.original_cases) != len(args.native_audits):
+        parser.error("--original-cases must contain one path per native audit")
     report = {"model": "independent_saved_field_rotor_replay_review_v1", "thresholds": THRESHOLDS,
               "runtime": {"python": platform.python_version(), "numpy": np.__version__},
               "review_source_sha256": {name: sha256(Path(__file__).with_name(name)) for name in
                                        (Path(__file__).name, "audit_openfoam_evidence.py", "audit_openfoam_entry_evidence.py",
                                         "audit_openfoam_rotor_terminals.py")},
               "method": "Own ASCII parser and raw load columns; full z-axis Omega cross native wall Cf; actual polygon-edge area vectors and zone owners; unchanged original/copied input hashes. No primary aero postprocessor or solver is imported.",
-              "cases": [review(path.resolve(), args.qualification.resolve(), args.saved_field_verification.resolve())
-                        for path in args.native_audits]}
+              "cases": [review(path.resolve(), args.qualification.resolve(), args.saved_field_verification.resolve(),
+                               original_case=None if args.original_cases is None else args.original_cases[index].resolve(),
+                               runtime_executable=args.runtime_executable)
+                        for index, path in enumerate(args.native_audits)]}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
     print(json.dumps({"reviewed_cases": len(report["cases"]), "all_pass": True,

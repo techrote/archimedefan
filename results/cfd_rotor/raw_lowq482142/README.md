@@ -61,3 +61,8 @@ for the reproducible method and its control checks.
 The historical `BINARY_CHECKPOINT.json` records an intermediate publication
 interruption. The complete four-case index and per-case manifests supersede
 that temporary state; the original numerical reports remain unchanged.
+
+The exact download-verification source used for these four receipts is retained
+as `verification_source.py`; its SHA-256 matches each receipt. The current
+general helper additionally accepts explicit nested artifact filenames for
+other numerical campaigns.
