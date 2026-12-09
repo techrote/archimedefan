@@ -26,6 +26,13 @@ between plane stress, plane strain and generalized plane strain. The independent
 plane-stress benchmark follows P. Kelly, [Solid Mechanics Part II, section 4.4,
 Rotating Discs](https://pkel015.connect.amazon.auckland.ac.nz/SolidMechanicsBooks/Part_II/04_ElasticityPolar/ElasticityPolars_Complete.pdf).
 
+The separate [free-band coupling counterexample](TIP_COUPLING.md) addresses why
+tip connectivity, static rigidity and modal frequency are different claims.
+It uses only dimensionless unidentified stiffness/mass ratios, preserves free
+band translation/tilts and supplies no prototype frequencies. Its outputs
+must not be merged with this annulus stress calculation or treated as physical
+rotor qualification.
+
 ## Governing problem and discretization
 
 For displacement \(u(r)\),
@@ -83,13 +90,11 @@ The solid-disc implementation uses the bounded solution at \(a=0\).
 
 ## Executed verification and repeatable campaign
 
-The ten structural verification tests, 30-case convergence campaign and 30-case
-scenario sweep were executed locally. The complete numerical test and research
-campaign jobs also passed on [Ubuntu 24.04](https://github.com/techrote/archimedefan/actions/runs/48188908158/job/147911239302)
-and [Windows 2022](https://github.com/techrote/archimedefan/actions/runs/48188908158/job/147911239737)
-at source commit `1b86d47e4d4d39c82d00e6c92e78ccb7ca301463` on 8 December 2026.
-These are reproducible calculation receipts, not physical qualification. The
-workflow regenerates numerical files from source and records their provenance.
+The structural implementation and ten tests were executed successfully before
+the local runtime became unavailable on 8 December 2026. A 30-case convergence
+campaign and 30-case scenario sweep also ran locally. The remote checkpoint
+preserves the tested source; generated numerical files are reproduced by the
+workflow, rather than reconstructed from remembered output.
 
 Run:
 
@@ -118,14 +123,13 @@ For the illustrative default at 1000 RPM, the executed local result was:
 
 | Quantity | Calculated value |
 |---|---:|
-| Ring mass | 0.0756470 kg |
-| Polar moment | 0.000472189 kg m² |
-| Stored rotational energy | 2.58906 J |
-| Analytic boundary hoop-stress peak | 88451.3 Pa |
-| 128-element maximum radial displacement | 3.44960e-6 m |
+| Ring mass | 0.07564703782431942 kg |
+| Polar moment | 0.0004721888100994018 kg m² |
+| Stored rotational energy | 2.589064865723446 J |
+| Analytic boundary hoop-stress peak | 88451.34419791811 Pa |
+| 128-element maximum radial displacement | 3.44960241289064e-6 m |
 
-Values are rounded for display; numerical precision is not physical input
-accuracy. They apply to the unloaded ideal annulus and its assumed inputs only.
+These values apply to the unloaded ideal annulus and its assumed inputs only.
 The implementation does not compare them with an assumed filament strength.
 
 ## Interpretation and uncertainty
