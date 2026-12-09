@@ -164,6 +164,52 @@ viscous stress work at the ends and dissipation are absent from the quoted
 transport terms. Consequently this is an incomplete mechanical-energy
 ledger, and no efficiency or windage is inferred from it.
 
+## Additional completed grid, angle and chamber checks
+
+Four new immutable cases were independently reduced with the unchanged
+audit: the long low-pressure N32 case, the long high-pressure case with a
+20-gap downstream chamber, the short low-pressure half-angle case, and the
+short high-pressure case with a 20-gap downstream chamber. Their
+[full followup audit](../../results/independent_review/openfoam_entry_followup_audit.json)
+passes every geometry, field, conservation and original manifest-criterion
+iteration check. No earlier case or CFD solve was repeated. The
+[comparison summary](../../results/independent_review/openfoam_entry_followup_summary.json)
+records the source hashes and distinguishes newly independent reductions
+from coarser values read from the primary evidence collection.
+
+| Newly audited condition | Outlet volume flow, m³/s | Interpretation |
+|---|---:|---|
+| 60 mm throat, 0.6 Pa, N32 | 2.282097825e-5 | Final N16→32 shift is 0.637255% of the fine value |
+| 60 mm throat, 6 Pa, 20-gap downstream chamber, N16 | 2.253182767e-4 | Accepted changed domain; original 10-gap case remains rejected |
+| 5 mm throat, 0.05 Pa, 0.0625° wedge, N16 | 1.860186953e-5 | −0.000411573% relative to the 0.125° wedge |
+| 5 mm throat, 0.5 Pa, 20-gap downstream chamber, N16 | 1.660139357e-4 | −0.941561% relative to the 10-gap chamber |
+
+All four use the same selected 10 RPM mathematical condition. These are
+computational inputs, not operating instructions. The long low-pressure
+N8/N16/N32 flows are 2.351661739e-5, 2.296640600e-5 and 2.282097825e-5 m³/s.
+Their descriptive order is 1.91968 under joint radial/axial refinement at
+fixed wedge angle. Three points do not independently establish asymptotic
+convergence or a rigorous error bound. The coarse long-case ratio to the
+throat-only fully-developed reference was above one; the fine ratio is
+0.97998. That coarse crossing should not be interpreted as physical entrance
+relief.
+
+The half-angle case demonstrates small sensitivity of this absolute flow
+observable. A matching half-angle zero-RPM case is absent, so this single
+check does not independently establish angular sensitivity of the much
+smaller paired RPM contrast. It cannot substitute for the contrast's own
+refinement and boundary analysis.
+
+Doubling a chamber length changes physical chamber resistance and the
+location of the imposed static-pressure boundary. The reported N16 cases
+retain 6,656 cells, so the extension also changes axial cell spacing within
+that chamber. These comparisons therefore describe conditional domain and
+discretization sensitivity; they do not isolate a boundary-truncation error
+or demonstrate domain independence. The accepted high-pressure extended
+case does not retroactively qualify the original rejected case. The complete
+primary collection retains 22 executed rows: 18 accepted under its declared
+iteration/flux rules and four original reverse-outlet rejections.
+
 ## Reproduce the review
 
 With the preserved raw case directories available, run:
@@ -183,6 +229,19 @@ python scripts/reduce_openfoam_entry_audit.py \
   artifacts/review/openfoam_entry_all_cases.json \
   --combined-output results/independent_review/openfoam_entry_refinement_audit.json \
   --summary-output results/independent_review/openfoam_entry_refinement_summary.json
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+python scripts/audit_openfoam_entry_evidence.py \
+  artifacts/finite-end-refine-long-lowpressure-v4/L60_G10_rpm10/n32 \
+  artifacts/finite-end-long-highpressure-downstream-20-v4/L60_G100_rpm10/n16 \
+  artifacts/finite-end-angle-halved-v4/L5_G10_rpm10/n16 \
+  artifacts/finite-end-downstream-20-v4/L5_G100_rpm10/n16 \
+  --output results/independent_review/openfoam_entry_followup_audit.json
+
+python scripts/summarize_openfoam_entry_followups.py \
+  --audit results/independent_review/openfoam_entry_followup_audit.json \
+  --collection results/openfoam_entry/finite_end_evidence.json \
+  --output results/independent_review/openfoam_entry_followup_summary.json
 ~~~
 
 Absolute case locations in the JSON depend on where the evidence is unpacked;

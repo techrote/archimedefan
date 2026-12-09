@@ -1,0 +1,61 @@
+name: Matched blade-sector spatial diagnostic
+on:
+  push:
+    branches: ["renaissance/computational-aerodynamics-001"]
+    paths:
+      - ".github/workflows/rotor-refinement.yml"
+      - "scripts/ci_rotor_refinement.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rotor-refinement-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+jobs:
+  refinement:
+    name: Medium laminar diagnostic (${{ matrix.variant }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [banded, same_blade_free_tip]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq
+      - run: sudo apt-get install -y --no-install-recommends openfoam
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - name: Extract SHA-256 pinned qualified runtime
+        run: python scripts/fetch_openfoam_maintenance.py --output artifacts/runtime
+      - name: Execute declared matched factor-two protocol
+        run: python scripts/ci_rotor_refinement.py --variant ${{ matrix.variant }} --project-directory artifacts/runtime/prefix/usr/lib/openfoam/openfoam1912 --output artifacts/refinement
+      - name: Preserve actual target mesh, fields, receipts and failures
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('artifacts/refinement')
+          with zipfile.ZipFile('rotor-refinement-evidence.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file() and p.relative_to(root).parts[0] not in ('source','native') and not p.name.endswith('.zip'):
+                      z.write(p,p.as_posix())
+              p=Path('artifacts/runtime/download_receipt.json')
+              if p.exists():z.write(p,p.as_posix())
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: rotor-refinement-${{ matrix.variant }}-${{ github.sha }}
+          path: rotor-refinement-evidence.zip
+          if-no-files-found: error
+          retention-days: 30
