@@ -9,8 +9,8 @@ from .research import evidence
 
 
 def run_campaign(output_dir, *, samples=128, seed=50401, fused=False):
-    if isinstance(samples, bool) or not isinstance(samples, int) or not 2 <= samples <= 4096:
-        raise ValueError("samples must be an integer from 2 to 4096 (computational bound)")
+    if isinstance(samples, bool) or not isinstance(samples, int) or not 8 <= samples <= 4096:
+        raise ValueError("samples must be an integer from 8 to 4096 (computational bound)")
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**32-1:
         raise ValueError("seed must be an integer from 0 to 2^32-1")
     output = Path(output_dir)
@@ -25,14 +25,18 @@ def run_campaign(output_dir, *, samples=128, seed=50401, fused=False):
     results = {}
     try:
         from .geometry_experiments import run_geometry_campaign
+        from .geometry_sweep import run_geometry_sweep
         from .aerodynamics import run_aero_campaign
         from .structure import structural_campaign
         from .measurements import measurement_demo
+        from .experimental_design import experimental_design_study
         tasks = [
             ("geometry", lambda: run_geometry_campaign(output / "geometry", fused=fused)),
+            ("geometry_sweep", lambda: run_geometry_sweep(output / "geometry_sweep", fused=fused)),
             ("aerodynamics", lambda: run_aero_campaign(output / "aerodynamics", samples=samples, seed=seed)),
             ("structure", lambda: structural_campaign(output / "structure")),
             ("measurements", lambda: measurement_demo(output / "measurements")),
+            ("experimental_design", lambda: experimental_design_study(output / "experimental_design")),
         ]
         for name, task in tasks:
             before = time.perf_counter()

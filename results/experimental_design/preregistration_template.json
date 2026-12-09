@@ -1,0 +1,81 @@
+{
+  "data_kind": "preregistration_template_not_authorization",
+  "status": "requires_completed_physical_qualification_and_measurement_plan",
+  "primary_estimand": "candidate_minus_reference_static_shaft_efficiency",
+  "comparison_mode": "matched_rpm_and_flow",
+  "primary_contrasts": 1,
+  "minimum_detectable_difference": 0.01,
+  "planned_independent_paired_blocks_per_primary_cell": 31,
+  "planning_status": "target_reached_under_assumed_model",
+  "randomization": {
+    "generator": "NumPy PCG64",
+    "seed": 20261210,
+    "within_block_order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "BA",
+      "BA",
+      "AB",
+      "BA",
+      "BA",
+      "AB",
+      "AB",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "BA",
+      "AB",
+      "AB",
+      "BA",
+      "BA",
+      "AB",
+      "BA",
+      "BA",
+      "BA",
+      "AB",
+      "AB",
+      "AB",
+      "AB",
+      "AB"
+    ],
+    "basis": "Balanced AB/BA order, shuffled across independent blocks; odd N has one extra AB."
+  },
+  "physical_setpoints": null,
+  "setpoint_rule": "Select attainable speed/flow/power targets only from separately qualified hardware and rig conditions; register them before comparison data collection.",
+  "primary_cell": {
+    "matching": [
+      "RPM",
+      "delivered_volume_flow"
+    ],
+    "response": "pressure and shaft power at matched speed/flow; static shaft efficiency",
+    "tolerances": "specify from actual instrumentation and allowable matching bias before collection",
+    "reference_geometry": "equal blades and declared common housing; record other references separately"
+  },
+  "secondary_cells": [
+    {
+      "matching": [
+        "shaft_power",
+        "delivered_volume_flow"
+      ],
+      "response": "pressure and static shaft efficiency at matched power/flow; actual RPM is an outcome"
+    },
+    {
+      "matching": [
+        "RPM",
+        "restriction_setting"
+      ],
+      "response": "installed-system pressure, flow and shaft power; a different estimand"
+    }
+  ],
+  "sweep_registration": "Register a primary duty cell plus distinct throttle and qualified speed levels for secondary mechanism fitting; do not pool different duties as repeat rows.",
+  "stopping": "Fixed complete-block count per preregistered primary cell; no effect-driven optional stopping. Independent engineering abort criteria apply separately.",
+  "exclusions": "Predefine instrument faults, incomplete pairs and stationarity/matching criteria without inspecting the A/B effect; retain rejected rows and reasons.",
+  "replication_scope": "Repeated runs of one rotor pair estimate that pair's conditional contrast. Generalization to fabrication requires independently built specimens and a hierarchical design.",
+  "analysis": "Use paired contrasts and the recorded common calibration covariance; report effect estimate and interval, not significance alone.",
+  "null_result": "Failure to detect a difference does not establish equivalence. Equivalence requires separate preregistered bounds and analysis."
+}

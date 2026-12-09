@@ -94,22 +94,36 @@ def provenance(root: str | Path | None = None) -> dict[str, Any]:
             result["packages"][package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
             result["packages"][package] = None
-    for key, arguments in (("git_commit", ["rev-parse", "HEAD"]),
-                           ("git_tree", ["rev-parse", "HEAD^{tree}"]),
-                           ("git_dirty", ["status", "--porcelain", "--untracked-files=normal"])):
-        try:
-            output = subprocess.run(["git", *arguments], cwd=root, capture_output=True,
-                                    text=True, check=True, timeout=5).stdout.strip()
-            result[key] = bool(output) if key == "git_dirty" else output
-        except (OSError, subprocess.SubprocessError):
-            pass
+    # An extracted package or wheel can sit inside an unrelated ancestor Git
+    # checkout. Attribute a revision only when the package's source root is the
+    # actual Git work-tree root, not merely somewhere below one.
+    try:
+        git_root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root,
+                                  capture_output=True, text=True, check=True, timeout=5).stdout.strip()
+        exact_checkout = Path(git_root).resolve() == root.resolve()
+    except (OSError, subprocess.SubprocessError):
+        exact_checkout = False
+    if exact_checkout:
+        for key, arguments in (("git_commit", ["rev-parse", "HEAD"]),
+                               ("git_tree", ["rev-parse", "HEAD^{tree}"]),
+                               ("git_dirty", ["status", "--porcelain", "--untracked-files=normal"])):
+            try:
+                output = subprocess.run(["git", *arguments], cwd=root, capture_output=True,
+                                        text=True, check=True, timeout=5).stdout.strip()
+                result[key] = bool(output) if key == "git_dirty" else output
+            except (OSError, subprocess.SubprocessError):
+                pass
     # Package hashes remain available after wheel installation or ZIP extraction.
     package_dir = Path(__file__).resolve().parent
     for path in sorted(package_dir.rglob("*")):
         if path.is_file() and path.suffix in (".py", ".js", ".css", ".html"):
             result["source_sha256"]["archimedefan/" + path.relative_to(package_dir).as_posix()] = sha256_file(path)
-    for path in sorted((root / "configs").glob("*.json")):
-        result["source_sha256"]["configs/" + path.name] = sha256_file(path)
+    extra_patterns = ("configs/*.json", "configs/*.csv", "scripts/*.py", "requirements*.txt",
+                      "pyproject.toml", "*.bat", ".github/workflows/*.yml", ".github/workflows/*.yaml")
+    for pattern in extra_patterns:
+        for path in sorted(root.glob(pattern)):
+            if path.is_file():
+                result["source_sha256"][path.relative_to(root).as_posix()] = sha256_file(path)
     return result
 
 
@@ -118,4 +132,4 @@ def manifest(directory: str | Path, *, exclude: tuple[str, ...] = ("manifest.jso
     return {path.relative_to(directory).as_posix(): {
         "bytes": path.stat().st_size, "sha256": sha256_file(path)
     } for path in sorted(directory.rglob("*"))
-        if path.is_file() and path.name not in exclude and not path.name.endswith(".tmp")}
+        if path.is_file() and path.relative_to(directory).as_posix() not in exclude and not path.name.endswith(".tmp")}

@@ -72,6 +72,16 @@ class LaboratoryIntegration(unittest.TestCase):
         with self.assertRaises(ValueError):
             dispatch("gap", {"config": {"cells": True}})
 
+    def test_planning_exposes_assigned_floor_and_unreachable_effect(self):
+        result = dispatch("planning", {"config": bootstrap()["planning"]})
+        self.assertEqual(result["data_kind"], "assumed_experimental_design")
+        self.assertIsNotNone(result["decision"]["required_independent_paired_blocks"])
+        self.assertIn("marginal design assurance", result["decision"]["power_scope"])
+        limited = dispatch("planning", {"config": {"differential_floor_standard_uncertainty": .006}})
+        self.assertEqual(limited["decision"]["status"], "nonaveraging_floor_prevents_target")
+        self.assertIsNone(limited["decision"]["required_independent_paired_blocks"])
+        self.assertLess(limited["decision"]["limiting_power_as_blocks_increase"], limited["config"]["target_power"])
+
 
 class LocalHTTPBoundary(unittest.TestCase):
     @classmethod

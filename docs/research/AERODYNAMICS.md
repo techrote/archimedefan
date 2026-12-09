@@ -137,6 +137,16 @@ chosen pumping direction; a positive geometric theta(z) twist requires negative
 theta rotation for positive-z pumping. Radial sweep is retained in provenance,
 but its three-dimensional aerodynamic effect is not resolved.
 
+The geometry adapter preserves this handedness in cad_twist_sign, while
+twist_deg and RPM remain magnitudes in the scalar aerodynamic calculation.
+Every matching record and evaluated point includes kinematic_convention:
+signed CAD twist, the corresponding signed rotation about +z, the modeled +z
+flow direction and the fact that power/gap closures use magnitudes. A positive
+70-degree CAD twist therefore maps to negative physical rotation about +z;
+negative CAD twist maps to positive rotation. A tangent-alignment test checks
+both signs. The independently verified positive-Omega Couette benchmark does
+not silently define a rotor pumping direction.
+
 The flow input is **delivered volumetric flow**. The model solves a larger gross
 flow when a rotating-ring bypass is present. Axial velocity is gross flow
 divided by the exact open cross-sectional area. At each radial station, the

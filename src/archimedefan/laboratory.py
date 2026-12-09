@@ -21,6 +21,7 @@ def bootstrap() -> dict:
     from .annular_gap import AnnularGapConfig
     from .structure import AnnulusConfig
     from .measurements import MeasurementConfig, measurement_schema, synthetic_csv_text
+    from .experimental_design import ExperimentDesignConfig
     base = GeometryConfig()
     defaults = asdict(AeroConfig())
     return {
@@ -37,6 +38,7 @@ def bootstrap() -> dict:
         "measurements": asdict(MeasurementConfig()),
         "measurement_schema": measurement_schema(),
         "synthetic_csv": synthetic_csv_text(),
+        "planning": asdict(ExperimentDesignConfig()),
     }
 
 
@@ -170,12 +172,18 @@ def measurements_operation(payload: dict) -> dict:
     return report
 
 
+def planning_operation(payload: dict) -> dict:
+    from .experimental_design import ExperimentDesignConfig, plan_paired_efficiency_experiment
+    return plan_paired_efficiency_experiment(configure(ExperimentDesignConfig, payload.get("config")))
+
+
 def dispatch(operation: str, payload: dict) -> dict:
     operations = {
         "geometry": geometry_operation, "aerodynamics": aerodynamics_operation,
         "gap": gap_operation, "structure": structure_operation,
         "measurements": measurements_operation,
         "sensitivity": sensitivity_operation, "matched_power": matched_power_operation,
+        "planning": planning_operation,
     }
     if operation not in operations:
         raise ValueError("Unknown laboratory operation")

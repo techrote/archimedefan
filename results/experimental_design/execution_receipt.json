@@ -1,0 +1,18 @@
+{
+  "source_module_sha256": "6e81d06cc0ff48d1d61570d5e2a8b730f3c37080d1abf484424714e097e63aa6",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tests": "43 owned tests passed; 9 concern experimental design",
+  "scenario_count": 27,
+  "monte_carlo_samples_per_check": 65536,
+  "monte_carlo_checks": 8,
+  "artifacts": {
+    "design_study.json": "c62661485bccf834548945c6a2e4921bba76a91210e7345bf6f5086ee3565342",
+    "default_design_config.json": "14d55994a5df5531d5275818158c07be373fa1f17ec7723cd59e8b8f610f90dc",
+    "preregistration_template.json": "e0598f8ff4733382c15bc32ca21f1e313c3eab849a16329e93f3dd91fcef293c",
+    "design_scenarios.csv": "7baaf326250ca49e807bb4aed2915504ae1ce52e10cb11cb53ce587a9f49cc63",
+    "power_frontiers.csv": "e3f04c48990e25e131d64cfe045ce542b5dc8c884884dd57e3d531bd27dbc040",
+    "conditional_design_study.svg": "443919ac28d77486bb9fb796753ed51ef757ce687a16b6cea8b5867e3c513dc7"
+  }
+}

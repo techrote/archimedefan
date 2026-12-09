@@ -1,0 +1,80 @@
+import math
+from pathlib import Path
+import tempfile
+import unittest
+import numpy as np
+from archimedefan.foam_io import polyhedron_centroids,read_patch_scalars
+
+
+FACES=[(0,3,2,1),(4,5,6,7),(0,4,7,3),(1,2,6,5),(0,1,5,4),(3,7,6,2)]
+
+
+class OpenFOAMGeometryTests(unittest.TestCase):
+    def test_shifted_rectangular_prism_exact_volume_centroid(self):
+        points=np.asarray([(0,0,0),(1,0,0),(1,2,0),(0,2,0),
+                           (0,0,3),(1,0,3),(1,2,3),(0,2,3)],dtype=float)+[100,200,-50]
+        centres,volumes=polyhedron_centroids(points,FACES,[0]*6,[])
+        np.testing.assert_allclose(centres,[[100.5,201,-48.5]],rtol=0,atol=1e-12)
+        self.assertAlmostEqual(volumes[0],6.,places=12)
+
+    def test_annular_wedge_centroid_is_not_arithmetic_radius(self):
+        a,b,length,theta=.02,.03,.06,math.radians(.5)
+        c,s=math.cos(theta/2),math.sin(theta/2)
+        points=[(a*c,-a*s,0),(b*c,-b*s,0),(b*c,b*s,0),(a*c,a*s,0),
+                (a*c,-a*s,length),(b*c,-b*s,length),(b*c,b*s,length),(a*c,a*s,length)]
+        centres,volumes=polyhedron_centroids(points,FACES,[0]*6,[])
+        x=(2/3)*c*(b**3-a**3)/(b**2-a**2)
+        np.testing.assert_allclose(centres,[[x,0,length/2]],rtol=1e-12,atol=1e-15)
+        self.assertAlmostEqual(volumes[0]/(.5*math.sin(theta)*(b*b-a*a)*length),1.,places=12)
+        self.assertGreater(abs(x-(a+b)/2),1e-4)
+
+    def test_reversed_face_is_rejected(self):
+        points=[(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1)]
+        faces=list(FACES)
+        faces[0]=tuple(reversed(faces[0]))
+        with self.assertRaises(ValueError):
+            polyhedron_centroids(points,faces,[0]*6,[])
+
+    def test_open_cell_is_rejected_even_when_local_volumes_are_positive(self):
+        points=[(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1)]
+        with self.assertRaisesRegex(ValueError,"not closed"):
+            polyhedron_centroids(points,FACES[:-1],[0]*5,[])
+
+    def test_shared_face_uses_opposite_orientation_for_neighbour(self):
+        points,index,records=[],{},{}
+        corners=[(0,0,0),(1,0,0),(1,1,0),(0,1,0),
+                 (0,0,1),(1,0,1),(1,1,1),(0,1,1)]
+        for cell in (0,1):
+            labels=[]
+            for x,y,z in corners:
+                point=(x+cell,y,z)
+                if point not in index:
+                    index[point]=len(points)
+                    points.append(point)
+                labels.append(index[point])
+            for face in FACES:
+                polygon=[labels[i] for i in face]
+                key=tuple(sorted(polygon))
+                if key in records:
+                    records[key][2]=cell
+                else:
+                    records[key]=[polygon,cell,None]
+        ordered=sorted(records.values(),key=lambda record:record[2] is None)
+        centres,volumes=polyhedron_centroids(points,[r[0] for r in ordered],
+            [r[1] for r in ordered],[r[2] for r in ordered if r[2] is not None])
+        np.testing.assert_allclose(centres,[[.5,.5,.5],[1.5,.5,.5]],rtol=0,atol=1e-14)
+        np.testing.assert_allclose(volumes,[1,1],rtol=0,atol=1e-14)
+
+    def test_patch_flux_sign_and_count_are_preserved(self):
+        text='boundaryField { front { type calculated; value nonuniform List<scalar> 3 (-1 -2 -3); } back { value uniform 2; } }'
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"phi"
+            path.write_text(text)
+            np.testing.assert_equal(read_patch_scalars(path,"front",size=3),[-1,-2,-3])
+            np.testing.assert_equal(read_patch_scalars(path,"back",size=3),[2,2,2])
+            with self.assertRaises(ValueError):
+                read_patch_scalars(path,"front",size=4)
+
+
+if __name__=="__main__":
+    unittest.main()

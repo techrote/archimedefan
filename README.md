@@ -21,6 +21,12 @@ ring windage, area changes and blade losses. The calculated efficiency differenc
 changes sign across explicitly chosen closure assumptions; those scenarios do
 not establish a physical probability of improvement.
 
+The [executed OpenFOAM record](results/openfoam/execution_receipt.json) contains
+eight annular base-flow cases, raw solver fields and mesh-angle/radial refinement.
+An [independent audit](docs/research/OPENFOAM_AUDIT.md) reconstructs cell geometry
+and every face flux using a separate calculation. These are verified simple-flow
+solutions, with no blade-resolved rotor performance claim.
+
 ## Open the editable laboratory
 
 Use Python 3.12, the Linux/Windows qualification target:
@@ -44,6 +50,7 @@ The browser interface runs locally and includes its own assets.
 | Ring–housing flow | Conservative radial finite volumes, independent exact annular Poiseuille/Couette solutions, grid refinement, flow, torque, dissipation and model-validity flags |
 | Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy |
 | Measurements | Labelled CSV import, calibration and covariance, settled repeats, paired comparisons, distinct electrical/shaft efficiencies and downloadable uncertainty records |
+| Study design | Target effect, paired covariance, shared-error floor, modelled detection assurance and the distinction between net performance and mechanism identification |
 | Evidence & methods | Claim status, primary literature, model boundaries and reproduction commands |
 
 The separate conventional axial geometries use their own chord, pitch and
@@ -82,11 +89,24 @@ python -m unittest discover -s tests -v
 ```
 
 Use a new or empty output directory. The campaign produces geometry reports,
-fan scenarios, unsupported points, finite-volume convergence, a gap sweep,
+the 5,040-case declared geometry-validity sweep, fan scenarios, unsupported
+points, finite-volume convergence, a gap sweep,
 paired closure draws, matched-power results, ideal-annulus verification,
 synthetic measurement reduction, nonlinear uncertainty checks, scientific
-figures, source hashes and an artifact manifest. A failed stage leaves an
+figures, prospective experiment design, source hashes and an artifact manifest. A failed stage leaves an
 explicit failure record.
+
+To package matching tracked source and completed evidence together:
+
+```sh
+python -m archimedefan bundle --campaign artifacts/run-001 --out artifacts/archimedefan-research.zip
+python -m archimedefan verify-bundle artifacts/archimedefan-research.zip
+```
+
+The bundle builder requires a Git checkout, checks that the campaign and current
+numerical source hashes agree, and verifies the evidence manifest. The resulting
+ZIP can be extracted and used without Git. Its SHA-256 manifest checks internal
+byte integrity; it is not a signed certificate or independent physical evidence.
 
 Useful individual entry points:
 
@@ -96,12 +116,14 @@ python -m archimedefan compare --geometry configs/geometry-banded.json --out art
 python -m archimedefan gap --out artifacts/gap.json
 python -m archimedefan structure --config configs/structure_annulus.json --elements 128 --out artifacts/annulus.json
 python -m archimedefan reduce my-observations.csv --config my-calibration.json --out artifacts/reduced.json
+python -m archimedefan plan --config configs/experiment_design.json --out artifacts/design-plan.json
 ```
 
 Fused CAD requires OpenSCAD. The independent CFD runner requires OpenFOAM:
 
 ```sh
 python -m archimedefan.geometry_experiments --output artifacts/fused-comparison --fused
+python -m archimedefan.cad configs/geometry-banded.json --output artifacts/my-rotor.fused.stl
 python scripts/run_openfoam_annulus.py --output artifacts/openfoam
 ```
 
@@ -142,11 +164,14 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Workflow and reproducibility](docs/research/WORKFLOW.md) | Installation, commands, output interpretation, provenance and CI |
 | [Evidence and claim ledger](docs/research/EVIDENCE.md) | Physically plausible mechanisms, unsupported claims, missing evidence and primary sources |
 | [Geometry methods](docs/research/GEOMETRY.md) | Parameter equations, matching contracts, validation, tessellation and CAD audit |
+| [Geometry sweep](docs/research/GEOMETRY_SWEEP.md) | Continuous minimum checks, 5,040 parameter combinations and six executed boundary-case CAD exports |
 | [Aerodynamic methods](docs/research/AERODYNAMICS.md) | Equations, energy accounting, closures, applicability and sensitivity |
 | [Executed aerodynamic record](docs/research/AERODYNAMICS_EXECUTED.md) | Actual numerical results and their source/environment record |
 | [Independent OpenFOAM benchmark](docs/research/OPENFOAM_BENCHMARK.md) | External solver setup, mesh/refinement checks and execution limitations |
+| [Independent CFD evidence audit](docs/research/OPENFOAM_AUDIT.md) | Separate geometry formulas, all-face flux balance and profile-error reconstruction from actual solver files |
 | [Structural screening](docs/research/STRUCTURE.md) | Ideal-annulus verification, material assumptions and exclusions |
 | [Experimental methods](docs/research/EXPERIMENTS.md) | Instrumentation, calibrated measurements, covariance and data reduction |
+| [Prospective study design](docs/research/EXPERIMENT_DESIGN.md) | Paired effects, calibration floors, sample-size assumptions, preregistration and mechanism identifiability |
 
 The [research qualification workflow](.github/workflows/research.yml) executes
 Linux/Windows numerical campaigns, fused CAD audits, real Chromium/Firefox

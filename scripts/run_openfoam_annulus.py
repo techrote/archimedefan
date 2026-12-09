@@ -25,6 +25,7 @@ import numpy as np
 # Works from a source checkout as well as an installed package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from archimedefan.annular_gap import AnnularGapConfig, exact_gap
+from archimedefan.foam_io import read_polymesh_geometry, read_patch_scalars
 
 
 HEADER = "FoamFile\n{\n version 2.0;\n format ascii;\n class dictionary;\n object %s;\n}\n"
@@ -35,7 +36,7 @@ def foam_header(name: str, field_class: str = "dictionary") -> str:
 
 
 def write_case(path: Path, config: AnnularGapConfig, cells: int,
-               *, angle_deg: float = .5, iterations: int = 2000) -> dict:
+               *, angle_deg: float = .125, iterations: int = 10000) -> dict:
     """Periodic axial body force gives exactly the pressure-gradient base flow."""
     a, b, length = config.inner_radius_m, config.outer_radius_m, config.length_m
     theta = math.radians(angle_deg / 2)
@@ -151,7 +152,7 @@ SIMPLE
  nNonOrthogonalCorrectors 1;
  pRefCell 0;
  pRefValue 0;
- residualControl { p 1e-9; U 1e-10; }
+ residualControl { p 1e-9; U 1e-9; }
 }
 relaxationFactors { fields { p 0.3; } equations { U 0.7; } }
 """,
@@ -162,6 +163,7 @@ relaxationFactors { fields { p 0.3; } equations { U 0.7; } }
         target.write_text(content, encoding="utf-8")
     manifest = {"config": asdict(config), "radial_cells": cells, "axial_cells": 4,
         "wedge_angle_deg": angle_deg, "pressure_gradient_equivalent_pa_m": config.delta_pressure_pa/length,
+        "simple_residual_controls":{"p":1e-9,"U":1e-9},"iteration_cap":iterations,
         "axial_acceleration_m_s2": acceleration,
         "inputs_sha256": {name: hashlib.sha256(content.encode()).hexdigest() for name, content in files.items()},
         "scope": "steady laminar periodic annular base flow; no blades, ends, turbulence or instability validation"}
@@ -254,7 +256,18 @@ def latest_time(case: Path) -> Path:
 
 def inspect_result(case: Path, config: AnnularGapConfig, cells: int, angle_deg: float) -> dict:
     folder = latest_time(case)
-    centres, velocity = read_vector_field(folder/"C"), read_vector_field(folder/"U")
+    geometry=read_polymesh_geometry(case)
+    reconstructed=geometry["centres"]
+    centres=read_vector_field(folder/"C") if (folder/"C").is_file() else reconstructed
+    centre_disagreement=float(np.max(np.abs(centres-reconstructed)))
+    if centre_disagreement>1e-10:
+        raise ValueError("Independent polyMesh centroids disagree with OpenFOAM C field")
+    theta=math.radians(angle_deg)
+    expected_volume=.5*math.sin(theta)*(config.outer_radius_m**2-config.inner_radius_m**2)*config.length_m
+    volume_error=abs(float(np.sum(geometry["volumes"]))/expected_volume-1)
+    if volume_error>1e-10:
+        raise ValueError("Reconstructed mesh volume differs from executed wedge geometry")
+    velocity = read_vector_field(folder/"U")
     if centres.shape != velocity.shape:
         raise ValueError("Cell centre and velocity sizes differ")
     radius = np.hypot(centres[:,0], centres[:,1])
@@ -272,29 +285,79 @@ def inspect_result(case: Path, config: AnnularGapConfig, cells: int, angle_deg: 
     profile = np.asarray(rows)
     # Midpoint integration is intentionally independent of the SciPy FV solver.
     dr = (config.outer_radius_m-config.inner_radius_m)/cells
-    flow = float(np.sum(2*math.pi*profile[:,0]*profile[:,1]*dr))
+    midpoint_flow = float(np.sum(2*math.pi*profile[:,0]*profile[:,1]*dr))
+    inlet=-float(np.sum(read_patch_scalars(folder/"phi","front",size=cells)))*math.tau/theta
+    outlet=float(np.sum(read_patch_scalars(folder/"phi","back",size=cells)))*math.tau/theta
+    flow=(inlet+outlet)/2
+    flux_imbalance=abs(inlet-outlet)/max(abs(inlet),abs(outlet),1e-30)
+    if flux_imbalance>1e-8:
+        raise ValueError("Periodic inlet/outlet flux balance did not close")
     exact_flow = reference["flow_m3_s"]
     np.savetxt(case/"radial_profile.csv",profile,delimiter=",",comments="",header="radius_m,axial_m_s,azimuthal_m_s,radial_m_s")
+    np.savetxt(case/"cell_geometry.csv",np.column_stack((centres,geometry["volumes"])),delimiter=",",comments="",
+        header="centroid_x_m,centroid_y_m,centroid_z_m,volume_m3")
     return {"cells":cells,"mesh_cells":len(radius),"last_iteration":float(folder.name),
         "axial_velocity_relative_l2_error":rel(velocity[:,2]-axial_ref,axial_ref),
         "azimuthal_velocity_relative_l2_error":rel(swirl-swirl_ref,swirl_ref),
         "max_radial_velocity_m_s":float(np.max(np.abs(radial))),"flow_m3_s":flow,
         "flow_exact_m3_s":exact_flow,"flow_relative_error":abs(flow/exact_flow-1),
+        "midpoint_flow_m3_s":midpoint_flow,"inlet_flow_m3_s":inlet,"outlet_flow_m3_s":outlet,
+        "axial_mass_balance_relative":flux_imbalance,"mesh_volume_relative_error":volume_error,
+        "cell_centroid_method":"OpenFOAM_C_cross_checked_by_polyMesh_volume_integrals" if (folder/"C").is_file() else geometry["method"],
+        "centroid_cross_check_max_error_m":centre_disagreement if (folder/"C").is_file() else None,
         "wedge_angle_deg":angle_deg,"scope":"independent OpenFOAM verification of laminar base flow only"}
+
+
+def execute_case(case: Path,config: AnnularGapConfig,cells: int,*,angle_deg: float,
+                 iterations: int,timeout: int,env: dict|None) -> dict:
+    manifest=write_case(case,config,cells,angle_deg=angle_deg,iterations=iterations)
+    if env is None:
+        return {"cells":cells,"status":"prepared_not_executed","manifest":manifest}
+    run_command(case,["blockMesh"],env,timeout=timeout)
+    mesh_log=run_command(case,["checkMesh"],env,timeout=timeout)
+    if "Mesh OK" not in mesh_log:
+        raise RuntimeError(f"checkMesh did not report Mesh OK for {case}")
+    solver_log=run_command(case,["simpleFoam"],env,timeout=timeout)
+    if "SIMPLE solution converged" not in solver_log:
+        raise RuntimeError(f"Steady residual controls were not met before the iteration cap for {case}")
+    postprocess_status="OpenFOAM_writeCellCentres_executed"
+    try:
+        run_command(case,["postProcess","-func","writeCellCentres","-latestTime"],env,timeout=timeout)
+    except RuntimeError:
+        # Some distribution v1912 builds fail in the function-object SHA1
+        # stream. Keep the actual failure log and reconstruct geometry only;
+        # the solver fields and numerical acceptance gates remain unchanged.
+        failed_log=(case/"log.postProcess").read_text(errors="replace")
+        if 'IOstream "sha1"' not in failed_log:
+            raise
+        postprocess_status="writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used"
+    row=inspect_result(case,config,cells,angle_deg)
+    row["postprocessing_status"]=postprocess_status
+    row["simple_residual_controls"]=manifest["simple_residual_controls"]
+    tail=solver_log.rsplit("\nTime =",1)[-1]
+    residuals={}
+    for field,value in re.findall(r"Solving for (Ux|Uy|Uz|p), Initial residual = ([\deE.+-]+)",tail):
+        residuals[field]=max(residuals.get(field,0.),float(value))
+    row["last_initial_residuals"]=residuals
+    return row
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=Path("results/openfoam"))
     parser.add_argument("--cells",nargs="+",type=int,default=[16,32,64])
-    parser.add_argument("--iterations",type=int,default=2000)
+    parser.add_argument("--iterations",type=int,default=10000)
     parser.add_argument("--timeout",type=int,default=300)
+    parser.add_argument("--wedge-angle-deg",type=float,default=.125)
+    parser.add_argument("--angle-study",action="store_true",help="Also refine wedge angle at the finest narrow-annulus radial grid")
     parser.add_argument("--generate-only",action="store_true")
     args = parser.parse_args()
     if len(args.cells)<3 or any(n<8 or n>512 for n in args.cells) or any(b<=a for a,b in zip(args.cells,args.cells[1:])):
         parser.error("--cells requires at least three increasing counts between8 and512")
     if not 100<=args.iterations<=20000 or not 10<=args.timeout<=3600:
         parser.error("iterations/timeout outside numerical resource limits")
+    if not math.isfinite(args.wedge_angle_deg) or not .02<=args.wedge_angle_deg<=1.25:
+        parser.error("wedge angle must lie in [0.02,1.25] degrees")
     args.output.mkdir(parents=True,exist_ok=True)
     cases = {
         "narrow": AnnularGapConfig(inner_radius_m=.080,outer_radius_m=.081,length_m=.006,rpm=10,delta_pressure_pa=.01),
@@ -310,26 +373,34 @@ def main() -> int:
             summary["openfoam_version"] = env.get("WM_PROJECT_VERSION","see solver log")
         for name, config in cases.items():
             rows = []
+            summary["cases"][name]={"config":asdict(config),"rows":rows}
             for cells in args.cells:
                 case = (args.output/name/f"n{cells}").resolve()
-                manifest = write_case(case,config,cells,iterations=args.iterations)
-                if args.generate_only:
-                    rows.append({"cells":cells,"status":"prepared_not_executed","manifest":manifest})
-                    continue
-                run_command(case,["blockMesh"],env,timeout=args.timeout)
-                mesh_log=run_command(case,["checkMesh"],env,timeout=args.timeout)
-                if "Mesh OK" not in mesh_log:
-                    raise RuntimeError(f"checkMesh did not report Mesh OK for {case}")
-                run_command(case,["simpleFoam"],env,timeout=args.timeout)
-                run_command(case,["postProcess","-func","writeCellCentres","-latestTime"],env,timeout=args.timeout)
-                row=inspect_result(case,config,cells,.5)
-                if rows:
+                row=execute_case(case,config,cells,angle_deg=args.wedge_angle_deg,
+                    iterations=args.iterations,timeout=args.timeout,env=env)
+                if rows and not args.generate_only:
                     for key in ("axial_velocity_relative_l2_error","azimuthal_velocity_relative_l2_error","flow_relative_error"):
                         old,new=rows[-1][key],row[key]
                         row[key+"_observed_order"]=math.log(old/new)/math.log(cells/rows[-1]["cells"]) if old>0 and new>0 else None
                 rows.append(row)
                 print(json.dumps({"case":name,**row},allow_nan=False),flush=True)
-            summary["cases"][name]={"config":asdict(config),"rows":rows}
+        if args.angle_study:
+            angle_rows=[]
+            summary["angle_refinement"]={"case":"narrow","radial_cells":args.cells[-1],"rows":angle_rows,
+                "interpretation":"Wedge geometry and radial discretisation errors are separate; radial refinement alone need not reduce total profile error."}
+            for angle in (4*args.wedge_angle_deg,2*args.wedge_angle_deg,args.wedge_angle_deg):
+                if angle==args.wedge_angle_deg:
+                    row=dict(summary["cases"]["narrow"]["rows"][-1])
+                else:
+                    case=(args.output/"angle_refinement"/f"degrees_{angle:.6g}").resolve()
+                    row=execute_case(case,cases["narrow"],args.cells[-1],angle_deg=angle,
+                        iterations=args.iterations,timeout=args.timeout,env=env)
+                if angle_rows and not args.generate_only:
+                    for key in ("axial_velocity_relative_l2_error","azimuthal_velocity_relative_l2_error","flow_relative_error"):
+                        old,new=angle_rows[-1][key],row[key]
+                        row[key+"_angular_observed_order"]=math.log(old/new)/math.log(angle_rows[-1]["wedge_angle_deg"]/angle) if old>0 and new>0 else None
+                angle_rows.append(row)
+                print(json.dumps({"case":"angle_refinement",**row},allow_nan=False),flush=True)
         if not args.generate_only:
             fine=[c["rows"][-1] for c in summary["cases"].values()]
             # Profile agreement and refinement are reported separately. This

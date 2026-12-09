@@ -49,6 +49,9 @@ def parser():
     structure.add_argument("--config")
     structure.add_argument("--elements", type=int, default=64)
     structure.add_argument("--out")
+    planning = sub.add_parser("plan", help="Calculate an experiment design under explicit covariance and effect assumptions")
+    planning.add_argument("--config")
+    planning.add_argument("--out")
     reduction = sub.add_parser("reduce", help="Reduce explicitly labelled measured or synthetic CSV observations")
     reduction.add_argument("csv")
     reduction.add_argument("--config")
@@ -63,6 +66,11 @@ def parser():
     campaign.add_argument("--fused", action="store_true", help="Also execute OpenSCAD fused-solid exports (OpenSCAD required)")
     evidence = sub.add_parser("evidence", help="Print the claim and primary-source registry")
     evidence.add_argument("--out")
+    bundle = sub.add_parser("bundle", help="Package matching tracked source and a completed campaign")
+    bundle.add_argument("--campaign", required=True)
+    bundle.add_argument("--out", required=True)
+    verify = sub.add_parser("verify-bundle", help="Verify bundle member hashes without extracting")
+    verify.add_argument("file")
     return p
 
 
@@ -78,7 +86,7 @@ def main(argv=None):
             formats = tuple(x.strip() for x in args.formats.split(",") if x.strip())
             result = export_geometry(configure(GeometryConfig, _mapping(args.config)), args.out, formats=formats)
             _emit(result, Path(args.out) / "export_report.json")
-        elif args.command in ("compare", "gap", "structure", "reduce"):
+        elif args.command in ("compare", "gap", "structure", "reduce", "plan"):
             from .laboratory import dispatch
             payload = {"config": _mapping(args.config)}
             if args.command == "compare":
@@ -87,6 +95,8 @@ def main(argv=None):
             elif args.command == "structure":
                 payload["config"]["elements"] = args.elements
                 operation = "structure"
+            elif args.command == "plan":
+                operation = "planning"
             elif args.command == "reduce":
                 from .io import loads
                 payload["csv"] = Path(args.csv).read_text(encoding="utf-8-sig")
@@ -110,6 +120,12 @@ def main(argv=None):
         elif args.command == "evidence":
             from .research import evidence
             _emit(evidence(), args.out)
+        elif args.command == "bundle":
+            from .packaging import create_bundle
+            _emit(create_bundle(args.campaign, args.out), None)
+        elif args.command == "verify-bundle":
+            from .packaging import verify_bundle
+            _emit(verify_bundle(args.file), None)
         return 0
     except (ValueError, OSError, RuntimeError, TypeError) as exc:
         print("archimedefan: " + str(exc), file=sys.stderr)

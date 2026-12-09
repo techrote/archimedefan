@@ -382,7 +382,10 @@ def qualified_stl_export(config:dict[str,Any]|GeometryConfig,destination:str|Pat
     parameter_document=({"geometry_family":"conventional_axial_unmatched","config":c.to_dict()}
                         if family=="conventional" else c.to_dict())
     parameters.write_text(json.dumps(parameter_document,indent=2,sort_keys=True,allow_nan=False)+"\n",encoding="utf-8")
-    result=render_openscad(scad,target,timeout_seconds=300)
+    try:
+        result=render_openscad(scad,target,timeout_seconds=300)
+    except (OSError,ValueError,subprocess.TimeoutExpired) as exc:
+        result={"executed":True,"status":"failed","error":str(exc)}
     result["render_status"]=result["status"]
     result["scope"]="geometric_discretization_only"
     result["physical_rotor_qualified"]=False
@@ -394,14 +397,17 @@ def qualified_stl_export(config:dict[str,Any]|GeometryConfig,destination:str|Pat
     result["source_sha256"]=hashlib.sha256(source.encode("utf-8")).hexdigest()
     result["geometry_status"]="fail"
     if result["render_status"]=="exported":
-        audit=audit_stl(target)
-        result["audit"]=audit
-        result["relative_volume_error"]=audit["signed_volume_mm3"]/(metrics["rotor_volume_m3"]*1e9)-1
-        result["relative_polar_volume_moment_error"]=audit["polar_volume_moment_mm5"]/(metrics["polar_volume_moment_m5"]*1e15)-1
-        valid=(audit["valid_single_solid_surface"] and abs(result["relative_volume_error"])<=.005
-               and abs(result["relative_polar_volume_moment_error"])<=.005)
-        result["geometry_status"]="pass" if valid else "fail"
-        result["stl_sha256"]=hashlib.sha256(target.read_bytes()).hexdigest()
+        try:
+            audit=audit_stl(target)
+            result["audit"]=audit
+            result["relative_volume_error"]=audit["signed_volume_mm3"]/(metrics["rotor_volume_m3"]*1e9)-1
+            result["relative_polar_volume_moment_error"]=audit["polar_volume_moment_mm5"]/(metrics["polar_volume_moment_m5"]*1e15)-1
+            valid=(audit["valid_single_solid_surface"] and abs(result["relative_volume_error"])<=.005
+                   and abs(result["relative_polar_volume_moment_error"])<=.005)
+            result["geometry_status"]="pass" if valid else "fail"
+            result["stl_sha256"]=hashlib.sha256(target.read_bytes()).hexdigest()
+        except (OSError,ValueError,KeyError,struct.error) as exc:
+            result.update(status="failed",audit_status="failed",error=str(exc))
     report=target.with_suffix(".audit.json")
     result["files"]={"stl":str(target),"editable_scad":str(scad),"parameters":str(parameters),"audit":str(report)}
     report.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+"\n",encoding="utf-8")

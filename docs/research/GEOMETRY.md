@@ -30,6 +30,15 @@ For a main blade, the cylindrical mid-surface is
     position(r,z) = [r*cos(theta), r*sin(theta), z]
 
 Twist and sweep are converted from degrees to radians in the Python builder.
+Positive twist increases theta counter-clockwise when viewed from +z as z
+increases. For positive-z throughflow and negligible inlet swirl, the relative
+velocity has circumferential component minus Omega*r. Aligning that relative
+velocity with the default positive-slope helical surface therefore uses negative
+Omega about +z. A three-dimensional solver may instead reverse twist or
+throughflow, but must state that choice. The reduced aerodynamic screen uses
+speed magnitudes and does not by itself establish a three-dimensional rotation
+sign convention.
+
 The two blade faces have angular offsets ±t(r)/(2r). Thus t is circumferential
 arc thickness, not thickness normal to the helical surface. The first-order
 local normal thickness is
@@ -172,7 +181,10 @@ Validation rejects nonfinite inputs, unknown fields, Boolean values used as
 numbers, invalid integer counts, an absent blade span, insufficient nominal
 hub/band walls, invalid overlaps, intersecting angular blade sectors and
 unsupported unattached splitters. It reports nominal housing gaps and local
-normal-thickness estimates. Mesh audit checks finite coordinates, positive
+normal-thickness estimates. Continuous stationary roots of the piecewise
+polynomial thickness and passage functions drive acceptance; endpoints and
+interior extrema are all checked. A fixed radial sample does not decide whether
+an edited near-threshold configuration passes. Mesh audit checks finite coordinates, positive
 signed volume, edge incidence, consistent orientation and degenerate triangles.
 
 Those checks establish a reproducible computational geometry contract. They do
@@ -232,7 +244,7 @@ extrusions can involve complex calculations in its
 
 ## Executed evidence and repeatable campaign
 
-The current geometry suite contains 43 executed tests. Tests cover strict
+The geometry suite includes executed continuous-extrema, sweep and export tests. Tests cover strict
 configuration validation, topology, signed-volume and polar-moment integration,
 comparison contracts, conventional cylindrical section construction, symmetric
 twist convergence, export gate failures and browser JSON round trips. The
@@ -314,3 +326,12 @@ No successful STEP export has yet been demonstrated. Editable JSON/OpenSCAD,
 OBJ component previews and audited fused STL form the executed interchange
 workflow. A STEP deliverable must be separately executed and checked before it
 can be reported as available.
+
+## Extended design-space study
+
+The executed 5,040-case [geometry sweep](GEOMETRY_SWEEP.md) varies band thickness,
+housing gap, blade count, twist and splitter geometry. It preserves rejected
+cases and their reasons, independently checks volume and polar moment, and
+includes six actual fused CAD exports. Its acceptance region concerns nominal
+geometric inputs; no material, operating or physical manufacturing limit is
+inferred.

@@ -85,6 +85,42 @@ def blade_section(config: GeometryConfig|Mapping[str,Any],radius_mm:float)->dict
             "unwrapped_chord_mm":chord,"solidity_main":c.blade_count*chord/(2*pi*r)}
 
 
+def _continuous_constraint_minima(c:GeometryConfig)->dict[str,float]:
+    """Find stationary points of the piecewise cubic thickness constraints.
+
+    Normal thickness still means the local thin-surface estimate, not an exact
+    finite-thickness distance. Within that formula, polynomial stationary roots
+    drive live validation so extrema between sampled radii are not overlooked.
+    """
+    rr=radii_mm(c);rh=rr["hub"];rt=rr["blade_tip"]
+    P=np.polynomial.Polynomial
+    k2=(radians(c.twist_deg)/c.axial_length_mm)**2+(radians(c.sweep_deg)/(rt-rh))**2
+    normal=[];passage=[]
+    def thickness(a,b,splitter=False):
+        r=P([a,b-a]);t=P([c.blade_thickness_mm])
+        ramps=[(r-rt+c.root_flare_span_mm)/c.root_flare_span_mm]
+        if not splitter:ramps.append((rh+c.root_flare_span_mm-r)/c.root_flare_span_mm)
+        for x in ramps:
+            mid=float(x(.5))
+            t+=c.root_flare_mm*(P([1.]) if mid>=1 else P([0.]) if mid<=0 else 3*x*x-2*x*x*x)
+        return r,t
+    def stationary(poly):
+        return [0.,1.]+[float(z.real) for z in poly.roots() if abs(z.imag)<1e-8 and 0<float(z.real)<1]
+    def interval(lo,splitter=False):
+        cuts=sorted(set([lo,rt]+[v for v in (rh+c.root_flare_span_mm,rt-c.root_flare_span_mm) if lo<v<rt]))
+        for a,b in zip(cuts[:-1],cuts[1:]):
+            r,t=thickness(a,b,splitter)
+            derivative=t.deriv()*(1+k2*r*r)-k2*r*(b-a)*t
+            normal.extend(float(t(u)/np.sqrt(1+k2*r(u)**2)) for u in stationary(derivative))
+            effective=(thickness(a,b)[1]+t)/2 if splitter else t
+            pitch=2*pi*r/(c.blade_count*(c.splitter_count_per_passage+1 if splitter else 1))
+            gap=pitch-effective
+            passage.extend(float(gap(u)) for u in stationary(gap.deriv()))
+    interval(rh)
+    if c.splitter_count_per_passage:interval(rt-(rt-rh)*c.splitter_span_fraction,True)
+    return {"minimum_normal_thickness_mm":min(normal),"minimum_circumferential_passage_mm":min(passage)}
+
+
 def validate_geometry(config:GeometryConfig|Mapping[str,Any]|None=None)->dict[str,Any]:
     errors=[]; warnings=[]; checks={}
     def result():return {"valid":not errors,"errors":errors,"warnings":warnings,"checks":checks}
@@ -125,21 +161,22 @@ def validate_geometry(config:GeometryConfig|Mapping[str,Any]|None=None)->dict[st
     if c.join_overlap_mm>=min(c.band_thickness_mm,rr["hub"]-rr["bore"]):errors.append("Join overlap must stay inside band and hub walls")
     if c.root_flare_span_mm>max(span/2,0):errors.append("Root flare spans overlap")
     if errors:return result()
-    r=np.linspace(rr["hub"],rr["blade_tip"],129)
-    normal=np.array([blade_section(c,float(x))["normal_thickness_local_mm"] for x in r])
-    checks["minimum_normal_thickness_mm"]=float(normal.min())
-    if normal.min()<c.minimum_wall_mm:errors.append("Main blade normal thickness is below minimum_wall_mm")
-    gap=float(np.min(2*pi*r/c.blade_count-blade_thickness_mm(c,r)))
+    try:
+        with np.errstate(over="raise",invalid="raise",divide="raise"):
+            extrema=_continuous_constraint_minima(c)
+    except (ValueError,OverflowError,FloatingPointError,np.linalg.LinAlgError) as exc:
+        errors.append("Geometry exceeds supported numerical range: "+str(exc))
+        return result()
+    checks.update(extrema)
+    checks["constraint_method"]="continuous_piecewise_polynomial_stationary_points"
+    if extrema["minimum_normal_thickness_mm"]<c.minimum_wall_mm:
+        errors.append("Main blade normal thickness is below minimum_wall_mm")
     if c.splitter_count_per_passage:
-        r0=rr["blade_tip"]-span*c.splitter_span_fraction
-        r=np.linspace(r0,rr["blade_tip"],129)
-        t=(blade_thickness_mm(c,r)+blade_thickness_mm(c,r,splitter=True))/2
-        gap=min(gap,float(np.min(2*pi*r/(c.blade_count*(c.splitter_count_per_passage+1))-t)))
-        checks["splitter_inner_radius_mm"]=r0
+        checks["splitter_inner_radius_mm"]=rr["blade_tip"]-span*c.splitter_span_fraction
         if c.splitter_span_fraction*span<c.root_flare_span_mm:
             warnings.append("Root thickening dominates the short splitter span")
-    checks["minimum_circumferential_passage_mm"]=gap
-    if gap<=c.minimum_clearance_mm:errors.append("Blade/splitter sectors overlap or have inadequate passage clearance")
+    if extrema["minimum_circumferential_passage_mm"]<=c.minimum_clearance_mm:
+        errors.append("Blade/splitter sectors overlap or have inadequate passage clearance")
     checks.update(blade_tip_radius_mm=rr["blade_tip"],rotor_housing_gap_mm=c.housing_clearance_mm,
                   free_tip_gap_mm=None if c.banded else rr["housing_inner"]-rr["blade_tip"],
                   band_housing_gap_mm=c.housing_clearance_mm if c.banded else None)
@@ -303,7 +340,7 @@ def geometry_metrics(config:GeometryConfig|Mapping[str,Any]|None=None,density_kg
             "housing_inner_radius_m":rr["housing_inner"]*.001,"axial_length_m":L*.001,
             "free_tip_clearance_m":None if c.banded else (rr["housing_inner"]-rr["blade_tip"])*.001,
             "band_housing_clearance_m":c.housing_clearance_mm*.001 if c.banded else None,
-            "min_normal_thickness_m":min(blade_section(c,float(x))["normal_thickness_local_mm"] for x in np.linspace(rr["hub"],rr["blade_tip"],129))*.001,
+            "min_normal_thickness_m":validate_geometry(c)["checks"]["minimum_normal_thickness_mm"]*.001,
             "blade_profiles":[blade_section(c,float(x)) for x in np.linspace(rr["hub"],rr["blade_tip"],9)],
             "volume_method":"analytic_union_occupancy_polynomial_quadrature_no_overlap_double_count",
             "mass_note":"Supplied density assumed uniform; print void fraction is unmodelled",

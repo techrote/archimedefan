@@ -50,14 +50,30 @@ success claim for the uncompleted stage.
 | Output directory | Contents and interpretation |
 |---|---|
 | `geometry/` | Eight comparative models, validation, continuous volume/inertia, optional fused-solid audits |
+| `geometry_sweep/` | Declared 5,040-combination axes, continuous extrema, accepted/rejected reasons and independent integral checks |
 | `aerodynamics/` | Fan scenarios, unsupported points, grid refinement, gap sweep, paired closure draws, equal-power matches and mechanism tradeoff |
 | `structure/` | Ideal free-annulus FE/closed-solution verification, boundary assumptions and assigned material/dimension sensitivity |
 | `measurements/` | Labelled synthetic observations, calibration covariance, paired comparisons, spectral example and nonlinear uncertainty study |
+| `experimental_design/` | Assumed paired covariance, effect-specific planning, nonaveraging error floors, detection-assurance verification and preregistration template |
 | `figures/` | Standalone scientific figures with scope and source metadata |
 
 The generic campaign does not silently run full-rotor CFD or qualify a physical
 rotor. Separate CAD and OpenFOAM runners make external executables and their
 status explicit.
+
+The source/evidence bundle checks both the campaign's artifact manifest and its
+source hashes before packaging. Run from a Git checkout after tracking any new
+source files:
+
+```sh
+python -m archimedefan bundle --campaign artifacts/run-001 --out artifacts/research.zip
+python -m archimedefan verify-bundle artifacts/research.zip
+```
+
+The ZIP contains `source/`, `evidence/` and `bundle-manifest.json`. Extracted source
+can run without Git. Package provenance does not attribute an ancestor checkout's
+revision to an extracted folder. Internal checks detect inconsistent recorded
+bytes; the self-contained manifest is not an authenticated signature.
 
 ## Editable geometry
 
@@ -70,6 +86,7 @@ performance is explicitly unavailable in this laboratory.
 ```sh
 python -m archimedefan geometry --config configs/geometry-banded.json --out artifacts/my-geometry
 python -m archimedefan.geometry_experiments --output artifacts/cad-comparison --fused
+python -m archimedefan.cad configs/geometry-banded.json --output artifacts/custom-rotor.fused.stl
 ```
 
 JSON is the editable parameter source. Preview OBJ and STL comprise closed,
@@ -120,8 +137,8 @@ python -m archimedefan reduce my-observations.csv --config my-calibration.json -
 python -m archimedefan reduce my-observations.csv --config my-calibration.json --reference-group 0 --candidate-group 3 --matching '{"rpm":0.01}' --out artifacts/paired.json
 ```
 
-The last command's shell quoting is for a POSIX shell; use a saved JSON file or
-appropriate quoting in a different shell. The Measurements tab offers the same
+The last command's shell quoting is for a POSIX shell; use appropriate quoting
+in a different shell. The Measurements tab offers the same
 operations without command-line quoting.
 
 Every observation row requires `data_kind=synthetic` or `data_kind=measured`.
@@ -136,6 +153,16 @@ The annulus calculation contains no strength allowables, safe-speed calculation
 or complete rotor attachment model. The measurement examples contain no physical
 fan observations. Read [STRUCTURE.md](STRUCTURE.md) and
 [EXPERIMENTS.md](EXPERIMENTS.md) before interpreting either output.
+
+The Study design tab and `python -m archimedefan plan --config
+configs/experiment_design.json --out artifacts/planned-study.json` expose a
+prospective paired comparison. Its assumed covariance, nominal observations,
+effect size and nonaveraging error floor determine the planning result. With a
+Type B floor, the detection calculation is marginal assurance under assigned
+bias distributions; it is not conditional frequentist power for one unknown
+fixed calibration error. More repeats cannot identify separate leakage and
+windage mechanisms from a rank-deficient design. See
+[EXPERIMENT_DESIGN.md](EXPERIMENT_DESIGN.md) for the executed examples and scope.
 
 ## Qualification and provenance
 

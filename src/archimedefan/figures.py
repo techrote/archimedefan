@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .io import read_json, write_json
+from .io import read_json, write_json, sha256_file, provenance as current_provenance
 
 COLORS = ["#007f78", "#d08a24", "#326bb3", "#9b4b96", "#708a28", "#7955ad"]
 
@@ -17,6 +17,7 @@ def campaign_figures(directory, reports):
     out = root / "figures"
     out.mkdir(parents=True, exist_ok=True)
     provenance = read_json(root / "provenance.json")
+    renderer_provenance = current_provenance()
     index = []
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "svg.fonttype": "none", "figure.dpi": 120, "savefig.facecolor": "white"})
@@ -26,10 +27,13 @@ def campaign_figures(directory, reports):
         fig.tight_layout(rect=(.02, .13, .98, .92))
         metadata = {"Title": title, "Creator": "Archimedefan research laboratory",
                     "Description": json.dumps({"scope": caption, "source_files": sources,
-                                               "provenance": provenance}, ensure_ascii=False)}
+                                               "source_sha256": {p: sha256_file(root / p) for p in sources},
+                                               "data_provenance": provenance,
+                                               "renderer_provenance": renderer_provenance}, ensure_ascii=False)}
         fig.savefig(out / (name+".svg"), metadata=metadata)
+        fig.savefig(out / (name+".png"), dpi=180, metadata=metadata)
         plt.close(fig)
-        index.append({"file": name+".svg", "title": title, "caption": caption, "source_files": sources})
+        index.append({"file": name+".svg", "png_file": name+".png", "title": title, "caption": caption, "source_files": sources})
 
     curves = read_json(root / "aerodynamics/fan_scenarios.json")
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.4))
@@ -62,6 +66,47 @@ def campaign_figures(directory, reports):
     save(fig, "closure-sensitivity", "Dependence on assumed aerodynamic closures",
          "Markers: scenario medians. Bars: 5th–95th quantiles of analyst-selected uniform draws, conditional on both models being supported.\nThese are not confidence intervals, real-print variability, or probabilities of an aerodynamic benefit.",
          ["aerodynamics/closure_sensitivity.json", "aerodynamics/closure_draws.csv"])
+
+    matched_path = root / "aerodynamics/matched_power_scenarios.json"
+    if matched_path.exists():
+        matched = read_json(matched_path)
+        flow = matched["flows_m3_s"][-1]
+        fig, axis = plt.subplots(figsize=(9.5, 5.7))
+        for i, name in enumerate(matched["configurations"]):
+            rows = [r for r in matched["rows"] if r["name"] == name and r["flow_m3_s"] == flow]
+            axis.plot([r["target_shaft_power_w"] if r["target_shaft_power_w"] is not None else np.nan for r in rows],
+                      [r["pressure_pa"] if r["matched_point"] else np.nan for r in rows], "o-",
+                      label=name.replace("_", " "), color=COLORS[i % len(COLORS)])
+        axis.set_xlabel("Matched shaft input power [W]")
+        axis.set_ylabel("Calculated static pressure rise [Pa]")
+        axis.legend(fontsize=7)
+        axis.grid(alpha=.2)
+        save(fig, "matched-power", "Equal useful flow and shaft power: "+str(round(flow*1000, 5))+" L/s scenario",
+             "Each point solves a different numerical RPM under the assumed closures. Lines connect the sampled duty targets only.\nNo physical fan curve, operating recommendation or established performance ranking is implied.",
+             ["aerodynamics/matched_power_scenarios.json"])
+
+    mechanism_path = root / "aerodynamics/mechanism_tradeoff.json"
+    if mechanism_path.exists():
+        mechanism = read_json(mechanism_path)
+        x = np.asarray(mechanism["ring_windage_multipliers"] if "ring_windage_multipliers" in mechanism else mechanism["windage_multipliers"])
+        y = np.asarray(mechanism["tip_loss_coefficients"])
+        z = np.full((len(y), len(x)), np.nan)
+        for row in mechanism["rows"]:
+            if row["supported"]:
+                z[row["tip_loss_index"], row["windage_index"]] = 100*row["efficiency_delta"]
+        fig, axis = plt.subplots(figsize=(9.5, 5.9))
+        limit = max(float(np.nanmax(np.abs(z))) if np.any(np.isfinite(z)) else 1., 1e-6)
+        field = axis.pcolormesh(x, y, np.ma.masked_invalid(z), cmap="RdBu", vmin=-limit, vmax=limit, shading="nearest")
+        roots = mechanism["zero_delta_contour"]
+        axis.plot([r["ring_windage_multiplier"] if r["ring_windage_multiplier"] is not None else np.nan for r in roots],
+                  [r["tip_loss_coefficient"] for r in roots], color="black", linestyle="--", label="Conditional equal-efficiency contour")
+        axis.set_xlabel("Assigned ring-windage multiplier")
+        axis.set_ylabel("Assigned free-tip loss coefficient")
+        axis.legend(fontsize=8)
+        fig.colorbar(field, ax=axis, label="Band − same-blade efficiency [percentage points]")
+        save(fig, "mechanism-tradeoff", "Competing closure assumptions can reverse the model ranking",
+             "Useful flow "+str(round(mechanism["flow_m3_s"]*1000, 5))+" L/s; common speed "+str(mechanism["rpm"])+" RPM; other inputs held as recorded.\nCoefficients are uncalibrated and axes are not probabilities. The zero contour is a conditional model result, not a physical design boundary.",
+             ["aerodynamics/mechanism_tradeoff.json", "aerodynamics/mechanism_zero_contour.csv"])
 
     convergence = read_json(root / "aerodynamics/gap_convergence.json")
     rows = convergence["rows"]
@@ -115,5 +160,6 @@ def campaign_figures(directory, reports):
     save(fig, "shared-calibration", "Synthetic A/B example: common errors do not act independently",
          "All observations and calibration distributions in this figure are synthetic assumptions. No fan was measured.\nThe comparison illustrates covariance only; unmodelled fixture bias and physical coverage are not established.",
          ["measurements/measurement_reduction.json", "measurements/synthetic_measurements.csv"])
-    write_json(out / "figure-index.json", {"figures": index, "provenance": provenance})
+    write_json(out / "figure-index.json", {"figures": index, "data_provenance": provenance,
+                                          "renderer_provenance": renderer_provenance})
     return index

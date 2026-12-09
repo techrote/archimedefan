@@ -77,7 +77,7 @@ def qualify(name, browser_type, base_url, output, headful=False):
         ready("geometry")
         steps.append("Independent axial edit/export and explicit aerodynamic-model refusal")
 
-        for kind in ("aerodynamics", "gap", "structure"):
+        for kind in ("aerodynamics", "gap", "structure", "planning"):
             page.locator("#tab-"+kind).click()
             ready(kind)
             count = page.locator("#panel-"+kind+" svg[role=img]").count()
@@ -100,14 +100,21 @@ def qualify(name, browser_type, base_url, output, headful=False):
             assert len(document.findall("s:text", ns)) >= 3, "Export lacks title, legend or scope"
             steps.append(kind+": live calculation, plotted data, self-contained SVG")
 
+        page.locator("#input-planning-differential_floor_standard_uncertainty").fill("0.006")
+        page.get_by_role("button", name="Calculate conditional design", exact=True).click()
+        ready("planning")
+        assert page.locator("#panel-planning .metric strong").first.inner_text() == "Unreachable"
+        assert "marginal design assurance" in page.locator("#panel-planning").inner_text()
+        steps.append("Nonaveraging calibration floor makes the selected design target explicitly unreachable")
+
         page.locator("#tab-aerodynamics").click()
         page.locator("#scenario-samples").fill("8")
         page.get_by_role("button", name="Run paired closure scenarios", exact=True).click()
-        page.wait_for_function("document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
+        page.wait_for_function("()=>document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
         assert "Selected-scenario quantiles" in page.locator("#scenario-output").inner_text()
         assert page.locator("#scenario-output svg[role=img]").count() == 1
         page.get_by_role("button", name="Match shaft power", exact=True).click()
-        page.wait_for_function("document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
+        page.wait_for_function("()=>document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
         assert "conditional_match" in page.locator("#scenario-output").inner_text()
         with page.expect_download() as event:
             page.get_by_role("button", name="Download scenario JSON", exact=True).click()
@@ -127,7 +134,7 @@ def qualify(name, browser_type, base_url, output, headful=False):
         page.get_by_role("combobox", name="Candidate group", exact=True).select_option("3")
         page.get_by_role("button", name="Compare groups", exact=True).click()
         ready("measurements")
-        assert "matched_within_declared_tolerances" in page.locator(".dataset-label").inner_text()
+        assert "matched_within_declared_tolerances" in page.locator("#panel-measurements .dataset-label").inner_text()
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(path / "measurements.png"), full_page=True)
         steps.append("Synthetic provenance, CSV reduction and covariance-aware group comparison")

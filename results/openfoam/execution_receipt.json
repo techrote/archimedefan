@@ -1,0 +1,51 @@
+{
+  "receipt_created_at_utc": "2026-12-09T00:14:22.786424+00:00",
+  "status": "executed_verification_pass",
+  "actual_solver_cases": 8,
+  "primary_gate": "Only the finest radial case of each annulus must meet0.2% bulk profile/flow error; all executed cases require mesh and steady residual convergence.",
+  "angular_study": "Additional0.5 and0.25 degree cases at64 radial cells;0.125 degree case is reused, not counted as a ninth execution.",
+  "runtime": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "openfoam_package_versions": {
+      "libopenfoam": "1912.200626-3+b1",
+      "openfoam": "1912.200626-3+b1"
+    }
+  },
+  "package_metadata_url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+  "package_sha256": {
+    "libopenfoam": "3ee623d08b2eb38caa06aa1bf608f7df83ef858d79fe010a70be70089a046ce6",
+    "openfoam": "79959979587cae196dc92024e97501dc244768e1a36d75858776cb1fd49d386c"
+  },
+  "source_sha256": {
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "aeb1d8a0f628199512b76550ab0776c5eb6c989aa76c67254720fa9ceefd8e44",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "checked_case_input_hashes": 72,
+  "raw_archive": "annular_base_flow_evidence.zip",
+  "raw_archive_sha256": "f76350ea130069963de2c9f2bc7362bbec7d6fea27186cc7e927c28fa88d28e7",
+  "raw_archive_bytes": 7616662,
+  "prior_attempts": [
+    {
+      "github_run": 48188908158,
+      "status": "failed_before_mesh",
+      "cause": "OpenFOAM etc environment absent"
+    },
+    {
+      "github_run": 48190342720,
+      "status": "failed_before_mesh",
+      "cause": "Unintended positional-argument recursive setup"
+    },
+    {
+      "local_path": "failed_wide_angle_attempt",
+      "status": "execution_failed",
+      "cause": "Narrow profile angular floor and curved fine-grid near-zero radial residual noise; raw files retained"
+    }
+  ],
+  "physical_rotor_validation": false,
+  "structural_qualification": false,
+  "scope": "Numerical verification of low-Reynolds-number concentric annular base-flow equations; no blades, actual gap ingestion, instability growth, turbulence, acoustic or material validation."
+}
