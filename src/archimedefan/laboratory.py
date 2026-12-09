@@ -201,10 +201,10 @@ def planning_operation(payload: dict) -> dict:
 
 
 def solver_evidence_operation(payload: dict) -> dict:
-    from .solver_evidence import archived_annular_evidence
+    from .solver_evidence import archived_solver_evidence
     if payload:
         raise ValueError("Archived solver cases have fixed inputs; this operation accepts no geometry or solver overrides")
-    return archived_annular_evidence()
+    return archived_solver_evidence()
 
 
 def dispatch(operation: str, payload: dict) -> dict:

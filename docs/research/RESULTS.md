@@ -89,6 +89,20 @@ The precision of those root solutions does not make the input closures accurate.
 
 The internal conservative finite-volume model is checked against separate annular Poiseuille and circular Couette solutions, including flow, torque and energy identities. The exact base state is useful for numerical verification even where a physical flow would be developing, unstable or turbulent.
 
+The narrow-gap limits explain why a band does not automatically improve the net result. At fixed pressure difference, length, radius and viscosity, fully developed laminar pressure-driven gap flow scales as
+
+\[
+Q_{\mathrm{gap}}\simeq\frac{\pi R g^3}{6\mu L}\,\Delta p.
+\]
+
+At fixed angular velocity the corresponding rotating-cylinder viscous power scales as
+
+\[
+P_{\mathrm{shear}}\simeq\frac{2\pi\mu\Omega^2R^3L}{g}.
+\]
+
+Thus reducing the gap suppresses that idealized pressure leakage while increasing shear power. These limits assume a narrow, concentric, fully developed laminar annulus; they are neither a model of the actual open-ended rotor gap nor an operating recommendation. In the exact axisymmetric base state, rotation does not itself change the pressure-driven axial flow. End effects, developing flow and instability require additional models or measurements.
+
 Eight actual OpenFOAM base-flow cases add an independent solver comparison: two annular geometries, three radial resolutions and a separate angular study, with the finest angular case reused rather than counted twice. At the finest narrow-annulus mesh, axial-velocity L2, swirl L2 and volume-flow errors are approximately 0.03660%, 0.008563% and 0.04862%. Corresponding curved-annulus errors are approximately 0.03479%, 0.009762% and 0.04951%.
 
 Velocity errors use actual mesh-derived cell centres and every cell, not just a plotted radial average. Volume flow comes from actual solver phi. A separate reviewer reconstructed the mesh and all-face flux balance without reusing the primary centroid calculation. The refinement record retains coarse failures and angular curvature error. Observed swirl angular orders near 1.99 and 1.97 apply to that study, not to every quantity on every mesh.

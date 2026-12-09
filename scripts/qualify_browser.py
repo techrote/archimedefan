@@ -7,11 +7,75 @@ import threading
 import traceback
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
-from archimedefan.io import provenance, write_json
+from archimedefan.io import provenance, write_json, sha256_file, source_root
 from archimedefan.webserver import LaboratoryServer
 
 
-def qualify(name, browser_type, base_url, output, headful=False):
+
+def check_blade_pilot(page, path, steps, base_url):
+    """Exercise the fixed record through the real UI, API and JSON download."""
+    page.locator("#tab-solver_evidence").click()
+    page.wait_for_function("()=>document.querySelector('#solver_evidence-status').textContent.includes('Archived evidence loaded')", timeout=90000)
+    card = page.locator("#blade-pilot-evidence")
+    assert card.is_visible()
+    assert page.locator("#blade-pilot-table tbody tr").count() == 2
+    assert page.locator("#solver-case option").count() == 8
+    assert "Spatial accuracy: unqualified" in card.inner_text()
+    assert "Physical fan and rotor qualification: not established" in card.inner_text()
+    assert "No efficiency is reported" in card.inner_text()
+    assert "Native wall / force replay audit" in card.inner_text()
+    response = page.request.post(base_url+"/api/solver_evidence", data={})
+    assert response.ok
+    api = response.json()["blade_pilot"]
+    assert api["fixed_inputs"] and not api["editable_geometry_applied"]
+    assert len(api["cases"]) == 2
+    for row in api["cases"]:
+        assert row["conditions"]["rpm_magnitude"] == 10
+        assert row["conditions"]["full_housing_delivered_flow_m3_s"] == .0006
+        assert row["qualification"]["native_audit_pass"]
+        assert not row["qualification"]["spatial_solution_qualified"]
+        assert not row["qualification"]["physical_fan_validated"]
+        assert not row["qualification"]["physical_rotor_qualified"]
+        assert not row["qualification"]["efficiency_reported"]
+        assert f'{row["observables"]["terminal_static_to_static_pressure_rise_pa"]*1000:.6f}' in card.inner_text()
+        assert f'{row["observables"]["signed_shaft_input_power_w"]*1e6:.6f}' in card.inner_text()
+    with page.expect_download() as event:
+        card.get_by_role("button", name="Download blade-pilot evidence JSON", exact=True).click()
+    downloaded = path/"blade-pilot-evidence.json"
+    event.value.save_as(downloaded)
+    exported = json.loads(downloaded.read_text())
+    assert exported["cases"] == api["cases"]
+    assert exported["source_files"] == api["source_files"]
+    assert exported["provenance"]["source_sha256"]
+    index = exported["source_files"]["index"]
+    assert sha256_file(source_root()/index["path"]) == index["sha256"]
+    before = page.locator("#blade-pilot-table").inner_text()
+    page.locator("#tab-geometry").click()
+    diameter = page.locator("#input-geometry-outer_diameter_mm")
+    previous = diameter.input_value()
+    diameter.fill(str(float(previous)+2))
+    page.get_by_role("button", name="Update geometry", exact=True).click()
+    page.wait_for_function("()=>document.querySelector('#geometry-status').textContent.includes('Calculation complete')", timeout=90000)
+    page.locator("#tab-solver_evidence").click()
+    with page.expect_response(lambda r: r.url.endswith("/api/solver_evidence") and r.request.method == "POST") as event:
+        page.get_by_role("button", name="Load archived solver results", exact=True).click()
+    changed = event.value.json()["blade_pilot"]
+    page.wait_for_function("()=>document.querySelector('#solver_evidence-status').textContent.includes('Archived evidence loaded')", timeout=90000)
+    assert changed == api, "Geometry edits changed the fixed archived blade evidence"
+    assert page.locator("#blade-pilot-table").inner_text() == before
+    card.screenshot(path=str(path/"blade-pilot-desktop.png"))
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.wait_for_timeout(100)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), "Blade card overflows mobile viewport"
+    page.screenshot(path=str(path/"blade-pilot-mobile.png"), full_page=True)
+    page.set_viewport_size({"width": 1600, "height": 1000})
+    page.locator("#tab-geometry").click()
+    diameter.fill(previous)
+    page.get_by_role("button", name="Update geometry", exact=True).click()
+    page.wait_for_function("()=>document.querySelector('#geometry-status').textContent.includes('Calculation complete')", timeout=90000)
+    steps.append("Fixed blade-pilot card: signed values from hashed records, native/spatial/physical distinction, exact JSON metadata, geometry independence and mobile layout")
+
+def qualify(name, browser_type, base_url, output, headful=False, focus=None):
     path = output / name
     path.mkdir(parents=True, exist_ok=True)
     errors, steps = [], []
@@ -34,6 +98,11 @@ def qualify(name, browser_type, base_url, output, headful=False):
     try:
         page.goto(base_url, wait_until="networkidle")
         ready("geometry")
+        if focus == "blade-pilot":
+            check_blade_pilot(page, path, steps, base_url)
+            assert not errors, "Browser errors: "+repr(errors)
+            result["status"] = "passed"
+            return result
         version = page.locator("#geometry-view").evaluate("(c)=>{const g=c.getContext('webgl');return g?g.getParameter(g.VERSION):null;}")
         assert version, "WebGL mesh rendering is unavailable"
         result["webgl_version"] = version
@@ -180,6 +249,7 @@ def qualify(name, browser_type, base_url, output, headful=False):
         assert "not run a new CFD" in embedded["calculation"]["notice"]
         page.screenshot(path=str(path / "archived-cfd.png"), full_page=True)
         steps.append("Archived actual CFD profiles, fixed-case selection and traceable SVG export")
+        check_blade_pilot(page, path, steps, base_url)
 
         page.locator("#tab-measurements").click()
         page.get_by_role("button", name="Load synthetic example", exact=True).click()
@@ -238,6 +308,7 @@ def main():
     parser.add_argument("--output", default="artifacts/browser")
     parser.add_argument("--browser", choices=("chromium", "firefox", "both"), default="both")
     parser.add_argument("--headful", action="store_true")
+    parser.add_argument("--focus", choices=("blade-pilot",), help="Run only the new fixed blade-evidence interactions")
     args = parser.parse_args()
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
@@ -251,7 +322,7 @@ def main():
             for name in names:
                 try:
                     results.append(qualify(name, getattr(playwright, name),
-                                           "http://127.0.0.1:"+str(server.server_port), output, args.headful))
+                                           "http://127.0.0.1:"+str(server.server_port), output, args.headful, args.focus))
                 except Exception as exc:
                     failed.append({"browser": name, "error": str(exc)})
                     print(name+": FAILED: "+str(exc), flush=True)

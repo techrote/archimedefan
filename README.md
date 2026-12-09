@@ -64,7 +64,7 @@ The browser interface runs locally and includes its own assets.
 | Geometry | Ring, hub, housing gap, blade count/thickness/twist/sweep, root collar and splitter dimensions; eight reference presets; orbitable 3D mesh; JSON, OpenSCAD, OBJ and preview STL |
 | Fan comparisons | Matched helical controls, explicit assumed section/loss parameters, pressure-flow and shaft-power curves, unsupported-domain gaps, paired closure sensitivity equal-shaft-power and equal-flow/pressure matching |
 | Ring–housing flow | Conservative radial finite volumes, independent exact annular Poiseuille/Couette solutions, grid refinement, flow, torque, dissipation and model-validity flags |
-| Executed CFD | Inspect the eight archived OpenFOAM cases, actual radial profiles, analytic overlays, refinement errors, flux balance and source hashes; no live solver run is implied |
+| Executed CFD | Inspect eight archived annular OpenFOAM cases and a separate fixed blade-pilot pressure/native-work record, with actual profiles, analytic overlays, numerical gates and source hashes; loading evidence runs no solver |
 | Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy; a separate dimensionless stiffness/mass counterexample |
 | Measurements | Labelled CSV import, calibration and covariance, settled repeats, paired comparisons, distinct electrical/shaft efficiencies and downloadable uncertainty records |
 | Study design | Target effect, paired covariance, shared-error floor, modelled detection assurance and the distinction between net performance and mechanism identification |
@@ -197,6 +197,7 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Rotating-frame verification](docs/research/OPENFOAM_MRF_VERIFICATION.md) | Six actual annular cases, frame invariance and complete archived fields |
 | [Native force verification](docs/research/OPENFOAM_FORCE_QUALIFICATION.md) | Eight exact wall-force/torque cases, frame/sign checks and qualified saved-field replay |
 | [Blade-sector pilot](docs/research/OPENFOAM_ROTOR_PILOT.md) | Matched actual helical meshes, explicit laminar boundary conditions and separate convergence gates |
+| [Blade-pilot evidence viewer](docs/research/BLADE_PILOT_BROWSER.md) | Fixed signed pressure and shaft-work diagnostics from the accepted coarse pair, with source-pinned data and no efficiency claim |
 | [Conventional section study](docs/research/XFOIL_SECTIONS.md) | Exact XFOIL verification, 576 executed section records, transition assumptions and output-schema review |
 | [Experimental methods](docs/research/EXPERIMENTS.md) | Instrumentation, calibrated measurements, covariance and data reduction |
 | [Independent experimental review](docs/research/EXPERIMENT_REVIEW.md) | Pressure and flow observables, signed gap flux, mechanism discrimination and unquantified bias |
