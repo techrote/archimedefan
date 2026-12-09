@@ -94,3 +94,17 @@ Saved-field replay output must retain its link to the original field hashes,
 qualified runtime and exact auditor source. An archive cannot turn a converged
 iteration history into spatial convergence, establish physical fan performance,
 or qualify a manufactured rotor.
+
+## Download-to-archive provenance
+
+`scripts/verify_downloaded_evidence.py` checks a downloaded GitHub artifact
+against its expected outer SHA-256, checks that the nested evidence ZIP matches
+the outer ZIP member, and compares every nested member with both the extracted
+file and the new archive's manifest. It checks CRCs, exact member sets and
+individual hashes. This was executed for all four original low-flow attempts;
+[their complete archive](../../results/cfd_rotor/raw_lowq482142/README.md)
+retains 228 source files and every original failed numerical outcome.
+
+Normalized archive metadata can change the ZIP's digest while preserving every
+source file. The separate download provenance receipt records both digests and
+checks the exact member correspondence. It does not infer numerical acceptance.

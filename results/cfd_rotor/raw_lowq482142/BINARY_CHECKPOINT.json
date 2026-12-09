@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "two_complete_binary_archives_checkpointed_full_receipts_pending_publication",
+  "status": "historical_interim_checkpoint_superseded_by_complete_per_case_manifests",
   "source_workflow_run_id": 48214225573,
   "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
   "cases": [
@@ -68,5 +68,7 @@
   ],
   "limitation": "Executor transport disconnected before the complete per-member manifests, execution receipts and remaining case archives could be published. These binaries and independently recorded full-ZIP digests are retained as a durable interim checkpoint; no unperformed verification is inferred.",
   "original_numerical_status_for_both": "executed_criteria_not_met",
-  "numerical_qualification_inferred": false
+  "numerical_qualification_inferred": false,
+  "superseded_by": "archive_index.json",
+  "historical_notice": "The limitation below records the earlier executor outage. Complete manifests and execution receipts for all four low-flow cases were subsequently published. Consult archive_index.json for the current retained cases."
 }

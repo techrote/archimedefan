@@ -1,0 +1,21 @@
+{
+  "status": "download_extraction_archive_link_pass",
+  "artifact_id": 16243786956,
+  "source_workflow_run_id": 48214225573,
+  "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+  "outer_artifact_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/banded_q0001/outer.zip",
+  "outer_artifact_bytes": 16197856,
+  "outer_artifact_sha256": "e5710f3d8ac2e9142ddf3f0e4073a712dd881b2a2dbea085668ab381e6922e6b",
+  "nested_evidence_zip_bytes": 18853435,
+  "nested_evidence_zip_sha256": "44360b79e8a42689df009f0377127e68afd9115964a3ad4c709bd144bae6a148",
+  "new_archive_sha256": "c67325c07749b636341f159ae66164355f5c8a2e4dc0077066758fc693760c90",
+  "new_archive_bytes": 18760587,
+  "archive_manifest_sha256": "df947f3500521d047f99b26d163fb0a8eb2140680ee4abfbcf9c00cac5cec8d5",
+  "member_count": 57,
+  "all_outer_and_nested_zip_crcs": true,
+  "outer_member_matches_nested_zip": true,
+  "all_downloaded_extracted_archived_members_identical": true,
+  "normalized_archive_metadata": "New archive uses a recorded prefix, timestamps and modes; every original file's bytes are unchanged",
+  "numerical_qualification_inferred": false,
+  "verification_script_sha256": "5a6a8fe37a9594b7a890c3ab20d2786c427bc6b814aa213379ea1079a6377376"
+}
