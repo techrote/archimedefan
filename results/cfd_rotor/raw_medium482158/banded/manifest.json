@@ -1,0 +1,664 @@
+{
+  "format": "sha256_segmented_binary_v1",
+  "schema_version": 1,
+  "label": "rotor-medium482158-banded",
+  "evidence_kind": "original_rotor_medium_refinement_attempt",
+  "recorded_utc": "2026-12-09T03:38:29.058309+00:00",
+  "archive_file": "rotor-medium482158-banded.zip",
+  "archive_bytes": 181174920,
+  "archive_sha256": "a8668cd16e97c7effd257a9db1f5dd72081770d26ecb72f34fb5555e455538b2",
+  "segments": [
+    {
+      "index": 1,
+      "file": "rotor-medium482158-banded.zip.part01",
+      "offset": 0,
+      "bytes": 7000000,
+      "sha256": "bf43586c5f4882e8b661d973732226f20e9ca6794371c5418f07b0c3e3ca6026",
+      "git_blob_sha1": "f87fa49894db3d1b9ff93be0547a1ff51d270368"
+    },
+    {
+      "index": 2,
+      "file": "rotor-medium482158-banded.zip.part02",
+      "offset": 7000000,
+      "bytes": 7000000,
+      "sha256": "3cd2207893bd5fc884f52922b477c3a47dc66fad88965109bd26ae1bbe4e3046",
+      "git_blob_sha1": "0b18a3f4405fbe8d253c3d9e1fbe542f432a0b6b"
+    },
+    {
+      "index": 3,
+      "file": "rotor-medium482158-banded.zip.part03",
+      "offset": 14000000,
+      "bytes": 7000000,
+      "sha256": "f4b05dada157a2b7c90eb32234013a48f108e226d0a12d0bee9535dea1a93e00",
+      "git_blob_sha1": "1a90cb4d91982f60915f43a4e2511e87d41349df"
+    },
+    {
+      "index": 4,
+      "file": "rotor-medium482158-banded.zip.part04",
+      "offset": 21000000,
+      "bytes": 7000000,
+      "sha256": "2989c9661b899e168e238751d5ff4e98574ae77a2a6dbff7bb9bc8464270fb3d",
+      "git_blob_sha1": "f46a750a2616da12f0ff3bd316016942838b7cf1"
+    },
+    {
+      "index": 5,
+      "file": "rotor-medium482158-banded.zip.part05",
+      "offset": 28000000,
+      "bytes": 7000000,
+      "sha256": "fcfb5d787ade8c086ba98557849d7f2395edd7f1218b61cc2add84848e0b511d",
+      "git_blob_sha1": "8ab60ba64209b2f131948c2f1567d2f862fa56bb"
+    },
+    {
+      "index": 6,
+      "file": "rotor-medium482158-banded.zip.part06",
+      "offset": 35000000,
+      "bytes": 7000000,
+      "sha256": "446ad779f978c1d24682fe78ca30ab622ba25e0cb33cd50a005b1ad5537eaf24",
+      "git_blob_sha1": "576cda611e5c488ef24fa3e12b985ffda196cc4f"
+    },
+    {
+      "index": 7,
+      "file": "rotor-medium482158-banded.zip.part07",
+      "offset": 42000000,
+      "bytes": 7000000,
+      "sha256": "995432c30eaa1571ac3c5f1c9e947c86c5a1d06cd49328f4d54d6556c6e2f48c",
+      "git_blob_sha1": "48bd2069c1f1998a959021b7b50758ba5b99303e"
+    },
+    {
+      "index": 8,
+      "file": "rotor-medium482158-banded.zip.part08",
+      "offset": 49000000,
+      "bytes": 7000000,
+      "sha256": "d3f03098ce1420946a7f64963549042692d870313e49d64e77e31ec6319f9e65",
+      "git_blob_sha1": "ce99ff7278824111b6506fca27005515434884e5"
+    },
+    {
+      "index": 9,
+      "file": "rotor-medium482158-banded.zip.part09",
+      "offset": 56000000,
+      "bytes": 7000000,
+      "sha256": "ac00f0292f01286f5934e2f5f28c6fdb01b8a87b23f681a823974044ef70d750",
+      "git_blob_sha1": "746ba906a228b0a021044ab3fc556711c455b416"
+    },
+    {
+      "index": 10,
+      "file": "rotor-medium482158-banded.zip.part10",
+      "offset": 63000000,
+      "bytes": 7000000,
+      "sha256": "8e0bfa9c4f86e2f57038924f592ecf12894aaef0a0e3f570508c0c0b67e3769e",
+      "git_blob_sha1": "7080886d47c0ff5143b702800595018b1d6739e0"
+    },
+    {
+      "index": 11,
+      "file": "rotor-medium482158-banded.zip.part11",
+      "offset": 70000000,
+      "bytes": 7000000,
+      "sha256": "823add370229852a76dfb595c66b547605e1618f786826558f0ea4d494ba3cea",
+      "git_blob_sha1": "9be6c85edce8296cfea0447cbace7c633567f513"
+    },
+    {
+      "index": 12,
+      "file": "rotor-medium482158-banded.zip.part12",
+      "offset": 77000000,
+      "bytes": 7000000,
+      "sha256": "e34e27944a2d106a8f50c24fe1f3773521037083a362cfc0f8c9a0b8c9496734",
+      "git_blob_sha1": "3660d63e5e5f5039f896ab6405a70bc62f77344e"
+    },
+    {
+      "index": 13,
+      "file": "rotor-medium482158-banded.zip.part13",
+      "offset": 84000000,
+      "bytes": 7000000,
+      "sha256": "0713edd66c31a5726f6c0a789dd8788c4913214f6e3395ed2862ad0bd2f635a3",
+      "git_blob_sha1": "b39cd62ceba309138776a483f25498a9b72540cc"
+    },
+    {
+      "index": 14,
+      "file": "rotor-medium482158-banded.zip.part14",
+      "offset": 91000000,
+      "bytes": 7000000,
+      "sha256": "c10dffe42931cfcf39cee5d4fbdf962393bb2ed5530713e22d2f39f2d34a1532",
+      "git_blob_sha1": "8f503a5faee699f2977c3958db53ab7526e1ec83"
+    },
+    {
+      "index": 15,
+      "file": "rotor-medium482158-banded.zip.part15",
+      "offset": 98000000,
+      "bytes": 7000000,
+      "sha256": "be544d6829510b49fd5a4d70c1ef0c8dd58a6e92b0e59e5a3a3dae24769f7645",
+      "git_blob_sha1": "23e06841fa5c437b7d46b277692c073ded35a055"
+    },
+    {
+      "index": 16,
+      "file": "rotor-medium482158-banded.zip.part16",
+      "offset": 105000000,
+      "bytes": 7000000,
+      "sha256": "b734117a30975023987fab732ff47f9bac73ebde4d46d513d0ca0e355f70e435",
+      "git_blob_sha1": "ea7f9131f220421603f6535e109866be4aded754"
+    },
+    {
+      "index": 17,
+      "file": "rotor-medium482158-banded.zip.part17",
+      "offset": 112000000,
+      "bytes": 7000000,
+      "sha256": "cda56fed7661c6b9999d0e9da55bfe25031ec536837acc47ba2cc1abecfe073c",
+      "git_blob_sha1": "e4019074ef3b3a852d00b73c9192ffe29c162fa9"
+    },
+    {
+      "index": 18,
+      "file": "rotor-medium482158-banded.zip.part18",
+      "offset": 119000000,
+      "bytes": 7000000,
+      "sha256": "fa9df611bd87ee140322073a0784f181318175d3cf168e3015c9906d14533f2d",
+      "git_blob_sha1": "b7d4b5ed386011f4d69ea717c8700d09933beaec"
+    },
+    {
+      "index": 19,
+      "file": "rotor-medium482158-banded.zip.part19",
+      "offset": 126000000,
+      "bytes": 7000000,
+      "sha256": "40462ad89896d6a7508509698acfcea17cbb58d0a3c6734ce3a9bb588d4b197a",
+      "git_blob_sha1": "0cebb7d0e2c4d3931289e96ef5c45a2f0f52ac62"
+    },
+    {
+      "index": 20,
+      "file": "rotor-medium482158-banded.zip.part20",
+      "offset": 133000000,
+      "bytes": 7000000,
+      "sha256": "8313d88cfd9a97439e94604953e666e810559a7a25dbe2059c816f7bd676cf80",
+      "git_blob_sha1": "a37eabc7e9710b82989f5510ae39ef470d3e48ce"
+    },
+    {
+      "index": 21,
+      "file": "rotor-medium482158-banded.zip.part21",
+      "offset": 140000000,
+      "bytes": 7000000,
+      "sha256": "cd018e96df09f65fc38113e9d7c09ae86fe894c1d2ad542993cc6543d8bd6736",
+      "git_blob_sha1": "ea58e26628dc0662e313655de301f1e9cfef23c7"
+    },
+    {
+      "index": 22,
+      "file": "rotor-medium482158-banded.zip.part22",
+      "offset": 147000000,
+      "bytes": 7000000,
+      "sha256": "cd893c484d8d0f797013ae3305e0910e58c3fb12e7753195e31560c6096551df",
+      "git_blob_sha1": "b283cb328f1127212c8e5561a7211221d08c523d"
+    },
+    {
+      "index": 23,
+      "file": "rotor-medium482158-banded.zip.part23",
+      "offset": 154000000,
+      "bytes": 7000000,
+      "sha256": "47199cf16fe2b301c96151df487481a590d8b7685e8410cd499282ac5b413a98",
+      "git_blob_sha1": "a086dfba7a793671cfb9257224236d6fb7e56df9"
+    },
+    {
+      "index": 24,
+      "file": "rotor-medium482158-banded.zip.part24",
+      "offset": 161000000,
+      "bytes": 7000000,
+      "sha256": "cb9b4998b5a445cc463d2400e2091fe8f50b7c33a7d0f879775f1155b81e4367",
+      "git_blob_sha1": "bb5037fa1343745f3028d08b972a2e09ac0ffdc6"
+    },
+    {
+      "index": 25,
+      "file": "rotor-medium482158-banded.zip.part25",
+      "offset": 168000000,
+      "bytes": 7000000,
+      "sha256": "97a86de36f5ce925a3c07bdc2743baa452087d2c9d8c7e606a7f9f371ba0e5d5",
+      "git_blob_sha1": "033f72f9fa122fe9010c31ae8fbc9bf79058be84"
+    },
+    {
+      "index": 26,
+      "file": "rotor-medium482158-banded.zip.part26",
+      "offset": 175000000,
+      "bytes": 6174920,
+      "sha256": "3990a889317db2b51b7c6f5648d2137f9c9a907b5b6388ee4a04d6c1dde0d7e6",
+      "git_blob_sha1": "c8ce001058040c3c2516289134e0542f8f2874ca"
+    }
+  ],
+  "zip_member_root": "evidence/",
+  "zip_timestamp": "1980-01-01T00:00:00",
+  "zip_member_mode": "100644",
+  "source_path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/banded/extracted",
+  "source_workflow_run_id": 48215836498,
+  "source_commit": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+  "member_count": 62,
+  "source_bytes": 637668119,
+  "members": [
+    {
+      "path": "artifacts/refinement/ci_execution.json",
+      "bytes": 2222,
+      "sha256": "1a1da7042f125ac30c2b1c7de6ef81a753cf47bf0f45ba520c984af08b8b4a67"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/C",
+      "bytes": 44872868,
+      "sha256": "f33705ab2330e141957d911e214eff0e144a22fadbe46020f0176998c0b07047"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/Cx",
+      "bytes": 14650895,
+      "sha256": "09e54d1a17ec39341b739b9193fd2615578975c3818d5bb6c7287f564ba35c12"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/Cy",
+      "bytes": 14580969,
+      "sha256": "763888625fa1aea992ae164b081e33e184f2b8dd3ef34cb6dd366d242b59c36a"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/Cz",
+      "bytes": 14255315,
+      "sha256": "6d1ea770ecb1ee4d812b98b0e5b9111eb010e834f1647bd98c88805f04fb724b"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/U",
+      "bytes": 44842689,
+      "sha256": "278db13c02b53ca3a31c8b39de05b874e26533173b780cab8e15c91a63782bd2"
+    },
+    {
+      "path": "artifacts/refinement/flow/0/p",
+      "bytes": 14798545,
+      "sha256": "8feff3249c13a3db71229d862a1a5b75477f46518aab20c8c1c13426cffef582"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/U",
+      "bytes": 45895096,
+      "sha256": "8e485882416a77b53686e5bb2e2f03c54f81157ee4c09504755ffeddb202868f"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/p",
+      "bytes": 14826829,
+      "sha256": "663e831a8655e749e103cf0ec27a3cded46e78aebfd6e96beb396961a7f4e64b"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/phi",
+      "bytes": 46126313,
+      "sha256": "23c9308fb030f5ac14fad5a6a692cba7330db47ac9a4518e268fc393ce683d0b"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "f8b8e837e387c2205f07ccb224eaf63097c88b0995f39fe2e872b13049c13ffa"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1451,
+      "sha256": "855269bf7c732a33c5b5715068ff359312216414cb8f8d6fef3ce82e8aa286c4"
+    },
+    {
+      "path": "artifacts/refinement/flow/300/uniform/time",
+      "bytes": 968,
+      "sha256": "56678788be227477feff9115b14c57c97f1fd85b8727ad088130cd2fddce7a32"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/U",
+      "bytes": 45893901,
+      "sha256": "3afe41d0066cd5ff44efa4522355e66333dc294bacb2bc430e8280c8c638b419"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/p",
+      "bytes": 14826602,
+      "sha256": "8aa76c179b1df67c6a1235760d8628c22d31b89b6b525c4cb59f897ce1fcff7a"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/phi",
+      "bytes": 46125342,
+      "sha256": "940180acdcd66f9f223c0e8963a8cc5a2c76d52a78435ec61f543aa8621e9427"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "30ed4ec1d14809fa45d35b6505aa3181410f053857926c0db6a23be93987ee85"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1452,
+      "sha256": "49cf816e2a73bb1c3f8f8aafd544ce55cabc8231b55434d34bd23c1f6ee95f24"
+    },
+    {
+      "path": "artifacts/refinement/flow/400/uniform/time",
+      "bytes": 968,
+      "sha256": "1efe4e538e50160d1dd89797b3eb4ddc8a083c8a47c56878f55752cc03a60fd0"
+    },
+    {
+      "path": "artifacts/refinement/flow/case_manifest.json",
+      "bytes": 7180,
+      "sha256": "efca3e76ae1c97e1ef51f7c8c3b33726b3d8e17a816ae465941a69026fba9108"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/MRFProperties",
+      "bytes": 238,
+      "sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/boundary",
+      "bytes": 81596,
+      "sha256": "1babad8e619c67ec37fcb146b2a6d1ec22d587b615a5840e49c41e506a4b8d3e"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/cellZones",
+      "bytes": 1690600,
+      "sha256": "79bca6e461a3cca0cd0174c6d44a424da7cf52014834efee9ad10d6327ef28fd"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/faces",
+      "bytes": 63422505,
+      "sha256": "3c0d75b234487fa3d8a3c12df91a3583e14b8adefaf1b897c87e3ad548293c61"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/neighbour",
+      "bytes": 13838465,
+      "sha256": "cffa4355854354d72181fd1fddfd6333f9889b1f4d556a4644905025135ea96a"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/owner",
+      "bytes": 14277104,
+      "sha256": "e31ed302a5f875395d67494acd04dcf81195cf77a35a7fd3b0d82780f15aa343"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/polyMesh/points",
+      "bytes": 44205255,
+      "sha256": "411fd35d4309a489bef2e3fba6f5ca2c8b51aab1597b59b102e217d14b200eb5"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/transportProperties",
+      "bytes": 159,
+      "sha256": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80"
+    },
+    {
+      "path": "artifacts/refinement/flow/constant/turbulenceProperties",
+      "bytes": 115,
+      "sha256": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+    },
+    {
+      "path": "artifacts/refinement/flow/log.checkMesh",
+      "bytes": 80271,
+      "sha256": "f7969fbcdb992f66d408cd496449d5045e9ed16b2e030dc00b0e56a3543f90b0"
+    },
+    {
+      "path": "artifacts/refinement/flow/log.native_initial_centres",
+      "bytes": 1745,
+      "sha256": "ec621af51ff60bdee3cc21b856e26c963fc021886c2aa298810cea05b4fbe8e9"
+    },
+    {
+      "path": "artifacts/refinement/flow/log.simpleFoam",
+      "bytes": 416018,
+      "sha256": "c8bc0645bf71ddfc58ba624568a5bfc6cd7aa0f1da7e6247a43cea7d560b4a59"
+    },
+    {
+      "path": "artifacts/refinement/flow/mesh_manifest.json",
+      "bytes": 60410,
+      "sha256": "df348d745fa0de4be8f7244617cb5af0e655e403a196f2de2de674c6bf70ceab"
+    },
+    {
+      "path": "artifacts/refinement/flow/postProcessing/rotorForces/0/force.dat",
+      "bytes": 106281,
+      "sha256": "9a5df151327522a3c7f6e0e98d2c39b8ba3d7799a4917293fa92ce46cdfc124c"
+    },
+    {
+      "path": "artifacts/refinement/flow/postProcessing/rotorForces/0/moment.dat",
+      "bytes": 106722,
+      "sha256": "a713993ef1b7f57787e2144f96771e87b04213de59dee06908f6d4b5f6096ef2"
+    },
+    {
+      "path": "artifacts/refinement/flow/receipt.checkMesh.json",
+      "bytes": 320,
+      "sha256": "9c5b70d8b2ba97620ccede453cdf6414576891ff50f480db7f0d154fd40bbb68"
+    },
+    {
+      "path": "artifacts/refinement/flow/receipt.simpleFoam.json",
+      "bytes": 278,
+      "sha256": "6b3784ea6d10fa49c73c29587c5678ae6a40d086d79a0429097cc53ade77bfb3"
+    },
+    {
+      "path": "artifacts/refinement/flow/rotor_study.json",
+      "bytes": 11511,
+      "sha256": "f10509cbe90deafbf8165474e69432605430d216a0e905f9763626eb3d702505"
+    },
+    {
+      "path": "artifacts/refinement/flow/source_snapshot/scripts/run_openfoam_annulus.py",
+      "bytes": 20998,
+      "sha256": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73"
+    },
+    {
+      "path": "artifacts/refinement/flow/source_snapshot/scripts/run_openfoam_rotor.py",
+      "bytes": 23511,
+      "sha256": "27a5739d39ba2a3ddd3ec1d90107db96bf4bc4eab4187d518aab3c9e5e146915"
+    },
+    {
+      "path": "artifacts/refinement/flow/source_snapshot/scripts/run_openfoam_rotor_refinement.py",
+      "bytes": 14767,
+      "sha256": "7a9e6bef44397958a8eee6b38c9e5207ba94113d87b120d5a66e3c02127492b0"
+    },
+    {
+      "path": "artifacts/refinement/flow/source_snapshot/src/archimedefan/foam_io.py",
+      "bytes": 17103,
+      "sha256": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca"
+    },
+    {
+      "path": "artifacts/refinement/flow/system/controlDict",
+      "bytes": 584,
+      "sha256": "154d3da06b34dada8c459490a15b13d76e288370a1fbbed15462e423ae30dd49"
+    },
+    {
+      "path": "artifacts/refinement/flow/system/fvSchemes",
+      "bytes": 468,
+      "sha256": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845"
+    },
+    {
+      "path": "artifacts/refinement/flow/system/fvSolution",
+      "bytes": 442,
+      "sha256": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/boundary",
+      "bytes": 81596,
+      "sha256": "1babad8e619c67ec37fcb146b2a6d1ec22d587b615a5840e49c41e506a4b8d3e"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/cellZones",
+      "bytes": 1690600,
+      "sha256": "79bca6e461a3cca0cd0174c6d44a424da7cf52014834efee9ad10d6327ef28fd"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/faces",
+      "bytes": 63422505,
+      "sha256": "3c0d75b234487fa3d8a3c12df91a3583e14b8adefaf1b897c87e3ad548293c61"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/neighbour",
+      "bytes": 13838465,
+      "sha256": "cffa4355854354d72181fd1fddfd6333f9889b1f4d556a4644905025135ea96a"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/owner",
+      "bytes": 14277104,
+      "sha256": "e31ed302a5f875395d67494acd04dcf81195cf77a35a7fd3b0d82780f15aa343"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/refinement/mesh/constant/polyMesh/points",
+      "bytes": 44205255,
+      "sha256": "411fd35d4309a489bef2e3fba6f5ca2c8b51aab1597b59b102e217d14b200eb5"
+    },
+    {
+      "path": "artifacts/refinement/mesh/mesh_manifest.json",
+      "bytes": 60410,
+      "sha256": "df348d745fa0de4be8f7244617cb5af0e655e403a196f2de2de674c6bf70ceab"
+    },
+    {
+      "path": "artifacts/refinement/mesh/system/controlDict",
+      "bytes": 273,
+      "sha256": "2728f87e0724adc7ba506fffd670d2bbe3f047995a00343c411f68300a2acc28"
+    },
+    {
+      "path": "artifacts/refinement/mesh/system/fvSchemes",
+      "bytes": 324,
+      "sha256": "0db8b4ab5a470a6a30ff4b32d202c5dffecd9d00066af5d3dfcf8b2b4c92b315"
+    },
+    {
+      "path": "artifacts/refinement/mesh/system/fvSolution",
+      "bytes": 86,
+      "sha256": "f5308d30634de746599a384973c749418783dec478d3e9c3456300c2a034aae8"
+    },
+    {
+      "path": "artifacts/refinement/orchestration-0.log",
+      "bytes": 156,
+      "sha256": "619730ff5c120b20c880ec082493215e2cdbf8b3d602b5748ad289180723ad9b"
+    },
+    {
+      "path": "artifacts/refinement/orchestration-1.log",
+      "bytes": 162,
+      "sha256": "bf31578cfe42e9838b6fef2c6daa5f33d031cff74f12d3341e5a695e1837950c"
+    },
+    {
+      "path": "artifacts/runtime/download_receipt.json",
+      "bytes": 1712,
+      "sha256": "ad6d53f11405977204aaf9de48f010dca6568e11d2af1cb27e1113814c5faf13"
+    }
+  ],
+  "observations": {
+    "source_reports": [
+      {
+        "path": "artifacts/refinement/ci_execution.json",
+        "sha256": "1a1da7042f125ac30c2b1c7de6ef81a753cf47bf0f45ba520c984af08b8b4a67",
+        "original_values": {
+          "status": "incomplete_or_failed",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false,
+          "variant": "banded"
+        }
+      },
+      {
+        "path": "artifacts/refinement/flow/receipt.checkMesh.json",
+        "sha256": "9c5b70d8b2ba97620ccede453cdf6414576891ff50f480db7f0d154fd40bbb68",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 8.308239662999995
+        }
+      },
+      {
+        "path": "artifacts/refinement/flow/receipt.simpleFoam.json",
+        "sha256": "6b3784ea6d10fa49c73c29587c5678ae6a40d086d79a0429097cc53ade77bfb3",
+        "original_values": {
+          "return_code": -9,
+          "timed_out": true,
+          "elapsed_seconds": 2400.073248435
+        }
+      },
+      {
+        "path": "artifacts/refinement/flow/rotor_study.json",
+        "sha256": "f10509cbe90deafbf8165474e69432605430d216a0e905f9763626eb3d702505",
+        "original_values": {
+          "status": "execution_failed",
+          "error": "simpleFoam failed or exceeded its declared wall-time budget; retained log.simpleFoam",
+          "elapsed_seconds": 2441.08033123,
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false
+        },
+        "check_mesh": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 8.308239662999995,
+          "log_sha256": "f7969fbcdb992f66d408cd496449d5045e9ed16b2e030dc00b0e56a3543f90b0"
+        }
+      }
+    ],
+    "saved_state_inventory": [
+      {
+        "directory": "artifacts/refinement/flow/0",
+        "time_or_iteration_label": "0",
+        "present_fields": {
+          "U": {
+            "bytes": 44842689,
+            "sha256": "278db13c02b53ca3a31c8b39de05b874e26533173b780cab8e15c91a63782bd2"
+          },
+          "p": {
+            "bytes": 14798545,
+            "sha256": "8feff3249c13a3db71229d862a1a5b75477f46518aab20c8c1c13426cffef582"
+          }
+        },
+        "U_p_phi_all_present": false,
+        "missing_fields": [
+          "phi"
+        ],
+        "is_zero_directory": true
+      },
+      {
+        "directory": "artifacts/refinement/flow/300",
+        "time_or_iteration_label": "300",
+        "present_fields": {
+          "U": {
+            "bytes": 45895096,
+            "sha256": "8e485882416a77b53686e5bb2e2f03c54f81157ee4c09504755ffeddb202868f"
+          },
+          "p": {
+            "bytes": 14826829,
+            "sha256": "663e831a8655e749e103cf0ec27a3cded46e78aebfd6e96beb396961a7f4e64b"
+          },
+          "phi": {
+            "bytes": 46126313,
+            "sha256": "23c9308fb030f5ac14fad5a6a692cba7330db47ac9a4518e268fc393ce683d0b"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/refinement/flow/400",
+        "time_or_iteration_label": "400",
+        "present_fields": {
+          "U": {
+            "bytes": 45893901,
+            "sha256": "3afe41d0066cd5ff44efa4522355e66333dc294bacb2bc430e8280c8c638b419"
+          },
+          "p": {
+            "bytes": 14826602,
+            "sha256": "8aa76c179b1df67c6a1235760d8628c22d31b89b6b525c4cb59f897ce1fcff7a"
+          },
+          "phi": {
+            "bytes": 46125342,
+            "sha256": "940180acdcd66f9f223c0e8963a8cc5a2c76d52a78435ec61f543aa8621e9427"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      }
+    ],
+    "interpretation": "Original report values and byte-level field presence only; archive success does not change any original numerical status or imply state convergence"
+  },
+  "qualification_inferred_by_archiving": false,
+  "checks": {
+    "source_tree_unchanged": true,
+    "all_zip_crcs": true,
+    "all_zip_member_sha256": true
+  },
+  "source_script_sha256": {
+    "archive_numerical_evidence.py": "dc766014222ac87f94f120fb28eff940f6ef027182550686fd124c6562d20931",
+    "archive_rotor_pilot_fields.py": "86d5f5abd86799def3d83530662ce72eabd5be02af723cca0972dd92e47cad41",
+    "reassemble_force_evidence.py": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065"
+  }
+}
