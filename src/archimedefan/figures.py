@@ -43,7 +43,7 @@ def campaign_figures(directory, reports):
         for axis, key in zip(axes, ("pressure_pa", "shaft_power_w")):
             y = np.array([r[key] if r["supported"] and r[key] is not None else np.nan for r in rows])
             axis.plot(x, y, label=name.replace("_", " "), color=COLORS[i % len(COLORS)], linewidth=1.7)
-    axes[0].set_ylabel("Calculated static pressure rise [Pa]")
+    axes[0].set_ylabel("Calculated static-to-static pressure rise [Pa]")
     axes[1].set_ylabel("Calculated shaft power [W]")
     for axis in axes:
         axis.set_xlabel("Useful volume flow [L/s]")
@@ -61,7 +61,7 @@ def campaign_figures(directory, reports):
         axis.errorbar(median, i, xerr=[[median-lower], [upper-median]], fmt="o", capsize=5, color=COLORS[i % len(COLORS)])
     axis.axvline(0, color="#607080", linewidth=1)
     axis.set_yticks(range(len(paired)), [r["name"].replace("_", " ")+" (n="+str(r["paired_supported_samples"])+")" for r in paired])
-    axis.set_xlabel("Static-efficiency difference vs same-blade free-tip control [percentage points]")
+    axis.set_xlabel("Model efficiency difference vs same-blade free-tip control [percentage points]")
     axis.grid(axis="x", alpha=.2)
     save(fig, "closure-sensitivity", "Dependence on assumed aerodynamic closures",
          "Markers: scenario medians. Bars: 5th–95th quantiles of analyst-selected uniform draws, conditional on both models being supported.\nThese are not confidence intervals, real-print variability, or probabilities of an aerodynamic benefit.",
@@ -78,12 +78,32 @@ def campaign_figures(directory, reports):
                       [r["pressure_pa"] if r["matched_point"] else np.nan for r in rows], "o-",
                       label=name.replace("_", " "), color=COLORS[i % len(COLORS)])
         axis.set_xlabel("Matched shaft input power [W]")
-        axis.set_ylabel("Calculated static pressure rise [Pa]")
+        axis.set_ylabel("Calculated static-to-static pressure rise [Pa]")
         axis.legend(fontsize=7)
         axis.grid(alpha=.2)
         save(fig, "matched-power", "Equal useful flow and shaft power: "+str(round(flow*1000, 5))+" L/s scenario",
              "Each point solves a different numerical RPM under the assumed closures. Lines connect the sampled duty targets only.\nNo physical fan curve, operating recommendation or established performance ranking is implied.",
              ["aerodynamics/matched_power_scenarios.json"])
+
+    duty_path = root / "duty_matching/matched_duty.json"
+    if duty_path.exists():
+        duty = read_json(duty_path)
+        flow = duty["flows_m3_s"][-1]
+        fig, axes = plt.subplots(1, 2, figsize=(12, 5.8))
+        for i, name in enumerate(duty["configurations"]):
+            rows = [r for r in duty["rows"] if r["name"] == name and r["flow_m3_s"] == flow]
+            x = [r["target_pressure_pa"] if r["target_pressure_pa"] is not None else np.nan for r in rows]
+            for axis, key in zip(axes, ("shaft_power_w", "matched_rpm")):
+                axis.plot(x, [r[key] if r["matched_point"] else np.nan for r in rows], "o-",
+                          label=name.replace("_", " "), color=COLORS[i % len(COLORS)])
+                axis.set_xlabel("Matched model static-to-static pressure [Pa]")
+                axis.grid(alpha=.2)
+        axes[0].set_ylabel("Calculated shaft input [W]")
+        axes[1].set_ylabel("Solved numerical speed [RPM]")
+        axes[0].legend(fontsize=7)
+        save(fig, "matched-duty", "Same useful flow and model pressure: "+str(round(flow*1000, 5))+" L/s scenario",
+             "Each geometry supplies the same model duty at a separately solved speed. Lines connect three numerical pressure targets.\nStatic-to-static model pressure is not standardized fan-static pressure; closures are uncalibrated and no physical ranking is established.",
+             ["duty_matching/matched_duty.json"])
 
     mechanism_path = root / "aerodynamics/mechanism_tradeoff.json"
     if mechanism_path.exists():

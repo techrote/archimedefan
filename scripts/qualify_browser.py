@@ -124,6 +124,23 @@ def qualify(name, browser_type, base_url, output, headful=False):
         assert max(abs(r["shaft_power_residual_w"]) for r in matched["rows"] if r["matched_point"]) < 1e-6
         steps.append("Interactive paired sensitivity and equal-shaft-power numerical matching")
 
+        page.get_by_role("button", name="Match flow and pressure", exact=True).click()
+        page.wait_for_function("()=>document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
+        assert "Equal useful flow and static-to-static pressure" in page.locator("#scenario-output").inner_text()
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Download scenario JSON", exact=True).click()
+        event.value.save_as(path / "matched-duty.json")
+        duty = json.loads((path / "matched-duty.json").read_text())
+        assert duty["speed_is_matched"] is False and duty["shaft_power_is_matched"] is False
+        assert max(abs(r["pressure_residual_pa"]) for r in duty["rows"] if r["matched_point"]) < 1e-7
+        assert "Not outlet static minus inlet total" in duty["pressure_definition"]
+        page.screenshot(path=str(path / "matched-duty.png"), full_page=True)
+        steps.append("Same-flow/model-pressure matching with separate shaft inputs and explicit observable definition")
+        page.get_by_role("button", name="Compare current geometry family", exact=True).click()
+        ready("aerodynamics")
+        assert page.locator("#scenario-output").inner_text().strip() == ""
+        steps.append("Recalculating the main model clears earlier duty/sensitivity results")
+
         page.locator("#tab-measurements").click()
         page.get_by_role("button", name="Load synthetic example", exact=True).click()
         ready("measurements")

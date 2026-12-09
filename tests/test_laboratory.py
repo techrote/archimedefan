@@ -66,6 +66,15 @@ class LaboratoryIntegration(unittest.TestCase):
         with self.assertRaises(ValueError):
             dispatch("sensitivity", {"samples": 1000000})
 
+    def test_same_duty_preserves_edited_geometry_and_observable(self):
+        result = dispatch("matched_duty", {"geometry": {"outer_diameter_mm": 170.}, "flow_m3_s": .075})
+        self.assertEqual(result["geometry"]["outer_diameter_mm"], 170.)
+        self.assertAlmostEqual(result["configurations"]["banded"]["tip_radius_m"], .083)
+        self.assertIn("Static-to-static", result["pressure_definition"])
+        self.assertGreater(result["matched_rows"], 0)
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            dispatch("matched_duty", {"geometry_family": "conventional_axial_unmatched"})
+
     def test_interactive_resource_bounds_do_not_define_operating_bounds(self):
         with self.assertRaises(ValueError):
             dispatch("structure", {"config": {"elements": 100000000}})

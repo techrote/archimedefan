@@ -45,13 +45,15 @@ writes source provenance first, then geometry, aerodynamics, annulus elasticity,
 synthetic measurement processing and exportable scientific figures. The final
 `manifest.json` records artifact paths, byte counts and SHA-256 values. A failed
 stage leaves `failure.json` and the completed-stage list; it does not produce a
-success claim for the uncompleted stage.
+success claim for the uncompleted stage. A final numerical-source hash check
+also rejects a campaign whose source changed during execution.
 
 | Output directory | Contents and interpretation |
 |---|---|
 | `geometry/` | Eight comparative models, validation, continuous volume/inertia, optional fused-solid audits |
 | `geometry_sweep/` | Declared 5,040-combination axes, continuous extrema, accepted/rejected reasons and independent integral checks |
 | `aerodynamics/` | Fan scenarios, unsupported points, grid refinement, gap sweep, paired closure draws, equal-power matches and mechanism tradeoff |
+| `duty_matching/` | Fixed useful flow/model static-to-static pressure, separately solved speed and shaft input, retained root scans |
 | `structure/` | Ideal free-annulus FE/closed-solution verification, boundary assumptions and assigned material/dimension sensitivity |
 | `measurements/` | Labelled synthetic observations, calibration covariance, paired comparisons, spectral example and nonlinear uncertainty study |
 | `experimental_design/` | Assumed paired covariance, effect-specific planning, nonaveraging error floors, detection-assurance verification and preregistration template |
@@ -184,3 +186,12 @@ Generated SVGs carry title, units, legend, scope and embedded calculation/source
 metadata. Export the complete JSON alongside a figure when discussing a result.
 The claim ledger in [EVIDENCE.md](EVIDENCE.md) distinguishes geometric consequences,
 related external experiments, uncalibrated scenarios and unanswered questions.
+
+## Fixed useful flow and model pressure
+
+The separate `duty` command and browser **Match flow and pressure** action solve
+one speed per geometry, holding useful flow and the reduced model's
+static-to-static pressure target. `campaign` also executes the 54-point default
+duty grid and retains every supported-point root scan. See
+[DUTY_MATCHING.md](DUTY_MATCHING.md) for observable definitions, numerical root
+qualification and the difference from equal shaft input.

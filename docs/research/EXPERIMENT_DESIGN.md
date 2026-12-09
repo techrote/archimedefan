@@ -8,9 +8,12 @@ illustrative assumptions. They are not measurements of the existing fan.
 
 ## What pressure, flow and shaft torque can identify
 
-Pressure, delivered volume flow, shaft torque and RPM determine static air
-power, shaft power and static shaft efficiency at a documented measurement
-boundary:
+Pressure, delivered volume flow, shaft torque and RPM determine a
+static-to-static air-power ratio at a documented measurement boundary. Here
+\(\Delta p_s=p_{s,out}-p_{s,in}\), not outlet static minus inlet total pressure;
+the legacy static-efficiency labels do not establish a standardized fan-static
+metric. The planner and generated preregistration explicitly record this
+pressure basis. The equations are:
 
 \[
 P_s=Q\Delta p_s,\qquad P_{shaft}=\tau\omega,\qquad

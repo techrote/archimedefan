@@ -46,7 +46,7 @@ The browser interface runs locally and includes its own assets.
 | Laboratory area | What you can edit or investigate |
 |---|---|
 | Geometry | Ring, hub, housing gap, blade count/thickness/twist/sweep, root collar and splitter dimensions; eight reference presets; orbitable 3D mesh; JSON, OpenSCAD, OBJ and preview STL |
-| Fan comparisons | Matched helical controls, explicit assumed section/loss parameters, pressure-flow and shaft-power curves, unsupported-domain gaps, paired closure sensitivity and equal-shaft-power matching |
+| Fan comparisons | Matched helical controls, explicit assumed section/loss parameters, pressure-flow and shaft-power curves, unsupported-domain gaps, paired closure sensitivity equal-shaft-power and equal-flow/pressure matching |
 | Ring–housing flow | Conservative radial finite volumes, independent exact annular Poiseuille/Couette solutions, grid refinement, flow, torque, dissipation and model-validity flags |
 | Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy |
 | Measurements | Labelled CSV import, calibration and covariance, settled repeats, paired comparisons, distinct electrical/shaft efficiencies and downloadable uncertainty records |
@@ -79,7 +79,10 @@ edited family. These references are not optimized commercial products.
 input** and **equal acoustic output** are different comparisons. The equal-power
 tool fixes useful flow and shaft power, then solves a separate numerical RPM
 for every geometry. Constant voltage is not used as a substitute for these
-matching conditions.
+matching conditions. The same-duty tool instead holds useful flow and model
+static-to-static pressure, then compares the separately solved speeds and shaft
+inputs. This model pressure is not automatically a standardized fan-static
+measurement.
 
 ## Execute the research campaign
 
@@ -113,6 +116,7 @@ Useful individual entry points:
 ```sh
 python -m archimedefan geometry --config configs/geometry-banded.json --out artifacts/my-geometry
 python -m archimedefan compare --geometry configs/geometry-banded.json --out artifacts/fan-scenarios.json
+python -m archimedefan duty --flow 0.075 --pressure-factor 1 --out artifacts/same-duty.json
 python -m archimedefan gap --out artifacts/gap.json
 python -m archimedefan structure --config configs/structure_annulus.json --elements 128 --out artifacts/annulus.json
 python -m archimedefan reduce my-observations.csv --config my-calibration.json --out artifacts/reduced.json
@@ -166,11 +170,13 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Geometry methods](docs/research/GEOMETRY.md) | Parameter equations, matching contracts, validation, tessellation and CAD audit |
 | [Geometry sweep](docs/research/GEOMETRY_SWEEP.md) | Continuous minimum checks, 5,040 parameter combinations and six executed boundary-case CAD exports |
 | [Aerodynamic methods](docs/research/AERODYNAMICS.md) | Equations, energy accounting, closures, applicability and sensitivity |
+| [Same-duty comparison](docs/research/DUTY_MATCHING.md) | Fixed useful flow and model pressure, supported root searches and separately solved shaft input |
 | [Executed aerodynamic record](docs/research/AERODYNAMICS_EXECUTED.md) | Actual numerical results and their source/environment record |
 | [Independent OpenFOAM benchmark](docs/research/OPENFOAM_BENCHMARK.md) | External solver setup, mesh/refinement checks and execution limitations |
 | [Independent CFD evidence audit](docs/research/OPENFOAM_AUDIT.md) | Separate geometry formulas, all-face flux balance and profile-error reconstruction from actual solver files |
 | [Structural screening](docs/research/STRUCTURE.md) | Ideal-annulus verification, material assumptions and exclusions |
 | [Experimental methods](docs/research/EXPERIMENTS.md) | Instrumentation, calibrated measurements, covariance and data reduction |
+| [Independent experimental review](docs/research/EXPERIMENT_REVIEW.md) | Pressure and flow observables, signed gap flux, mechanism discrimination and unquantified bias |
 | [Prospective study design](docs/research/EXPERIMENT_DESIGN.md) | Paired effects, calibration floors, sample-size assumptions, preregistration and mechanism identifiability |
 
 The [research qualification workflow](.github/workflows/research.yml) executes

@@ -134,6 +134,20 @@ def matched_power_operation(payload: dict) -> dict:
     return result
 
 
+def matched_duty_operation(payload: dict) -> dict:
+    from .duty_matching import matched_duty_comparison
+    geometry, settings, configs = _aerodynamic_family(payload)
+    result = matched_duty_comparison(
+        configs, flows_m3_s=[payload.get("flow_m3_s", .075)],
+        pressure_factors=[payload.get("pressure_factor", 1.)],
+        reference_name=payload.get("reference_name", "conventional_equal_blades"),
+        rpm_bounds=payload.get("rpm_bounds", [600., 2400.]),
+    )
+    result["geometry"] = asdict(geometry)
+    result["input_closures"] = settings
+    return result
+
+
 def gap_operation(payload: dict) -> dict:
     from .annular_gap import AnnularGapConfig, solve_annular_gap, gap_convergence
     config = configure(AnnularGapConfig, payload.get("config"))
@@ -183,7 +197,7 @@ def dispatch(operation: str, payload: dict) -> dict:
         "gap": gap_operation, "structure": structure_operation,
         "measurements": measurements_operation,
         "sensitivity": sensitivity_operation, "matched_power": matched_power_operation,
-        "planning": planning_operation,
+        "planning": planning_operation, "matched_duty": matched_duty_operation,
     }
     if operation not in operations:
         raise ValueError("Unknown laboratory operation")

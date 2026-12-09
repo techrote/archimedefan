@@ -42,6 +42,13 @@ def parser():
     compare.add_argument("--geometry")
     compare.add_argument("--config", help="Aerodynamic closure overrides; geometry fields are derived")
     compare.add_argument("--out")
+    duty = sub.add_parser("duty", help="Match useful flow and model static-to-static pressure, then compare shaft power")
+    duty.add_argument("--geometry")
+    duty.add_argument("--config", help="Aerodynamic closure overrides")
+    duty.add_argument("--flow", type=float, default=.075, help="Useful flow in cubic metres per second")
+    duty.add_argument("--pressure-factor", type=float, default=1., help="Factor of same-blade reference baseline model pressure")
+    duty.add_argument("--rpm-bounds", type=float, nargs=2, default=[600., 2400.], help="Numerical search bounds, not operating limits")
+    duty.add_argument("--out")
     gap = sub.add_parser("gap", help="Solve and refine the ideal concentric laminar gap")
     gap.add_argument("--config")
     gap.add_argument("--out")
@@ -86,12 +93,16 @@ def main(argv=None):
             formats = tuple(x.strip() for x in args.formats.split(",") if x.strip())
             result = export_geometry(configure(GeometryConfig, _mapping(args.config)), args.out, formats=formats)
             _emit(result, Path(args.out) / "export_report.json")
-        elif args.command in ("compare", "gap", "structure", "reduce", "plan"):
+        elif args.command in ("compare", "gap", "structure", "reduce", "plan", "duty"):
             from .laboratory import dispatch
             payload = {"config": _mapping(args.config)}
             if args.command == "compare":
                 payload["geometry"] = _mapping(args.geometry)
                 operation = "aerodynamics"
+            elif args.command == "duty":
+                payload.update(geometry=_mapping(args.geometry), flow_m3_s=args.flow,
+                               pressure_factor=args.pressure_factor, rpm_bounds=args.rpm_bounds)
+                operation = "matched_duty"
             elif args.command == "structure":
                 payload["config"]["elements"] = args.elements
                 operation = "structure"

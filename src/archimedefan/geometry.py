@@ -326,6 +326,8 @@ def geometry_metrics(config:GeometryConfig|Mapping[str,Any]|None=None,density_kg
     plate=c.blade_count*(pv+c.splitter_count_per_passage*sv)
     volume=hv+bv+plate; polar=hj+bj+c.blade_count*(pj+c.splitter_count_per_passage*sj)
     area=pi*(rr["blade_tip"]**2-rr["hub"]**2); blocked=plate/L
+    gap_inner=rr["band_outer"] if c.banded else rr["blade_tip"]
+    outer_gap=pi*(rr["housing_inner"]**2-gap_inner**2)
     mass=lambda v:None if density_kg_m3 is None else v*density_kg_m3
     return {"geometry_provenance":"unmeasured_parametric_proxy","rotor_volume_m3":volume*1e-9,
             "polar_volume_moment_m5":polar*1e-15,"density_kg_m3":density_kg_m3,
@@ -335,6 +337,9 @@ def geometry_metrics(config:GeometryConfig|Mapping[str,Any]|None=None,density_kg
             "splitter_volume_m3":c.blade_count*c.splitter_count_per_passage*sv*1e-9,
             "swept_area_m2":area*1e-6,"blade_section_blockage_m2":blocked*1e-6,
             "open_section_area_m2":(area-blocked)*1e-6,"section_blockage_fraction":blocked/area,
+            "outer_gap_area_m2":outer_gap*1e-6,
+            "total_housing_open_section_area_m2":(area-blocked+outer_gap)*1e-6,
+            "section_area_definition":"Geometric axial section through rotor. Blade-passage open area excludes its blade/splitter sectors; outer gap is outside band or free tips; total adds both and excludes the entire hub footprint including bore. These are not effective aerodynamic areas or a flow-allocation model.",
             "hub_radius_m":rr["hub"]*.001,"blade_tip_radius_m":rr["blade_tip"]*.001,
             "band_inner_radius_m":rr["band_inner"]*.001,"band_outer_radius_m":rr["band_outer"]*.001,
             "housing_inner_radius_m":rr["housing_inner"]*.001,"axial_length_m":L*.001,
@@ -360,12 +365,16 @@ def comparison_family(config:GeometryConfig|Mapping[str,Any]|None=None)->dict[st
 def matching_contract(config:GeometryConfig|Mapping[str,Any]|None=None)->dict[str,Any]:
     out={}
     for name,c in comparison_family(config).items():
-        v=validate_geometry(c)["checks"]; rr=radii_mm(c)
+        v=validate_geometry(c)["checks"]; rr=radii_mm(c); metrics=geometry_metrics(c)
         changed=("rotating band" if name=="banded" else "outer splitter solidity and blockage" if c.banded else
                  "band removed; same housing and exposed blade surface; larger free-tip gap" if c.reference_mode=="equal_blades" else
                  "band removed; same outer rotor envelope and running gap; larger blade span/area" if c.reference_mode=="equal_envelope" else
                  "band removed; same blade span and running gap; smaller housing bore")
-        out[name]={"config":c.to_dict(),"swept_area_m2":geometry_metrics(c)["swept_area_m2"],
+        out[name]={"config":c.to_dict(),"swept_area_m2":metrics["swept_area_m2"],
+                   "open_section_area_m2":metrics["open_section_area_m2"],
+                   "outer_gap_area_m2":metrics["outer_gap_area_m2"],
+                   "total_housing_open_section_area_m2":metrics["total_housing_open_section_area_m2"],
+                   "section_area_definition":metrics["section_area_definition"],
                    "blade_tip_radius_mm":rr["blade_tip"],"housing_inner_radius_mm":rr["housing_inner"],
                    "free_tip_gap_mm":v["free_tip_gap_mm"],"band_housing_gap_mm":v["band_housing_gap_mm"],"changed":changed}
     return out

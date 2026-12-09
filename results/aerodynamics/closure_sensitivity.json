@@ -195,6 +195,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -208,6 +210,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "small_splitters": {
@@ -219,6 +232,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.01682577264300438,
       "axial_solid_blockage_fraction": 0.05773930771480218,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -232,6 +247,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "large_splitters": {
@@ -243,6 +269,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.01665873264300438,
       "axial_solid_blockage_fraction": 0.06709372069652997,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -256,6 +284,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_blades": {
@@ -267,6 +306,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0014985396957623313,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0030000000000000027,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -280,6 +321,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_envelope": {
@@ -291,6 +343,8 @@
       "swept_annulus_m2": 0.01884955592153876,
       "open_flow_area_m2": 0.01796635592153876,
       "axial_solid_blockage_fraction": 0.04685521524625402,
+      "unresolved_free_gap_area_m2": 0.0005057964172279557,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -304,6 +358,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_clearance": {
@@ -315,6 +380,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0004932300466135976,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -328,6 +395,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     }
   },

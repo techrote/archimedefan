@@ -64,6 +64,8 @@
   "calibration_correlations": [],
   "calibration_basis": "illustrative_assumed_standard_uncertainties",
   "flow_calibration_reference": "illustrative_assumption_not_a_calibrated_rig",
+  "pressure_station_reference": "not_supplied",
+  "flow_station_reference": "not_supplied",
   "repeat_basis": "independent_settled_repeats",
   "coverage_factor": 2
 }

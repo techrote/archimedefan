@@ -37,6 +37,7 @@ solution does not validate a complete fan or a manufactured rotor.
 | Smaller outer clearance always improves the device | Unsupported; ideal leakage/shear tradeoff and real unsteady/mechanical effects remain | Gap geometry, leakage and torque characterization |
 | Larger flow area lowers mean axial velocity at the same flow | Follows from continuity; noise/power benefits are not automatic | Matched useful flow and pressure, separating motor/control losses |
 | The band changes the structural load path | Geometric consequence; net stresses and dynamics remain unresolved | Full rotor model with measured material/process behaviour |
+| Motor airflow or an attachment air gap establishes thermal protection | Not assessed: the supplied proxy contains no motor thermal model or measured temperatures | Loss map, motor/attachment temperatures and actual flow/contact paths |
 | Smooth running proves structural safety | Unsupported | Separate controlled engineering evaluation |
 | Fibre-filled filament is automatically safer | Unsupported | Process-specific strength, toughness, fatigue, creep and joint evidence |
 
@@ -71,6 +72,20 @@ passages. Unsupported incidence/flow states are marked, not extrapolated into
 apparently complete fan curves. Ensembles of closure assumptions are conditional
 scenario sensitivities, not physical confidence intervals.
 
+The pressure observable also matters: the reduced model predicts static-to-static
+rise across equal-open-area passage stations, not outlet static minus inlet total
+pressure. Its reported efficiency is based on that model pressure. Measured tap
+locations, pressure type, useful-flow boundary and recovery must be compatible
+before comparing values. No generic dynamic-head correction is silently applied.
+
+Blade-passage section area and total housing opening are separate geometry
+outputs. Removing the band exposes additional area outside the blade tips. The
+free-tip reduced model does not solve a separate forward/backward stream tube in
+that area; its assumed tip-loss closure cannot establish the actual flow split.
+This is a possible comparison bias beyond the sampled coefficient uncertainty.
+See [same-duty matching](DUTY_MATCHING.md) for the additional fixed-flow/fixed-model-
+pressure comparison and its root-domain limitations.
+
 The annular-gap calculation solves fully developed concentric laminar flow, with
 annular Poiseuille and circular Couette references [R6]. It quantifies numerical
 error, base-flow leakage and shear. It excludes finite-end separation, entrance
@@ -99,6 +114,23 @@ against pressure-flow data. It does not resolve blade-passing interaction,
 leakage reingestion, rotating instability or sound. Sliding-mesh unsteady and
 acoustic work are additional levels justified by specific questions and data.
 
+Two additional primary studies sharpen the next questions. Akhtar et al. (2025)
+[R11] changed blade count while matching useful flow and pressure; leakage
+patterns and spectral features still changed, with a nonmonotonic spectral
+response. Their blades, gap and operating conditions differ from this proxy;
+this is evidence against a universal "more solidity is quieter" rule, not
+validation of these splitters.
+
+Neshat et al. (2026) [R12] compared a coupled steady-flow/structural geometry
+calculation and subsequent unsteady flow with measurements on a different
+rotating-ring fan. The study distinguishes changed gap geometry and leakage
+patterns from bulk leakage rate, and identifies periodic and nonperiodic
+components. It used a 20-million-cell unsteady flow grid and reported a limited
+five-revolution record. Its results motivate measured end geometry and explicit
+statistical convergence; they supply no transferable gain or safety qualification
+for this printed concept. The present annulus model has no corresponding axial
+blade/ring deformation.
+
 An optional independent OpenFOAM annular benchmark is a solver cross-check of a
 simple model, not a full fan simulation. Its result is only described as executed
 when its workflow has actually completed. No full-rotor CFD result is claimed.
@@ -109,7 +141,7 @@ does not authorize an unverified physical operating point.
 
 ## Primary sources
 
-Accessed 8 December 2026. Quantitative improvements from other fans have not been
+Accessed 8–9 December 2026. Quantitative improvements from other fans have not been
 imported as calibrated coefficients for this prototype.
 
 - **R1** Canepa, Cattanei, Moradi, Nilberto (2021), *Experimental Study of the
@@ -142,3 +174,14 @@ R8/R9 identify relevant measurement frameworks. The complete normative procedure
 have not been implemented or audited, and no standards conformance is claimed.
 The original design rationale is preserved as historical reasoning, not approved
 manufacturing or operating instructions.
+
+- **R10** Canepa, Cattanei, Mazzocut Zecchin (2019), *Leakage Noise and Related
+  Flow Pattern in a Low-Speed Axial Fan with Rotating Shroud*.
+  <https://doi.org/10.3390/ijtpp4030017>. Primary acoustic/PIV study; no acoustic
+  amplitudes are transferred to this concept.
+- **R11** Akhtar et al. (2025), *Effect of Solidity on the Leakage Flow and Related
+  Noise in Axial-Flow Fans with Rotating Shroud Operating at Fixed Performance*.
+  <https://doi.org/10.3390/ijtpp10030027>.
+- **R12** Neshat, Canepa, Cattanei (2026), *CFD Study of the Leakage Flow in a
+  Low-Speed Axial Fan with Rotating Shroud*.
+  <https://doi.org/10.3390/ijtpp11030038>.

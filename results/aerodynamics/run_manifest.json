@@ -1,5 +1,5 @@
 {
-  "executed_at_utc": "2026-12-09T00:19:59.685246+00:00",
+  "executed_at_utc": "2026-12-09T00:48:24.627106+00:00",
   "entry_point": "archimedefan.aerodynamics.run_aero_campaign",
   "arguments": {
     "samples": 128,
@@ -11,7 +11,7 @@
     "scipy": "1.17.0"
   },
   "source_sha256": {
-    "aerodynamics.py": "6de854285830ce6088805e13e32e83fdc68c78181bec5b27e32ca3662560c6f9",
+    "aerodynamics.py": "95696d60c049009c749a02455f1be267685624cc0e375f6abafd2f93243a4bb1",
     "annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5",
     "geometry.py": "df24b8b64b9868ab21436cd654c7e66a6464330659fcc735ea909fff08122543"
   },
@@ -19,17 +19,17 @@
     "aerodynamics_summary.json": "fae90c77e4f52ad5ef54c3512b214c082681b4a5efb6eaf335f71bac49358ef8",
     "closure_draws.csv": "1c0e19fe08de43d5947f49e9d41f1e66b0c9c5e82648efc083846e6c03959563",
     "closure_sensitivity.csv": "3508d65031eb025069b4b26fa57bcb1fd3d08a426a913c1a8f0f9c41e4dd2ced",
-    "closure_sensitivity.json": "765e0a66ff5f6bb771293a2f9c7e13726fa5371e1a67e81d824eb500825c9516",
+    "closure_sensitivity.json": "73c3d69f178cd076324fe4654aea8634f2519987ede6904f479d92d15df7654a",
     "fan_scenarios.csv": "6dd5cc42aec3b9678cc744f5565a3351ff31b58bb08766a87ad252cde6b2ae85",
-    "fan_scenarios.json": "c9770f2ec717a69989421cbb3a465e909abeeef078365440793fc49fe49c9412",
+    "fan_scenarios.json": "3ab4aa906b529597638ef27069174f3b1ac2b92db70e38ed7a8426f8bf0064a5",
     "gap_convergence.csv": "68017ba624b18213a64e958797f54cd4a796603beaf07fd423e4574f3d51aaf8",
     "gap_convergence.json": "8b83ff09fdcb3f93b0d9debd4190678edd5e40542d1e206a64616555589b183d",
     "gap_sweep.csv": "84261792179da96921b91b479c8745862f8012ab29d16b2c1a6ea50ad667ad4f",
     "gap_sweep.json": "71c1596205df8e19563704f62d8bdde7262c36b2c7053077d902e7ef50fe0ff0",
     "matched_power_scenarios.csv": "e40f5250250521e93526da22264a924468bb532b7395b090f52d314eec951c56",
-    "matched_power_scenarios.json": "024b098f1f2b694b32acd872de63334c81dd2ab310c0f54eab88d8d6fcc91125",
+    "matched_power_scenarios.json": "506b3292a143710c847cceb07b90c34e51b12805615bfe60d62b40f651ccd020",
     "mechanism_tradeoff.csv": "efeeb85a610716fc06084dde513e1701613b47feff9091f47f1bdd7f7a810890",
-    "mechanism_tradeoff.json": "105db422417a2805722a8aed1bbb267881eec6b23755ce4f537733e9bd5c4b3e",
+    "mechanism_tradeoff.json": "515ad1b59c7616fad0593e813791d9589a35c354dbdbd925bd7318f86cd6172e",
     "mechanism_zero_contour.csv": "5c500c4b8ec5e0ba006980f639735e9b4b25aa8c8aba6dc0a96252c3d366f204"
   },
   "physical_data_present": false,

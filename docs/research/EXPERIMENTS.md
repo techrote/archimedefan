@@ -67,10 +67,31 @@ or time-resolved mean of \(v(t)i(t)\). Multiplying unrelated average voltage and
 current is not generally valid. The current CSV contains settled V/I readings;
 it cannot reconstruct an unrecorded electrical waveform.
 
-Static pressure and total pressure differ by kinetic contributions, so the
-reducer explicitly reports *static* air power. It does not infer a total-pressure
-rise from an outlet velocity at one location. A thrust observation cannot supply
-volumetric flow, static pressure or efficiency on its own.
+The input column static_pressure_pa means **static-to-static** pressure rise,
+\(p_{s,out}-p_{s,in}\), between the recorded tap planes. This differs from
+outlet static minus inlet total pressure, a fan-static observable used in the
+[rotating-shroud experiment of Akhtar et al.](https://www.mdpi.com/2504-186X/10/3/27),
+section 2.1. Legacy metric keys such as shaft_static_efficiency remain for API
+compatibility: they calculate \(Q(p_{s,out}-p_{s,in})/(\tau\omega)\), not a
+standardized fan-static efficiency. Do not put a published total-to-static
+pressure into this column without a separately documented conversion.
+
+The schema, reduction and comparison preserve observable_contract, which names
+the pressure equation and marks standardized fan-pressure/efficiency equivalence
+as unestablished. MeasurementConfig.pressure_station_reference and
+flow_station_reference record the actual planes and density reference, or the
+explicit default not_supplied. Supplying descriptions does not verify them.
+The reducer does not infer kinetic-pressure subtraction, pressure recovery,
+density conversion or a division of total flow between blade passage and outer
+gap. An orifice result is volume flow at the supplied upstream density, whose
+mapping to delivered fan flow must be established separately.
+
+Static and total pressure differ by kinetic contributions. Equal duct area does
+not remove outlet swirl or nonuniform-velocity effects. One outlet velocity
+sample cannot reconstruct total-pressure fluid power. A thrust observation
+cannot supply volumetric flow, static pressure or efficiency on its own. The
+[independent protocol review](EXPERIMENT_REVIEW.md) gives the control-volume,
+mechanism-discrimination and systematic-effect records needed for comparison.
 
 The relevant current standard scopes are [ISO 5801:2017 and its 2025
 amendment](https://www.iso.org/standard/56517.html) and

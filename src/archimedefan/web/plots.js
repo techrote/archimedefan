@@ -11,7 +11,7 @@ export function download(name,content,type="application/json"){
  const blob=content instanceof Blob?content:new Blob([content],{type});const url=URL.createObjectURL(blob);
  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false,zeroY=false,note="",record=null}){
+export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false,zeroY=false,yDomain=null,note="",record=null}){
  container.replaceChildren();container.classList.add("plot");
  const top=document.createElement("div");top.className="plot-title";const h=document.createElement("h3");h.textContent=title;top.append(h);container.append(top);
  const valid=(p)=>p&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&(!logX||p[0]>0)&&(!logY||p[1]>0);
@@ -22,7 +22,9 @@ export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false
  if(zeroY&&!logY){ymin=Math.min(0,ymin);ymax=Math.max(0,ymax);}
  if(xmax===xmin){const d=Math.max(Math.abs(xmin)*.1,1);xmin-=d;xmax+=d;}
  if(ymax===ymin){const d=Math.max(Math.abs(ymin)*.1,1);ymin-=d;ymax+=d;}
- const yp=(ymax-ymin)*.08;ymin-=yp;ymax+=yp;
+ const nonnegative=points.every(p=>p[1]>=0);
+ const yp=(ymax-ymin)*.08;ymin-=yp;ymax+=yp;if(zeroY&&!logY&&nonnegative)ymin=0;
+ if(yDomain!==null){if(logY||yDomain.length!==2||!yDomain.every(Number.isFinite)||yDomain[0]>=yDomain[1]||points.some(p=>p[1]<yDomain[0]||p[1]>yDomain[1]))throw Error("Invalid plot limits or data outside the declared axis domain");[ymin,ymax]=yDomain;}
  const W=960,H=350,L=88,R=24,T=18,B=60;
  const sx=v=>L+(tx(v)-xmin)/(xmax-xmin)*(W-L-R),sy=v=>H-B-(ty(v)-ymin)/(ymax-ymin)*(H-T-B);
  const svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":title,xmlns:NS});
@@ -54,7 +56,7 @@ export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false
   const lines=wrap(scope,117),rows=Math.ceil(series.length/2),height=H+85+rows*22+lines.length*18;
   const out=el("svg",{viewBox:"0 0 "+W+" "+height,width:W,height,xmlns:NS,role:"img","aria-label":title});
   out.append(el("rect",{width:W,height,fill:"#121d2b"}),el("title",{},title),el("desc",{},scope));
-  out.append(el("metadata",{},JSON.stringify({title,xLabel,yLabel,logX,logY,series,scope,calculation:record})));
+  out.append(el("metadata",{},JSON.stringify({title,xLabel,yLabel,logX,logY,zeroY,yDomain,series,scope,calculation:record})));
   out.append(el("text",{x:24,y:28,fill:"#e7edf3","font-size":20,"font-family":"system-ui"},title));
   const group=el("g",{transform:"translate(0 43)"});for(const child of svg.childNodes)group.append(child.cloneNode(true));out.append(group);
   series.forEach((s,i)=>{const x=30+(i%2)*455,y=H+67+Math.floor(i/2)*22,color=s.color||COLORS[i%COLORS.length];out.append(el("line",{x1:x,x2:x+24,y1:y-4,y2:y-4,stroke:color,"stroke-width":3}));out.append(el("text",{x:x+33,y,fill:"#c5d3df","font-size":12,"font-family":"system-ui"},s.name));});
