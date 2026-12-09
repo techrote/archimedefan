@@ -11,9 +11,13 @@ from archive_rotor_pilot_fields import digest_stream
 from reassemble_force_evidence import file_sha256
 
 
-def verify(download_root, archive_manifest, artifact_id, expected_artifact_sha256, output):
+def verify(download_root, archive_manifest, artifact_id, expected_artifact_sha256, output, *,
+           outer_name="outer.zip", inner_name="rotor-evidence.zip", extracted_name="extracted"):
     root, archive_manifest, output = Path(download_root).resolve(), Path(archive_manifest).resolve(), Path(output).resolve()
-    outer, inner, extracted = root / "outer.zip", root / "rotor-evidence.zip", root / "extracted"
+    for name in (outer_name, inner_name, extracted_name):
+        if not isinstance(name, str) or PurePosixPath(name).name != name or name in (".", ".."):
+            raise ValueError("Artifact filenames and extracted directory must be single local names")
+    outer, inner, extracted = root / outer_name, root / inner_name, root / extracted_name
     if output.exists():
         raise ValueError("Use a fresh verification receipt path")
     if file_sha256(outer) != expected_artifact_sha256:
@@ -59,6 +63,7 @@ def verify(download_root, archive_manifest, artifact_id, expected_artifact_sha25
         "source_workflow_run_id": manifest["source_workflow_run_id"], "source_commit": manifest["source_commit"],
         "outer_artifact_path": str(outer), "outer_artifact_bytes": outer.stat().st_size,
         "outer_artifact_sha256": expected_artifact_sha256,
+        "nested_evidence_zip_name": inner_name, "extracted_directory_name": extracted_name,
         "nested_evidence_zip_bytes": inner.stat().st_size, "nested_evidence_zip_sha256": inner_hash,
         "new_archive_sha256": manifest["archive_sha256"], "new_archive_bytes": manifest["archive_bytes"],
         "archive_manifest_sha256": file_sha256(archive_manifest), "member_count": len(seen),
@@ -79,9 +84,13 @@ def main():
     parser.add_argument("--artifact-id", type=int, required=True)
     parser.add_argument("--expected-artifact-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--outer-name", default="outer.zip")
+    parser.add_argument("--inner-name", default="rotor-evidence.zip")
+    parser.add_argument("--extracted-name", default="extracted")
     args = parser.parse_args()
     receipt = verify(args.download_root, args.archive_manifest, args.artifact_id,
-                     args.expected_artifact_sha256, args.output)
+                     args.expected_artifact_sha256, args.output, outer_name=args.outer_name,
+                     inner_name=args.inner_name, extracted_name=args.extracted_name)
     print(json.dumps({key: receipt[key] for key in
                      ("status", "artifact_id", "member_count", "outer_artifact_sha256", "new_archive_sha256")}))
     return 0

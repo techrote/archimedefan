@@ -108,3 +108,11 @@ retains 228 source files and every original failed numerical outcome.
 Normalized archive metadata can change the ZIP's digest while preserving every
 source file. The separate download provenance receipt records both digests and
 checks the exact member correspondence. It does not infer numerical acceptance.
+
+The separately retained
+[continuation campaign](../../results/cfd_rotor/raw_continuation482175/README.md)
+preserves complete 3000-state calculations and their actual native replay
+outputs, including the predecessor failures and unchanged 2000 restart states.
+Explicit nested ZIP filename options let the same download verifier check
+this artifact format. Each campaign retains its exact verification source
+snapshot, whose hash matches its executed provenance receipts.

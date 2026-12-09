@@ -1,0 +1,23 @@
+{
+  "status": "download_extraction_archive_link_pass",
+  "artifact_id": 16244007247,
+  "source_workflow_run_id": 48217576009,
+  "source_commit": "7d0aae1ae83c61343208bba232264fddb6b8876c",
+  "outer_artifact_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/continued482175/banded_q0001/outer.zip",
+  "outer_artifact_bytes": 40214830,
+  "outer_artifact_sha256": "2c331152894ffcfc0cc03af623269f4d62e23341acd0e514ed2b701af6870dfe",
+  "nested_evidence_zip_name": "rotor-continuation-evidence.zip",
+  "extracted_directory_name": "extracted",
+  "nested_evidence_zip_bytes": 42890532,
+  "nested_evidence_zip_sha256": "d3c9d6690f007364b5fae6a8f7671a2c0a27765623154e0a6ada84c1548fdea3",
+  "new_archive_sha256": "74ff54ddd37d6993d7d94268c945d25c141089c5eb4d0ebac476e30ce24ce4cd",
+  "new_archive_bytes": 42638606,
+  "archive_manifest_sha256": "73a9f38d8af0886b8a552210c9922c955bd880838955d8ce10d72beeb901bfc9",
+  "member_count": 99,
+  "all_outer_and_nested_zip_crcs": true,
+  "outer_member_matches_nested_zip": true,
+  "all_downloaded_extracted_archived_members_identical": true,
+  "normalized_archive_metadata": "New archive uses a recorded prefix, timestamps and modes; every original file's bytes are unchanged",
+  "numerical_qualification_inferred": false,
+  "verification_script_sha256": "db68d131cf03258ba38343a33db4e09e37f22f67ffe64eec424768b01eb230e1"
+}

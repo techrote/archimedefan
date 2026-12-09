@@ -1,0 +1,20 @@
+{
+  "status": "archive_integrity_pass",
+  "label": "rotor-continuation482175-free-Q0.0003",
+  "archive_bytes": 45534937,
+  "archive_sha256": "2abc1aa8f1dc7c4c67e7868b93b857d3b5d13583b09e1de46bd904c98e31d1ab",
+  "manifest_sha256": "921f74712b68d49ad40253238b042a5d8ec6d083ad19df10e147dda02d8b0e18",
+  "member_count": 99,
+  "segments": 7,
+  "source_tree_before_after_identical": true,
+  "zip_crcs_and_member_hashes_match": true,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/continuation_archives/free_q0003/verified-reassembly.zip",
+    "bytes": 45534937,
+    "sha256": "2abc1aa8f1dc7c4c67e7868b93b857d3b5d13583b09e1de46bd904c98e31d1ab"
+  },
+  "temporary_reassembly_removed_after_verification": true,
+  "original_numerical_status_modified": false,
+  "flow_solver_executed_by_archiver": false
+}
