@@ -185,8 +185,11 @@ random and systematic effects; see [NIST
 terminology](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology).
 
 For B-A, the common-calibration contribution uses
-\((J_B-J_A)\Sigma(J_B-J_A)^T\). A genuinely common additive offset cancels;
-a common scale uncertainty generally does not. This is not permission to
+\((J_B-J_A)\Sigma(J_B-J_A)^T\). A common additive offset cancels in the
+difference of that same directly measured quantity. It need not cancel in an
+efficiency ratio or other derived metric: cancellation requires equal A/B
+sensitivities to that parameter. A common scale uncertainty generally does not
+cancel either. This is not permission to
 declare unrelated instruments or changing zero drift fully correlated.
 One report requires a single explicitly identified calibration session.
 

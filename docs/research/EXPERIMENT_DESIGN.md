@@ -89,6 +89,14 @@ the square root of pressure would imply for pressure times leakage flow. Neither
 closure has been established for this fan. Their role here is to test an
 identifiability argument, not to fit a physical loss model.
 
+In particular, this cubic windage law is **not** the laboratory's laminar
+Couette annulus screen. At fixed geometry and viscosity, that model has torque
+proportional to angular speed and windage power proportional to its square.
+Pure laminar Poiseuille leakage instead has flow proportional to pressure
+difference and leakage power proportional to its square. The added finite-entry
+cases, the reduced fan's mixed resistance closure and a real rotor need their
+own model assessment; no one power law is assumed to cover all of them.
+
 Along an affinity-like path h=s², both columns become proportional to s³.
 The matrix has rank one. It identifies only a combination of amplitudes, however
 many repetitions or speed points are collected on that path. The software
@@ -102,6 +110,15 @@ The executed examples give:
 | Affinity-like speed sweep | 1 | Unavailable because singular | Windage and avoided-leakage amplitudes cannot be separated |
 | Fixed-speed pressure/throttle variation | 2 | 3.612 | The selected basis columns are distinguishable |
 | Speed sweep plus independently calibrated mechanism channels | 2 | 4.274 | Additional information removes the mathematical degeneracy |
+| Pure-laminar two-term counterexample, columns s² and −s⁴ | 2 | 8.070 | The same chosen speed levels are full rank for these different assumed mechanisms |
+
+The last row is an executed counterexample to a universal claim about speed
+sweeps. Along h=s², ideal laminar Couette windage and Poiseuille leakage-power
+terms scale as s² and s⁴, respectively, so their columns need not coincide.
+The resulting parameter-error correlation is still 0.9661 under the example's
+independent unit-noise assumption. Full rank does not guarantee precise
+parameter separation. This two-term reference is not a fit to the fan model
+or physical measurements.
 
 These are not attainable fan setpoints. Full rank is necessary for this linear
 fit, but it does not establish that the assumed loss decomposition is correct.

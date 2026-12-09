@@ -524,13 +524,17 @@ def experimental_design_study(output_dir: str | Path, monte_carlo_samples: int =
     speed = np.array([.7, .85, 1.0, 1.15, 1.3])
     # In an affinity-like path, pressure/pressure0 = (speed/speed0)^2.
     affinity = np.column_stack([speed**3, -(speed**2)**1.5])
+    laminar_affinity = np.column_stack([speed**2, -speed**4])
     pressure = np.array([.35, .6, .85, 1.1, 1.4])
     throttle = np.column_stack([np.ones(len(pressure)), -pressure**1.5])
     controls = np.vstack([affinity, [1.0, 0.0], [0.0, -1.0]])
     identifiability = {
         "notice": "Dimensionless invented design examples, not attainable fan setpoints or established scaling laws.",
         "assumed_residual_model": "static residual = added_windage_amplitude*speed_ratio^3 - avoided_leakage_amplitude*pressure_ratio^1.5",
+        "regime_scope": "The chosen cubic windage basis is not the laboratory's fixed-gap laminar Couette law, whose power is proportional to angular speed squared. Pure laminar Poiseuille leakage power is proportional to pressure squared. No actual rotor loss fit is implied.",
         "affinity_like_speed_sweep": mechanism_identifiability(affinity),
+        "laminar_couette_poiseuille_speed_sweep": mechanism_identifiability(laminar_affinity),
+        "laminar_counterexample": "On pressure_ratio=speed_ratio^2, ideal laminar Couette windage and Poiseuille leakage-power columns become speed_ratio^2 and -speed_ratio^4. This selected sweep has full rank; speed sweeps are not universally rank deficient.",
         "fixed_speed_throttle_variation": mechanism_identifiability(throttle),
         "affinity_sweep_plus_independent_mechanism_channels": mechanism_identifiability(controls),
         "interpretation": "Additional rows on a collinear path reduce noise in one combination but cannot uniquely identify two amplitudes. Independent variation/channels help only if their closure and measurement model are justified.",

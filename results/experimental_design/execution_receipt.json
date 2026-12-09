@@ -1,9 +1,9 @@
 {
-  "source_module_sha256": "da08634060f8d46ddad7105852e73c7fac9bc52bf5149db1d47c108e19a0d8a3",
+  "source_module_sha256": "db4401413a4fe1044879241d46dd907bcbd3dc6141be190226380c3becbd815f",
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
-  "tests": "9 experimental-design tests passed; matching/pressure-observable case rerun after its targeted assertions were added",
+  "tests": "9 experimental-design tests previously passed; modified pressure-matching and reproducible-study tests rerun after their additions, both passed",
   "scenario_count": 27,
   "monte_carlo_samples_per_check": 65536,
   "monte_carlo_checks": 8,
@@ -11,8 +11,11 @@
     "conditional_design_study.svg": "443919ac28d77486bb9fb796753ed51ef757ce687a16b6cea8b5867e3c513dc7",
     "default_design_config.json": "14d55994a5df5531d5275818158c07be373fa1f17ec7723cd59e8b8f610f90dc",
     "design_scenarios.csv": "7baaf326250ca49e807bb4aed2915504ae1ce52e10cb11cb53ce587a9f49cc63",
-    "design_study.json": "4520d4f3c5ffb3f1415f99ac59cbb3a85791d45ae338a4820a424e03cf43e1a3",
+    "design_study.json": "c8449c97b39d4dbbaf3c91f9de0d3ffddb3c0eebd2c390726fbb5a075ce28509",
     "power_frontiers.csv": "e3f04c48990e25e131d64cfe045ce542b5dc8c884884dd57e3d531bd27dbc040",
     "preregistration_template.json": "b54d09608e5355fca1ecdabe3ef36d60c72f094033ccbfb9e881652a94fe72fe"
-  }
+  },
+  "mechanism_design_examples": 4,
+  "laminar_counterexample_rank": 2,
+  "existing_power_scenarios_and_monte_carlo_outputs_unchanged": true
 }

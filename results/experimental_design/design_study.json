@@ -11060,6 +11060,7 @@
   "mechanism_identifiability": {
     "notice": "Dimensionless invented design examples, not attainable fan setpoints or established scaling laws.",
     "assumed_residual_model": "static residual = added_windage_amplitude*speed_ratio^3 - avoided_leakage_amplitude*pressure_ratio^1.5",
+    "regime_scope": "The chosen cubic windage basis is not the laboratory's fixed-gap laminar Couette law, whose power is proportional to angular speed squared. Pure laminar Poiseuille leakage power is proportional to pressure squared. No actual rotor loss fit is implied.",
     "affinity_like_speed_sweep": {
       "data_kind": "assumed_mechanism_design_matrix",
       "columns": [
@@ -11111,6 +11112,62 @@
       "parameter_error_correlation_if_model_correct": null,
       "interpretation": "Rank audits this chosen closure only. Unmodelled blade loading, exit kinetic energy, profile loss and installation effects remain confounders."
     },
+    "laminar_couette_poiseuille_speed_sweep": {
+      "data_kind": "assumed_mechanism_design_matrix",
+      "columns": [
+        "added_windage_amplitude",
+        "avoided_leakage_amplitude"
+      ],
+      "design_matrix": [
+        [
+          0.48999999999999994,
+          -0.24009999999999992
+        ],
+        [
+          0.7224999999999999,
+          -0.5220062499999999
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          1.3224999999999998,
+          -1.7490062499999994
+        ],
+        [
+          1.6900000000000002,
+          -2.8561000000000005
+        ]
+      ],
+      "assumed_independent_observation_standard_uncertainties": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "singular_values": [
+        4.315973305215376,
+        0.5348415992108192
+      ],
+      "rank": 2,
+      "condition_number": 8.069629048271063,
+      "null_space_directions": [],
+      "parameter_covariance_if_model_correct": [
+        [
+          2.3545810648528978,
+          1.6204580804543782
+        ],
+        [
+          1.6204580804543782,
+          1.1949273104098288
+        ]
+      ],
+      "parameter_error_correlation_if_model_correct": 0.9660736430279163,
+      "interpretation": "Rank audits this chosen closure only. Unmodelled blade loading, exit kinetic energy, profile loss and installation effects remain confounders."
+    },
+    "laminar_counterexample": "On pressure_ratio=speed_ratio^2, ideal laminar Couette windage and Poiseuille leakage-power columns become speed_ratio^2 and -speed_ratio^4. This selected sweep has full rank; speed sweeps are not universally rank deficient.",
     "fixed_speed_throttle_variation": {
       "data_kind": "assumed_mechanism_design_matrix",
       "columns": [

@@ -183,6 +183,16 @@ class MeasurementTests(unittest.TestCase):
         self.assertAlmostEqual(m["type_a_standard_uncertainty"],0)
         self.assertAlmostEqual(m["type_b_standard_uncertainty"],.02,places=6)
         self.assertGreater(m["type_b_if_calibrations_were_independent"],14)
+        # Offset cancellation in pressure does not imply cancellation in a
+        # ratio whose A/B denominators (and hence sensitivities) are different.
+        calibrations={name:Calibration(reference="hypothetical") for name in SENSORS}
+        calibrations["static_pressure_pa"]=Calibration(1,0,0,10,"hypothetical")
+        unequal=[row("A",i,torque_nm=.03) for i in range(2)]
+        unequal += [row("B",i,torque_nm=.04) for i in range(2)]
+        derived=compare_measurement_groups(reduce_measurements(unequal,replace(c,calibrations=calibrations)),0,1)
+        self.assertAlmostEqual(derived["metrics"]["static_pressure_pa"]["type_b_standard_uncertainty"],0)
+        expected=10*.03*abs(1/(.04*1000*math.tau/60)-1/(.03*1000*math.tau/60))
+        self.assertAlmostEqual(derived["metrics"]["shaft_static_efficiency"]["type_b_standard_uncertainty"],expected,places=8)
 
     def test_mismatched_points_are_not_ranked(self):
         rows=[row("A",i) for i in range(2)]+[row("B",i,rpm=1100.) for i in range(2)]
