@@ -8,20 +8,27 @@ from __future__ import annotations
 import numpy as np
 
 
+def core_angular_counts(resolution):
+    r=resolution;nt=2*r.passage_each_side+r.blade_azimuth
+    divisors=[n for n in range(1,nt+1) if nt%n==0]
+    counts=[0];previous=1
+    for i in range(1,r.core_radial+1):
+        if i<r.core_radial:
+            target=max(3.,nt*(i/r.core_radial)**2)
+            count=max(n for n in divisors if n<=target and n%previous==0)
+        else:count=nt
+        counts.append(count);previous=count
+    return counts
+
+
 def cross_section(radial, resolution):
     r=resolution;nt=2*r.passage_each_side+r.blade_azimuth
     core=r.core_radial;nr=len(radial)-1
-    divisors=[n for n in range(1,nt+1) if nt%n==0]
-    rings=[];vertices=[];counts=[];previous=1
+    rings=[];vertices=[];counts=core_angular_counts(r)+[nt]*(nr-core)
     for i,radius in enumerate(radial):
         if i==0:
-            rings.append([len(vertices)]);vertices.append((0.,0.,i));counts.append(0);continue
-        if i<core:
-            target=max(3.,nt*(i/core)**2)
-            count=max(n for n in divisors if n<=target and n%previous==0)
-        else:count=nt
-        previous=count
-        counts.append(count);ids=[]
+            rings.append([len(vertices)]);vertices.append((0.,0.,i));continue
+        count=counts[i];ids=[]
         for j in range(count+1):
             ids.append(len(vertices));vertices.append((radius,j/count,i))
         rings.append(ids)

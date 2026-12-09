@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "audit": {
+        "all_rotor_wall_owners_in_rotor_zone": true,
+        "band_radial_cells_removed_only_where_solid": true,
+        "cells_below_determinant_0p001": 0,
+        "checkMesh_status": "not_executed_at_export",
+        "clearance_geometry_status": "refinement_required",
+        "clearance_geometry_tolerance": 0.01,
+        "connected_fluid_components_without_periodic_wrap": 1,
+        "continuous_fluid_volume_m3": 0.003816533551304789,
+        "cyclic_inferred_angle_error_rad": 4.440892098500626e-16,
+        "cyclic_max_radius_face_correspondence": true,
+        "cyclic_max_radius_face_selection_margin_m": 0.00024995436149964634,
+        "cyclic_strip_pairs": 104,
+        "face_volume_method": "shared_face_centroid_fan_and_signed_cell_reference_pyramids",
+        "facet_radial_clearance_bounds_m": [
+          0.0009596151332402214,
+          0.0010398638046044822
+        ],
+        "fluid_volume_m3": 0.0038148854043827483,
+        "maximum_cell_area_closure_m2": 6.063241464410424e-20,
+        "maximum_cell_volume_m3": 3.9985196039445804e-07,
+        "maximum_clearance_relative_geometry_deviation_bound": 0.04038486675977948,
+        "mesh_geometry_status": "pass",
+        "minimum_cell_volume_m3": 7.498418296942672e-10,
+        "minimum_internal_coupled_area_tensor_determinant": 0.0021999959375606395,
+        "minimum_signed_subpyramid_volume_m3": -8.823259867232295e-24,
+        "nominal_radial_clearance_m": 0.0010000000000000009,
+        "numerical_mesh_screen_status": "pass",
+        "performance_available": false,
+        "positive_cell_volumes": true,
+        "primary_and_outer_gap_connected_through_end_regions": true,
+        "relative_fluid_volume_error": -0.0004318439494597204,
+        "retained_outer_gap_cells_in_rotor_span": 3072,
+        "rotational_cyclic_faces_per_side": 3776,
+        "rotational_cyclic_max_point_error_m": 3.925231146709438e-17,
+        "source_surface": "analytic_parameter_surfaces_no_preview_STL_import"
+      },
+      "cells": 85416,
+      "variant": "Co-rotating ring"
+    },
+    {
+      "audit": {
+        "all_rotor_wall_owners_in_rotor_zone": true,
+        "band_radial_cells_removed_only_where_solid": true,
+        "cells_below_determinant_0p001": 0,
+        "checkMesh_status": "not_executed_at_export",
+        "clearance_geometry_status": "refinement_required",
+        "clearance_geometry_tolerance": 0.01,
+        "connected_fluid_components_without_periodic_wrap": 1,
+        "continuous_fluid_volume_m3": 0.0038264609840901326,
+        "cyclic_inferred_angle_error_rad": 4.440892098500626e-16,
+        "cyclic_max_radius_face_correspondence": true,
+        "cyclic_max_radius_face_selection_margin_m": 0.00024995436149964634,
+        "cyclic_strip_pairs": 104,
+        "face_volume_method": "shared_face_centroid_fan_and_signed_cell_reference_pyramids",
+        "facet_radial_clearance_bounds_m": [
+          0.002959615133240223,
+          0.0030200491199436075
+        ],
+        "fluid_volume_m3": 0.0038248069086105826,
+        "maximum_cell_area_closure_m2": 6.063241464410424e-20,
+        "maximum_cell_volume_m3": 3.9985196039445804e-07,
+        "maximum_clearance_relative_geometry_deviation_bound": 0.013461622253259864,
+        "mesh_geometry_status": "pass",
+        "minimum_cell_volume_m3": 7.498418296942672e-10,
+        "minimum_internal_coupled_area_tensor_determinant": 0.0021999959375606395,
+        "minimum_signed_subpyramid_volume_m3": -8.823259867232295e-24,
+        "nominal_radial_clearance_m": 0.0030000000000000027,
+        "numerical_mesh_screen_status": "pass",
+        "performance_available": false,
+        "positive_cell_volumes": true,
+        "primary_and_outer_gap_connected_through_end_regions": true,
+        "relative_fluid_volume_error": -0.0004322729243620982,
+        "retained_outer_gap_cells_in_rotor_span": 9216,
+        "rotational_cyclic_faces_per_side": 4032,
+        "rotational_cyclic_max_point_error_m": 3.925231146709438e-17,
+        "source_surface": "analytic_parameter_surfaces_no_preview_STL_import"
+      },
+      "cells": 91560,
+      "variant": "Same blades, ring removed"
+    }
+  ],
+  "cross_section_z_m": 0,
+  "performance_available": false,
+  "resolution": {
+    "band_radial": 8,
+    "blade_azimuth": 2,
+    "blade_radial": 24,
+    "core_radial": 4,
+    "downstream_axial": 48,
+    "gap_radial": 4,
+    "passage_each_side": 11,
+    "rotor_axial": 32,
+    "upstream_axial": 24
+  },
+  "source": "analytic fluid meshes",
+  "view_rotation_deg": -55
+}

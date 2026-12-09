@@ -1,10 +1,11 @@
 # Blade-resolved sector mesh: specification and qualification
 
 This is a three-dimensional fluid-domain preparation workflow for the explicit
-helical proxy in `geometry.py`. It does not establish fan performance. The
-executed coarse meshes passed OpenFOAM's geometry and topology checks; their
-ring-gap faceting still requires refinement before a comparison can be
-interpreted. Physical rotor qualification remains a separate engineering task.
+helical proxy in `geometry.py`. It does not establish fan performance. Both
+matched medium and fine meshes have passed OpenFOAM's complete geometry and
+topology checks and the independent 1% gap-geometry criterion. The earlier
+coarse pair also passed OpenFOAM but remains too coarse for that gap criterion.
+Physical rotor qualification remains a separate engineering task.
 
 ## Comparison and source geometry
 
@@ -129,9 +130,10 @@ solution-refinement checks.
 The published refinement presets scale all requested radial, angular and
 axial counts. The graded core changes its conformal subdivision as it refines.
 The default now uses 34 axial rotor cells, so that the medium preset is
-expected to meet the 1% gap-geometry target. The following are planned cell
-counts from the writer, not claims that these larger cases have already been
-solved:
+demonstrated to meet the 1% gap-geometry target at factor 2. The medium and
+fine counts below are verified by actual execution. The 34-cell factor-1
+default is a planned count; the executed earlier coarse pair used 32 axial
+cells. None of these mesh counts denotes a solved flow field.
 
 | Preset | Banded sector cells | Same-blade sector cells | Banded radial gap cells | Equivalent banded full annulus |
 |---|---:|---:|---:|---:|
@@ -140,13 +142,22 @@ solved:
 | Factor 3 | 2,302,344 | 2,478,600 | 12 | 13,814,064 |
 
 The free case has three times as many radial gap cells at the same nominal
-radial spacing. A planning range of 0.8 to 2.5 KiB per fluid cell is recorded,
-excluding process baseline and meshing peak. It is deliberately labelled an
-assumption until measured. The actual coarse `checkMesh` processes used
-approximately 174 and 181 MiB in sampled RSS; those observations include the
-process baseline and should not be extrapolated as an exact scaling law.
+radial spacing. The original pre-execution 0.8 to 2.5 KiB-per-cell memory
+estimate is preserved in archived manifests. After the measurements below,
+the live planning allowance was raised to 1.5 to 3.0 KiB per fluid cell for a
+full flow solver, excluding fixed process baseline. This remains an
+unmeasured solver allowance. The actual coarse `checkMesh` processes used
+approximately 174 and 181 MiB in sampled RSS; medium/fine measurements provide
+a much better mesh-resource basis. The memory-metadata change does not alter
+cell coordinates, connectivity or any geometry criterion.
 
 ## Executed coarse evidence and retained failures
+
+![Matched fluid-cell cross sections and outer-gap detail](../../results/cfd_mesh/mesh_sections.svg)
+
+The figure is generated from actual cell faces by
+`python scripts/plot_sector_mesh.py`; it is a geometry view, not a flow-field
+visualization. The adjacent JSON records its resolution and audits.
 
 The first accepted pair used the explicit 32-cell axial-rotor resolution in
 `configs/geometry_cfd_sector_coarse32.json`. It predates the 34-cell default.
@@ -182,6 +193,68 @@ punctuation; the parser was corrected rather than treating missing receipts
 as successful checks. These are numerical-method development records, not
 evidence about the physical fan.
 
+## Executed medium and fine qualification
+
+All four refined cases passed on source commit
+`27f533bbcebc24e38305433aaff4ce680c8ce37b`,
+[workflow run 48203851737](https://github.com/techrote/archimedefan/actions/runs/48203851737).
+The [factor-2 artifact](https://github.com/techrote/archimedefan/actions/runs/48203851737/artifacts/16236558954)
+and [factor-3 artifact](https://github.com/techrote/archimedefan/actions/runs/48203851737/artifacts/16237279573)
+contain complete manifests and execution receipts. Their ZIP checksums,
+individual manifest and receipt hashes, independent audit results and measured
+resource use are committed in
+`results/cfd_mesh/refinement_execution_witness.json`; the full native
+`checkMesh` logs are retained alongside the earlier coarse logs.
+
+| Executed case | Fluid cells | Gap cells radially | Maximum gap-bound deviation | `checkMesh` peak RSS [KiB] | Mesher peak RSS [KiB] |
+|---|---:|---:|---:|---:|---:|
+| Banded, factor 2 | 686,400 | 8 | 0.9605% | 954,000 | 450,128 |
+| Same blades, factor 2 | 738,624 | 24 | 0.3202% | 1,018,784 | 475,236 |
+| Banded, factor 3 | 2,302,344 | 12 | 0.4269% | 3,042,264 | 1,242,340 |
+| Same blades, factor 3 | 2,478,600 | 36 | 0.1423% | 3,260,232 | 1,327,712 |
+
+The represented banded radial-clearance bounds are 0.990395 to 1.009481 mm
+at factor 2 and 0.995731 to 1.004214 mm at factor 3. Both satisfy the separately
+declared 1% geometric gate. The global continuous-volume error falls from
+about -0.01074% to -0.00478% across these levels. These are geometric errors,
+not pressure or torque uncertainties.
+
+Every refined case has one connected fluid region, retained outer bypass
+cells and rotor-wall owners inside `rotorZone`. Maximum paired-vertex mismatch
+is at most 5.01e-17 m; the inferred rotational-angle error is at most
+6.67e-16 rad. The unique-face selection margin exceeds 83 micrometres in
+the finest grid. The external OpenFOAM volume agrees with independent
+signed-pyramid integration within 1.2e-12 relative. All input mesh-file hashes
+agree between export manifest and executed external-check receipt.
+
+The medium and fine maximum nonorthogonality values are 60.00 and 59.97
+degrees; maximum skewness is about 0.847. Minimum cell determinants are
+0.002148 and 0.001328, respectively, above the checked 0.001 threshold.
+Maximum aspect ratios are 54.14 and 61.62. The smallest determinant becomes
+less favourable in the finer graded core, which is a reason to retain these
+quality observations alongside nominal cell counts.
+
+Mesh generation took 11.5 to 12.1 seconds for the medium pair members and
+52.5 to 56.9 seconds for fine; external checks took 6.2 to 6.6 and 21.2 to
+22.8 seconds, respectively, on the recorded CI runners. A descriptive fit to
+the four `checkMesh` memory measurements is approximately 66 MiB plus
+1.29 KiB per cell. It is not a flow-solver memory model. A full three-dimensional
+solve needs additional fields and matrices, so its actual allocation and
+runtime must be measured separately; the fine free-tip planning allowance
+can exceed a nominal 7 GiB runner before fixed process overhead.
+
+The independent evidence collector can be rerun after extracting the two
+downloaded ZIPs into `artifacts/cfd-sector-ci/factor2` and `factor3` and placing
+the ZIP files next to those directories:
+
+```bash
+python scripts/collect_sector_mesh_evidence.py --run-id 48203851737 --artifact-ids 16236558954 16237279573
+```
+
+This successful mesh qualification establishes a practical, reproducible
+route to a blade-resolved study. It does not establish solution convergence,
+appropriate physical closures or an aerodynamic ranking.
+
 ## Reproduce the meshes and audit them
 
 From the repository root, with NumPy and SciPy installed:
@@ -193,6 +266,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m archimedefan.c
 
 For factor 3, add `--max-logical-cells 3000000`; this explicit allocation
 budget prevents accidentally generating a large mesh on a constrained host.
+The plan computes cell counts without allocating the cross-section topology,
+so the budget is checked before any large mesh arrays are created. Domain
+endpoints must enclose the full source rotor.
 `--geometry-config` accepts a bare `GeometryConfig` JSON;
 `--resolution-config` accepts a `SectorResolution` JSON instead of the preset.
 The prototype rejects unsupported splitter/reference topologies before

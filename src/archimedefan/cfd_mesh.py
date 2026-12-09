@@ -14,7 +14,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.optimize import brentq
 from .geometry import GeometryConfig,blade_thickness_mm,geometry_metrics,radii_mm,require_valid
-from ._sector_topology import cross_section
+from ._sector_topology import core_angular_counts,cross_section
 
 @dataclass(frozen=True)
 class SectorResolution:
@@ -73,6 +73,8 @@ def _prepare(config,resolution,upstream_diameters,downstream_diameters):
     c=replace(source,bore_diameter_mm=0)
     rr={k:v*.001 for k,v in radii_mm(c).items()}
     L=c.axial_length_mm*.001;D=c.outer_diameter_mm*.001;r=resolution
+    if upstream_diameters*D<=L/2 or downstream_diameters*D<=L/2:
+        raise ValueError("Inlet and outlet locations must lie outside the rotor axial span")
     radial=np.r_[rr["hub"]*np.sqrt(np.linspace(0,1,r.core_radial+1)),
                  np.linspace(rr["hub"],rr["blade_tip"],r.blade_radial+1)[1:],
                  np.linspace(rr["blade_tip"],rr["band_outer"],r.band_radial+1)[1:],
@@ -85,8 +87,10 @@ def _prepare(config,resolution,upstream_diameters,downstream_diameters):
 def sector_mesh_plan(config=None,*,resolution=None,upstream_diameters=2,downstream_diameters=5):
     r=resolution or SectorResolution()
     source,c,rr,radial,z,nt=_prepare(config,r,upstream_diameters,downstream_diameters)
-    nr=len(radial)-1;nz=len(z)-1;section=cross_section(radial,r)
-    ncore=int(np.sum(section["tags"]=="core"));nsection=len(section["tags"])
+    nr=len(radial)-1;nz=len(z)-1;core_counts=core_angular_counts(r)
+    # Consecutive angular counts are nested. Each core annular strip has
+    # exactly as many polygons as its outer ring, so planning needs no mesh.
+    ncore=sum(core_counts);nsection=ncore+(nr-r.core_radial)*nt
     cells=nsection*nz-ncore*r.rotor_axial-r.blade_radial*r.blade_azimuth*r.rotor_axial
     if c.banded:cells-=r.band_radial*nt*r.rotor_axial
     inner=rr["band_outer"] if c.banded else rr["blade_tip"]
@@ -97,16 +101,16 @@ def sector_mesh_plan(config=None,*,resolution=None,upstream_diameters=2,downstre
             "units":"m","sector_degrees":360/c.blade_count,"azimuth_cells_per_sector":nt,
             "logical_cells_before_solid_removal":nsection*nz,"fluid_cells":cells,
             "core_cross_section_cells":ncore,"cross_section_cells":nsection,
-            "core_angular_cells_by_radial_ring":section["angular_cells_by_radial_ring"][:r.core_radial+1],
+            "core_angular_cells_by_radial_ring":core_counts,
             "equivalent_full_annulus_fluid_cells":cells*c.blade_count,
             "radial_nodes_m":radial.tolist(),"axial_nodes_m":z.tolist(),
             "nominal_clearance_m":gap,"gap_radial_cell_size_m":h,
             "gap_radial_cells":r.gap_radial if c.banded else r.band_radial+r.gap_radial,
             "isotropic_cells_in_full_outer_gap_alone":volume/h**3,
             "anisotropic_cells_in_sector_outer_gap":nt*r.rotor_axial*(r.gap_radial if c.banded else r.band_radial+r.gap_radial),
-            "memory_assumption_kib_per_fluid_cell":[.8,2.5],
-            "solver_memory_estimate_gib":[cells*x/1024**2 for x in (.8,2.5)],
-            "memory_estimate_note":"Planning assumption, not measured solver RSS; excludes process baseline and meshing peak",
+            "memory_assumption_kib_per_fluid_cell":[1.5,3.0],
+            "solver_memory_estimate_gib":[cells*x/1024**2 for x in (1.5,3.0)],
+            "memory_estimate_note":"Unmeasured full-flow-solver planning allowance, excluding fixed process baseline. Executed checkMesh used about 1.29 KiB/cell plus 66 MiB on CI; actual flow-solver RSS must be measured separately. See results/cfd_mesh/refinement_execution_witness.json",
             "bore_treatment":"Sleeve bore sealed with common idealized solid core only within original hub axial span; exterior hub surface unchanged",
             "farfield_grid":"Radial and angular distributions relax to uniform spacing outside rotor over one diameter; physical housing radius and open axis unchanged",
             "periodic_boundary":"One rotational cyclic pair per axial layer, unique maximum-radius face per strip, exact one-to-one congruence and OpenFOAM coupled-point audit required",
@@ -176,6 +180,8 @@ def _cell_determinants(points,faces,owner,neighbour,patches,ncells):
     return np.abs(np.linalg.det(tensor/np.maximum(average[:,None,None]**2,1e-300)))/8
 
 def build_sector_mesh(config=None,*,resolution=None,upstream_diameters=2,downstream_diameters=5,max_logical_cells=2000000):
+    if isinstance(max_logical_cells,bool) or not isinstance(max_logical_cells,int) or max_logical_cells<1:
+        raise ValueError("max_logical_cells must be a positive integer")
     r=resolution or SectorResolution()
     source,c,rr,radial,z,nt=_prepare(config,r,upstream_diameters,downstream_diameters)
     plan=sector_mesh_plan(source,resolution=r,upstream_diameters=upstream_diameters,downstream_diameters=downstream_diameters)
