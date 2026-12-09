@@ -24,6 +24,9 @@ time, package versions, model-source hashes and output hashes.
 - 340 deterministic tip-loss versus ring-windage scenarios were evaluated, all
   supported at the selected flow. A conditional equal-efficiency contour was
   solved separately; it is not an empirical loss threshold.
+- Eight independent OpenFOAM annular cases were executed: six radial-grid
+  cases and two additional angular-refinement cases. Both finest radial cases
+  met the 0.2% bulk profile/flow gate; the coarser cases document convergence.
 
 These counts are numerical research work. There were no physical tests,
 measured prototype polars, original rotor CAD, or certified operating values.
@@ -130,15 +133,29 @@ contracts and summaries are retained in
 
 ## Independent solver status
 
-The OpenFOAM runner and all six benchmark case templates were generated. The
-first CI attempt (run 48188908158) installed the distribution OpenFOAM package
-but stopped before meshing because its required etc environment was not
-sourced. That failure was diagnosed from the archived blockMesh log and the
-environment-discovery path was corrected with two regression tests. No fluid
-solution was produced in that attempt. An independent solver result is claimed
-only when an actual run records executed_verification_pass or
-executed_verification_fail; the final integration's archived workflow results
-provide the later execution status.
+The independent Debian OpenFOAM1912 execution records
+executed_verification_pass after eight real mesh/solver runs. At 64 radial cells
+and a 0.125-degree wedge, the narrow case had axial/swirl/flow relative errors
+of 0.03660% / 0.008563% / 0.04862%, and the wider curved case had 0.03479% /
+0.009762% / 0.04951%. Actual inlet/outlet phi balances closed below 6e-15.
+
+An angular-refinement study distinguished polygonal-wall error from radial
+discretisation error. The 0.5-degree narrow case reached a profile-error floor
+and did not meet the finest-grid gate; reducing the angle resolved that
+limitation. The raw failed attempt remains available alongside the passed run.
+
+The distribution's postprocessing SHA1-stream failure is recorded explicitly.
+Actual polyMesh volume centroids were independently reconstructed from signed
+tetrahedral integrals, with geometry checks, while the solved U/p/phi fields
+were retained unchanged. This verifies a laminar base-flow problem, not a
+blade-resolved rotor, finite entrance, instability or physical fan model.
+
+The [execution receipt](../../results/openfoam/execution_receipt.json),
+[numerical summary](../../results/openfoam/openfoam_verification.json) and
+[complete raw archive](../../results/openfoam/annular_base_flow_evidence.zip)
+retain the solver version, source/configuration hashes, actual fields, logs
+and reduction method. Earlier CI setup failures are documented in the protocol;
+they are not counted as successful fluid solutions.
 
 See [model derivations and limitations](AERODYNAMICS.md) and the
 [OpenFOAM benchmark protocol](OPENFOAM_BENCHMARK.md).
