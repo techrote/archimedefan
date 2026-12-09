@@ -194,10 +194,12 @@ def matching_contract(c:AeroConfig)->dict:
     return {"name":c.name,"rpm":c.rpm,"hub_radius_m":c.hub_radius_m,"blade_tip_radius_m":c.tip_radius_m,
         "housing_radius_m":c.housing_radius_m,"swept_annulus_m2":area,"open_flow_area_m2":_open_area(c),
         "axial_solid_blockage_fraction":1-_open_area(c)/area,
+        "unresolved_free_gap_area_m2":0. if c.banded else math.pi*(c.housing_radius_m**2-c.tip_radius_m**2),
+        "throughflow_distribution_assumption":"All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
         "blade_free_tip_gap_m":None if c.banded else c.housing_radius_m-c.tip_radius_m,
         "ring_housing_gap_m":c.housing_radius_m-c.ring_outer_radius_m if c.banded else None,
         "ring_present":c.banded,"not_a_measured_prototype_geometry":True,
-        "kinematic_convention":kinematic_convention(c)}
+        "kinematic_convention":kinematic_convention(c),"pressure_definition":dict(PRESSURE_DEFINITION)}
 
 
 @lru_cache(maxsize=128)
@@ -310,6 +312,18 @@ _PERFORMANCE_FIELDS=("pressure_pa","shaft_power_w","air_power_w","static_efficie
     "leakage_flow_m3_s","ring_bypass_flow_m3_s","tip_leakage_flow_m3_s","swirl_power_w","profile_loss_power_w","tip_loss_power_w","ring_windage_power_w",
     "bypass_loss_power_w","energy_balance_relative","flow_coefficient","pressure_coefficient","power_coefficient")
 
+PRESSURE_DEFINITION={
+    "quantity":"model_static_to_static_pressure_rise",
+    "stations":"Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+    "inlet_swirl":"zero",
+    "axial_kinetic_energy_change":"zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+    "outlet_swirl_kinetic_power":"explicit separate term in shaft-power ledger",
+    "efficiency_quantity":"eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+    "not_equivalent_to":"outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+    "measurement_mapping":"Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+    "flow_mapping":"Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured",
+}
+
 
 def evaluate_point(config:AeroConfig,flow_m3_s:float,*,include_profiles:bool=False)->dict:
     validate_aero(config)
@@ -318,11 +332,14 @@ def evaluate_point(config:AeroConfig,flow_m3_s:float,*,include_profiles:bool=Fal
     c=config
     result={"model":"uncalibrated_helical_blade_element_scenario_v1","name":c.name,"rpm":c.rpm,
         "kinematic_convention":kinematic_convention(c),
+        "pressure_definition":dict(PRESSURE_DEFINITION),
         "flow_m3_s":flow_m3_s,"supported":False,"status":"outside_model_domain",
         **{k:None for k in _PERFORMANCE_FIELDS},
         "leakage_quantity_note":"leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note":"Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags":["uncalibrated_polar_and_losses","no_blade_resolved_CFD","no_measured_fan_curve",
-                 "no_acoustic_prediction","not_a_rotor_safety_assessment","radial_sweep_and_3D_secondary_flow_unresolved"]}
+                 "no_acoustic_prediction","not_a_rotor_safety_assessment","radial_sweep_and_3D_secondary_flow_unresolved",
+                 "conventional_free_gap_throughflow_distribution_unresolved"]}
     if flow_m3_s==0 or c.rpm==0:
         if flow_m3_s==0 and c.rpm==0:
             result.update(status="stopped",pressure_pa=0.,shaft_power_w=0.,air_power_w=0.,gross_flow_m3_s=0.,leakage_flow_m3_s=0.,ring_bypass_flow_m3_s=0.)

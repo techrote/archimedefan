@@ -209,6 +209,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -222,6 +224,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "small_splitters": {
@@ -233,6 +246,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.01682577264300438,
       "axial_solid_blockage_fraction": 0.05773930771480218,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -246,6 +261,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "large_splitters": {
@@ -257,6 +283,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.01665873264300438,
       "axial_solid_blockage_fraction": 0.06709372069652997,
+      "unresolved_free_gap_area_m2": 0.0,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
@@ -270,6 +298,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_blades": {
@@ -281,6 +320,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0014985396957623313,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0030000000000000027,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -294,6 +335,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_envelope": {
@@ -305,6 +357,8 @@
       "swept_annulus_m2": 0.01884955592153876,
       "open_flow_area_m2": 0.01796635592153876,
       "axial_solid_blockage_fraction": 0.04685521524625402,
+      "unresolved_free_gap_area_m2": 0.0005057964172279557,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -318,6 +372,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     },
     "conventional_equal_clearance": {
@@ -329,6 +394,8 @@
       "swept_annulus_m2": 0.017856812643004382,
       "open_flow_area_m2": 0.017002412643004384,
       "axial_solid_blockage_fraction": 0.04784728479159572,
+      "unresolved_free_gap_area_m2": 0.0004932300466135976,
+      "throughflow_distribution_assumption": "All useful flow traverses the modeled blade-passage annulus with uniform axial speed; separate conventional free-gap throughflow and radial redistribution are unresolved.",
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
@@ -342,6 +409,17 @@
         "scalar_power_and_gap_closures_use_speed_magnitudes": true,
         "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
         "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      },
+      "pressure_definition": {
+        "quantity": "model_static_to_static_pressure_rise",
+        "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+        "inlet_swirl": "zero",
+        "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+        "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+        "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+        "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+        "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+        "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
       }
     }
   },
@@ -376,6 +454,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -397,6 +486,7 @@
         "pressure_coefficient": 0.1527985051760975,
         "power_coefficient": 0.09638358187857571,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -404,6 +494,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -449,6 +540,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -470,6 +572,7 @@
         "pressure_coefficient": 0.14990395179477098,
         "power_coefficient": 0.10538025964482041,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -477,6 +580,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -522,6 +626,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -543,6 +658,7 @@
         "pressure_coefficient": 0.14652734872097184,
         "power_coefficient": 0.11014945380061615,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -550,6 +666,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -595,6 +712,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -616,6 +744,7 @@
         "pressure_coefficient": 0.13600757425738666,
         "power_coefficient": 0.08738809440443285,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -623,6 +752,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -668,6 +798,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -689,6 +830,7 @@
         "pressure_coefficient": 0.15219185623875703,
         "power_coefficient": 0.08427704756836753,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -696,6 +838,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -741,6 +884,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -762,6 +916,7 @@
         "pressure_coefficient": 0.15083082629970915,
         "power_coefficient": 0.08738809440443285,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -769,6 +924,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -814,6 +970,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -835,6 +1002,7 @@
         "pressure_coefficient": 0.1627331902936267,
         "power_coefficient": 0.09605187777704431,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -842,6 +1010,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -887,6 +1056,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -908,6 +1088,7 @@
         "pressure_coefficient": 0.161552405810265,
         "power_coefficient": 0.10544150694538273,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -915,6 +1096,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -960,6 +1142,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -981,6 +1174,7 @@
         "pressure_coefficient": 0.1594156141950376,
         "power_coefficient": 0.11054471893861083,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -988,6 +1182,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1033,6 +1228,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1054,6 +1260,7 @@
         "pressure_coefficient": 0.1437891836994332,
         "power_coefficient": 0.08722641127212374,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1061,6 +1268,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1106,6 +1314,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1127,6 +1346,7 @@
         "pressure_coefficient": 0.1603167603934754,
         "power_coefficient": 0.08386837150490173,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1134,6 +1354,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1179,6 +1400,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1200,6 +1432,7 @@
         "pressure_coefficient": 0.1594605411409159,
         "power_coefficient": 0.08722641127212374,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1207,6 +1440,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1252,6 +1486,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1273,6 +1518,7 @@
         "pressure_coefficient": 0.1697567670703295,
         "power_coefficient": 0.09517532836983583,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1280,6 +1526,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1325,6 +1572,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1346,6 +1604,7 @@
         "pressure_coefficient": 0.16979202061813922,
         "power_coefficient": 0.10477053202257021,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1353,6 +1612,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1398,6 +1658,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.05,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1419,6 +1690,7 @@
         "pressure_coefficient": 0.1685454395788921,
         "power_coefficient": 0.1100770904195769,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1426,6 +1698,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1525,6 +1798,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1546,6 +1830,7 @@
         "pressure_coefficient": 0.10517434363076429,
         "power_coefficient": 0.08687657615921278,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1553,6 +1838,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1598,6 +1884,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1619,6 +1916,7 @@
         "pressure_coefficient": 0.09426999531284083,
         "power_coefficient": 0.09321520555411701,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1626,6 +1924,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1671,6 +1970,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1692,6 +2002,7 @@
         "pressure_coefficient": 0.08531761368622935,
         "power_coefficient": 0.0961256340260905,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1699,6 +2010,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1744,6 +2056,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1765,6 +2088,7 @@
         "pressure_coefficient": 0.0971498428008968,
         "power_coefficient": 0.08000691340470552,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1772,6 +2096,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1817,6 +2142,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1838,6 +2174,7 @@
         "pressure_coefficient": 0.11095217845079157,
         "power_coefficient": 0.07824643956688081,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1845,6 +2182,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1890,6 +2228,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1911,6 +2260,7 @@
         "pressure_coefficient": 0.10773805168244362,
         "power_coefficient": 0.08000691340470552,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1918,6 +2268,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -1963,6 +2314,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -1984,6 +2346,7 @@
         "pressure_coefficient": 0.1197963266397184,
         "power_coefficient": 0.09017092515995613,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -1991,6 +2354,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2036,6 +2400,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2057,6 +2432,7 @@
         "pressure_coefficient": 0.11126534174512365,
         "power_coefficient": 0.09735971095079375,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2064,6 +2440,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2109,6 +2486,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2130,6 +2518,7 @@
         "pressure_coefficient": 0.10393463993713999,
         "power_coefficient": 0.10083182167995686,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2137,6 +2526,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2182,6 +2572,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2203,6 +2604,7 @@
         "pressure_coefficient": 0.10889507827503705,
         "power_coefficient": 0.08325059719774937,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2210,6 +2612,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2255,6 +2658,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2276,6 +2690,7 @@
         "pressure_coefficient": 0.12351597333991075,
         "power_coefficient": 0.0810817476296754,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2283,6 +2698,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2328,6 +2744,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2349,6 +2776,7 @@
         "pressure_coefficient": 0.12076338193571824,
         "power_coefficient": 0.08325059719774937,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2356,6 +2784,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2401,6 +2830,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2422,6 +2862,7 @@
         "pressure_coefficient": 0.13089542352712025,
         "power_coefficient": 0.09214115441347791,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2429,6 +2870,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2474,6 +2916,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2495,6 +2948,7 @@
         "pressure_coefficient": 0.1242134201985382,
         "power_coefficient": 0.09995725028299778,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2502,6 +2956,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2547,6 +3002,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2568,6 +3034,7 @@
         "pressure_coefficient": 0.11816528857125332,
         "power_coefficient": 0.10386227802446542,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2575,6 +3042,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2620,6 +3088,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2641,6 +3120,7 @@
         "pressure_coefficient": 0.117824845517732,
         "power_coefficient": 0.08521729844161069,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2648,6 +3128,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2693,6 +3174,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2714,6 +3206,7 @@
         "pressure_coefficient": 0.13301416571404637,
         "power_coefficient": 0.08273346015834336,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2721,6 +3214,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2766,6 +3260,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.065,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2787,6 +3292,7 @@
         "pressure_coefficient": 0.13066639049413023,
         "power_coefficient": 0.08521729844161069,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2794,6 +3300,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2839,6 +3346,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2860,6 +3378,7 @@
         "pressure_coefficient": 0.06691242096474521,
         "power_coefficient": 0.07405771173395699,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2867,6 +3386,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2912,6 +3432,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -2933,6 +3464,7 @@
         "pressure_coefficient": 0.050190624029813134,
         "power_coefficient": 0.07818138227591008,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -2940,6 +3472,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -2985,6 +3518,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3006,6 +3550,7 @@
         "pressure_coefficient": 0.03740075965213815,
         "power_coefficient": 0.07974704779174144,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3013,6 +3558,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3058,6 +3604,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3079,6 +3636,7 @@
         "pressure_coefficient": 0.06555863007098557,
         "power_coefficient": 0.06854881185758757,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3086,6 +3644,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3131,6 +3690,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3152,6 +3722,7 @@
         "pressure_coefficient": 0.07677922103049138,
         "power_coefficient": 0.06779187387748159,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3159,6 +3730,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3204,6 +3776,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3225,6 +3808,7 @@
         "pressure_coefficient": 0.07270376226231882,
         "power_coefficient": 0.06854881185758757,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3232,6 +3816,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3277,6 +3862,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3298,6 +3894,7 @@
         "pressure_coefficient": 0.08313721130869439,
         "power_coefficient": 0.07939598367634274,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3305,6 +3902,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3350,6 +3948,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3371,6 +3980,7 @@
         "pressure_coefficient": 0.06878729353611653,
         "power_coefficient": 0.08442180000600918,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3378,6 +3988,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3423,6 +4034,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3444,6 +4066,7 @@
         "pressure_coefficient": 0.05754439286570561,
         "power_coefficient": 0.08652043064526431,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3451,6 +4074,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3496,6 +4120,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3517,6 +4152,7 @@
         "pressure_coefficient": 0.0786499271618428,
         "power_coefficient": 0.07370802140499898,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3524,6 +4160,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3569,6 +4206,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3590,6 +4238,7 @@
         "pressure_coefficient": 0.09100699464720939,
         "power_coefficient": 0.07255718785951164,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3597,6 +4246,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3642,6 +4292,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3663,6 +4324,7 @@
         "pressure_coefficient": 0.0872218592751529,
         "power_coefficient": 0.07370802140499898,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3670,6 +4332,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3715,6 +4378,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3736,6 +4410,7 @@
         "pressure_coefficient": 0.09602787642503072,
         "power_coefficient": 0.08321106973489262,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3743,6 +4418,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3788,6 +4464,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3809,6 +4496,7 @@
         "pressure_coefficient": 0.08365138163820236,
         "power_coefficient": 0.0889797323059543,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3816,6 +4504,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3861,6 +4550,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3882,6 +4582,7 @@
         "pressure_coefficient": 0.07371872568023043,
         "power_coefficient": 0.09153576985567793,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3889,6 +4590,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -3934,6 +4636,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -3955,6 +4668,7 @@
         "pressure_coefficient": 0.08908576245681363,
         "power_coefficient": 0.07742091776587494,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -3962,6 +4676,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -4007,6 +4722,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -4028,6 +4754,7 @@
         "pressure_coefficient": 0.10228128084392668,
         "power_coefficient": 0.07593253132166132,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -4035,6 +4762,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {
@@ -4080,6 +4808,17 @@
           "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
           "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
         },
+        "pressure_definition": {
+          "quantity": "model_static_to_static_pressure_rise",
+          "stations": "Ideal blade-passage stream tube with equal open area and equal axial speed at inlet and outlet",
+          "inlet_swirl": "zero",
+          "axial_kinetic_energy_change": "zero by equal-area/equal-axial-speed assumption; no dynamic head subtraction is applied",
+          "outlet_swirl_kinetic_power": "explicit separate term in shaft-power ledger",
+          "efficiency_quantity": "eta_ss = useful delivered volume flow * model static-to-static pressure rise / shaft power",
+          "not_equivalent_to": "outlet static pressure minus inlet total pressure, or an unspecified standards fan static-pressure installation",
+          "measurement_mapping": "Requires declared external areas, static/total pressure channels, reference planes and mixing/recovery treatment; no generic correction is assumed",
+          "flow_mapping": "Delivered flow differs from gross blade-passage flow only under the assigned band-bypass closure; free-tip leakage volume, free-gap throughflow and mixing are not separately solved or measured"
+        },
         "flow_m3_s": 0.075,
         "supported": true,
         "status": "conditional_scenario_only",
@@ -4101,6 +4840,7 @@
         "pressure_coefficient": 0.09879507987895049,
         "power_coefficient": 0.07742091776587494,
         "leakage_quantity_note": "leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
+        "throughflow_distribution_note": "Uniform axial flow places all useful flow in the modeled blade annulus. Conventional free-gap throughflow and radial redistribution are unresolved beyond the assumed tip-loss closure; this can bias comparisons even with exact energy closure.",
         "flags": [
           "uncalibrated_polar_and_losses",
           "no_blade_resolved_CFD",
@@ -4108,6 +4848,7 @@
           "no_acoustic_prediction",
           "not_a_rotor_safety_assessment",
           "radial_sweep_and_3D_secondary_flow_unresolved",
+          "conventional_free_gap_throughflow_distribution_unresolved",
           "high_solidity_cascade_effects_unvalidated"
         ],
         "diagnostics": {

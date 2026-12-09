@@ -153,10 +153,29 @@ divided by the exact open cross-sectional area. At each radial station, the
 relative tangential velocity is U - swirl_exit/2. A bounded root solve enforces
 the local angular-momentum balance between blade torque and downstream swirl.
 
+The modeled open area is the **blade-passage annulus**, not the complete housing
+flow area. All useful flow is assigned to that annulus with a uniform axial
+speed. In the conventional same-blade control, the additional78–81mm free-gap
+annulus is about8.39% of the swept annulus and has no separately solved axial
+stream tube. Its throughflow distribution, pressure-driven tip leakage and
+radial exchange remain unresolved beyond the assumed tip-loss closure. This
+is a material possible comparison bias that an exact energy ledger does not
+remove. The API reports the unresolved gap area, assumption and warning; it
+does not invent a separate tip-leakage volume.
+
 The pressure quantity belongs to an ideal stream tube of constant open area.
 It is not automatically equivalent to fan static pressure measured across an
 ISO/AMCA installation: inlet/outlet area change, diffuser recovery, plenum
 kinetic energy and the measurement reference planes need separate treatment.
+More precisely, it is a **static-to-static pressure rise**, with equal axial
+speed at the two ideal blade-passage stations and zero inlet swirl. Axial
+kinetic-energy change is zero by that assumption. Added outlet swirl kinetic
+power is a separate shaft-power ledger term. The model does not subtract inlet
+dynamic pressure, so its pressure is not outlet static minus inlet total.
+The retained API key `static_efficiency` means model eta_ss = deliveredQ times
+this static-to-static rise divided by shaft power. A physical measurement
+comparison needs declared stations and channel types; no generic dynamic-head
+correction is applied. Every point and matching contract carries this definition.
 
 The assumed section coefficients are
 
