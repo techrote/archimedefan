@@ -54,6 +54,10 @@ def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.nd
     count=int(max(np.max(owner),np.max(neighbour) if len(neighbour) else 0))+1
     references=np.zeros((count,3))
     face_counts=np.zeros(count,dtype=int)
+    area_closure=np.zeros((count,3))
+    area_total=np.zeros(count)
+    cell_vertices=[set() for _ in range(count)]
+    edge_counts={}
     checked=[]
     for fi,face in enumerate(faces):
         index=np.asarray(face,dtype=np.int64)
@@ -67,13 +71,23 @@ def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.nd
             raise ValueError("Degenerate/non-planar face outside centroid reconstruction domain")
         checked.append(index)
         centre=p.mean(axis=0)
-        references[owner[fi]]+=centre
-        face_counts[owner[fi]]+=1
+        area_vector=.5*sum((np.cross(p[j]-p[0],p[j+1]-p[0]) for j in range(1,len(p)-1)),np.zeros(3))
+        sides=[(int(owner[fi]),1.)]
         if fi<len(neighbour):
-            references[neighbour[fi]]+=centre
-            face_counts[neighbour[fi]]+=1
+            sides.append((int(neighbour[fi]),-1.))
+        for cell,orientation in sides:
+            references[cell]+=centre
+            face_counts[cell]+=1
+            area_closure[cell]+=orientation*area_vector
+            area_total[cell]+=np.linalg.norm(area_vector)
+            cell_vertices[cell].update(index.tolist())
+            for left,right in zip(index,np.roll(index,-1)):
+                edge=(cell,min(int(left),int(right)),max(int(left),int(right)))
+                edge_counts[edge]=edge_counts.get(edge,0)+1
     if np.any(face_counts<4):
         raise ValueError("Missing or non-polyhedral cell")
+    if any(count!=2 for count in edge_counts.values()) or np.any(np.linalg.norm(area_closure,axis=1)>1e-10*area_total):
+        raise ValueError("Cell surface is not closed: edge multiplicity or face-area vector balance failed")
     references/=face_counts[:,None]
     volumes=np.zeros(count)
     moments=np.zeros((count,3))
@@ -84,6 +98,11 @@ def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.nd
             sides.append((int(neighbour[fi]),-1.))
         for cell,orientation in sides:
             ref=references[cell]
+            normal=orientation*np.cross(p[1]-p[0],p[2]-p[0])
+            vertices=points[list(cell_vertices[cell])]
+            scale=max(float(np.max(np.linalg.norm(vertices-ref,axis=1))),1e-30)
+            if np.max((vertices-p[0])@normal)>1e-9*scale*np.linalg.norm(normal):
+                raise ValueError("Nonconvex cell: vertices cross an outward face plane")
             for j in range(1,len(p)-1):
                 volume=orientation*np.dot(p[0]-ref,np.cross(p[j]-ref,p[j+1]-ref))/6
                 if volume<=0:

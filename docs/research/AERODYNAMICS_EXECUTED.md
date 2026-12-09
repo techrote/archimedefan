@@ -7,7 +7,7 @@ time, package versions, model-source hashes and output hashes.
 
 ## Executed work
 
-- 32 aerodynamic/annular qualification tests passed, including independent
+- 33 aerodynamic/annular qualification tests passed, including independent
   analytical limits, conservation, invalid-input rejection, geometry matching,
   conditional-domain refusal and adverse bypass conditioning.
 - Six radial resolutions were executed for annular numerical convergence.

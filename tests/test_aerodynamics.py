@@ -170,6 +170,21 @@ class AerodynamicsTests(unittest.TestCase):
         self.assertTrue(all(row["target_shaft_power_w"] is None for row in result["rows"]))
         json.dumps(result,allow_nan=False)
 
+    def test_geometry_handedness_matches_relative_flow_tangent(self):
+        from archimedefan.geometry import GeometryConfig
+        for signed_twist in (70.,-70.):
+            c=aero_from_geometry(replace(GeometryConfig(),twist_deg=signed_twist))
+            convention=matching_contract(c)["kinematic_convention"]
+            omega=convention["signed_angular_velocity_rad_s_about_positive_z"]
+            radius=.05
+            axial=abs(omega)*c.axial_length_m/math.radians(abs(signed_twist))
+            relative_tangential=-omega*radius
+            cad_tangent_ratio=radius*math.radians(signed_twist)/c.axial_length_m
+            self.assertAlmostEqual(relative_tangential/axial,cad_tangent_ratio,places=12)
+            self.assertEqual(convention["signed_cad_twist_deg"],signed_twist)
+            self.assertEqual(evaluate_point(c,.065)["kinematic_convention"],convention)
+            self.assertTrue(convention["rpm_is_speed_magnitude"])
+
     def test_impossible_equal_power_is_unavailable(self):
         r=match_shaft_power(AeroConfig(),.065,1e6,(1000.,1400.))
         self.assertEqual(r["status"],"unavailable")

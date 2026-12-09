@@ -35,6 +35,11 @@ class OpenFOAMGeometryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             polyhedron_centroids(points,faces,[0]*6,[])
 
+    def test_open_cell_is_rejected_even_when_local_volumes_are_positive(self):
+        points=[(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1)]
+        with self.assertRaisesRegex(ValueError,"not closed"):
+            polyhedron_centroids(points,FACES[:-1],[0]*5,[])
+
     def test_shared_face_uses_opposite_orientation_for_neighbour(self):
         points,index,records=[],{},{}
         corners=[(0,0,0),(1,0,0),(1,1,0),(0,1,0),

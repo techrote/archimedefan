@@ -37,7 +37,9 @@ stream, including with an explicit function dictionary. That failure remains in
 every raw log. For this specific compatibility failure, the runner computes
 actual cell volume centroids from the executed polyMesh points, faces, owner
 and neighbour lists using signed tetrahedral integrals. It rejects nonconvex,
-nonplanar or inconsistently oriented cells. It does not substitute nominal
+nonplanar or inconsistently oriented cells. Closed-cell checks require every
+edge to belong to exactly two cell faces, a closed face-area vector sum and
+vertices inside each outward face plane. It does not substitute nominal
 radii. Tests independently check a translated box, an annular wedge's exact
 centroid and opposite shared-face orientation. Reconstructed total mesh volume
 must match the generated polygonal-wedge geometry. When a native C field is

@@ -17,6 +17,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": true,
       "splitter_count_per_passage": 0,
       "splitter_span_fraction": 0.0,
@@ -46,6 +47,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": true,
       "splitter_count_per_passage": 1,
       "splitter_span_fraction": 0.2,
@@ -75,6 +77,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": true,
       "splitter_count_per_passage": 1,
       "splitter_span_fraction": 0.4,
@@ -104,6 +107,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": false,
       "splitter_count_per_passage": 0,
       "splitter_span_fraction": 0.0,
@@ -133,6 +137,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": false,
       "splitter_count_per_passage": 0,
       "splitter_span_fraction": 0.0,
@@ -162,6 +167,7 @@
       "root_flare_span_m": 0.004,
       "sweep_deg": 20.0,
       "twist_deg": 70.0,
+      "cad_twist_sign": 1,
       "banded": false,
       "splitter_count_per_passage": 0,
       "splitter_span_fraction": 0.0,
@@ -192,7 +198,17 @@
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     },
     "small_splitters": {
       "name": "small_splitters",
@@ -206,7 +222,17 @@
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     },
     "large_splitters": {
       "name": "large_splitters",
@@ -220,7 +246,17 @@
       "blade_free_tip_gap_m": null,
       "ring_housing_gap_m": 0.0010000000000000009,
       "ring_present": true,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     },
     "conventional_equal_blades": {
       "name": "conventional_equal_blades",
@@ -234,7 +270,17 @@
       "blade_free_tip_gap_m": 0.0030000000000000027,
       "ring_housing_gap_m": null,
       "ring_present": false,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     },
     "conventional_equal_envelope": {
       "name": "conventional_equal_envelope",
@@ -248,7 +294,17 @@
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     },
     "conventional_equal_clearance": {
       "name": "conventional_equal_clearance",
@@ -262,7 +318,17 @@
       "blade_free_tip_gap_m": 0.0010000000000000009,
       "ring_housing_gap_m": null,
       "ring_present": false,
-      "not_a_measured_prototype_geometry": true
+      "not_a_measured_prototype_geometry": true,
+      "kinematic_convention": {
+        "rpm_is_speed_magnitude": true,
+        "modeled_delivered_flow_axis": "positive_z",
+        "signed_cad_twist_deg": 70.0,
+        "signed_rotation_rpm_about_positive_z": -1200.0,
+        "signed_angular_velocity_rad_s_about_positive_z": -125.66370614359172,
+        "scalar_power_and_gap_closures_use_speed_magnitudes": true,
+        "rotation_sign_basis": "For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation": "Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."
+      }
     }
   },
   "comparison_basis": "Same delivered flow and paired closure draws; RPM and geometry are recorded per design and are not silently forced equal.",

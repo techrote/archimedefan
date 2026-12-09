@@ -46,6 +46,7 @@ class AeroConfig:
     root_flare_span_m: float = 0.004
     sweep_deg: float = 20.0
     twist_deg: float = 70.0
+    cad_twist_sign: int = 1
     banded: bool = True
     splitter_count_per_passage: int = 0
     splitter_span_fraction: float = 0.0
@@ -87,7 +88,7 @@ def validate_aero(c: AeroConfig) -> None:
         raise ValueError("name must be a nonempty string of at most 120 characters")
     if not isinstance(c.banded, bool):
         raise ValueError("banded must be boolean")
-    ints = {"blade_count": (1,100), "splitter_count_per_passage": (0,3), "radial_stations": (8,128)}
+    ints = {"blade_count": (1,100), "splitter_count_per_passage": (0,3), "radial_stations": (8,128), "cad_twist_sign": (-1,1)}
     for key, (lo,hi) in ints.items():
         value = getattr(c,key)
         if isinstance(value,bool) or not isinstance(value,int) or not lo <= value <= hi:
@@ -106,6 +107,8 @@ def validate_aero(c: AeroConfig) -> None:
         raise ValueError("banded geometry requires blade tip < ring outside < housing")
     if not 1 <= c.twist_deg <= 170:
         raise ValueError("twist_deg must lie between 1 and 170 for this helical proxy")
+    if c.cad_twist_sign==0:
+        raise ValueError("cad_twist_sign must be -1 or +1")
     if c.rpm < 0:
         raise ValueError("reverse rotation is outside this model")
     if not 0 <= c.splitter_span_fraction <= .8 or (c.splitter_count_per_passage and c.splitter_span_fraction == 0):
@@ -151,7 +154,7 @@ def aero_from_geometry(geometry: Mapping | object, *, rpm: float=1200., **overri
         housing_radius_m=rr["housing_inner"]/1000,axial_length_m=g.axial_length_mm/1000,
         blade_count=g.blade_count,blade_thickness_m=g.blade_thickness_mm/1000,
         root_flare_m=g.root_flare_mm/1000,root_flare_span_m=g.root_flare_span_mm/1000,
-        sweep_deg=g.sweep_deg,twist_deg=abs(g.twist_deg),banded=g.banded,
+        sweep_deg=g.sweep_deg,twist_deg=abs(g.twist_deg),cad_twist_sign=1 if g.twist_deg>0 else -1,banded=g.banded,
         splitter_count_per_passage=g.splitter_count_per_passage,
         splitter_span_fraction=g.splitter_span_fraction,rpm=rpm)
     data.update(overrides)
@@ -161,6 +164,17 @@ def aero_from_geometry(geometry: Mapping | object, *, rpm: float=1200., **overri
 
 
 config_from_geometry=aero_from_geometry
+
+
+def kinematic_convention(c:AeroConfig)->dict:
+    """Preserve CAD handedness while the scalar model uses speed magnitudes."""
+    return {"rpm_is_speed_magnitude":True,"modeled_delivered_flow_axis":"positive_z",
+        "signed_cad_twist_deg":c.cad_twist_sign*c.twist_deg,
+        "signed_rotation_rpm_about_positive_z":-c.cad_twist_sign*c.rpm,
+        "signed_angular_velocity_rad_s_about_positive_z":-c.cad_twist_sign*c.rpm*math.tau/60,
+        "scalar_power_and_gap_closures_use_speed_magnitudes":True,
+        "rotation_sign_basis":"For positive-z pumping, relative-flow tangent follows r*dtheta/dz e_theta + e_z; rotor rotation has the opposite sign to CAD twist.",
+        "couette_benchmark_rotation":"Independent positive-Omega cylindrical reference; not an implicit physical rotor pumping-direction convention."}
 
 
 def default_designs(rpm: float=1200.) -> dict[str,AeroConfig]:
@@ -182,7 +196,8 @@ def matching_contract(c:AeroConfig)->dict:
         "axial_solid_blockage_fraction":1-_open_area(c)/area,
         "blade_free_tip_gap_m":None if c.banded else c.housing_radius_m-c.tip_radius_m,
         "ring_housing_gap_m":c.housing_radius_m-c.ring_outer_radius_m if c.banded else None,
-        "ring_present":c.banded,"not_a_measured_prototype_geometry":True}
+        "ring_present":c.banded,"not_a_measured_prototype_geometry":True,
+        "kinematic_convention":kinematic_convention(c)}
 
 
 @lru_cache(maxsize=128)
@@ -302,6 +317,7 @@ def evaluate_point(config:AeroConfig,flow_m3_s:float,*,include_profiles:bool=Fal
         raise ValueError("flow_m3_s must be finite and nonnegative within the numerical implementation range")
     c=config
     result={"model":"uncalibrated_helical_blade_element_scenario_v1","name":c.name,"rpm":c.rpm,
+        "kinematic_convention":kinematic_convention(c),
         "flow_m3_s":flow_m3_s,"supported":False,"status":"outside_model_domain",
         **{k:None for k in _PERFORMANCE_FIELDS},
         "leakage_quantity_note":"leakage_flow_m3_s is outer-ring bypass only; conventional tip-leakage volume is not modelled, and its energy effect is an assumed loss closure.",
