@@ -141,12 +141,77 @@ Likewise, terminal angular-momentum transport does not isolate rotor torque
 without accounting for housing torque and end-plane stresses.
 
 Native force interpretation belongs to the separate force-runtime and replay
-qualification. For rigid rotation, any later signed shaft-input calculation
-must use −Omega dot M_fluid-on-solid, including pressure and viscous moments.
+qualification. For rigid rotation, the signed shaft-input calculation
+uses −Omega dot M_fluid-on-solid, including pressure and viscous moments.
 Only axial force and axial torque multiply directly by passage count; transverse
 Cartesian force vectors require rotated-vector summation. This terminal audit
 reports no shaft power, fan efficiency, acoustic benefit or physical rotor
 qualification.
+
+## Completed independent replay and wall-frame review
+
+The subsequent [read-only replay review](../../scripts/review_openfoam_rotor_replay.py)
+was executed on both fresh native-postprocessing directories. Its
+[receipt](../../results/independent_review/rotor_replay_review.json) independently
+parses the raw force/moment tables, checks component sums and saved sample
+times, verifies the original and copied recorded input/field hashes, and
+reconstructs the wall-frame flux correction. It imports none of the primary
+aerodynamic reducer and executes no solver.
+
+The selected `simpleFoam`, `libOpenFOAM.so` and `libforces.so` SHA-256 values
+match the complete passing annular qualification. The separately executed
+[saved-field benchmark](../../results/cfd_toolchain/saved_field_postprocessing.json)
+verified the force replay route on the analytic reference. Both pilot replay
+logs select the laminar stress model, contain no flow-equation iterations,
+and process exactly the saved states at 1,900 and 2,000. The copied force
+object's output cadence is the only changed control-dictionary content.
+All six U, p and phi files remain byte-identical to their original states.
+Original load histories are a separate comparison; the qualified replay is
+the provenance of the interpreted load values.
+
+The independent wall check uses the full absolute velocity
+\(U_w=\Omega\times C_f\) on every moving rotor patch, without tangential
+projection. On those patches, impermeability requires relative phi to be
+zero. On the stationary housing it requires absolute phi to be zero:
+
+\[
+\phi_{abs}=\phi_{rel}+(\Omega\times C_f)\cdot S_f.
+\]
+
+The correction applies only to faces whose actual owner belongs to the
+rotating cell zone. The actual MRF dictionary explicitly excludes the
+stationary housing from rotating-wall treatment. Polygon edge cross-products
+independently reconstruct each area vector; native boundary C supplies the
+actual wall face centre. This is consistent with the
+[documented MRF flux transformation](https://api.openfoam.com/2312/MRFZoneTemplates_8C_source.html).
+No planar annular cell-centroid formula is used for the helical rotor mesh.
+
+Each housing has 2,496 faces, of which 1,008 have zone-owned adjacent cells.
+Its relative-phi L1 norm divided by sector flow is 3.31143e-6. After the
+independent geometric frame correction, the absolute impermeability norm is
+6.75e-14, well below the unchanged 1e-8 screen. The primary implementation's
+centred geometric arithmetic gives 3.37e-16; both are finite-precision
+reconstructions of the same condition. The initial blanket zero-relative-phi
+housing gate was the wrong observable for this faceted stationary boundary.
+Its failed receipt remains preserved. Rotor-wall relative phi is exactly
+zero, and every full wall-velocity check passes.
+
+| Qualified replay quantity | Banded | Same-blade free-tip |
+|---|---:|---:|
+| Full-annulus fluid-on-solid axial torque, N m | +4.394310898e-6 | +1.068710976e-6 |
+| Pressure contribution to that torque, N m | −3.815739904e-7 | +2.755595465e-7 |
+| Viscous contribution to that torque, N m | +4.775884889e-6 | +7.931514296e-7 |
+| Signed shaft input, −Omega Mz, W | +4.601711612e-6 | +1.119151517e-6 |
+| Last axial-moment component change / largest final component | 2.68e-13 | 9.04e-14 |
+
+The signed shaft input is positive because the resisting fluid moment has
+the opposite sign from the imposed negative angular velocity. The component
+change screen is 1e-5; it measures stability of two saved discrete states,
+not spatial accuracy. These conditional rotor-work values add a verified
+quantity to the record. They do not close the energy ledger: terminal viscous
+stress work and volume dissipation remain absent. With negative terminal
+pressure rise and unqualified spatial accuracy, this review reports no fan
+efficiency or physical ranking of the geometries.
 
 ## Reproduce this audit
 
@@ -156,6 +221,14 @@ python scripts/audit_openfoam_rotor_terminals.py \
   artifacts/pilot5291/banded/extracted/artifacts/rotor/flow \
   artifacts/pilot5291/same_blade_free_tip/extracted/artifacts/rotor/flow \
   --output results/independent_review/rotor_terminal_audit.json
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+python scripts/review_openfoam_rotor_replay.py \
+  artifacts/rotor5291-native-banded-v2/native_wall_audit.json \
+  artifacts/rotor5291-native-free-v2/native_wall_audit.json \
+  --qualification results/cfd_toolchain/ci_48209636657/force_qualification.json \
+  --saved-field-verification results/cfd_toolchain/saved_field_postprocessing.json \
+  --output results/independent_review/rotor_replay_review.json
 ~~~
 
 The absolute paths in the receipt identify this execution environment; the

@@ -1,0 +1,183 @@
+{
+  "model": "independent_saved_field_rotor_replay_review_v1",
+  "thresholds": {
+    "wall_velocity_absolute_floor_m_s": 1e-12,
+    "wall_velocity_relative": 1e-10,
+    "wall_impermeability_l1_over_sector_flow": 1e-08,
+    "component_sum_relative": 1e-11,
+    "load_component_z_change_relative": 1e-05,
+    "reported_load_relative_difference": 1e-12
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "review_source_sha256": {
+    "review_openfoam_rotor_replay.py": "87db2927290a95d57ef6ba74144708388087cb7b18cdeb229b692b6d18935603",
+    "audit_openfoam_evidence.py": "e908cea8ec21286204c7ef720a7f4c93192cf0640f7e86757daa1fce4cddc3a6",
+    "audit_openfoam_entry_evidence.py": "132c27aa11c6b9752e1329206116fe4e44a6237196e3edd35448c5786ac63047",
+    "audit_openfoam_rotor_terminals.py": "9d7ff13770eba9111d6d0a9eff42030777eb8f3d5fd8d2fc8c49955e9adf873b"
+  },
+  "method": "Own ASCII parser and raw load columns; full z-axis Omega cross native wall Cf; actual polygon-edge area vectors and zone owners; unchanged original/copied input hashes. No primary aero postprocessor or solver is imported.",
+  "cases": [
+    {
+      "native_audit": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2/native_wall_audit.json",
+      "native_audit_sha256": "94d9d042337532d800036c6fbefb94c743582292a0cd76df3c6f39f2447fbd77",
+      "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/banded/extracted/artifacts/rotor/flow",
+      "status": "executed_independent_replay_review_pass",
+      "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+      "saved_field_verification_sha256": "b35034919b4cc567a516daec478c89c6a50f741c07b791ac21ba9e0abcd06800",
+      "original_and_copied_recorded_inputs_and_fields_unchanged": true,
+      "only_force_output_cadence_changed_in_copy": true,
+      "qualified_runtime_hashes_match": true,
+      "selected_saved_iterations": [
+        1900.0,
+        2000.0
+      ],
+      "wall_results": {
+        "rotorBandEnds": {
+          "native_face_count": 384,
+          "zone_owned_face_count": 384,
+          "velocity_max_error_m_s": 5.003707553108401e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 1.3197390387810438e-18,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "rotorBandInner": {
+          "native_face_count": 704,
+          "zone_owned_face_count": 704,
+          "velocity_max_error_m_s": 5.003707553108401e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 3.287906708591155e-14,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "rotorBandOuter": {
+          "native_face_count": 768,
+          "zone_owned_face_count": 768,
+          "velocity_max_error_m_s": 5.419449386414209e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 3.955267186306142e-14,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "rotorBlade": {
+          "native_face_count": 1632,
+          "zone_owned_face_count": 1632,
+          "velocity_max_error_m_s": 4.906538933386797e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 3.5704252105311176,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "rotorHub": {
+          "native_face_count": 794,
+          "zone_owned_face_count": 794,
+          "velocity_max_error_m_s": 1.962615573354719e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 2.263467700047654e-15,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "housing": {
+          "native_face_count": 2496,
+          "zone_owned_face_count": 1008,
+          "velocity_max_error_m_s": 0.0,
+          "relative_phi_l1_over_sector_flow": 3.311430521666368e-06,
+          "frame_phi_l1_over_sector_flow": 3.3114305569701116e-06,
+          "impermeability_phi_l1_over_sector_flow": 6.753526218351756e-14,
+          "impermeability_frame": "absolute"
+        }
+      },
+      "independent_signed_loads": {
+        "full_annulus_torque_z_nm": 4.394310898263797e-06,
+        "full_annulus_pressure_torque_z_nm": -3.8157399035799865e-07,
+        "full_annulus_viscous_torque_z_nm": 4.775884888621796e-06,
+        "signed_shaft_input_power_w": 4.60171161185837e-06,
+        "full_annulus_axial_force_n": 3.131874531065049e-05
+      },
+      "last_component_z_relative_change": 2.6776357092773497e-13,
+      "evidence_sha256": {
+        "moment.dat": "1344849fb7c4561699391974125f68aee67db6db961239a3d4a039243ae9fddb",
+        "force.dat": "26a1b811f31ddfe49382c0f82b10e496b9b409a03fcb49e3ad6270a1490b0962",
+        "log.force_replay": "cf839d4dafe1dbf4f01b1a2d19693536ebaecba9b22f19139e5a542316880b83",
+        "native_C": "b89a8421e5d90c49cf9eb40bed3321e7b7a88603e7a075544efc83a348ef4f42"
+      },
+      "original_flow_criteria_pass": true,
+      "original_gap_geometry_gate_pass": false,
+      "flow_solved": false,
+      "spatial_accuracy_qualified": false,
+      "complete_energy_ledger": false,
+      "efficiency_reported": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    },
+    {
+      "native_audit": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-free-v2/native_wall_audit.json",
+      "native_audit_sha256": "60a2d00e922c61bb64a5cf7fed89c2eecfa11ab883ab3d0134c75dcaa5061065",
+      "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/same_blade_free_tip/extracted/artifacts/rotor/flow",
+      "status": "executed_independent_replay_review_pass",
+      "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+      "saved_field_verification_sha256": "b35034919b4cc567a516daec478c89c6a50f741c07b791ac21ba9e0abcd06800",
+      "original_and_copied_recorded_inputs_and_fields_unchanged": true,
+      "only_force_output_cadence_changed_in_copy": true,
+      "qualified_runtime_hashes_match": true,
+      "selected_saved_iterations": [
+        1900.0,
+        2000.0
+      ],
+      "wall_results": {
+        "rotorBlade": {
+          "native_face_count": 1696,
+          "zone_owned_face_count": 1696,
+          "velocity_max_error_m_s": 5.003707553108401e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 3.570425210531121,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "rotorHub": {
+          "native_face_count": 794,
+          "zone_owned_face_count": 794,
+          "velocity_max_error_m_s": 1.962615573354719e-17,
+          "relative_phi_l1_over_sector_flow": 0.0,
+          "frame_phi_l1_over_sector_flow": 2.263467700047654e-15,
+          "impermeability_phi_l1_over_sector_flow": 0.0,
+          "impermeability_frame": "relative"
+        },
+        "housing": {
+          "native_face_count": 2496,
+          "zone_owned_face_count": 1008,
+          "velocity_max_error_m_s": 0.0,
+          "relative_phi_l1_over_sector_flow": 3.311430521666368e-06,
+          "frame_phi_l1_over_sector_flow": 3.3114305569701116e-06,
+          "impermeability_phi_l1_over_sector_flow": 6.753526218351756e-14,
+          "impermeability_frame": "absolute"
+        }
+      },
+      "independent_signed_loads": {
+        "full_annulus_torque_z_nm": 1.0687109760589713e-06,
+        "full_annulus_pressure_torque_z_nm": 2.7555954645527185e-07,
+        "full_annulus_viscous_torque_z_nm": 7.931514296036994e-07,
+        "signed_shaft_input_power_w": 1.1191515170658805e-06,
+        "full_annulus_axial_force_n": 9.41502331561998e-06
+      },
+      "last_component_z_relative_change": 9.035348017391559e-14,
+      "evidence_sha256": {
+        "moment.dat": "a47444eebffc42636091628ca10baa24bb12d9aaf34ac1dfe8465275e0e8e3ad",
+        "force.dat": "89e0397508863a8bd0ed5a73f27069a92412eb2a6f3f152fb88e1313bd0b620a",
+        "log.force_replay": "b0b84fc748138472d428b6a09366743a7f7a667cd2033bb756c4c1395d098163",
+        "native_C": "6ff4ae14facdb861719c599f273829911bd5197b1308979fae65e36f851b8654"
+      },
+      "original_flow_criteria_pass": true,
+      "original_gap_geometry_gate_pass": false,
+      "flow_solved": false,
+      "spatial_accuracy_qualified": false,
+      "complete_energy_ledger": false,
+      "efficiency_reported": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    }
+  ]
+}
