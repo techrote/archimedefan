@@ -1,0 +1,702 @@
+{
+  "status": "preserved_development_history",
+  "collector_source_sha256": "933d3c34bbb003e2224392653eaca1f9c2f2b80f61616bedc3bd6eaf7e0a3fa6",
+  "scope": "Historical witnesses, separate from the final22 executed chamber cases and their18 iterative/flux acceptances",
+  "rows": [
+    {
+      "id": "original_blanket_residual_failure",
+      "description": "Original blanket normalized residual stopping failed on a roundoff-only velocity component; preserved before meaningful-component protocol",
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-pilot/L5_G10_rpm0/n8",
+      "archive": {
+        "path": "raw_cases/original_blanket_residual_failure.zip",
+        "sha256": "ed6e8f19c6039fe8acf9384eb9ab4b747341ee30ff2aa40534133acaf80be9a4",
+        "bytes": 833780,
+        "file_count": 32,
+        "raw_final_fields_mesh_inputs_logs_preserved": true,
+        "omitted_duplicate": "cell_profiles.csv; regenerable from actual archived fields and mesh"
+      },
+      "case_manifest": {
+        "model": "finite_annular_entry_conditional_study_v1",
+        "config": {
+          "inner_radius_m": 0.08,
+          "outer_radius_m": 0.081,
+          "length_m": 0.005,
+          "density_kg_m3": 1.2,
+          "dynamic_viscosity_pa_s": 1.81e-05,
+          "rpm": 0,
+          "outer_rpm": 0.0,
+          "delta_pressure_pa": 0.05,
+          "cells": 8
+        },
+        "radial_cells": 8,
+        "axial_cells": 48,
+        "circumferential_cells": 1,
+        "wedge_angle_deg": 0.125,
+        "axial_block_planes_m": [
+          0.0,
+          0.002,
+          0.003,
+          0.005
+        ],
+        "axial_grading": [
+          4,
+          1,
+          0.25
+        ],
+        "momentum_relaxation": 0.9,
+        "pressure_relaxation": 0.3,
+        "simple_residual_controls": {
+          "p": 1e-08,
+          "U": 1e-08
+        },
+        "iteration_cap": 6000,
+        "boundary_conditions": {
+          "front_static_pressure_pa": 0.05,
+          "back_static_pressure_pa": 0,
+          "front_velocity": "uniform axial profile determined from pressure-driven flux; zero incoming swirl",
+          "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+          "inner_wall": "rotating no slip",
+          "outer_wall": "stationary no slip",
+          "axial_periodicity": false,
+          "body_force": false
+        },
+        "scope": "Idealized laminar finite entry, not a reservoir/plenum, blade-resolved rotor or physical leakage validation.",
+        "corner_limit": "Sharp incompatible inlet/no-slip wall data create a corner singularity; total wall torque and physical entrance-loss coefficient are not qualified.",
+        "inputs_sha256": {
+          "system/blockMeshDict": "1851d4d967b0b3d011740916f355737a889ef660d15225c9c1e8fa24f11e457a",
+          "0/U": "64647d18c144a8095c6c266b896d8ca0106beeb8a0e20e8a10fca24f8ca1d8be",
+          "0/p": "229805bbacdd6fe190ee54a6cb820c8c9ab20dbc16eb90dbdf1f4864f37b2c50",
+          "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+          "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+          "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+          "system/fvSolution": "6136fcc0891258f50b833f8e76e820cda8a3d06f871acb299acf6e7803ef4126",
+          "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+          "system/controlDict": "8ea7973432f409957d78638c35bee542a11b01fa6a34c0500ce36e4a73240b9f"
+        },
+        "initial_guess": {
+          "axial_profile": "fully developed reference scaled only for initialization",
+          "scale": 0.7142857142857141,
+          "swirl": "fully developed Couette initial field; inlet remains zero swirl",
+          "pressure": "linear axial initial field"
+        },
+        "executed_mesh_sha256": {
+          "points": "1911998499745deef251bc351663646640c13a738fe351f0c04acadd5679e1a5",
+          "faces": "79a861b4d5d10ff66901dfffd25ab52866ee571b6f6d08501acc9ff49b775590",
+          "owner": "976fe6bf95d6f12473b2f28f16513aee4b5059d0039024c4875f86cd64e119d0",
+          "neighbour": "af0ea825d9ef51662742d00f3d5a16a4591ec3ba1333424a847e1169b596146c",
+          "boundary": "eb60415ee4d4fb08e5700054ccfd1e550d0fcc504daa940f1f65001620191e4a"
+        }
+      }
+    },
+    {
+      "id": "sharp_inlet_coarse_unresolved",
+      "description": "Iteratively settled sharp uniform inlet, unresolved corner and grid sensitivity; excluded from final continuous-wall chamber study",
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-protocol-pilots/L5_G10_rpm0/n8",
+      "archive": {
+        "path": "raw_cases/sharp_inlet_coarse_unresolved.zip",
+        "sha256": "a1e1cbbdcfca54bcab65025612a4c3768ac0b5a425c773635ca292a4197e89e7",
+        "bytes": 228476,
+        "file_count": 33,
+        "raw_final_fields_mesh_inputs_logs_preserved": true,
+        "omitted_duplicate": "cell_profiles.csv; regenerable from actual archived fields and mesh"
+      },
+      "case_manifest": {
+        "model": "finite_annular_entry_conditional_study_v1",
+        "config": {
+          "inner_radius_m": 0.08,
+          "outer_radius_m": 0.081,
+          "length_m": 0.005,
+          "density_kg_m3": 1.2,
+          "dynamic_viscosity_pa_s": 1.81e-05,
+          "rpm": 0,
+          "outer_rpm": 0.0,
+          "delta_pressure_pa": 0.05,
+          "cells": 8
+        },
+        "radial_cells": 8,
+        "axial_cells": 48,
+        "circumferential_cells": 1,
+        "wedge_angle_deg": 0.125,
+        "axial_block_planes_m": [
+          0.0,
+          0.002,
+          0.003,
+          0.005
+        ],
+        "axial_grading": [
+          4,
+          1,
+          0.25
+        ],
+        "momentum_relaxation": 0.9,
+        "pressure_relaxation": 0.3,
+        "convergence_protocol": "prescribed_iterations_then_residual_and_field_stability_audit",
+        "convergence_criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "iteration_budget": 1000,
+        "boundary_conditions": {
+          "front_static_pressure_pa": 0.05,
+          "back_static_pressure_pa": 0,
+          "front_velocity": "uniform axial profile determined from pressure-driven flux; zero incoming swirl",
+          "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+          "inner_wall": "rotating no slip",
+          "outer_wall": "stationary no slip",
+          "axial_periodicity": false,
+          "body_force": false
+        },
+        "scope": "Idealized laminar finite entry, not a reservoir/plenum, blade-resolved rotor or physical leakage validation.",
+        "corner_limit": "Sharp incompatible inlet/no-slip wall data create a corner singularity; total wall torque and physical entrance-loss coefficient are not qualified.",
+        "inputs_sha256": {
+          "system/blockMeshDict": "1851d4d967b0b3d011740916f355737a889ef660d15225c9c1e8fa24f11e457a",
+          "0/U": "64647d18c144a8095c6c266b896d8ca0106beeb8a0e20e8a10fca24f8ca1d8be",
+          "0/p": "229805bbacdd6fe190ee54a6cb820c8c9ab20dbc16eb90dbdf1f4864f37b2c50",
+          "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+          "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+          "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+          "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+          "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+          "system/controlDict": "4c2106f7ef9b009d036419ea1acb947935b93b1fb3828c7eff07bafdd2437fdf"
+        },
+        "initial_guess": {
+          "axial_profile": "fully developed reference scaled only for initialization",
+          "scale": 0.7142857142857141,
+          "swirl": "fully developed Couette initial field; inlet remains zero swirl",
+          "pressure": "linear axial initial field"
+        },
+        "executed_mesh_sha256": {
+          "points": "1911998499745deef251bc351663646640c13a738fe351f0c04acadd5679e1a5",
+          "faces": "79a861b4d5d10ff66901dfffd25ab52866ee571b6f6d08501acc9ff49b775590",
+          "owner": "976fe6bf95d6f12473b2f28f16513aee4b5059d0039024c4875f86cd64e119d0",
+          "neighbour": "af0ea825d9ef51662742d00f3d5a16a4591ec3ba1333424a847e1169b596146c",
+          "boundary": "eb60415ee4d4fb08e5700054ccfd1e550d0fcc504daa940f1f65001620191e4a"
+        }
+      },
+      "convergence_audit": {
+        "pass": true,
+        "tests": {
+          "velocity_l2_relative_change": true,
+          "velocity_max_relative_change": true,
+          "pressure_change_over_imposed_pressure": true,
+          "axial_flux_relative_change": true,
+          "significant_component_initial_residual": true,
+          "pressure_initial_residual": true,
+          "cellwise_flux_l1_relative": true
+        },
+        "criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "snapshot_iterations": [
+          900.0,
+          1000.0
+        ],
+        "metrics": {
+          "velocity_l2_relative_change": 1.135914983060095e-11,
+          "velocity_max_relative_change": 2.1643103268778643e-11,
+          "pressure_change_over_imposed_pressure": 8.374800852806173e-12,
+          "axial_flux_relative_change": 1.0846867890177675e-13
+        },
+        "maximum_velocity_component_m_s": {
+          "Ux": 0.007964618026514773,
+          "Uy": 3.703985903233126e-16,
+          "Uz": 0.06520118572307541
+        },
+        "zero_component_exclusion_threshold_m_s": 6.520118573666842e-12,
+        "excluded_roundoff_components": [
+          "Uy"
+        ],
+        "maximum_initial_residual_over_last20_solves": {
+          "Ux": 3.112388903531704e-10,
+          "Uy": 0.0002704050892128769,
+          "Uz": 1.3853445883047e-12,
+          "p": 2.908855449032904e-11
+        },
+        "solver_blanket_convergence_message_present": false
+      }
+    },
+    {
+      "id": "sharp_inlet_refined_unresolved",
+      "description": "Refined sharp uniform inlet sensitivity; no calibrated entrance coefficient or accepted spatial convergence claim",
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-sweep-n16/L5_G10_rpm0/n16",
+      "archive": {
+        "path": "raw_cases/sharp_inlet_refined_unresolved.zip",
+        "sha256": "47dc0dec0169dc667285a4c90bb40f91ebd66af0cbaf7832772a1c65d9d92028",
+        "bytes": 456994,
+        "file_count": 33,
+        "raw_final_fields_mesh_inputs_logs_preserved": true,
+        "omitted_duplicate": "cell_profiles.csv; regenerable from actual archived fields and mesh"
+      },
+      "case_manifest": {
+        "model": "finite_annular_entry_conditional_study_v1",
+        "config": {
+          "inner_radius_m": 0.08,
+          "outer_radius_m": 0.081,
+          "length_m": 0.005,
+          "density_kg_m3": 1.2,
+          "dynamic_viscosity_pa_s": 1.81e-05,
+          "rpm": 0,
+          "outer_rpm": 0.0,
+          "delta_pressure_pa": 0.05,
+          "cells": 16
+        },
+        "radial_cells": 16,
+        "axial_cells": 96,
+        "circumferential_cells": 1,
+        "wedge_angle_deg": 0.125,
+        "axial_block_planes_m": [
+          0.0,
+          0.002,
+          0.003,
+          0.005
+        ],
+        "axial_grading": [
+          4,
+          1,
+          0.25
+        ],
+        "momentum_relaxation": 0.9,
+        "pressure_relaxation": 0.3,
+        "convergence_protocol": "prescribed_iterations_then_residual_and_field_stability_audit",
+        "convergence_criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "iteration_budget": 1000,
+        "boundary_conditions": {
+          "front_static_pressure_pa": 0.05,
+          "back_static_pressure_pa": 0,
+          "front_velocity": "uniform axial profile determined from pressure-driven flux; zero incoming swirl",
+          "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+          "inner_wall": "rotating no slip",
+          "outer_wall": "stationary no slip",
+          "axial_periodicity": false,
+          "body_force": false
+        },
+        "scope": "Idealized laminar finite entry, not a reservoir/plenum, blade-resolved rotor or physical leakage validation.",
+        "corner_limit": "Sharp incompatible inlet/no-slip wall data create a corner singularity; total wall torque and physical entrance-loss coefficient are not qualified.",
+        "inputs_sha256": {
+          "system/blockMeshDict": "ebdf2213a24b192f73eb5b89f56a2faad4119a1208808cff45aa36a9a7ef278b",
+          "0/U": "557d725bfc87a44fbcd1a8772efdcc101c27d34fddc9f54707f9e1c0d79ea099",
+          "0/p": "fc2d939114b3ed5df71aa1762d9a5ad0f5f1553080136e2a3de8daa6b48b6343",
+          "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+          "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+          "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+          "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+          "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+          "system/controlDict": "4c2106f7ef9b009d036419ea1acb947935b93b1fb3828c7eff07bafdd2437fdf"
+        },
+        "initial_guess": {
+          "axial_profile": "fully developed reference scaled only for initialization",
+          "scale": 0.7142857142857141,
+          "swirl": "fully developed Couette initial field; inlet remains zero swirl",
+          "pressure": "linear axial initial field"
+        },
+        "executed_mesh_sha256": {
+          "points": "2e017b9ba7a978db7ac416612ee601a562b27345c9e94874b05bb63a338a0654",
+          "faces": "453d90dcf532700ce0ee3bab1a9070d8c0369352508fbb995d0072b9d46be803",
+          "owner": "abf7d73096b61e305a2f04c4cd377f0332411e2a95f48d754d43f770306e1d7a",
+          "neighbour": "b0fa764d9bfb9817c2090f65381824122665fa9d05ec68f18f2f2277cd0b39bd",
+          "boundary": "06d41a5cad8ecb5f0292ca3dd7d2836421b2beca210343c890474ec9f2ef3334"
+        }
+      },
+      "convergence_audit": {
+        "pass": true,
+        "tests": {
+          "velocity_l2_relative_change": true,
+          "velocity_max_relative_change": true,
+          "pressure_change_over_imposed_pressure": true,
+          "axial_flux_relative_change": true,
+          "significant_component_initial_residual": true,
+          "pressure_initial_residual": true,
+          "cellwise_flux_l1_relative": true
+        },
+        "criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "snapshot_iterations": [
+          900.0,
+          1000.0
+        ],
+        "metrics": {
+          "velocity_l2_relative_change": 2.7528904666896e-12,
+          "velocity_max_relative_change": 4.491896053753669e-12,
+          "pressure_change_over_imposed_pressure": 2.732397641480588e-12,
+          "axial_flux_relative_change": 1.7994625532247628e-12
+        },
+        "maximum_velocity_component_m_s": {
+          "Ux": 0.009315708361594687,
+          "Uy": 2.982308042962782e-16,
+          "Uz": 0.06329853513656906
+        },
+        "zero_component_exclusion_threshold_m_s": 6.329853514079026e-12,
+        "excluded_roundoff_components": [
+          "Uy"
+        ],
+        "maximum_initial_residual_over_last20_solves": {
+          "Ux": 1.906743550045769e-12,
+          "Uy": 0.0001516637257750277,
+          "Uz": 1.023074617659492e-13,
+          "p": 9.784306569581217e-12
+        },
+        "solver_blanket_convergence_message_present": false
+      }
+    },
+    {
+      "id": "upstream_chamber_30rpm_failure",
+      "description": "Upstream-only 30RPM pilot failed the declared iterative-state and residual audit; not rescued or included in final accepted count",
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/chamber-pilot/L5_G10_rpm30/n8",
+      "archive": {
+        "path": "raw_cases/upstream_chamber_30rpm_failure.zip",
+        "sha256": "c2cdd5b74b809de8df8ba09fc9f6853bf36a5849116e98d20f2a5e923eba7186",
+        "bytes": 378022,
+        "file_count": 32,
+        "raw_final_fields_mesh_inputs_logs_preserved": true,
+        "omitted_duplicate": "cell_profiles.csv; regenerable from actual archived fields and mesh"
+      },
+      "case_manifest": {
+        "model": "finite_annular_entry_conditional_study_v1",
+        "entry_geometry": "annular_chamber",
+        "config": {
+          "inner_radius_m": 0.08,
+          "outer_radius_m": 0.081,
+          "length_m": 0.005,
+          "density_kg_m3": 1.2,
+          "dynamic_viscosity_pa_s": 1.81e-05,
+          "rpm": 30,
+          "outer_rpm": 0.0,
+          "delta_pressure_pa": 0.05,
+          "cells": 8
+        },
+        "radial_cells": 8,
+        "axial_cells": 48,
+        "circumferential_cells": 1,
+        "wedge_angle_deg": 0.125,
+        "axial_block_planes_m": [
+          -0.010000000000000009,
+          0.0,
+          0.002,
+          0.003,
+          0.005
+        ],
+        "axial_grading": [
+          0.25,
+          4,
+          1,
+          0.25
+        ],
+        "momentum_relaxation": 0.9,
+        "pressure_relaxation": 0.3,
+        "convergence_protocol": "prescribed_iterations_then_residual_and_field_stability_audit",
+        "convergence_criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "iteration_budget": 1000,
+        "boundary_conditions": {
+          "front_static_pressure_pa": 0.05,
+          "back_static_pressure_pa": 0,
+          "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+          "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+          "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+          "outer_wall": "stationary no slip",
+          "axial_periodicity": false,
+          "body_force": false,
+          "outer_wall_and_shoulder": "Stationary no slip"
+        },
+        "scope": "Specified finite annular upstream chamber, sharp contraction and downstream gap; not an actual rotor/plenum reconstruction.",
+        "corner_limit": "Continuous prescribed wall velocities at the inlet. The sharp stationary shoulder is a geometric corner requiring mesh refinement; no wall torque is qualified.",
+        "inputs_sha256": {
+          "system/blockMeshDict": "ee5203ef37aa45d95e344d47f693170ff5ceba701c12ed1155d7f57163aaebbf",
+          "0/U": "499523c1e8a402559b609e755db110814d9a22dfb5f4828a66ee035da14b76bc",
+          "0/p": "22b04cfee665bc37b683083e56c6e3ebe42ed1d99fa1e0320016af4ff7956be2",
+          "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+          "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+          "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+          "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+          "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+          "system/controlDict": "4c2106f7ef9b009d036419ea1acb947935b93b1fb3828c7eff07bafdd2437fdf"
+        },
+        "upstream_chamber": {
+          "length_m": 0.010000000000000009,
+          "outer_radius_m": 0.085,
+          "inner_radius_m": 0.08,
+          "gap_width_ratio": 5,
+          "length_over_gap": 10
+        },
+        "mesh_cells": 1024,
+        "initial_guess": {
+          "axial_profile": "fully developed reference scaled only for initialization",
+          "scale": 0.7142857142857141,
+          "swirl": "fully developed Couette initial field in each region; boundary profile is specified separately",
+          "pressure": "linear axial initial field"
+        },
+        "executed_mesh_sha256": {
+          "points": "0fdbfd169acbb49c2b1fdd6a4dee219ea292f311bc4a07e85c7a096b6e102ae4",
+          "faces": "b8e950f5058a6cf5cd0235c71a286a84da64c6bbbea9d8744f0ac727050a596b",
+          "owner": "f5b3b8ed5cd23a4b1eda00660ed02cbc3590004a6e35b963a1e0ada5495bed95",
+          "neighbour": "35fbb30de2f301d7dff989e56a46becd6b4f89a08c8950bec58b0f9cf6ef4432",
+          "boundary": "b52c1faa5a86460635f22e481c28027836f3a70a2f26cb1cdeb1585f2ef29043"
+        }
+      },
+      "convergence_audit": {
+        "pass": false,
+        "tests": {
+          "velocity_l2_relative_change": false,
+          "velocity_max_relative_change": false,
+          "pressure_change_over_imposed_pressure": false,
+          "axial_flux_relative_change": false,
+          "significant_component_initial_residual": false,
+          "pressure_initial_residual": false,
+          "cellwise_flux_l1_relative": true
+        },
+        "criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "snapshot_iterations": [
+          900.0,
+          1000.0
+        ],
+        "metrics": {
+          "velocity_l2_relative_change": 0.0007301039194305537,
+          "velocity_max_relative_change": 0.0011792426721410681,
+          "pressure_change_over_imposed_pressure": 4.0426392272752125e-05,
+          "axial_flux_relative_change": 9.2914902276761e-06
+        },
+        "maximum_velocity_component_m_s": {
+          "Ux": 0.0271196105722957,
+          "Uy": 0.2486352036887591,
+          "Uz": 0.05946102659659457
+        },
+        "zero_component_exclusion_threshold_m_s": 2.486368512623742e-11,
+        "excluded_roundoff_components": [],
+        "maximum_initial_residual_over_last20_solves": {
+          "Ux": 4.076331293748387e-06,
+          "Uy": 5.307209009554595e-06,
+          "Uz": 1.850498711476103e-06,
+          "p": 3.726163291187326e-07
+        },
+        "solver_blanket_convergence_message_present": false
+      }
+    },
+    {
+      "id": "interrupted_n32_rotating_source",
+      "description": "Original process interrupted after completed state3100; immutable predecessor of the explicit fresh-directory3100-to6000 restart",
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-short-rotating-v2/L5_G10_rpm10/n32",
+      "archive": {
+        "path": "raw_cases/interrupted_n32_rotating_source.zip",
+        "sha256": "15f28483534c3a896816ade566a27df473f4e3bad813d0434f40e0990902c260",
+        "bytes": 6634410,
+        "file_count": 36,
+        "raw_final_fields_mesh_inputs_logs_preserved": true,
+        "omitted_duplicate": "cell_profiles.csv; regenerable from actual archived fields and mesh"
+      },
+      "case_manifest": {
+        "model": "finite_annular_entry_conditional_study_v1",
+        "entry_geometry": "annular_chamber",
+        "config": {
+          "inner_radius_m": 0.08,
+          "outer_radius_m": 0.081,
+          "length_m": 0.005,
+          "density_kg_m3": 1.2,
+          "dynamic_viscosity_pa_s": 1.81e-05,
+          "rpm": 10,
+          "outer_rpm": 0.0,
+          "delta_pressure_pa": 0.05,
+          "cells": 32
+        },
+        "radial_cells": 32,
+        "axial_cells": 320,
+        "circumferential_cells": 1,
+        "wedge_angle_deg": 0.125,
+        "axial_block_planes_m": [
+          -0.010000000000000009,
+          0.0,
+          0.002,
+          0.003,
+          0.005,
+          0.01500000000000001
+        ],
+        "axial_grading": [
+          0.25,
+          4.0,
+          1.0,
+          0.25,
+          4.0
+        ],
+        "momentum_relaxation": 0.9,
+        "pressure_relaxation": 0.3,
+        "convergence_protocol": "prescribed_iterations_then_residual_and_field_stability_audit",
+        "input_preparation_state": "actual_mesh_initialization_complete",
+        "convergence_criteria": {
+          "significant_component_initial_residual_max": 1e-08,
+          "pressure_initial_residual_max": 1e-08,
+          "velocity_l2_relative_change_max": 1e-07,
+          "velocity_max_relative_change_max": 1e-07,
+          "pressure_change_over_imposed_pressure_max": 1e-07,
+          "axial_flux_relative_change_max": 1e-07,
+          "minimum_snapshot_iteration_separation": 100,
+          "roundoff_component_relative_speed_threshold": 1e-10,
+          "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+          "cellwise_flux_l1_relative_max": 1e-06
+        },
+        "iteration_budget": 6000,
+        "boundary_conditions": {
+          "front_static_pressure_pa": 0.05,
+          "back_static_pressure_pa": 0,
+          "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+          "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+          "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+          "outer_wall": "stationary no slip",
+          "axial_periodicity": false,
+          "body_force": false,
+          "outer_wall_and_shoulder": "Stationary no slip"
+        },
+        "scope": "Specified finite annular upstream/downstream chambers and sharp contraction/expansion; not an actual rotor/plenum reconstruction.",
+        "corner_limit": "Continuous prescribed wall velocities at the inlet. The sharp stationary shoulder is a geometric corner requiring mesh refinement; no wall torque is qualified.",
+        "inputs_sha256": {
+          "system/blockMeshDict": "7613276df8923273b0c9383b208a823af9d2b2893f5ba89250a428e5363c0ecb",
+          "0/U": "30339490db0f6863c57f0e5298e3e23be5e0a93a1695ef75d1538aa6acaace98",
+          "0/p": "0653ce6fe97ba13e3e2aadc0569a3fd6d1da020724a3b6ebd0912b80e07cb1bf",
+          "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+          "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+          "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+          "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+          "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+          "system/controlDict": "8ea7973432f409957d78638c35bee542a11b01fa6a34c0500ce36e4a73240b9f"
+        },
+        "upstream_chamber": {
+          "length_m": 0.010000000000000009,
+          "outer_radius_m": 0.085,
+          "inner_radius_m": 0.08,
+          "gap_width_ratio": 5,
+          "length_over_gap": 10.0
+        },
+        "downstream_chamber": {
+          "length_m": 0.010000000000000009,
+          "outer_radius_m": 0.085,
+          "inner_radius_m": 0.08,
+          "gap_width_ratio": 5,
+          "length_over_gap": 10.0
+        },
+        "mesh_cells": 26624,
+        "gap_axial_cells": 192,
+        "initial_guess": {
+          "method": "OpenFOAM1912 mapFields interpolate from a converged coarser case; no volume-conservative interpolation claim",
+          "startup_only": true,
+          "target_boundary_data": "Original target BCs restored; only mapped internal U and p are retained",
+          "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-canonical-n16/L5_G10_rpm10/n16",
+          "source_time": "4000",
+          "source_manifest_sha256": "85dee1b13996d342d330047419e60dc6a85f5677d0f04128d356a53a360d5b76",
+          "source_convergence_audit_sha256": "4feaa88e4e9089728b5914ee5d2d5a8f4ff804a249ef8734d7d10c1c68b531fb",
+          "source_field_sha256": {
+            "U": "ee54df17d629f7f7b338264f1aa80e8c01562b74a91c0bf2024d4e7b454f3af9",
+            "p": "6bff6ab47a6014db1afceaa1f2ad3db80dfd6a6fa015a7bcd4b4d00ac01c6fa2"
+          }
+        },
+        "executed_mesh_sha256": {
+          "points": "d708692ebb5e2ea52a1f7323a0a23ce8cb9e4181b11de99f60f1d5796ad3debd",
+          "faces": "f287293103fa63a178c06cce15be0dde79e2a2e029b1c3adb181194808479b91",
+          "owner": "82538b22c3081071570e62aa5adc064b330bcb1c96a2b0719ff17ad01b32a421",
+          "neighbour": "00092bd4cff67962ac34bd06fb4328759aefb42423247dee6edc8dea1c049ff3",
+          "boundary": "967cca9c48e907513bd6fa64ad726e02258cd1cf3b0c1b61aebbaf8517dd4bf6"
+        }
+      }
+    }
+  ],
+  "reports": [
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-pilot/entry_study.json",
+      "path": "development_reports/entry-pilot.json",
+      "sha256": "9cd5492ba779982e390e0f31613fcdb73ec87b375fc32eb287dbc8e736b17cca",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-pilot-rotating/entry_study.json",
+      "path": "development_reports/entry-pilot-rotating.json",
+      "sha256": "a89c79b215798fa88d0e05e2e3cc2ec567767abcbafcc36e4ceeb2390d2d4d67",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-protocol-pilots/entry_study.json",
+      "path": "development_reports/entry-protocol-pilots.json",
+      "sha256": "0db9c02722e6cb0d3eae95edf661d95e0cb6250422b7fc7387d5e4c84bcf19f1",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/entry-sweep-n16/entry_study.json",
+      "path": "development_reports/entry-sweep-n16.json",
+      "sha256": "28a4f1af89fe617df2b4f5255a619c68970d6878c4f631d1106474b14c1466b9",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/chamber-pilot/entry_study.json",
+      "path": "development_reports/chamber-pilot.json",
+      "sha256": "c7998b0aafcf5f9416a272e68e01ae1aec77a001cbd44246816159835056c0fd",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-mapping-pilot/entry_study.json",
+      "path": "development_reports/finite-end-mapping-pilot.json",
+      "sha256": "09f4c3fafe6548aed2e6a723a3606de2d2b04613b61d5219211aec3e1d61cf2c",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    },
+    {
+      "source": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-mapping-interpolate/entry_study.json",
+      "path": "development_reports/finite-end-mapping-interpolate.json",
+      "sha256": "2789bfb3870733ab829881d5634104057f3efa856e7a56c43419a16e4f743a72",
+      "interpretation": "Original unmodified exploratory receipt; does not override final study or independent spatial review"
+    }
+  ]
+}

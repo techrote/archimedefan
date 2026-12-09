@@ -1,0 +1,41 @@
+{
+  "status": "executed_with_failures",
+  "started_at_utc": "2026-12-09T00:32:26.209855+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openfoam_version": "v1912"
+  },
+  "source_sha256": {
+    "scripts/run_openfoam_entrance.py": "a5cc5b290c7e2b383eb95d1f7ab4aac841397398e695de28c69b41d36a7ce9a7",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "e62d4ee1363e005aa7b6532d9a719b171372e604783bab01ce43e529511cdc7d",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "configuration_file_sha256": "08dc7bf811bbb803f6220642684a6c6173a3b96a094d282c33aebf834dece600",
+  "cases": {
+    "L5_G10_rpm0": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.005,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.05,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "execution_failed",
+          "radial_cells": 8,
+          "error": "Steady residual controls not met before iteration cap"
+        }
+      ]
+    }
+  },
+  "physical_leakage_prediction_validated": false,
+  "physical_rotor_qualification": false,
+  "elapsed_seconds": 22.043033759000537
+}
