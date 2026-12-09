@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "status": "archive_integrity_pass",
+  "archive_file": "native_replay_overlays.zip",
+  "archive_bytes": 4800368,
+  "archive_sha256": "699c11e858911b2feaccbaefaca66ccf3e609603deb6138a8ac0759e3e304aaf",
+  "git_blob_sha1": "578dc24c26574e56c6233ca9b3b6bc646b773165",
+  "cases": [
+    {
+      "variant": "banded",
+      "source_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2",
+      "original_archive_sha256": "73db1d4ceb857780ab35ac2edb43b0d7cbdecf55839b8884c2317fa3483b88b2",
+      "original_manifest_sha256": "c059e1e2fbfb86a01a6dd7458dc8f6d3aa4bf04d5e5c6cf63dffb084cad49546",
+      "original_reference_count": 25,
+      "audit_source_sha256": "599115e9c9d7b339892a721fb42c957249703301ff5ca63d0cd08c81e9262463",
+      "all_declared_output_hashes_match": true,
+      "all_original_file_references_match_archived_members": true,
+      "flow_solver_rerun_for_packaging": false
+    },
+    {
+      "variant": "same_blade_free_tip",
+      "source_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-free-v2",
+      "original_archive_sha256": "64d0872bc492568468e3329f09db4e595459fe6c59922edd910002b4f393a865",
+      "original_manifest_sha256": "8e0efaaf4cc46d513e87f65a5a872b8fa1dc34348e2cff65467e787dd0e6101c",
+      "original_reference_count": 25,
+      "audit_source_sha256": "599115e9c9d7b339892a721fb42c957249703301ff5ca63d0cd08c81e9262463",
+      "all_declared_output_hashes_match": true,
+      "all_original_file_references_match_archived_members": true,
+      "flow_solver_rerun_for_packaging": false
+    }
+  ],
+  "source_snapshot_commit": "74c53e1804dc7ff04e39ef012e7d32f1d1110855",
+  "source_snapshot_sha256": {
+    "scripts/audit_openfoam_rotor_native.py": "599115e9c9d7b339892a721fb42c957249703301ff5ca63d0cd08c81e9262463",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca",
+    "src/archimedefan/foam_surface.py": "00a123a2eb657c72368674d67dd944738d678c14b03c4f33475b2e5e094db410"
+  },
+  "source_snapshot_scope": "Main auditor hash matches executed receipt; helper snapshots are from the same Git commit, not independently runtime-hashed by the original audit",
+  "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 1376,
+      "sha256": "f589715832e0e539d4637bb86743c0565787d25a00ca9826e075f2d0bb9bd63b"
+    },
+    {
+      "path": "banded/flow_reduction.json",
+      "bytes": 50172,
+      "sha256": "f34a54f1c707f0463aebd9bd268cab0134b8ef9eb5ad837b6cbddb9ccaedf139"
+    },
+    {
+      "path": "banded/log.force_replay",
+      "bytes": 3768,
+      "sha256": "cf839d4dafe1dbf4f01b1a2d19693536ebaecba9b22f19139e5a542316880b83"
+    },
+    {
+      "path": "banded/log.writeCellCentres",
+      "bytes": 2035,
+      "sha256": "653ee46a7c02af37ad91bd81f365e2b59fc35b8124f442d6cea2cc4415100839"
+    },
+    {
+      "path": "banded/log.writeCellVolumes",
+      "bytes": 1841,
+      "sha256": "060827f5ba68774f7aad7a51c73b8c1bf10c62f85149d04b99bf41ed8b954699"
+    },
+    {
+      "path": "banded/native_wall_audit.json",
+      "bytes": 13731,
+      "sha256": "94d9d042337532d800036c6fbefb94c743582292a0cd76df3c6f39f2447fbd77"
+    },
+    {
+      "path": "banded/original_archive_manifest.json",
+      "bytes": 8544,
+      "sha256": "c059e1e2fbfb86a01a6dd7458dc8f6d3aa4bf04d5e5c6cf63dffb084cad49546"
+    },
+    {
+      "path": "banded/postprocess_case/2000/C",
+      "bytes": 5832356,
+      "sha256": "b89a8421e5d90c49cf9eb40bed3321e7b7a88603e7a075544efc83a348ef4f42"
+    },
+    {
+      "path": "banded/postprocess_case/2000/V",
+      "bytes": 1884683,
+      "sha256": "9509872bf50d251f697598bfc17f895c7a50af762ff17b978b5c9e16d6118f96"
+    },
+    {
+      "path": "banded/postprocess_case/postProcessing/rotorForces/0/force.dat",
+      "bytes": 724,
+      "sha256": "26a1b811f31ddfe49382c0f82b10e496b9b409a03fcb49e3ad6270a1490b0962"
+    },
+    {
+      "path": "banded/postprocess_case/postProcessing/rotorForces/0/moment.dat",
+      "bytes": 726,
+      "sha256": "1344849fb7c4561699391974125f68aee67db6db961239a3d4a039243ae9fddb"
+    },
+    {
+      "path": "banded/postprocess_case/system/controlDict",
+      "bytes": 583,
+      "sha256": "70953643c521135d859798f8d31ce8e822c07eeed3d3858f93f1b1623bb2ffb1"
+    },
+    {
+      "path": "force_qualification.json",
+      "bytes": 48022,
+      "sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264"
+    },
+    {
+      "path": "same_blade_free_tip/flow_reduction.json",
+      "bytes": 49599,
+      "sha256": "1f56896c2d4aa196d78bcb921279afbb8182f2bcc3e4d27e764e3de01b20ccc3"
+    },
+    {
+      "path": "same_blade_free_tip/log.force_replay",
+      "bytes": 3763,
+      "sha256": "b0b84fc748138472d428b6a09366743a7f7a667cd2033bb756c4c1395d098163"
+    },
+    {
+      "path": "same_blade_free_tip/log.writeCellCentres",
+      "bytes": 2031,
+      "sha256": "d795f6a146432b953cba8557de3ec3f3c676853c51422d282faa7166fa120749"
+    },
+    {
+      "path": "same_blade_free_tip/log.writeCellVolumes",
+      "bytes": 1837,
+      "sha256": "53b01849e9043e41f8fd9908258053db6d61d78fd4ca1d7ef973ff65721c3a31"
+    },
+    {
+      "path": "same_blade_free_tip/native_wall_audit.json",
+      "bytes": 11411,
+      "sha256": "60a2d00e922c61bb64a5cf7fed89c2eecfa11ab883ab3d0134c75dcaa5061065"
+    },
+    {
+      "path": "same_blade_free_tip/original_archive_manifest.json",
+      "bytes": 8622,
+      "sha256": "8e0efaaf4cc46d513e87f65a5a872b8fa1dc34348e2cff65467e787dd0e6101c"
+    },
+    {
+      "path": "same_blade_free_tip/postprocess_case/2000/C",
+      "bytes": 6119497,
+      "sha256": "6ff4ae14facdb861719c599f273829911bd5197b1308979fae65e36f851b8654"
+    },
+    {
+      "path": "same_blade_free_tip/postprocess_case/2000/V",
+      "bytes": 2018869,
+      "sha256": "1ef604e46dddff35d7365828e9d5961c5fbd69095bccf88b9b9de1e655f2b3e7"
+    },
+    {
+      "path": "same_blade_free_tip/postprocess_case/postProcessing/rotorForces/0/force.dat",
+      "bytes": 726,
+      "sha256": "89e0397508863a8bd0ed5a73f27069a92412eb2a6f3f152fb88e1313bd0b620a"
+    },
+    {
+      "path": "same_blade_free_tip/postprocess_case/postProcessing/rotorForces/0/moment.dat",
+      "bytes": 724,
+      "sha256": "a47444eebffc42636091628ca10baa24bb12d9aaf34ac1dfe8465275e0e8e3ad"
+    },
+    {
+      "path": "same_blade_free_tip/postprocess_case/system/controlDict",
+      "bytes": 583,
+      "sha256": "70953643c521135d859798f8d31ce8e822c07eeed3d3858f93f1b1623bb2ffb1"
+    },
+    {
+      "path": "source_snapshot/scripts/audit_openfoam_rotor_native.py",
+      "bytes": 20818,
+      "sha256": "599115e9c9d7b339892a721fb42c957249703301ff5ca63d0cd08c81e9262463"
+    },
+    {
+      "path": "source_snapshot/scripts/run_openfoam_annulus.py",
+      "bytes": 20998,
+      "sha256": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73"
+    },
+    {
+      "path": "source_snapshot/src/archimedefan/foam_io.py",
+      "bytes": 17103,
+      "sha256": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca"
+    },
+    {
+      "path": "source_snapshot/src/archimedefan/foam_surface.py",
+      "bytes": 4138,
+      "sha256": "00a123a2eb657c72368674d67dd944738d678c14b03c4f33475b2e5e094db410"
+    }
+  ],
+  "member_count": 28,
+  "all_zip_crcs_and_member_hashes_pass": true,
+  "packaging_script_sha256": "c379ccf01c4daa959b73bb25769c555e5dda9bc5dcb5b17e124561c2142e84ef",
+  "spatial_solution_qualified": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false
+}
