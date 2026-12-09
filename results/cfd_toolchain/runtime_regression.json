@@ -1,0 +1,52 @@
+{
+  "model": "annular_runtime_regression_v1",
+  "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/mrf-frame-qualified/n8_a64_frame0",
+  "maintained_case": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/force-qualification/n8_a64_physical10_frame0",
+  "same_physical_config": true,
+  "input_bytes_equal": {
+    "0/U": true,
+    "0/p": true,
+    "constant/MRFProperties": true,
+    "constant/transportProperties": true,
+    "constant/turbulenceProperties": true,
+    "constant/fvOptions": true,
+    "system/blockMeshDict": true,
+    "system/fvSolution": true,
+    "system/fvSchemes": true
+  },
+  "same_control_dictionary_except_function_objects": true,
+  "final_iterations": [
+    60.0,
+    60.0
+  ],
+  "velocity_max_absolute_difference_m_s": 0.0,
+  "velocity_relative_l2_difference": 0.0,
+  "kinematic_pressure_max_absolute_difference_m2_s2": 0.0,
+  "axial_flow_relative_difference": 0.0,
+  "source_sha256": "7464383c5f061f13e303362fd4ac4428a5d7f91a8b75a0ecfb903d25e3487679",
+  "evidence_sha256": {
+    "original": {
+      "case_manifest.json": "5e1bf87e30258e3c488e27018ab132b5262610b73e41a2ec9fdecbdec5936878",
+      "log.simpleFoam": "3e7dbba2aa750064fcafedfb7b56c1b0dd15b83f328c4d03290e644a34947dca"
+    },
+    "maintained": {
+      "case_manifest.json": "0a982ea9b8c54918433d4a1275d4ebfc3ce5c73965e937b00b1ebf35f606818b",
+      "log.simpleFoam": "9035467b229003aa01f6d890a5f07c8782b210086d0d27442b465aa3a642efb4"
+    }
+  },
+  "field_sha256": {
+    "original": {
+      "U": "a4d1cec52db888f2616d21f0541592adebb40fa8f05c76afdbc7cb7af805dfb1",
+      "p": "e4f61612fc06988177ca5088f60647e922e64dfe5f77fa60858a6f8c7405b0ce",
+      "phi": "d36c261f5e53bdab239590aa14e0743c8d47b4ada9fe557e767d7dbbe1f97589"
+    },
+    "maintained": {
+      "U": "452e04f2c74bc4d04e39fdcecd979a6cb7aa2a2e6c65c5fd63a30347dfe1b4fb",
+      "p": "99b48f5bcfd7ebebbfb78027cf10c96571b2624b9f500f327d782bb3d4c73287",
+      "phi": "d8cc81dfc426a17a83cababfbe9235279fd8f5cfe88d836203b3133e4eb9ac1f"
+    }
+  },
+  "scope": "One executed exact annular reference case; not general equivalence of all runtime behavior",
+  "not_rotor_performance_or_safety_evidence": true,
+  "status": "executed_runtime_regression_pass"
+}

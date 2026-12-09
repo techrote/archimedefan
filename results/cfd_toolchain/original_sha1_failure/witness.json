@@ -1,0 +1,11 @@
+{
+  "status": "preserved_original_startup_failure",
+  "files": {
+    "log.simpleFoam": "ab61a02985c3252112524f1347c6062556d00b78a56d83c8b37506088e441ce2",
+    "case_manifest.json": "def74aa8da0a18d07f86b02a2565db9eba1ce1d5c6db363a0418bf9903a92ea2",
+    "system/controlDict": "8813b00a8af520085a05c77044526db2f33038a82257477941d05db0c1796362"
+  },
+  "error": "Fatal IOstream sha1 error before iteration when forces function object enabled",
+  "runtime": "Debian OpenCFD 1912.200626-3+b1",
+  "not_a_numerical_result": true
+}

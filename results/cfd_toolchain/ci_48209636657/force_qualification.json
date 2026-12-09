@@ -1,0 +1,1272 @@
+{
+  "model": "native_force_toolchain_qualification_v1",
+  "status": "executed_qualification_pass",
+  "started_at_utc": "2026-12-09T02:02:13.717911+00:00",
+  "runtime": {
+    "project_directory": "/home/runner/work/archimedefan/archimedefan/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912",
+    "version_environment": "v1912",
+    "simpleFoam_sha256": "dd027d0eb388fb99c8c6ca390a738e188cfdbb655950e9f53eff350f8fa7710d",
+    "libforces_sha256": "3b7a9d654d3382e9993988f83bf3df7bfdf8afc6f4113fe52a9f277555ec3202",
+    "libOpenFOAM_sha256": "1fb4fbbd6e9d6adc9060a09a0becf4f4afbb99b7e6dca34b6a638bde9c921ec2"
+  },
+  "source_sha256": {
+    "/home/runner/work/archimedefan/archimedefan/scripts/qualify_openfoam_forces.py": "363403fba082c5bd06dffe4ced4d65ba8e31bacf59cb9fe9ba5f0914bf20e85f",
+    "/home/runner/work/archimedefan/archimedefan/scripts/run_openfoam_mrf_annulus.py": "77b3243eb29c83bbdc53ea9b876c6b5642955805a24b43a34628ca179e1bcc85",
+    "/home/runner/work/archimedefan/archimedefan/scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "/home/runner/work/archimedefan/archimedefan/src/archimedefan/foam_io.py": "5f12d7cf718ea6e06090d94ec411e4ceb36e443e678e6ffac9780566c9040e45",
+    "/home/runner/work/archimedefan/archimedefan/src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "criteria": {
+    "finest_velocity_flow_relative_error_max": 0.002,
+    "finest_pressure_shape_relative_error_max": 0.01,
+    "finest_force_torque_relative_error_max": 0.002,
+    "frame_force_and_velocity_relative_difference_max": 0.002,
+    "pressure_zero_load_scaled_max": 1e-08,
+    "cellwise_relative_flux_l1_max": 1e-08
+  },
+  "rows": [
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 8
+      },
+      "frame_rpm": 0.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 8,
+      "angular_cells": 64,
+      "axial_cells": 4,
+      "mesh_cells": 2048,
+      "last_iteration": 60.0,
+      "flow_m3_s": 4.002040840629772e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.031135459227876527,
+      "axial_velocity_relative_l2": 0.02298011799336294,
+      "swirl_velocity_relative_l2": 0.004819695396920569,
+      "radial_velocity_linf_m_s": 1.1905267776134393e-05,
+      "radial_pressure_shape_relative_l2": 0.05306087722825007,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 2048,
+        "face_count": 6944,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": -1.675040740419881e-22,
+            "positive_volume_flux_m3_s": 3.7657397386476575e-22,
+            "negative_volume_flux_m3_s": -5.44078047906754e-22
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 0.0,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": -2.507379934138944e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.507379934138944e-07
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": 2.5073799341389434e-07,
+            "positive_volume_flux_m3_s": 2.5073799341389434e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.670068067716287e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.670068067716287e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.670068067716286e-07,
+            "positive_volume_flux_m3_s": 6.670068067716286e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 4.7271383979702773e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 1.5117749560243355e-14,
+        "signed_global_flux_imbalance_over_axial_flux": -3.7717277028505e-16
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "0a982ea9b8c54918433d4a1275d4ebfc3ce5c73965e937b00b1ebf35f606818b",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 60,
+          "last_iteration": 60.0,
+          "total": [
+            2.2052084265679477e-09,
+            -7.415181335639394e-07,
+            4.197056783115243e-07
+          ],
+          "pressure": [
+            -8.249084404091172e-17,
+            1.3111697312412372e-17,
+            -1.1444589739684133e-35
+          ],
+          "viscous": [
+            2.2052085090587916e-09,
+            -7.415181335770511e-07,
+            4.197056783115243e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0428317859175623e-09,
+          "sha256": "d86d804442ec91a6ec38ccc3fb2208653015895c297047bd1919ba97b557d073"
+        },
+        "native_moment": {
+          "sample_count": 60,
+          "last_iteration": 60.0,
+          "total": [
+            2.2245544006922798e-09,
+            -3.205582102204381e-08,
+            -6.21185059725439e-08
+          ],
+          "pressure": [
+            -3.9346917827858746e-20,
+            -2.4770875236739354e-19,
+            -9.864043295490143e-34
+          ],
+          "viscous": [
+            2.2245544007316267e-09,
+            -3.20558210217961e-08,
+            -6.21185059725439e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0238845954948878e-09,
+          "sha256": "2c73facfb0dc81124443dac8f1aa38e4395003c27a6bef02f341ee6d1952472b"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 4.648976167231922e-05,
+        "viscous_axial_force_relative_error": 0.0001095940917055227,
+        "pressure_torque_over_viscous_reference": 1.5878657356678654e-26,
+        "pressure_axial_force_over_viscous_reference": 2.726514334116994e-29
+      },
+      "case": "n8_a64_physical10_frame0"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 8
+      },
+      "frame_rpm": 10.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 8,
+      "angular_cells": 64,
+      "axial_cells": 4,
+      "mesh_cells": 2048,
+      "last_iteration": 60.0,
+      "flow_m3_s": 4.002040840591175e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.031135459217931816,
+      "axial_velocity_relative_l2": 0.022980118012252245,
+      "swirl_velocity_relative_l2": 0.004819695205452034,
+      "radial_velocity_linf_m_s": 1.19208793806959e-05,
+      "radial_pressure_shape_relative_l2": 0.052934741350546606,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 2048,
+        "face_count": 6944,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": -1.4806532964699045e-22,
+            "positive_volume_flux_m3_s": 1.431353331961759e-19,
+            "negative_volume_flux_m3_s": -1.432833985258229e-19
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": -2.38848401874692e-22,
+            "positive_volume_flux_m3_s": 1.1128991358865003e-19,
+            "negative_volume_flux_m3_s": -1.1152876199052472e-19
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": 2.550584237583837e-07,
+            "positive_volume_flux_m3_s": 2.550584237583837e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": -2.550584237583837e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.550584237583837e-07
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.670068067651957e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.670068067651957e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.670068067651956e-07,
+            "positive_volume_flux_m3_s": 6.670068067651956e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 4.517978828814266e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 1.0786566939702008e-14,
+        "signed_global_flux_imbalance_over_axial_flux": -7.478490451930131e-16
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "af4974568fd8c3b75a37fc6c2f8cdfb53c702eef2a85c055758e6c30b7465dbc",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 60,
+          "last_iteration": 60.0,
+          "total": [
+            2.2081003986247138e-09,
+            -7.415181344907566e-07,
+            4.1970567836188406e-07
+          ],
+          "pressure": [
+            1.5835413806865107e-16,
+            8.31975391569715e-18,
+            1.2850123845890486e-34
+          ],
+          "viscous": [
+            2.208100240270576e-09,
+            -7.415181344990764e-07,
+            4.1970567836188406e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0292066179667512e-09,
+          "sha256": "7060f346d1d423700074fc19cd40885e4463e42556fc57ec0e134a4722ec223c"
+        },
+        "native_moment": {
+          "sample_count": 60,
+          "last_iteration": 60.0,
+          "total": [
+            2.2245544034721546e-09,
+            -3.2055812349974736e-08,
+            -6.211850604978669e-08
+          ],
+          "pressure": [
+            -2.496301618675358e-20,
+            4.748754237772381e-19,
+            1.30399939325418e-33
+          ],
+          "viscous": [
+            2.2245544034971177e-09,
+            -3.205581235044961e-08,
+            -6.211850604978669e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.00599737760804e-09,
+          "sha256": "aeb7d8f06dc00102e490353f3734eb44256d13782bcdeeaa393d864249aa7a7e"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 4.648851825550526e-05,
+        "viscous_axial_force_relative_error": 0.00010959397173038177,
+        "pressure_torque_over_viscous_reference": 2.0991148293384613e-26,
+        "pressure_axial_force_over_viscous_reference": 3.061363286751246e-28
+      },
+      "case": "n8_a64_physical10_frame10"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 16
+      },
+      "frame_rpm": 0.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 16,
+      "angular_cells": 128,
+      "axial_cells": 4,
+      "mesh_cells": 8192,
+      "last_iteration": 169.0,
+      "flow_m3_s": 3.911411151733902e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.00778450165378608,
+      "axial_velocity_relative_l2": 0.005743840380203525,
+      "swirl_velocity_relative_l2": 0.0012067620682287914,
+      "radial_velocity_linf_m_s": 2.978607642706653e-06,
+      "radial_pressure_shape_relative_l2": 0.023295350037510893,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 8192,
+        "face_count": 27200,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": 4.663230703267693e-23,
+            "positive_volume_flux_m3_s": 4.8539992320377355e-22,
+            "negative_volume_flux_m3_s": -4.387676161710966e-22
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 0.0,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": -2.507873739542828e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.507873739542828e-07
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": 2.5078737395428313e-07,
+            "positive_volume_flux_m3_s": 2.5078737395428313e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.519018586223162e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.519018586223162e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.519018586223179e-07,
+            "positive_volume_flux_m3_s": 6.519018586223179e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 1.3746186760087999e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 9.057571747730935e-16,
+        "signed_global_flux_imbalance_over_axial_flux": 3.0362908729844408e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "2db6f9e5ebf6a66f389d5eda191484b046c780951ad400c2efb02dfd8d9b64ee",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 169,
+          "last_iteration": 169.0,
+          "total": [
+            1.103783969050245e-09,
+            -7.415190821882346e-07,
+            4.197401727683301e-07
+          ],
+          "pressure": [
+            -1.1744300230128618e-16,
+            3.100501222832799e-17,
+            2.02589272924179e-35
+          ],
+          "viscous": [
+            1.1037840864932473e-09,
+            -7.415190822192396e-07,
+            4.197401727683301e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0697794567746742e-09,
+          "sha256": "347fe0b1e5a388a9aa24ebb8177acf1c20af87549014823846dff0b153f5749a"
+        },
+        "native_moment": {
+          "sample_count": 169,
+          "last_iteration": 169.0,
+          "total": [
+            2.224557246564939e-09,
+            -3.2062296983138563e-08,
+            -6.21206643775479e-08
+          ],
+          "pressure": [
+            -9.30177325003628e-20,
+            -3.5250866789178893e-19,
+            -8.437563268352035e-33
+          ],
+          "viscous": [
+            2.2245572466579566e-09,
+            -3.206229698278605e-08,
+            -6.21206643775479e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0439679230559498e-09,
+          "sha256": "2f56cf92a8c8f63a5e3dcca01eb89472c3c666517b7a6b519f90d45e22c455bb"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 1.174480722632154e-05,
+        "viscous_axial_force_relative_error": 2.7415845855083276e-05,
+        "pressure_torque_over_viscous_reference": 1.3582379157309074e-25,
+        "pressure_axial_force_over_viscous_reference": 4.8264076662424676e-29
+      },
+      "case": "n16_a128_physical10_frame0"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 16
+      },
+      "frame_rpm": 10.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 16,
+      "angular_cells": 128,
+      "axial_cells": 4,
+      "mesh_cells": 8192,
+      "last_iteration": 169.0,
+      "flow_m3_s": 3.9114111517383e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.007784501654919396,
+      "axial_velocity_relative_l2": 0.005743840406644052,
+      "swirl_velocity_relative_l2": 0.0012067620419191332,
+      "radial_velocity_linf_m_s": 2.979415572321624e-06,
+      "radial_pressure_shape_relative_l2": 0.0232846471367059,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 8192,
+        "face_count": 27200,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": -7.584212241345873e-23,
+            "positive_volume_flux_m3_s": 2.770169968797211e-19,
+            "negative_volume_flux_m3_s": -2.7709283900213455e-19
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 1.0282888989799148e-22,
+            "positive_volume_flux_m3_s": 2.4809535054484047e-19,
+            "negative_volume_flux_m3_s": -2.4799252165494247e-19
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": 2.5500904326603206e-07,
+            "positive_volume_flux_m3_s": 2.5500904326603206e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": -2.5500904326603174e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.5500904326603174e-07
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.519018586230491e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.519018586230491e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.519018586230507e-07,
+            "positive_volume_flux_m3_s": 6.519018586230507e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 1.1205221793445106e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 9.623806286661115e-16,
+        "signed_global_flux_imbalance_over_axial_flux": 3.1253314586867347e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "7b27077797e19822fe1b78ffbbe44dfea565a182fd55b3b17e2be4fe8f81a202",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 169,
+          "last_iteration": 169.0,
+          "total": [
+            1.1040836884341492e-09,
+            -7.415190822441803e-07,
+            4.197401728272023e-07
+          ],
+          "pressure": [
+            2.0592837337665767e-16,
+            3.1168197410434533e-17,
+            -7.356118159617616e-35
+          ],
+          "viscous": [
+            1.104083482505776e-09,
+            -7.415190822753485e-07,
+            4.197401728272023e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0640466013467694e-09,
+          "sha256": "9d9dac23f9c307f39b03d874241d5150f97d83923140b669c9149bc05627c0c0"
+        },
+        "native_moment": {
+          "sample_count": 169,
+          "last_iteration": 169.0,
+          "total": [
+            2.2245572467323586e-09,
+            -3.206229608847795e-08,
+            -6.212066438224832e-08
+          ],
+          "pressure": [
+            -9.350807636231207e-20,
+            6.17603828358848e-19,
+            9.366162663199364e-33
+          ],
+          "viscous": [
+            2.224557246825867e-09,
+            -3.206229608909556e-08,
+            -6.212066438224832e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 1.0390057017600205e-09,
+          "sha256": "27226a334d5522d19f4ee885a1f0bb31ff1f1fbecc47d10c4083e49cd8cd21ce"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 1.1744731561402766e-05,
+        "viscous_axial_force_relative_error": 2.741570560027551e-05,
+        "pressure_torque_over_viscous_reference": 1.5077193319280694e-25,
+        "pressure_axial_force_over_viscous_reference": 1.7524928426319726e-28
+      },
+      "case": "n16_a128_physical10_frame10"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 32
+      },
+      "frame_rpm": 0.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "axial_cells": 4,
+      "mesh_cells": 32768,
+      "last_iteration": 517.0,
+      "flow_m3_s": 3.888751175020793e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.001946104089985301,
+      "axial_velocity_relative_l2": 0.0014358076049588557,
+      "swirl_velocity_relative_l2": 0.00030179248357762266,
+      "radial_velocity_linf_m_s": 7.41856613994692e-07,
+      "radial_pressure_shape_relative_l2": 0.009095728111367753,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 32768,
+        "face_count": 107648,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": -1.0515533537080364e-22,
+            "positive_volume_flux_m3_s": 4.0049758814344795e-22,
+            "negative_volume_flux_m3_s": -5.056529235142516e-22
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 0.0,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": -2.5079971962698473e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.5079971962698473e-07
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": 2.5079971962698483e-07,
+            "positive_volume_flux_m3_s": 2.5079971962698483e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.481251958367981e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.481251958367981e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.481251958367997e-07,
+            "positive_volume_flux_m3_s": 6.481251958367997e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 2.0900296989309778e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 2.2646430499532437e-15,
+        "signed_global_flux_imbalance_over_axial_flux": 2.708948519532983e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "93fd25ccca72589b18850b448728bb4976ccb53db4b5cc3b597bedd3486811cb",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            5.499061574905762e-10,
+            -7.415193711711811e-07,
+            4.197487820621946e-07
+          ],
+          "pressure": [
+            -1.7899304815077455e-16,
+            1.0122699191026362e-16,
+            -7.142698554558537e-35
+          ],
+          "viscous": [
+            5.499063364836243e-10,
+            -7.415193712724081e-07,
+            4.197487820621946e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.436944455596163e-10,
+          "sha256": "f5d080aacc297959992dc38d00b13ace0544ac4e4f06cae7c4159c68493288b8"
+        },
+        "native_moment": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            2.2245581135136768e-09,
+            -3.206475045773071e-08,
+            -6.212120833348663e-08
+          ],
+          "pressure": [
+            -3.036793145720162e-19,
+            -5.37091794479409e-19,
+            8.958356812451415e-33
+          ],
+          "viscous": [
+            2.2245581138173563e-09,
+            -3.206475045719362e-08,
+            -6.212120833348663e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.268740454898456e-10,
+          "sha256": "375b261c31d60179198b1989d6bc9a675f5fd56edb7919e49c21529753464d5c"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 2.9884689688453037e-06,
+        "viscous_axial_force_relative_error": 6.905400603440803e-06,
+        "pressure_torque_over_viscous_reference": 1.4420727286225457e-25,
+        "pressure_axial_force_over_viscous_reference": 1.7016485899666753e-28
+      },
+      "case": "n32_a256_physical10_frame0"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 32
+      },
+      "frame_rpm": 10.0,
+      "physical_wall_rpm": 10.0,
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "axial_cells": 4,
+      "mesh_cells": 32768,
+      "last_iteration": 517.0,
+      "flow_m3_s": 3.888751175020907e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.001946104090014611,
+      "axial_velocity_relative_l2": 0.0014358076050020143,
+      "swirl_velocity_relative_l2": 0.0003017924840515268,
+      "radial_velocity_linf_m_s": 7.418566139838521e-07,
+      "radial_pressure_shape_relative_l2": 0.009095728181820015,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 32768,
+        "face_count": 107648,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": -8.728047932141293e-23,
+            "positive_volume_flux_m3_s": 5.254145139173878e-19,
+            "negative_volume_flux_m3_s": -5.255017943967092e-19
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 4.342698215903997e-23,
+            "positive_volume_flux_m3_s": 5.690353794571859e-19,
+            "negative_volume_flux_m3_s": -5.689919524750269e-19
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": 2.549966976011114e-07,
+            "positive_volume_flux_m3_s": 2.549966976011114e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": -2.549966976011112e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.549966976011112e-07
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.481251958368169e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.481251958368169e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.481251958368186e-07,
+            "positive_volume_flux_m3_s": 6.481251958368186e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 2.1166153303075334e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 2.4929576924098255e-15,
+        "signed_global_flux_imbalance_over_axial_flux": 2.749484330443969e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "eab6cf1742c6507da488806f53d6c5ee7a4a8ddfbf54e850b112cf6fb26d24a7",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            5.499064872173502e-10,
+            -7.415193711724545e-07,
+            4.1974878206225164e-07
+          ],
+          "pressure": [
+            1.5022930400963824e-16,
+            1.0119871397485463e-16,
+            -4.620167497767966e-35
+          ],
+          "viscous": [
+            5.499063369880462e-10,
+            -7.415193712736532e-07,
+            4.1974878206225164e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.435261194208926e-10,
+          "sha256": "7e8e256e5d28fb17db165d8274474d760ccc445a39a23e4fc3a677a5cd6d0be0"
+        },
+        "native_moment": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            2.224558113517083e-09,
+            -3.206475045674589e-08,
+            -6.212120833359085e-08
+          ],
+          "pressure": [
+            -3.0359796738495526e-19,
+            4.506720376278745e-19,
+            1.1425437748008003e-33
+          ],
+          "viscous": [
+            2.224558113820681e-09,
+            -3.2064750457196564e-08,
+            -6.212120833359085e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.270063156161764e-10,
+          "sha256": "3ad01d06abb133c9deb81a338b1a5c56a8d6b1de62d21dacf856028e744e7f01"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": -6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 2.988467291076269e-06,
+        "viscous_axial_force_relative_error": 6.905400467660527e-06,
+        "pressure_torque_over_viscous_reference": 1.8392114239160634e-26,
+        "pressure_axial_force_over_viscous_reference": 1.1006906490501665e-28
+      },
+      "case": "n32_a256_physical10_frame10"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": -10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 32
+      },
+      "frame_rpm": 0.0,
+      "physical_wall_rpm": -10.0,
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "axial_cells": 4,
+      "mesh_cells": 32768,
+      "last_iteration": 517.0,
+      "flow_m3_s": 3.8887511750207815e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.0019461040899821924,
+      "axial_velocity_relative_l2": 0.0014358076049749463,
+      "swirl_velocity_relative_l2": 0.00030179248357518207,
+      "radial_velocity_linf_m_s": 7.418566150028053e-07,
+      "radial_pressure_shape_relative_l2": 0.009095728110929268,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 32768,
+        "face_count": 107648,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": 1.0515533537080364e-22,
+            "positive_volume_flux_m3_s": 5.056529235142516e-22,
+            "negative_volume_flux_m3_s": -4.0049758814344795e-22
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": 0.0,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": 2.5079971962698716e-07,
+            "positive_volume_flux_m3_s": 2.5079971962698716e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": -2.507997196269874e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.507997196269874e-07
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.48125195836796e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.48125195836796e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.481251958367976e-07,
+            "positive_volume_flux_m3_s": 6.481251958367976e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 2.1199087279545204e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 2.783485351652049e-15,
+        "signed_global_flux_imbalance_over_axial_flux": 2.5519783195492437e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "22019da7b9e28da22ea87393191b9124cd0edad7607007013184bb5c5fdf4919",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            5.499061310467172e-10,
+            7.415193711715091e-07,
+            4.1974878206225725e-07
+          ],
+          "pressure": [
+            -2.0543771298340495e-16,
+            -1.0124421037544737e-16,
+            2.824967834028347e-35
+          ],
+          "viscous": [
+            5.499063364844301e-10,
+            7.415193712727534e-07,
+            4.1974878206225725e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.436875522505823e-10,
+          "sha256": "a3ac0b2836b2acabb767452ae5943200847d50cab83c6805bbea80deeaa81588"
+        },
+        "native_moment": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            -2.224558113514678e-09,
+            -3.206475045781493e-08,
+            6.212120833351579e-08
+          ],
+          "pressure": [
+            3.037431326409279e-19,
+            -6.164790566383292e-19,
+            -8.260294312144219e-34
+          ],
+          "viscous": [
+            -2.2245581138184213e-09,
+            -3.206475045719845e-08,
+            6.212120833351579e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.264055175480269e-10,
+          "sha256": "62c3151fbfe2e0828c47c35c98094c54f558eaf591705076a147d19d68b2b545"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": 6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 2.988468499554031e-06,
+        "viscous_axial_force_relative_error": 6.905400454337851e-06,
+        "pressure_torque_over_viscous_reference": 1.3297020209534897e-26,
+        "pressure_axial_force_over_viscous_reference": 6.730092968024825e-29
+      },
+      "case": "n32_a256_physicalminus10_frame0"
+    },
+    {
+      "status": "executed_exact_reference_comparison",
+      "physical_config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": -10.0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 32
+      },
+      "frame_rpm": -10.0,
+      "physical_wall_rpm": -10.0,
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "axial_cells": 4,
+      "mesh_cells": 32768,
+      "last_iteration": 517.0,
+      "flow_m3_s": 3.8887511750207815e-06,
+      "exact_flow_m3_s": 3.881197959797189e-06,
+      "flow_relative_error": 0.0019461040899821924,
+      "axial_velocity_relative_l2": 0.0014358076049569156,
+      "swirl_velocity_relative_l2": 0.0003017924840496275,
+      "radial_velocity_linf_m_s": 7.418566145448186e-07,
+      "radial_pressure_shape_relative_l2": 0.009095728181386046,
+      "mass_conservation": {
+        "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count": 32768,
+        "face_count": 107648,
+        "patches": {
+          "inner": {
+            "outward_volume_flux_m3_s": 8.728047932141293e-23,
+            "positive_volume_flux_m3_s": 5.255017943967092e-19,
+            "negative_volume_flux_m3_s": -5.254145139173878e-19
+          },
+          "outer": {
+            "outward_volume_flux_m3_s": -4.342698215903997e-23,
+            "positive_volume_flux_m3_s": 5.689919524750269e-19,
+            "negative_volume_flux_m3_s": -5.690353794571859e-19
+          },
+          "wedgeMinus": {
+            "outward_volume_flux_m3_s": -2.5499669760110924e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -2.5499669760110924e-07
+          },
+          "wedgePlus": {
+            "outward_volume_flux_m3_s": 2.5499669760110903e-07,
+            "positive_volume_flux_m3_s": 2.5499669760110903e-07,
+            "negative_volume_flux_m3_s": 0.0
+          },
+          "front": {
+            "outward_volume_flux_m3_s": -6.481251958367961e-07,
+            "positive_volume_flux_m3_s": 0.0,
+            "negative_volume_flux_m3_s": -6.481251958367961e-07
+          },
+          "back": {
+            "outward_volume_flux_m3_s": 6.481251958367978e-07,
+            "positive_volume_flux_m3_s": 6.481251958367978e-07,
+            "negative_volume_flux_m3_s": 0.0
+          }
+        },
+        "normalizing_axial_patches": [
+          "front",
+          "back"
+        ],
+        "sum_abs_cell_flux_imbalance_over_axial_flux": 2.1699703696929988e-14,
+        "max_abs_cell_flux_imbalance_over_axial_flux": 2.7808630223925586e-15,
+        "signed_global_flux_imbalance_over_axial_flux": 2.4720112986209282e-15
+      },
+      "norm_definition": "Unweighted cell-sample L2; pressure gauge offset removed",
+      "input_manifest_sha256": "1ab994db1d7bb667418da4701546380ac045bd8388a59812b4c4c7bbb0f88d0f",
+      "force_output_files": [
+        "postProcessing/innerForces/0/force.dat",
+        "postProcessing/innerForces/0/moment.dat"
+      ],
+      "not_a_fan_prediction": true,
+      "not_a_rotor_safety_assessment": true,
+      "force_verification": {
+        "native_force": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            5.499064715802146e-10,
+            7.415193711724187e-07,
+            4.1974878206220876e-07
+          ],
+          "pressure": [
+            1.3459186875426667e-16,
+            -1.0105761691799661e-16,
+            5.479786037528171e-35
+          ],
+          "viscous": [
+            5.499063369883459e-10,
+            7.415193712734763e-07,
+            4.1974878206220876e-07
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.436300671844429e-10,
+          "sha256": "ba1b7628875d37dc9fc361c748a5a1ff8fb265aa323ab32b0731381746c733ad"
+        },
+        "native_moment": {
+          "sample_count": 517,
+          "last_iteration": 517.0,
+          "total": [
+            -2.2245581135169967e-09,
+            -3.206475045678944e-08,
+            6.212120833357631e-08
+          ],
+          "pressure": [
+            3.031847066208733e-19,
+            4.037198849332406e-19,
+            -8.860733830411181e-33
+          ],
+          "viscous": [
+            -2.2245581138201815e-09,
+            -3.2064750457193156e-08,
+            6.212120833357631e-08
+          ],
+          "porous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_relative_change": 8.265297836359914e-10,
+          "sha256": "eb523fdb2cc05b2d4b691d0ed4545e2f6cf1ab19b162788b944409b6da0d639b"
+        },
+        "exact_reference": {
+          "sector_angle_deg": 60.0,
+          "inner_viscous_torque_z_nm": 6.212139398134484e-08,
+          "inner_viscous_axial_force_n": 4.1975168061570326e-07,
+          "inner_pressure_torque_z_nm": 0.0,
+          "inner_pressure_axial_force_n": 0.0,
+          "sign_convention": "Fluid force on solid; positive inner-wall rotation gives negative resisting torque",
+          "reference_surface": "Exact circular cylinder, before numerical polygonal wall approximation"
+        },
+        "viscous_torque_relative_error": 2.9884675252223047e-06,
+        "viscous_axial_force_relative_error": 6.905400569801046e-06,
+        "pressure_torque_over_viscous_reference": 1.4263578555677732e-25,
+        "pressure_axial_force_over_viscous_reference": 1.3054828105727344e-28
+      },
+      "case": "n32_a256_physicalminus10_frameminus10"
+    }
+  ],
+  "frame_comparisons": [
+    {
+      "radial_cells": 8,
+      "angular_cells": 64,
+      "physical_wall_rpm": 10.0,
+      "frames_rpm": [
+        0.0,
+        10.0
+      ],
+      "absolute_velocity_relative_l2_difference": 2.316988796461502e-07,
+      "axial_flow_relative_difference": 9.644507414918735e-12,
+      "viscous_torque_relative_difference": 1.243474656575927e-09,
+      "viscous_axial_force_relative_difference": 1.199882415647835e-10
+    },
+    {
+      "radial_cells": 16,
+      "angular_cells": 128,
+      "physical_wall_rpm": 10.0,
+      "frames_rpm": [
+        0.0,
+        10.0
+      ],
+      "absolute_velocity_relative_l2_difference": 8.322564671144234e-09,
+      "axial_flow_relative_difference": 1.1244338793403585e-12,
+      "viscous_torque_relative_difference": 7.5665917975698e-11,
+      "viscous_axial_force_relative_difference": 1.402586935483896e-10
+    },
+    {
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "physical_wall_rpm": 10.0,
+      "frames_rpm": [
+        0.0,
+        10.0
+      ],
+      "absolute_velocity_relative_l2_difference": 1.5823741947347525e-12,
+      "axial_flow_relative_difference": 2.90878432451791e-14,
+      "viscous_torque_relative_difference": 1.6777690348135366e-12,
+      "viscous_axial_force_relative_difference": 1.3589129821411916e-13
+    },
+    {
+      "radial_cells": 32,
+      "angular_cells": 256,
+      "physical_wall_rpm": -10.0,
+      "frames_rpm": [
+        0.0,
+        -10.0
+      ],
+      "absolute_velocity_relative_l2_difference": 1.5826654226853426e-12,
+      "axial_flow_relative_difference": 0.0,
+      "viscous_torque_relative_difference": 9.743317264110374e-13,
+      "viscous_axial_force_relative_difference": 1.155742168634788e-13
+    }
+  ],
+  "not_a_rotor_performance_or_safety_result": true,
+  "elapsed_seconds": 308.478044857,
+  "finest_flow_gate_pass": true,
+  "finest_force_gate_pass": true,
+  "finest_frame_gate_pass": true
+}
