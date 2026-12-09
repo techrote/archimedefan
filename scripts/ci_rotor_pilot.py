@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--variant",choices=("banded","same_blade_free_tip"),required=True)
     parser.add_argument("--openfoam-bashrc",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--flow-m3-s",type=float,default=.0006)
     args=parser.parse_args()
     root=args.output.resolve()
     if root.exists() and any(root.iterdir()):
@@ -33,6 +34,7 @@ def main():
         raise RuntimeError("The explicit maintained runtime did not initialize")
     receipt={"recorded_utc":datetime.now(timezone.utc).isoformat(),"variant":args.variant,
              "openfoam_bashrc":str(args.openfoam_bashrc.resolve()),"commands":[],
+             "requested_full_housing_flow_m3_s":args.flow_m3_s,
              "openfoam_version":env.get("WM_PROJECT_VERSION"),"executables":{},
              "scope":"Coarse laminar periodic flow pilot; no spatial or physical qualification. Force files require separate verified reduction."}
     for name in ("simpleFoam","checkMesh"):
@@ -43,7 +45,7 @@ def main():
              "--resolution-config","configs/geometry_cfd_sector_coarse32.json"]
     if args.variant=="same_blade_free_tip":command.append("--unbanded")
     commands=[command,[sys.executable,"scripts/run_openfoam_rotor.py","--mesh-case",str(mesh),
-                      "--output",str(root/"flow"),"--rpm","10","--flow-m3-s","0.0006",
+                      "--output",str(root/"flow"),"--rpm","10","--flow-m3-s",str(args.flow_m3_s),
                       "--iterations","2000","--timeout","2400","--allow-coarse-geometry","--with-forces"]]
     for index, command in enumerate(commands):
         log=root/f"orchestration-{index}.log"

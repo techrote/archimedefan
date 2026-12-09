@@ -1,0 +1,53 @@
+{
+  "format": "sha256_segmented_binary_v1",
+  "archive_filename": "native-force-ci48209636657.zip",
+  "archive_bytes": 34730592,
+  "archive_sha256": "5ae2bd4b3b55f263598ae372569d11b14033fd4010832db0e6fe27ef318f79e1",
+  "github_run_id": 48209636657,
+  "github_artifact_id": 16241110120,
+  "github_artifact_url": "https://github.com/techrote/archimedefan/actions/runs/48209636657/artifacts/16241110120",
+  "source_commit": "dd7e83a8287ca5d736a108619c5790e448416f2a",
+  "archive_layout": "GitHub outer ZIP contains force-evidence.zip; inner ZIP contains all original cases and runtime receipt",
+  "segments": [
+    {
+      "index": 1,
+      "file": "native-force-ci48209636657.zip.part01",
+      "offset": 0,
+      "bytes": 7000000,
+      "sha256": "a1e1989f52c1b6023e00bc15b5ca5e4ed22ec94138a19c4fe54c21b6d8e6f00f",
+      "git_blob_sha1": "9e0b7d4b7cde46a67c84163d8b78b4592567d1c8"
+    },
+    {
+      "index": 2,
+      "file": "native-force-ci48209636657.zip.part02",
+      "offset": 7000000,
+      "bytes": 7000000,
+      "sha256": "8eb93a75433303a189a64b3459a1e6c514696f49df973c86404c327e97c3a2c8",
+      "git_blob_sha1": "cf24f16bd07348f4d65ee2634a999d97f356ffbe"
+    },
+    {
+      "index": 3,
+      "file": "native-force-ci48209636657.zip.part03",
+      "offset": 14000000,
+      "bytes": 7000000,
+      "sha256": "8781668b54c58055b773f8eb5f31c5a2dc5fc737c6f1f938705d81b09fc7038f",
+      "git_blob_sha1": "a3ae208833b28ee513279aaf18c500b7097a071c"
+    },
+    {
+      "index": 4,
+      "file": "native-force-ci48209636657.zip.part04",
+      "offset": 21000000,
+      "bytes": 7000000,
+      "sha256": "f833b38eb85901b2f180d5c308f0beb6d4339c16457ba2b0bfc1d28d51e85191",
+      "git_blob_sha1": "e1cf648d8361bd4661c6b2736ab8845a6e183418"
+    },
+    {
+      "index": 5,
+      "file": "native-force-ci48209636657.zip.part05",
+      "offset": 28000000,
+      "bytes": 6730592,
+      "sha256": "6f14511b5f11adbf575ee2a040176a177b7785cf6a8b0a2e149d3644f9c7753e",
+      "git_blob_sha1": "4cc11ec44cc323fbc2ed1bb53da8ab23f1e35f79"
+    }
+  ]
+}

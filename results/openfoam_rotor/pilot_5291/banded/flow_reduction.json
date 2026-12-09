@@ -1,0 +1,1203 @@
+{
+  "status": "executed_iterative_criteria_pass",
+  "criteria_pass": true,
+  "checks": {
+    "velocity_l2_relative_change": true,
+    "velocity_linf_relative_change": true,
+    "pressure_change_over_dynamic_scale": true,
+    "terminal_pressure_rise_change_over_dynamic_scale": true,
+    "delivered_flow_relative_error": true,
+    "outlet_reverse_flow_fraction": true,
+    "cellwise_relative_flux_l1": true,
+    "pressure_residual": true,
+    "significant_velocity_residuals": true
+  },
+  "metrics": {
+    "velocity_l2_relative_change": 2.3919055724783402e-12,
+    "velocity_linf_relative_change": 8.10962005214116e-12,
+    "pressure_change_over_dynamic_scale": 1.5839581730318209e-12,
+    "terminal_pressure_rise_change_over_dynamic_scale": 1.3588577481627632e-12,
+    "delivered_flow_relative_error": 1.9310619769896675e-10,
+    "outlet_reverse_flow_fraction": 0.0,
+    "cellwise_relative_flux_l1": 1.7852284499880966e-11
+  },
+  "last20_initial_residual_maxima": {
+    "Ux": 7.872966917316562e-14,
+    "Uy": 1.071637332710933e-13,
+    "Uz": 7.200405146527134e-14,
+    "p": 1.120527937937239e-11
+  },
+  "significant_velocity_components": {
+    "Ux": true,
+    "Uy": true,
+    "Uz": true
+  },
+  "component_maxima_m_s": [
+    0.079040217722252,
+    0.07321189447472261,
+    0.0684414643840749
+  ],
+  "roundoff_component_threshold_m_s": 7.975672769794798e-12,
+  "dynamic_pressure_normalization_pa": 0.004003111545081843,
+  "snapshot_iterations": [
+    1900.0,
+    2000.0
+  ],
+  "terminal_fluxes": {
+    "patches": {
+      "inlet": {
+        "area_mean_static_pressure_pa": 0.0022495706859282285,
+        "pressure_boundary_evaluation": "Explicit native boundary values when written; an omitted declared zeroGradient value is evaluated from actual adjacent owner-cell p, matching patchInternalField()",
+        "outward_volume_flux_m3_s": -0.0006000000000000001,
+        "outward_pressure_work_w": -1.349714604455439e-06,
+        "outward_total_kinetic_power_w": -6.09738235507937e-07,
+        "outward_axial_kinetic_power_w": -6.09738235507937e-07,
+        "outward_swirl_kinetic_power_w": 0.0,
+        "outward_radial_kinetic_power_w": 0.0,
+        "outward_angular_momentum_flux_nm": 0.0,
+        "boundary_U_dot_Sf_minus_phi_l1_over_flux": 1.7061427314518746e-16,
+        "reverse_fraction": 0.0,
+        "actual_area_m2": 0.0206054496362858,
+        "plane_z_m": -0.3200000000000001
+      },
+      "outlet": {
+        "area_mean_static_pressure_pa": 0.0,
+        "pressure_boundary_evaluation": "Explicit native boundary values when written; an omitted declared zeroGradient value is evaluated from actual adjacent owner-cell p, matching patchInternalField()",
+        "outward_volume_flux_m3_s": 0.0005999999998841362,
+        "outward_pressure_work_w": 0.0,
+        "outward_total_kinetic_power_w": 5.399386280039251e-07,
+        "outward_axial_kinetic_power_w": 5.353023313098317e-07,
+        "outward_swirl_kinetic_power_w": 4.632538052483739e-09,
+        "outward_radial_kinetic_power_w": 3.758641609638593e-12,
+        "outward_angular_momentum_flux_nm": -1.0820068580418891e-07,
+        "boundary_U_dot_Sf_minus_phi_l1_over_flux": 6.166176187075366e-05,
+        "reverse_fraction": 0.0,
+        "actual_area_m2": 0.020605449636285803,
+        "plane_z_m": 0.8000000000000002
+      }
+    },
+    "static_to_static_pressure_rise_pa": -0.0022495706859282285,
+    "sign": "Transport positive outward from the domain; incoming terms normally negative",
+    "advecting_flux": "Actual pressure-corrected solver phi; terminal planes are outside MRF zone",
+    "pressure_definition": "Outlet minus inlet area-mean static pressure at the specified far boundary planes, including duct losses; also report actual pressure-work flux",
+    "energy_ledger_complete": false,
+    "unavailable_terms": "Wall work, internal dissipation and end-plane viscous stress work are not reconstructed by this terminal reduction",
+    "efficiency_reported": false
+  },
+  "mass_conservation": {
+    "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+    "cell_count": 85416,
+    "face_count": 263458,
+    "patches": {
+      "inlet": {
+        "outward_volume_flux_m3_s": -0.00010000000000000002,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -0.00010000000000000002
+      },
+      "outlet": {
+        "outward_volume_flux_m3_s": 9.999999998068937e-05,
+        "positive_volume_flux_m3_s": 9.999999998068937e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "housing": {
+        "outward_volume_flux_m3_s": 1.9326123311089307e-14,
+        "positive_volume_flux_m3_s": 1.6558118914497392e-10,
+        "negative_volume_flux_m3_s": -1.6556186302166282e-10
+      },
+      "rotorHub": {
+        "outward_volume_flux_m3_s": 0.0,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "rotorBlade": {
+        "outward_volume_flux_m3_s": 0.0,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "rotorBandInner": {
+        "outward_volume_flux_m3_s": 0.0,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "rotorBandOuter": {
+        "outward_volume_flux_m3_s": 0.0,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "rotorBandEnds": {
+        "outward_volume_flux_m3_s": 0.0,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_000": {
+        "outward_volume_flux_m3_s": -3.3471624374751877e-12,
+        "positive_volume_flux_m3_s": 2.477990208929396e-12,
+        "negative_volume_flux_m3_s": -5.8251526464045835e-12
+      },
+      "cyclicPlus_000": {
+        "outward_volume_flux_m3_s": 3.3471624374531244e-12,
+        "positive_volume_flux_m3_s": 5.825152646382519e-12,
+        "negative_volume_flux_m3_s": -2.477990208929394e-12
+      },
+      "cyclicMinus_001": {
+        "outward_volume_flux_m3_s": -2.6649124026319562e-12,
+        "positive_volume_flux_m3_s": 1.318960732063848e-12,
+        "negative_volume_flux_m3_s": -3.983873134695804e-12
+      },
+      "cyclicPlus_001": {
+        "outward_volume_flux_m3_s": 2.664912402616423e-12,
+        "positive_volume_flux_m3_s": 3.983873134680266e-12,
+        "negative_volume_flux_m3_s": -1.318960732063843e-12
+      },
+      "cyclicMinus_002": {
+        "outward_volume_flux_m3_s": -1.1328079294879047e-12,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.1328079294879047e-12
+      },
+      "cyclicPlus_002": {
+        "outward_volume_flux_m3_s": 1.1328079294723052e-12,
+        "positive_volume_flux_m3_s": 1.1328079294723052e-12,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_003": {
+        "outward_volume_flux_m3_s": 3.1417806304421964e-14,
+        "positive_volume_flux_m3_s": 1.674627227907279e-12,
+        "negative_volume_flux_m3_s": -1.6432094216028572e-12
+      },
+      "cyclicPlus_003": {
+        "outward_volume_flux_m3_s": -3.1417806372933587e-14,
+        "positive_volume_flux_m3_s": 1.643209421493267e-12,
+        "negative_volume_flux_m3_s": -1.6746272278662003e-12
+      },
+      "cyclicMinus_004": {
+        "outward_volume_flux_m3_s": -3.3367608522928737e-12,
+        "positive_volume_flux_m3_s": 9.26386239362062e-13,
+        "negative_volume_flux_m3_s": -4.263147091654937e-12
+      },
+      "cyclicPlus_004": {
+        "outward_volume_flux_m3_s": 3.33676085248922e-12,
+        "positive_volume_flux_m3_s": 4.263147091655073e-12,
+        "negative_volume_flux_m3_s": -9.26386239165853e-13
+      },
+      "cyclicMinus_005": {
+        "outward_volume_flux_m3_s": -8.107580580267433e-12,
+        "positive_volume_flux_m3_s": 6.068211884526402e-14,
+        "negative_volume_flux_m3_s": -8.168262699112697e-12
+      },
+      "cyclicPlus_005": {
+        "outward_volume_flux_m3_s": 8.107580580675443e-12,
+        "positive_volume_flux_m3_s": 8.168262699523385e-12,
+        "negative_volume_flux_m3_s": -6.068211884794273e-14
+      },
+      "cyclicMinus_006": {
+        "outward_volume_flux_m3_s": -8.258030352958996e-12,
+        "positive_volume_flux_m3_s": 4.4015993940504737e-13,
+        "negative_volume_flux_m3_s": -8.698190292364042e-12
+      },
+      "cyclicPlus_006": {
+        "outward_volume_flux_m3_s": 8.25803035315537e-12,
+        "positive_volume_flux_m3_s": 8.698190292775784e-12,
+        "negative_volume_flux_m3_s": -4.401599396204127e-13
+      },
+      "cyclicMinus_007": {
+        "outward_volume_flux_m3_s": -1.3424799975383532e-11,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.3424799975383532e-11
+      },
+      "cyclicPlus_007": {
+        "outward_volume_flux_m3_s": 1.3424799975156366e-11,
+        "positive_volume_flux_m3_s": 1.3424799975156366e-11,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_008": {
+        "outward_volume_flux_m3_s": 5.542440036671308e-12,
+        "positive_volume_flux_m3_s": 1.469754590381265e-11,
+        "negative_volume_flux_m3_s": -9.15510586714134e-12
+      },
+      "cyclicPlus_008": {
+        "outward_volume_flux_m3_s": -5.542440035945543e-12,
+        "positive_volume_flux_m3_s": 9.155105867764879e-12,
+        "negative_volume_flux_m3_s": -1.4697545903710422e-11
+      },
+      "cyclicMinus_009": {
+        "outward_volume_flux_m3_s": -1.0478816075305673e-10,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.0478816075305673e-10
+      },
+      "cyclicPlus_009": {
+        "outward_volume_flux_m3_s": 1.0478816075304104e-10,
+        "positive_volume_flux_m3_s": 1.0478816075304104e-10,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_010": {
+        "outward_volume_flux_m3_s": 6.62468128540121e-10,
+        "positive_volume_flux_m3_s": 6.733335303674772e-10,
+        "negative_volume_flux_m3_s": -1.086540182735609e-11
+      },
+      "cyclicPlus_010": {
+        "outward_volume_flux_m3_s": -6.624681285403489e-10,
+        "positive_volume_flux_m3_s": 1.0865401827132426e-11,
+        "negative_volume_flux_m3_s": -6.733335303674812e-10
+      },
+      "cyclicMinus_011": {
+        "outward_volume_flux_m3_s": 4.528706020377915e-07,
+        "positive_volume_flux_m3_s": 4.626060893575981e-07,
+        "negative_volume_flux_m3_s": -9.735487319806572e-09
+      },
+      "cyclicPlus_011": {
+        "outward_volume_flux_m3_s": -4.528706020378011e-07,
+        "positive_volume_flux_m3_s": 9.735487319806258e-09,
+        "negative_volume_flux_m3_s": -4.6260608935760734e-07
+      },
+      "cyclicMinus_012": {
+        "outward_volume_flux_m3_s": 1.3966228393005652e-06,
+        "positive_volume_flux_m3_s": 1.4276175731416262e-06,
+        "negative_volume_flux_m3_s": -3.099473384106097e-08
+      },
+      "cyclicPlus_012": {
+        "outward_volume_flux_m3_s": -1.396622839300561e-06,
+        "positive_volume_flux_m3_s": 3.09947338410632e-08,
+        "negative_volume_flux_m3_s": -1.4276175731416243e-06
+      },
+      "cyclicMinus_013": {
+        "outward_volume_flux_m3_s": 1.9819672324559637e-06,
+        "positive_volume_flux_m3_s": 2.028673665330494e-06,
+        "negative_volume_flux_m3_s": -4.6706432874529755e-08
+      },
+      "cyclicPlus_013": {
+        "outward_volume_flux_m3_s": -1.9819672324559735e-06,
+        "positive_volume_flux_m3_s": 4.670643287452774e-08,
+        "negative_volume_flux_m3_s": -2.028673665330501e-06
+      },
+      "cyclicMinus_014": {
+        "outward_volume_flux_m3_s": 2.2262074072896207e-06,
+        "positive_volume_flux_m3_s": 2.2827274901254724e-06,
+        "negative_volume_flux_m3_s": -5.652008283585181e-08
+      },
+      "cyclicPlus_014": {
+        "outward_volume_flux_m3_s": -2.2262074072896084e-06,
+        "positive_volume_flux_m3_s": 5.6520082835852905e-08,
+        "negative_volume_flux_m3_s": -2.282727490125461e-06
+      },
+      "cyclicMinus_015": {
+        "outward_volume_flux_m3_s": 2.1932627257051473e-06,
+        "positive_volume_flux_m3_s": 2.2531173530050613e-06,
+        "negative_volume_flux_m3_s": -5.985462729991418e-08
+      },
+      "cyclicPlus_015": {
+        "outward_volume_flux_m3_s": -2.193262725705145e-06,
+        "positive_volume_flux_m3_s": 5.985462729991483e-08,
+        "negative_volume_flux_m3_s": -2.2531173530050596e-06
+      },
+      "cyclicMinus_016": {
+        "outward_volume_flux_m3_s": 2.0266538780560907e-06,
+        "positive_volume_flux_m3_s": 2.08185910911516e-06,
+        "negative_volume_flux_m3_s": -5.5205231059069683e-08
+      },
+      "cyclicPlus_016": {
+        "outward_volume_flux_m3_s": -2.026653878056094e-06,
+        "positive_volume_flux_m3_s": 5.520523105906949e-08,
+        "negative_volume_flux_m3_s": -2.0818591091151636e-06
+      },
+      "cyclicMinus_017": {
+        "outward_volume_flux_m3_s": 1.745936846593573e-06,
+        "positive_volume_flux_m3_s": 1.787052217300365e-06,
+        "negative_volume_flux_m3_s": -4.111537070679198e-08
+      },
+      "cyclicPlus_017": {
+        "outward_volume_flux_m3_s": -1.745936846593571e-06,
+        "positive_volume_flux_m3_s": 4.1115370706790814e-08,
+        "negative_volume_flux_m3_s": -1.7870522173003617e-06
+      },
+      "cyclicMinus_018": {
+        "outward_volume_flux_m3_s": 1.8220757211099409e-06,
+        "positive_volume_flux_m3_s": 1.8409451298854973e-06,
+        "negative_volume_flux_m3_s": -1.8869408775556422e-08
+      },
+      "cyclicPlus_018": {
+        "outward_volume_flux_m3_s": -1.8220757211099466e-06,
+        "positive_volume_flux_m3_s": 1.8869408775557633e-08,
+        "negative_volume_flux_m3_s": -1.8409451298855043e-06
+      },
+      "cyclicMinus_019": {
+        "outward_volume_flux_m3_s": 1.2496615919803057e-06,
+        "positive_volume_flux_m3_s": 1.2535248610632503e-06,
+        "negative_volume_flux_m3_s": -3.863269082944665e-09
+      },
+      "cyclicPlus_019": {
+        "outward_volume_flux_m3_s": -1.2496615919803053e-06,
+        "positive_volume_flux_m3_s": 3.863269082943714e-09,
+        "negative_volume_flux_m3_s": -1.253524861063249e-06
+      },
+      "cyclicMinus_020": {
+        "outward_volume_flux_m3_s": -2.3196205252436456e-05,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -2.3196205252436456e-05
+      },
+      "cyclicPlus_020": {
+        "outward_volume_flux_m3_s": 2.319620525243646e-05,
+        "positive_volume_flux_m3_s": 2.319620525243646e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_021": {
+        "outward_volume_flux_m3_s": -1.4962623854815643e-05,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.4962623854815643e-05
+      },
+      "cyclicPlus_021": {
+        "outward_volume_flux_m3_s": 1.4962623854815643e-05,
+        "positive_volume_flux_m3_s": 1.4962623854815643e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_022": {
+        "outward_volume_flux_m3_s": -9.480502899030759e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -9.480502899030759e-06
+      },
+      "cyclicPlus_022": {
+        "outward_volume_flux_m3_s": 9.480502899030755e-06,
+        "positive_volume_flux_m3_s": 9.480502899030755e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_023": {
+        "outward_volume_flux_m3_s": -5.659569331149927e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.659569331149927e-06
+      },
+      "cyclicPlus_023": {
+        "outward_volume_flux_m3_s": 5.659569331149929e-06,
+        "positive_volume_flux_m3_s": 5.659569331149929e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_024": {
+        "outward_volume_flux_m3_s": -9.725038526068227e-07,
+        "positive_volume_flux_m3_s": 1.7269970999541148e-07,
+        "negative_volume_flux_m3_s": -1.1452035626022341e-06
+      },
+      "cyclicPlus_024": {
+        "outward_volume_flux_m3_s": 9.725038526068246e-07,
+        "positive_volume_flux_m3_s": 1.1452035626022335e-06,
+        "negative_volume_flux_m3_s": -1.7269970999540878e-07
+      },
+      "cyclicMinus_025": {
+        "outward_volume_flux_m3_s": -7.590290081240555e-07,
+        "positive_volume_flux_m3_s": 2.2139744947935465e-07,
+        "negative_volume_flux_m3_s": -9.8042645760341e-07
+      },
+      "cyclicPlus_025": {
+        "outward_volume_flux_m3_s": 7.590290081240559e-07,
+        "positive_volume_flux_m3_s": 9.804264576034103e-07,
+        "negative_volume_flux_m3_s": -2.2139744947935452e-07
+      },
+      "cyclicMinus_026": {
+        "outward_volume_flux_m3_s": -5.739911682756682e-07,
+        "positive_volume_flux_m3_s": 2.7031391216859904e-07,
+        "negative_volume_flux_m3_s": -8.443050804442672e-07
+      },
+      "cyclicPlus_026": {
+        "outward_volume_flux_m3_s": 5.739911682756715e-07,
+        "positive_volume_flux_m3_s": 8.443050804442692e-07,
+        "negative_volume_flux_m3_s": -2.7031391216859767e-07
+      },
+      "cyclicMinus_027": {
+        "outward_volume_flux_m3_s": -4.1004463138771853e-07,
+        "positive_volume_flux_m3_s": 3.156163948711185e-07,
+        "negative_volume_flux_m3_s": -7.25661026258837e-07
+      },
+      "cyclicPlus_027": {
+        "outward_volume_flux_m3_s": 4.100446313877144e-07,
+        "positive_volume_flux_m3_s": 7.256610262588348e-07,
+        "negative_volume_flux_m3_s": -3.156163948711204e-07
+      },
+      "cyclicMinus_028": {
+        "outward_volume_flux_m3_s": -2.662920662628123e-07,
+        "positive_volume_flux_m3_s": 3.5781615332401533e-07,
+        "negative_volume_flux_m3_s": -6.241082195868278e-07
+      },
+      "cyclicPlus_028": {
+        "outward_volume_flux_m3_s": 2.662920662628142e-07,
+        "positive_volume_flux_m3_s": 6.2410821958683e-07,
+        "negative_volume_flux_m3_s": -3.5781615332401576e-07
+      },
+      "cyclicMinus_029": {
+        "outward_volume_flux_m3_s": -1.390484435346666e-07,
+        "positive_volume_flux_m3_s": 3.893918812392165e-07,
+        "negative_volume_flux_m3_s": -5.284403247738832e-07
+      },
+      "cyclicPlus_029": {
+        "outward_volume_flux_m3_s": 1.3904844353466883e-07,
+        "positive_volume_flux_m3_s": 5.28440324773882e-07,
+        "negative_volume_flux_m3_s": -3.8939188123921313e-07
+      },
+      "cyclicMinus_030": {
+        "outward_volume_flux_m3_s": -2.7808325540685533e-08,
+        "positive_volume_flux_m3_s": 4.1896829863096804e-07,
+        "negative_volume_flux_m3_s": -4.4677662417165357e-07
+      },
+      "cyclicPlus_030": {
+        "outward_volume_flux_m3_s": 2.7808325540681328e-08,
+        "positive_volume_flux_m3_s": 4.467766241716518e-07,
+        "negative_volume_flux_m3_s": -4.1896829863097053e-07
+      },
+      "cyclicMinus_031": {
+        "outward_volume_flux_m3_s": 6.720418708225943e-08,
+        "positive_volume_flux_m3_s": 4.415752779708891e-07,
+        "negative_volume_flux_m3_s": -3.7437109088862975e-07
+      },
+      "cyclicPlus_031": {
+        "outward_volume_flux_m3_s": -6.720418708225882e-08,
+        "positive_volume_flux_m3_s": 3.7437109088863065e-07,
+        "negative_volume_flux_m3_s": -4.4157527797088953e-07
+      },
+      "cyclicMinus_032": {
+        "outward_volume_flux_m3_s": 1.455424324908322e-07,
+        "positive_volume_flux_m3_s": 4.599734460970278e-07,
+        "negative_volume_flux_m3_s": -3.144310136061956e-07
+      },
+      "cyclicPlus_032": {
+        "outward_volume_flux_m3_s": -1.4554243249082992e-07,
+        "positive_volume_flux_m3_s": 3.1443101360619725e-07,
+        "negative_volume_flux_m3_s": -4.5997344609702716e-07
+      },
+      "cyclicMinus_033": {
+        "outward_volume_flux_m3_s": 2.070891606698471e-07,
+        "positive_volume_flux_m3_s": 4.73904944657287e-07,
+        "negative_volume_flux_m3_s": -2.668157839874399e-07
+      },
+      "cyclicPlus_033": {
+        "outward_volume_flux_m3_s": -2.070891606698469e-07,
+        "positive_volume_flux_m3_s": 2.6681578398743713e-07,
+        "negative_volume_flux_m3_s": -4.7390494465728403e-07
+      },
+      "cyclicMinus_034": {
+        "outward_volume_flux_m3_s": 2.524049184063526e-07,
+        "positive_volume_flux_m3_s": 4.853295168925505e-07,
+        "negative_volume_flux_m3_s": -2.3292459848619808e-07
+      },
+      "cyclicPlus_034": {
+        "outward_volume_flux_m3_s": -2.5240491840635395e-07,
+        "positive_volume_flux_m3_s": 2.3292459848619808e-07,
+        "negative_volume_flux_m3_s": -4.853295168925521e-07
+      },
+      "cyclicMinus_035": {
+        "outward_volume_flux_m3_s": 2.8279881125316983e-07,
+        "positive_volume_flux_m3_s": 4.888362160347112e-07,
+        "negative_volume_flux_m3_s": -2.0603740478154128e-07
+      },
+      "cyclicPlus_035": {
+        "outward_volume_flux_m3_s": -2.82798811253167e-07,
+        "positive_volume_flux_m3_s": 2.060374047815419e-07,
+        "negative_volume_flux_m3_s": -4.88836216034709e-07
+      },
+      "cyclicMinus_036": {
+        "outward_volume_flux_m3_s": 3.002320245034367e-07,
+        "positive_volume_flux_m3_s": 4.894528209727663e-07,
+        "negative_volume_flux_m3_s": -1.8922079646932965e-07
+      },
+      "cyclicPlus_036": {
+        "outward_volume_flux_m3_s": -3.002320245034402e-07,
+        "positive_volume_flux_m3_s": 1.8922079646933034e-07,
+        "negative_volume_flux_m3_s": -4.894528209727704e-07
+      },
+      "cyclicMinus_037": {
+        "outward_volume_flux_m3_s": 3.0711250851069654e-07,
+        "positive_volume_flux_m3_s": 4.826627643045549e-07,
+        "negative_volume_flux_m3_s": -1.7555025579385826e-07
+      },
+      "cyclicPlus_037": {
+        "outward_volume_flux_m3_s": -3.071125085106956e-07,
+        "positive_volume_flux_m3_s": 1.7555025579385646e-07,
+        "negative_volume_flux_m3_s": -4.82662764304552e-07
+      },
+      "cyclicMinus_038": {
+        "outward_volume_flux_m3_s": 3.06042594294818e-07,
+        "positive_volume_flux_m3_s": 4.754577200061499e-07,
+        "negative_volume_flux_m3_s": -1.6941512571133196e-07
+      },
+      "cyclicPlus_038": {
+        "outward_volume_flux_m3_s": -3.0604259429481405e-07,
+        "positive_volume_flux_m3_s": 1.694151257113341e-07,
+        "negative_volume_flux_m3_s": -4.754577200061481e-07
+      },
+      "cyclicMinus_039": {
+        "outward_volume_flux_m3_s": 2.995883983238872e-07,
+        "positive_volume_flux_m3_s": 4.667732249899946e-07,
+        "negative_volume_flux_m3_s": -1.6718482666610748e-07
+      },
+      "cyclicPlus_039": {
+        "outward_volume_flux_m3_s": -2.995883983238917e-07,
+        "positive_volume_flux_m3_s": 1.6718482666610645e-07,
+        "negative_volume_flux_m3_s": -4.6677322498999807e-07
+      },
+      "cyclicMinus_040": {
+        "outward_volume_flux_m3_s": 2.9011134606076615e-07,
+        "positive_volume_flux_m3_s": 4.5498989867966175e-07,
+        "negative_volume_flux_m3_s": -1.6487855261889557e-07
+      },
+      "cyclicPlus_040": {
+        "outward_volume_flux_m3_s": -2.9011134606076816e-07,
+        "positive_volume_flux_m3_s": 1.648785526188973e-07,
+        "negative_volume_flux_m3_s": -4.549898986796655e-07
+      },
+      "cyclicMinus_041": {
+        "outward_volume_flux_m3_s": 2.79664089546306e-07,
+        "positive_volume_flux_m3_s": 4.436126591246329e-07,
+        "negative_volume_flux_m3_s": -1.6394856957832692e-07
+      },
+      "cyclicPlus_041": {
+        "outward_volume_flux_m3_s": -2.7966408954630254e-07,
+        "positive_volume_flux_m3_s": 1.6394856957832904e-07,
+        "negative_volume_flux_m3_s": -4.4361265912463163e-07
+      },
+      "cyclicMinus_042": {
+        "outward_volume_flux_m3_s": 2.699371096437927e-07,
+        "positive_volume_flux_m3_s": 4.336082669196313e-07,
+        "negative_volume_flux_m3_s": -1.6367115727583866e-07
+      },
+      "cyclicPlus_042": {
+        "outward_volume_flux_m3_s": -2.699371096437921e-07,
+        "positive_volume_flux_m3_s": 1.636711572758374e-07,
+        "negative_volume_flux_m3_s": -4.3360826691962943e-07
+      },
+      "cyclicMinus_043": {
+        "outward_volume_flux_m3_s": 2.6223540942769353e-07,
+        "positive_volume_flux_m3_s": 4.2629537508530654e-07,
+        "negative_volume_flux_m3_s": -1.64059965657613e-07
+      },
+      "cyclicPlus_043": {
+        "outward_volume_flux_m3_s": -2.6223540942769046e-07,
+        "positive_volume_flux_m3_s": 1.6405996565761217e-07,
+        "negative_volume_flux_m3_s": -4.262953750853026e-07
+      },
+      "cyclicMinus_044": {
+        "outward_volume_flux_m3_s": 2.5746293309174164e-07,
+        "positive_volume_flux_m3_s": 4.21743662163485e-07,
+        "negative_volume_flux_m3_s": -1.6428072907174336e-07
+      },
+      "cyclicPlus_044": {
+        "outward_volume_flux_m3_s": -2.574629330917439e-07,
+        "positive_volume_flux_m3_s": 1.6428072907174227e-07,
+        "negative_volume_flux_m3_s": -4.2174366216348616e-07
+      },
+      "cyclicMinus_045": {
+        "outward_volume_flux_m3_s": 2.560971034662866e-07,
+        "positive_volume_flux_m3_s": 4.2013582728610243e-07,
+        "negative_volume_flux_m3_s": -1.6403872381981588e-07
+      },
+      "cyclicPlus_045": {
+        "outward_volume_flux_m3_s": -2.5609710346628263e-07,
+        "positive_volume_flux_m3_s": 1.6403872381981715e-07,
+        "negative_volume_flux_m3_s": -4.2013582728609984e-07
+      },
+      "cyclicMinus_046": {
+        "outward_volume_flux_m3_s": 2.5815362445727797e-07,
+        "positive_volume_flux_m3_s": 4.214846163568288e-07,
+        "negative_volume_flux_m3_s": -1.6333099189955078e-07
+      },
+      "cyclicPlus_046": {
+        "outward_volume_flux_m3_s": -2.581536244572798e-07,
+        "positive_volume_flux_m3_s": 1.6333099189955136e-07,
+        "negative_volume_flux_m3_s": -4.2148461635683116e-07
+      },
+      "cyclicMinus_047": {
+        "outward_volume_flux_m3_s": 2.63144340643661e-07,
+        "positive_volume_flux_m3_s": 4.253089330761985e-07,
+        "negative_volume_flux_m3_s": -1.6216459243253753e-07
+      },
+      "cyclicPlus_047": {
+        "outward_volume_flux_m3_s": -2.6314434064366413e-07,
+        "positive_volume_flux_m3_s": 1.6216459243253796e-07,
+        "negative_volume_flux_m3_s": -4.253089330762021e-07
+      },
+      "cyclicMinus_048": {
+        "outward_volume_flux_m3_s": 2.7008688489927045e-07,
+        "positive_volume_flux_m3_s": 4.3118201279171346e-07,
+        "negative_volume_flux_m3_s": -1.6109512789244303e-07
+      },
+      "cyclicPlus_048": {
+        "outward_volume_flux_m3_s": -2.7008688489926897e-07,
+        "positive_volume_flux_m3_s": 1.6109512789243925e-07,
+        "negative_volume_flux_m3_s": -4.3118201279170816e-07
+      },
+      "cyclicMinus_049": {
+        "outward_volume_flux_m3_s": 2.774599793238634e-07,
+        "positive_volume_flux_m3_s": 4.3683783492822716e-07,
+        "negative_volume_flux_m3_s": -1.5937785560436382e-07
+      },
+      "cyclicPlus_049": {
+        "outward_volume_flux_m3_s": -2.7745997932386535e-07,
+        "positive_volume_flux_m3_s": 1.593778556043646e-07,
+        "negative_volume_flux_m3_s": -4.3683783492822986e-07
+      },
+      "cyclicMinus_050": {
+        "outward_volume_flux_m3_s": 2.8357874304057224e-07,
+        "positive_volume_flux_m3_s": 4.4069651738442695e-07,
+        "negative_volume_flux_m3_s": -1.5711777434385466e-07
+      },
+      "cyclicPlus_050": {
+        "outward_volume_flux_m3_s": -2.835787430405644e-07,
+        "positive_volume_flux_m3_s": 1.5711777434385556e-07,
+        "negative_volume_flux_m3_s": -4.4069651738441996e-07
+      },
+      "cyclicMinus_051": {
+        "outward_volume_flux_m3_s": 2.8584373900850133e-07,
+        "positive_volume_flux_m3_s": 4.40579264359621e-07,
+        "negative_volume_flux_m3_s": -1.5473552535111968e-07
+      },
+      "cyclicPlus_051": {
+        "outward_volume_flux_m3_s": -2.8584373900850525e-07,
+        "positive_volume_flux_m3_s": 1.5473552535112045e-07,
+        "negative_volume_flux_m3_s": -4.4057926435962575e-07
+      },
+      "cyclicMinus_052": {
+        "outward_volume_flux_m3_s": 2.8374669877353084e-07,
+        "positive_volume_flux_m3_s": 4.361231406732287e-07,
+        "negative_volume_flux_m3_s": -1.523764418996978e-07
+      },
+      "cyclicPlus_052": {
+        "outward_volume_flux_m3_s": -2.8374669877353767e-07,
+        "positive_volume_flux_m3_s": 1.5237644189969706e-07,
+        "negative_volume_flux_m3_s": -4.3612314067323473e-07
+      },
+      "cyclicMinus_053": {
+        "outward_volume_flux_m3_s": 2.6996865910718395e-07,
+        "positive_volume_flux_m3_s": 4.2204365300214024e-07,
+        "negative_volume_flux_m3_s": -1.5207499389495624e-07
+      },
+      "cyclicPlus_053": {
+        "outward_volume_flux_m3_s": -2.699686591071762e-07,
+        "positive_volume_flux_m3_s": 1.5207499389495706e-07,
+        "negative_volume_flux_m3_s": -4.2204365300213325e-07
+      },
+      "cyclicMinus_054": {
+        "outward_volume_flux_m3_s": 2.5639950609015914e-07,
+        "positive_volume_flux_m3_s": 4.080917476754289e-07,
+        "negative_volume_flux_m3_s": -1.5169224158526976e-07
+      },
+      "cyclicPlus_054": {
+        "outward_volume_flux_m3_s": -2.563995060901623e-07,
+        "positive_volume_flux_m3_s": 1.516922415852669e-07,
+        "negative_volume_flux_m3_s": -4.080917476754292e-07
+      },
+      "cyclicMinus_055": {
+        "outward_volume_flux_m3_s": 1.9129476979825418e-07,
+        "positive_volume_flux_m3_s": 3.546053827069388e-07,
+        "negative_volume_flux_m3_s": -1.6331061290868455e-07
+      },
+      "cyclicPlus_055": {
+        "outward_volume_flux_m3_s": -1.912947697982614e-07,
+        "positive_volume_flux_m3_s": 1.6331061290868506e-07,
+        "negative_volume_flux_m3_s": -3.546053827069465e-07
+      },
+      "cyclicMinus_056": {
+        "outward_volume_flux_m3_s": -5.098028349876234e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.098028349876234e-06
+      },
+      "cyclicPlus_056": {
+        "outward_volume_flux_m3_s": 5.098028349876232e-06,
+        "positive_volume_flux_m3_s": 5.098028349876232e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_057": {
+        "outward_volume_flux_m3_s": -6.883284234684707e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.883284234684707e-06
+      },
+      "cyclicPlus_057": {
+        "outward_volume_flux_m3_s": 6.883284234684725e-06,
+        "positive_volume_flux_m3_s": 6.883284234684725e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_058": {
+        "outward_volume_flux_m3_s": -9.036152476464681e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -9.036152476464681e-06
+      },
+      "cyclicPlus_058": {
+        "outward_volume_flux_m3_s": 9.036152476464685e-06,
+        "positive_volume_flux_m3_s": 9.036152476464685e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_059": {
+        "outward_volume_flux_m3_s": -1.1434936507812997e-05,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.1434936507812997e-05
+      },
+      "cyclicPlus_059": {
+        "outward_volume_flux_m3_s": 1.1434936507812996e-05,
+        "positive_volume_flux_m3_s": 1.1434936507812996e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_060": {
+        "outward_volume_flux_m3_s": -1.3630157651781864e-05,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.3630157651781864e-05
+      },
+      "cyclicPlus_060": {
+        "outward_volume_flux_m3_s": 1.363015765178186e-05,
+        "positive_volume_flux_m3_s": 1.363015765178186e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_061": {
+        "outward_volume_flux_m3_s": -1.653224560834902e-05,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.653224560834902e-05
+      },
+      "cyclicPlus_061": {
+        "outward_volume_flux_m3_s": 1.6532245608349034e-05,
+        "positive_volume_flux_m3_s": 1.6532245608349034e-05,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicMinus_062": {
+        "outward_volume_flux_m3_s": 5.537461847871776e-06,
+        "positive_volume_flux_m3_s": 5.537461847871776e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_062": {
+        "outward_volume_flux_m3_s": -5.5374618478717935e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.5374618478717935e-06
+      },
+      "cyclicMinus_063": {
+        "outward_volume_flux_m3_s": 5.907056819090165e-06,
+        "positive_volume_flux_m3_s": 5.907056819090165e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_063": {
+        "outward_volume_flux_m3_s": -5.907056819090155e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.907056819090155e-06
+      },
+      "cyclicMinus_064": {
+        "outward_volume_flux_m3_s": 6.571368977577679e-06,
+        "positive_volume_flux_m3_s": 6.576258461923619e-06,
+        "negative_volume_flux_m3_s": -4.889484345940643e-09
+      },
+      "cyclicPlus_064": {
+        "outward_volume_flux_m3_s": -6.571368977577679e-06,
+        "positive_volume_flux_m3_s": 4.889484345940326e-09,
+        "negative_volume_flux_m3_s": -6.576258461923619e-06
+      },
+      "cyclicMinus_065": {
+        "outward_volume_flux_m3_s": 7.314605596899942e-06,
+        "positive_volume_flux_m3_s": 7.380088282889912e-06,
+        "negative_volume_flux_m3_s": -6.548268598997047e-08
+      },
+      "cyclicPlus_065": {
+        "outward_volume_flux_m3_s": -7.31460559689994e-06,
+        "positive_volume_flux_m3_s": 6.548268598997015e-08,
+        "negative_volume_flux_m3_s": -7.38008828288991e-06
+      },
+      "cyclicMinus_066": {
+        "outward_volume_flux_m3_s": 8.107869675135824e-06,
+        "positive_volume_flux_m3_s": 8.223704050060716e-06,
+        "negative_volume_flux_m3_s": -1.158343749248913e-07
+      },
+      "cyclicPlus_066": {
+        "outward_volume_flux_m3_s": -8.107869675135836e-06,
+        "positive_volume_flux_m3_s": 1.158343749248904e-07,
+        "negative_volume_flux_m3_s": -8.223704050060726e-06
+      },
+      "cyclicMinus_067": {
+        "outward_volume_flux_m3_s": 7.5913466579640215e-06,
+        "positive_volume_flux_m3_s": 7.667512147498657e-06,
+        "negative_volume_flux_m3_s": -7.616548953463443e-08
+      },
+      "cyclicPlus_067": {
+        "outward_volume_flux_m3_s": -7.5913466579640165e-06,
+        "positive_volume_flux_m3_s": 7.616548953463722e-08,
+        "negative_volume_flux_m3_s": -7.667512147498653e-06
+      },
+      "cyclicMinus_068": {
+        "outward_volume_flux_m3_s": 7.722900332413142e-06,
+        "positive_volume_flux_m3_s": 7.722900332413142e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_068": {
+        "outward_volume_flux_m3_s": -7.722900332413127e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -7.722900332413127e-06
+      },
+      "cyclicMinus_069": {
+        "outward_volume_flux_m3_s": 8.979036767925855e-06,
+        "positive_volume_flux_m3_s": 8.979036767925855e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_069": {
+        "outward_volume_flux_m3_s": -8.979036767925854e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -8.979036767925854e-06
+      },
+      "cyclicMinus_070": {
+        "outward_volume_flux_m3_s": 9.663216750245873e-06,
+        "positive_volume_flux_m3_s": 9.663216750245873e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_070": {
+        "outward_volume_flux_m3_s": -9.663216750245873e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -9.663216750245873e-06
+      },
+      "cyclicMinus_071": {
+        "outward_volume_flux_m3_s": 9.20577684564275e-06,
+        "positive_volume_flux_m3_s": 9.20577684564275e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_071": {
+        "outward_volume_flux_m3_s": -9.20577684564275e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -9.20577684564275e-06
+      },
+      "cyclicMinus_072": {
+        "outward_volume_flux_m3_s": 8.701521316955514e-06,
+        "positive_volume_flux_m3_s": 8.701521316955514e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_072": {
+        "outward_volume_flux_m3_s": -8.701521316955514e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -8.701521316955514e-06
+      },
+      "cyclicMinus_073": {
+        "outward_volume_flux_m3_s": 8.200489016530374e-06,
+        "positive_volume_flux_m3_s": 8.200489016530374e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_073": {
+        "outward_volume_flux_m3_s": -8.200489016530375e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -8.200489016530375e-06
+      },
+      "cyclicMinus_074": {
+        "outward_volume_flux_m3_s": 7.756859395789685e-06,
+        "positive_volume_flux_m3_s": 7.756859395789685e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_074": {
+        "outward_volume_flux_m3_s": -7.756859395789685e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -7.756859395789685e-06
+      },
+      "cyclicMinus_075": {
+        "outward_volume_flux_m3_s": 7.409234240377944e-06,
+        "positive_volume_flux_m3_s": 7.409234240377944e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_075": {
+        "outward_volume_flux_m3_s": -7.409234240377945e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -7.409234240377945e-06
+      },
+      "cyclicMinus_076": {
+        "outward_volume_flux_m3_s": 7.166844656220948e-06,
+        "positive_volume_flux_m3_s": 7.166844656220948e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_076": {
+        "outward_volume_flux_m3_s": -7.1668446562209485e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -7.1668446562209485e-06
+      },
+      "cyclicMinus_077": {
+        "outward_volume_flux_m3_s": 7.0144876122146905e-06,
+        "positive_volume_flux_m3_s": 7.0144876122146905e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_077": {
+        "outward_volume_flux_m3_s": -7.0144876122146905e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -7.0144876122146905e-06
+      },
+      "cyclicMinus_078": {
+        "outward_volume_flux_m3_s": 6.92337512605677e-06,
+        "positive_volume_flux_m3_s": 6.92337512605677e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_078": {
+        "outward_volume_flux_m3_s": -6.92337512605677e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.92337512605677e-06
+      },
+      "cyclicMinus_079": {
+        "outward_volume_flux_m3_s": 6.862329102269646e-06,
+        "positive_volume_flux_m3_s": 6.862329102269646e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_079": {
+        "outward_volume_flux_m3_s": -6.862329102269647e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.862329102269647e-06
+      },
+      "cyclicMinus_080": {
+        "outward_volume_flux_m3_s": 6.80515796263971e-06,
+        "positive_volume_flux_m3_s": 6.80515796263971e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_080": {
+        "outward_volume_flux_m3_s": -6.80515796263971e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.80515796263971e-06
+      },
+      "cyclicMinus_081": {
+        "outward_volume_flux_m3_s": 6.734001608273453e-06,
+        "positive_volume_flux_m3_s": 6.734001608273453e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_081": {
+        "outward_volume_flux_m3_s": -6.7340016082734546e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.7340016082734546e-06
+      },
+      "cyclicMinus_082": {
+        "outward_volume_flux_m3_s": 6.6398226234325145e-06,
+        "positive_volume_flux_m3_s": 6.6398226234325145e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_082": {
+        "outward_volume_flux_m3_s": -6.639822623432516e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.639822623432516e-06
+      },
+      "cyclicMinus_083": {
+        "outward_volume_flux_m3_s": 6.521244798397491e-06,
+        "positive_volume_flux_m3_s": 6.521244798397491e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_083": {
+        "outward_volume_flux_m3_s": -6.521244798397493e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.521244798397493e-06
+      },
+      "cyclicMinus_084": {
+        "outward_volume_flux_m3_s": 6.382569618485759e-06,
+        "positive_volume_flux_m3_s": 6.382569618485759e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_084": {
+        "outward_volume_flux_m3_s": -6.382569618485761e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.382569618485761e-06
+      },
+      "cyclicMinus_085": {
+        "outward_volume_flux_m3_s": 6.2314654380404905e-06,
+        "positive_volume_flux_m3_s": 6.2314654380404905e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_085": {
+        "outward_volume_flux_m3_s": -6.2314654380404905e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.2314654380404905e-06
+      },
+      "cyclicMinus_086": {
+        "outward_volume_flux_m3_s": 6.076711080680506e-06,
+        "positive_volume_flux_m3_s": 6.076711080680506e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_086": {
+        "outward_volume_flux_m3_s": -6.076711080680506e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.076711080680506e-06
+      },
+      "cyclicMinus_087": {
+        "outward_volume_flux_m3_s": 5.926324453898961e-06,
+        "positive_volume_flux_m3_s": 5.926324453898961e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_087": {
+        "outward_volume_flux_m3_s": -5.926324453898962e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.926324453898962e-06
+      },
+      "cyclicMinus_088": {
+        "outward_volume_flux_m3_s": 5.786309648531307e-06,
+        "positive_volume_flux_m3_s": 5.786309648531307e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_088": {
+        "outward_volume_flux_m3_s": -5.786309648531307e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.786309648531307e-06
+      },
+      "cyclicMinus_089": {
+        "outward_volume_flux_m3_s": 5.660097701960163e-06,
+        "positive_volume_flux_m3_s": 5.660097701960163e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_089": {
+        "outward_volume_flux_m3_s": -5.660097701960165e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.660097701960165e-06
+      },
+      "cyclicMinus_090": {
+        "outward_volume_flux_m3_s": 5.548599877037455e-06,
+        "positive_volume_flux_m3_s": 5.548599877037455e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_090": {
+        "outward_volume_flux_m3_s": -5.548599877037455e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.548599877037455e-06
+      },
+      "cyclicMinus_091": {
+        "outward_volume_flux_m3_s": 5.450634611936573e-06,
+        "positive_volume_flux_m3_s": 5.450634611936573e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_091": {
+        "outward_volume_flux_m3_s": -5.450634611936574e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.450634611936574e-06
+      },
+      "cyclicMinus_092": {
+        "outward_volume_flux_m3_s": 5.363774834158739e-06,
+        "positive_volume_flux_m3_s": 5.363774834158739e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_092": {
+        "outward_volume_flux_m3_s": -5.363774834158741e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.363774834158741e-06
+      },
+      "cyclicMinus_093": {
+        "outward_volume_flux_m3_s": 5.098447218612796e-06,
+        "positive_volume_flux_m3_s": 5.098447218612796e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_093": {
+        "outward_volume_flux_m3_s": -5.098447218612797e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.098447218612797e-06
+      },
+      "cyclicMinus_094": {
+        "outward_volume_flux_m3_s": 3.9424238871905524e-06,
+        "positive_volume_flux_m3_s": 3.9424238871905524e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_094": {
+        "outward_volume_flux_m3_s": -3.942423887190553e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -3.942423887190553e-06
+      },
+      "cyclicMinus_095": {
+        "outward_volume_flux_m3_s": 3.05736491672772e-06,
+        "positive_volume_flux_m3_s": 3.05736491672772e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_095": {
+        "outward_volume_flux_m3_s": -3.05736491672772e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -3.05736491672772e-06
+      },
+      "cyclicMinus_096": {
+        "outward_volume_flux_m3_s": 2.3758184759284552e-06,
+        "positive_volume_flux_m3_s": 2.3758184759284552e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_096": {
+        "outward_volume_flux_m3_s": -2.3758184759284552e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -2.3758184759284552e-06
+      },
+      "cyclicMinus_097": {
+        "outward_volume_flux_m3_s": 1.8489695792988566e-06,
+        "positive_volume_flux_m3_s": 1.8489695792988566e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_097": {
+        "outward_volume_flux_m3_s": -1.8489695792988568e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.8489695792988568e-06
+      },
+      "cyclicMinus_098": {
+        "outward_volume_flux_m3_s": 1.4406124709786538e-06,
+        "positive_volume_flux_m3_s": 1.4406124709786538e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_098": {
+        "outward_volume_flux_m3_s": -1.4406124709786542e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.4406124709786542e-06
+      },
+      "cyclicMinus_099": {
+        "outward_volume_flux_m3_s": 1.1234635996714683e-06,
+        "positive_volume_flux_m3_s": 1.1234635996714683e-06,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_099": {
+        "outward_volume_flux_m3_s": -1.1234635996714685e-06,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -1.1234635996714685e-06
+      },
+      "cyclicMinus_100": {
+        "outward_volume_flux_m3_s": 8.767842215952749e-07,
+        "positive_volume_flux_m3_s": 8.767842215952749e-07,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_100": {
+        "outward_volume_flux_m3_s": -8.767842215952751e-07,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -8.767842215952751e-07
+      },
+      "cyclicMinus_101": {
+        "outward_volume_flux_m3_s": 6.846700136233035e-07,
+        "positive_volume_flux_m3_s": 6.846700136233035e-07,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_101": {
+        "outward_volume_flux_m3_s": -6.846700136233037e-07,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -6.846700136233037e-07
+      },
+      "cyclicMinus_102": {
+        "outward_volume_flux_m3_s": 5.349428559447435e-07,
+        "positive_volume_flux_m3_s": 5.349428559447435e-07,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_102": {
+        "outward_volume_flux_m3_s": -5.349428559447436e-07,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -5.349428559447436e-07
+      },
+      "cyclicMinus_103": {
+        "outward_volume_flux_m3_s": 4.1792258296255783e-07,
+        "positive_volume_flux_m3_s": 4.1792258296255783e-07,
+        "negative_volume_flux_m3_s": 0.0
+      },
+      "cyclicPlus_103": {
+        "outward_volume_flux_m3_s": -4.17922582962558e-07,
+        "positive_volume_flux_m3_s": 0.0,
+        "negative_volume_flux_m3_s": -4.17922582962558e-07
+      }
+    },
+    "normalizing_axial_patches": [
+      "inlet",
+      "outlet"
+    ],
+    "sum_abs_cell_flux_imbalance_over_axial_flux": 1.7852284499880966e-11,
+    "max_abs_cell_flux_imbalance_over_axial_flux": 1.5675171869553378e-14,
+    "signed_global_flux_imbalance_over_axial_flux": 1.5496813606647818e-13
+  },
+  "field_sha256": {
+    "1900/U": "a0fdd03d8e78ecdd268b63f4ab8f1edec10006fde0252b35c5ec498f5d474be7",
+    "1900/p": "2f704d60ea85724f8bc32d5032d0b0e6c5c2c9a4b3894d94720881baf4c83c90",
+    "1900/phi": "8811677570af23312b67e42c378a85580b0efe9a7ba5f1fdde5ba8101f817caf",
+    "2000/U": "8df8d9bac2d30727fb650df224413b5b428edd959683cf6e105df9e893ee7d44",
+    "2000/p": "e19cfd4977509266400c0aa6eb8b2f04874e53576b03bc0504ba8d31e6f76ce3",
+    "2000/phi": "fb1d7528b0c722c8effa8324e0fbcd2bccc39ecd759629b8e448d04bff455104"
+  },
+  "mesh_manifest_sha256": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+  "case_manifest_sha256": "49a56fa24e8928672db4b4124d2a8f9a14ee20cad1b7fd72de4c05f0e57551b9",
+  "reduction_source_sha256": "27a5739d39ba2a3ddd3ec1d90107db96bf4bc4eab4187d518aab3c9e5e146915",
+  "field_reader_source_sha256": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca",
+  "gap_geometry_gate_pass": false,
+  "spatial_solution_qualified": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "shaft_power_reported": false,
+  "force_output_files": [
+    "postProcessing/rotorForces/0/moment.dat",
+    "postProcessing/rotorForces/0/force.dat"
+  ],
+  "interpretation": "A converged steady laminar periodic branch is a conditional model result; no physical ring benefit, stability, noise or safety conclusion follows"
+}

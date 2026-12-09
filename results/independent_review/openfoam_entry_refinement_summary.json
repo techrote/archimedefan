@@ -1,0 +1,438 @@
+{
+  "data_kind": "independent_finite_entry_mesh_and_pair_comparison",
+  "runtime": {
+    "python": "3.12.16"
+  },
+  "reducer_sha256": "fb7c189053e8fa190462f9653f7a406c0aa8c68a2444705213b5a524343fd209",
+  "input_audits": [
+    {
+      "path": "results/independent_review/openfoam_entry_audit.json",
+      "sha256": "40a935bd7b15e1835bfbed1abc0fed01037923758b5842eab082cf0929ed7e72"
+    },
+    {
+      "path": ".audit_inputs/n32_zero_entry_audit.json",
+      "sha256": "b89343e80449ee112ad2147764e0927b01563cfb12695f7696114b5ebbc627cc"
+    },
+    {
+      "path": ".audit_inputs/n32_rotating_entry_audit.json",
+      "sha256": "3797b014d082bbc9172e35b33da43301750cb483d01004120214783522022a0c"
+    }
+  ],
+  "rows": [
+    {
+      "radial_cells": 8,
+      "q_zero_m3_s": 1.9159730183366673e-05,
+      "q_rotating_m3_s": 1.9156441703033742e-05,
+      "q_rotating_minus_zero_m3_s": -3.2884803329307107e-09,
+      "paired_relative_contrast": -0.00017163500223951858,
+      "paired_percent_contrast": -0.01716350022395186
+    },
+    {
+      "radial_cells": 16,
+      "q_zero_m3_s": 1.860385858127931e-05,
+      "q_rotating_m3_s": 1.860194609370879e-05,
+      "q_rotating_minus_zero_m3_s": -1.9124875705182117e-09,
+      "paired_relative_contrast": -0.00010280058634947428,
+      "paired_percent_contrast": -0.010280058634947428
+    },
+    {
+      "radial_cells": 32,
+      "q_zero_m3_s": 1.84043923671192e-05,
+      "q_rotating_m3_s": 1.840248861015399e-05,
+      "q_rotating_minus_zero_m3_s": -1.903756965212258e-09,
+      "paired_relative_contrast": -0.00010344035962922957,
+      "paired_percent_contrast": -0.010344035962922956
+    }
+  ],
+  "physical_config_excluding_mesh_and_rpm": {
+    "inner_radius_m": 0.08,
+    "outer_radius_m": 0.081,
+    "length_m": 0.005,
+    "density_kg_m3": 1.2,
+    "dynamic_viscosity_pa_s": 1.81e-05,
+    "outer_rpm": 0.0,
+    "delta_pressure_pa": 0.05
+  },
+  "matching": "Same chamber geometry and terminal static-to-static pressure difference; assigned rotation also changes imposed incoming swirl.",
+  "zero_flow_convergence": {
+    "successive_coarse_minus_fine": [
+      5.558716020873631e-07,
+      1.9946621416010786e-07
+    ],
+    "successive_changes_over_abs_fine": [
+      0.029879371510957712,
+      0.010837967925334438
+    ],
+    "monotone_three_level_sequence": true,
+    "descriptive_three_level_order": 1.478607279119383,
+    "asymptotic_error_bound_established": false
+  },
+  "rotating_flow_convergence": {
+    "successive_coarse_minus_fine": [
+      5.544956093249506e-07,
+      1.994574835548019e-07
+    ],
+    "successive_changes_over_abs_fine": [
+      0.029808473077582026,
+      0.010838614699359017
+    ],
+    "monotone_three_level_sequence": true,
+    "descriptive_three_level_order": 1.4750947829999899,
+    "asymptotic_error_bound_established": false
+  },
+  "paired_contrast_convergence": {
+    "successive_coarse_minus_fine": [
+      -6.88344158900443e-05,
+      6.397732797552836e-07
+    ],
+    "successive_changes_over_abs_fine": [
+      -0.6695916661023628,
+      0.006184948332048337
+    ],
+    "monotone_three_level_sequence": false,
+    "descriptive_three_level_order": null,
+    "asymptotic_error_bound_established": false
+  },
+  "identical_numerical_and_material_options": {
+    "system/fvSchemes": true,
+    "system/fvSolution": true,
+    "constant/fvOptions": true,
+    "constant/transportProperties": true,
+    "constant/turbulenceProperties": true
+  },
+  "manifest_evidence": [
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/chambers-two-ended-pilot/L5_G10_rpm0/n8",
+      "manifest_sha256": "969c17fda2e0a59f222ef65e49ea1d770f80f9d4f9a4118655cd3b6c758a9469",
+      "radial_cells": 8,
+      "axial_cells": 80,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "axial_profile": "fully developed reference scaled only for initialization",
+        "scale": 0.7142857142857141,
+        "swirl": "fully developed Couette initial field in each region; boundary profile is specified separately",
+        "pressure": "linear axial initial field"
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/chambers-two-ended-r10-retry/L5_G10_rpm10/n8",
+      "manifest_sha256": "b85faf5c86d63276c7b2246688c8b9afead4861b08bbe7d84d9be523179e7858",
+      "radial_cells": 8,
+      "axial_cells": 80,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "axial_profile": "fully developed reference scaled only for initialization",
+        "scale": 0.7142857142857141,
+        "swirl": "fully developed Couette initial field in each region; boundary profile is specified separately",
+        "pressure": "linear axial initial field"
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-canonical-n16/L5_G10_rpm0/n16",
+      "manifest_sha256": "849fd25bd8b9b6d5c9c0dbc860254302a53c01d450c199420249ed1ac69e8642",
+      "radial_cells": 16,
+      "axial_cells": 160,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "axial_profile": "fully developed reference scaled only for initialization",
+        "scale": 0.7142857142857141,
+        "swirl": "fully developed Couette initial field in each region; boundary profile is specified separately",
+        "pressure": "linear axial initial field"
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-canonical-n16/L5_G10_rpm10/n16",
+      "manifest_sha256": "85dee1b13996d342d330047419e60dc6a85f5677d0f04128d356a53a360d5b76",
+      "radial_cells": 16,
+      "axial_cells": 160,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "axial_profile": "fully developed reference scaled only for initialization",
+        "scale": 0.7142857142857141,
+        "swirl": "fully developed Couette initial field in each region; boundary profile is specified separately",
+        "pressure": "linear axial initial field"
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-short-zero-v2/L5_G10_rpm0/n32",
+      "manifest_sha256": "c08881e04c2f8dff4c9ceb0b5eeebf085c81d203a00d11857d6afdff5444be0a",
+      "radial_cells": 32,
+      "axial_cells": 320,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "method": "OpenFOAM1912 mapFields interpolate from a converged coarser case; no volume-conservative interpolation claim",
+        "startup_only": true,
+        "target_boundary_data": "Original target BCs restored; only mapped internal U and p are retained",
+        "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-canonical-n16/L5_G10_rpm0/n16",
+        "source_time": "4000",
+        "source_manifest_sha256": "849fd25bd8b9b6d5c9c0dbc860254302a53c01d450c199420249ed1ac69e8642",
+        "source_convergence_audit_sha256": "2ee36806e02f49a387c16b906c6c84ddc2f0996a0bd92406012c5f52174e9e97",
+        "source_field_sha256": {
+          "U": "fb9fcbefb84228237bdb13e0aa9b9dd08f8fe77a342a4f044abf79e5d28029b5",
+          "p": "5f88b4a3c8f03c9ad3ce778582d76d3cb8ce68c5d54024b84e63263651ae8e9a"
+        }
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-short-rotating-resumed",
+      "manifest_sha256": "77241c15087dba78fd9d92483b6f9a9c3787f36f7772abdf0dba8e8c36771bb4",
+      "radial_cells": 32,
+      "axial_cells": 320,
+      "wedge_angle_deg": 0.125,
+      "boundary_conditions": {
+        "front_static_pressure_pa": 0.05,
+        "back_static_pressure_pa": 0,
+        "front_velocity": "Pressure-driven natural normal inflow; incoming tangential velocity equals the upstream circular Couette profile evaluated at actual mesh face centres.",
+        "back_velocity": "zero gradient for outflow, zero tangential velocity for any reverse inflow",
+        "inner_wall": "Rotating no-slip cylinder continuous through chamber and gap",
+        "outer_wall": "stationary no slip",
+        "axial_periodicity": false,
+        "body_force": false,
+        "outer_wall_and_shoulder": "Stationary no slip"
+      },
+      "upstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "downstream_chamber": {
+        "length_m": 0.010000000000000009,
+        "outer_radius_m": 0.085,
+        "inner_radius_m": 0.08,
+        "gap_width_ratio": 5,
+        "length_over_gap": 10.0
+      },
+      "initial_guess": {
+        "method": "OpenFOAM1912 mapFields interpolate from a converged coarser case; no volume-conservative interpolation claim",
+        "startup_only": true,
+        "target_boundary_data": "Original target BCs restored; only mapped internal U and p are retained",
+        "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-canonical-n16/L5_G10_rpm10/n16",
+        "source_time": "4000",
+        "source_manifest_sha256": "85dee1b13996d342d330047419e60dc6a85f5677d0f04128d356a53a360d5b76",
+        "source_convergence_audit_sha256": "4feaa88e4e9089728b5914ee5d2d5a8f4ff804a249ef8734d7d10c1c68b531fb",
+        "source_field_sha256": {
+          "U": "ee54df17d629f7f7b338264f1aa80e8c01562b74a91c0bf2024d4e7b454f3af9",
+          "p": "6bff6ab47a6014db1afceaa1f2ad3db80dfd6a6fa015a7bcd4b4d00ac01c6fa2"
+        }
+      },
+      "numerical_and_material_sha256": {
+        "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95",
+        "system/fvSolution": "1581e397871679fc263f446ba05d93b8615508c938ccf52f905ec9cab5562999",
+        "constant/fvOptions": "d9cc92ce214f663593a283bba7dbd2d13cf14612771f3fe23c85d33c6e03da3b",
+        "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+        "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+      }
+    }
+  ],
+  "restart_evidence": [
+    {
+      "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-short-rotating-v2/L5_G10_rpm10/n32",
+      "source_iteration": 3100.0,
+      "completed_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-short-rotating-resumed",
+      "target_iteration": 6000,
+      "source_hash_checks": {
+        "case_manifest.json": true,
+        "system/controlDict": true,
+        "log.simpleFoam": true,
+        "3100/U": true,
+        "3100/p": true,
+        "3100/phi": true
+      },
+      "copied_state_hash_checks": {
+        "U": true,
+        "p": true,
+        "phi": true
+      },
+      "source_evidence_sha256": {
+        "case_manifest.json": "f071ace23f7bad1d414ff63696ab689492ab75215859fb5937279159ecf1d29d",
+        "system/controlDict": "8ea7973432f409957d78638c35bee542a11b01fa6a34c0500ce36e4a73240b9f",
+        "log.simpleFoam": "52fd999245f13b84ef59d3af73a634d6768d34fa55bfe62b1bc225fc21d4e584",
+        "3100/U": "1cc91849903e7f2ca2d894ee55a2cd6b826ec9c7487fadc3dfbd10498e2e1cee",
+        "3100/p": "8886818c6e0239bdb289b34a9d2a4e6267d70e539a212338e04a320e86ec4c2f",
+        "3100/phi": "26d11bf4af56c57d8660180d56d0eefe6372a84a8b00085936cb6bf56e1d0c95"
+      },
+      "restart_study_sha256": "f22e6695bc54b4e7a5dd0f51b446dfebb8b9fd910293ed9745a44f01122f65da",
+      "interrupted_case_counted_as_completed": false
+    }
+  ],
+  "maximum_independent_check_values": {
+    "cell_centroid_max_absolute_difference_m": 6.938893903907228e-17,
+    "cell_volume_max_relative_difference": 1.7257727619116747e-12,
+    "profile_velocity_max_relative_difference": 1.5424677491358034e-16,
+    "profile_pressure_max_relative_difference": 0.0,
+    "cell_area_vector_closure_relative": 1.218906005999188e-13,
+    "cell_flux_l1_over_axial_wedge_flow": 9.716796000322043e-11,
+    "global_flux_imbalance_over_axial_wedge_flow": 1.0977719492171455e-13
+  },
+  "scope": [
+    "Absolute-flow shifts are not error bars for the paired contrast; both are shown.",
+    "A non-monotone contrast does not receive an order computed from absolute difference ratios.",
+    "Three levels alone do not establish an asymptotic regime, spatial error bound, boundary-condition robustness or physical validation.",
+    "Terminal static-to-static pressure is not standardized fan-static pressure; the complete mechanical-energy ledger remains unavailable.",
+    "No isolated windage, leakage benefit, rotor qualification or operating limit is inferred."
+  ],
+  "physical_validation": false,
+  "rotor_qualification": false
+}

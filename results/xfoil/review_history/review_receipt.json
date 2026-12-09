@@ -1,0 +1,21 @@
+{
+  "status": "newer_source_viscous_interpretation_withheld",
+  "files": {
+    "source6996_withheld_evidence.zip": {
+      "bytes": 3817662,
+      "sha256": "dfe781f9d60a57078f29e0b0b1986296eabb56aa6d84f334f6cfd736a82857ab"
+    },
+    "literal_header_reference_6d4d55c.zip": {
+      "bytes": 4244584,
+      "sha256": "fc52c80df2671334f356cbd458abafedd50b4c8118516e4a43541e757a935432"
+    }
+  },
+  "independent_audit": "results/independent_review/xfoil_polar_layout_audit.json",
+  "reason": "Official6.996 polar writer uses a side-major transition field order beneath a parameter-major header. Original raw acceptance labels predate the output-contract audit and are superseded for interpretation. No column swap or reclassification is applied.",
+  "raw_campaign_unchanged": true,
+  "inviscid_verification": "Separate exact-flow check passed; it does not repair the viscous output schema.",
+  "older_reference": "The6d4d55c stock6.99 archive is retained because it is the immutable input to the independent layout audit. The primary current gated evidence is ../section_evidence.zip at092ec7f.",
+  "source_url": "https://web.mit.edu/drela/Public/web/xfoil/xfoil6.996.tgz",
+  "source_sha256": "0feb71b58070d8514d830fcb0b609a10a11399d362493d7b9bbfb7343dff3f23",
+  "physical_validation": false
+}

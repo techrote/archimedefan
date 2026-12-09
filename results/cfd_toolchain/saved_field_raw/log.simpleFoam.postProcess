@@ -1,0 +1,77 @@
+[1796782318.871347] [d1ee1b338933:280  :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1912                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _389a4693-20260127 OPENFOAM=1912 patch=260127
+Arch   : "LSB;label=32;scalar=64"
+Exec   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/simpleFoam -postProcess -latestTime
+Date   : Dec 09 2026
+Time   : 02:11:58
+Host   : d1ee1b338933
+PID    : 280
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/saved_field_force_copy
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 60
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-09
+    field U	 tolerance 1e-09
+
+forces innerForces:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+Time = 60
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+Creating MRF zone list from MRFProperties
+    creating MRF zone: annularFrame
+Creating finite volume options from "constant/fvOptions"
+
+Selecting finite volume options type vectorSemiImplicitSource
+    Source: axialDrive
+    - selecting all cells
+    - selected 2048 cell(s) with volume 5.057738480379589e-07
+forces innerForces write:
+    Sum of forces
+        Total    : (2.205208426567901e-09 -7.415181335639394e-07 4.197056783115242e-07)
+        Pressure : (-8.249084404091172e-17 1.311169731241237e-17 -1.144458973968392e-35)
+        Viscous  : (2.205208509058744e-09 -7.415181335770511e-07 4.197056783115242e-07)
+    Sum of moments
+        Total    : (2.22455440069228e-09 -3.205582102204381e-08 -6.211850597254387e-08)
+        Pressure : (-3.934691782785874e-20 -2.477087523673935e-19 -9.847821473448796e-34)
+        Viscous  : (2.224554400731627e-09 -3.20558210217961e-08 -6.211850597254387e-08)
+
+
+
+End
+

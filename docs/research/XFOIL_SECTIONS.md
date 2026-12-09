@@ -105,6 +105,50 @@ that its boundary-layer closure represents these unusually blunt CAD sections.
 
 ## Execution and audit
 
+The committed [execution receipt](../../results/xfoil/execution_receipt.json)
+records the stock6.99 CI run at source revision092ec7f, workflow48208811796.
+All192 curves and576 requested point records meet the stated numerical checks.
+The collector verifies1,362 per-case raw file hashes and the exact four source
+hashes against that Git revision. The [raw archive](../../results/xfoil/section_evidence.zip),
+[compact summary](../../results/xfoil/section_summary.json), and
+[all point records](../../results/xfoil/section_points.csv) are retained.
+
+The finest exact-flow errors are0.04789% for lift,0.26390% for pressure-field
+L2,0.03807% for pressure-integrated lift, and5.98e-5 for absolute pressure drag.
+Last-two-panel-level maximum drag changes are0.395%,0.128%,0.125% and0.068%
+for the NACA0012, root, midspan and tip generating sections, respectively.
+These are reported sensitivities, without an asymptotic error bound.
+Printed polar precision limits the smallest changes.
+
+![Executed isolated-section sensitivity](../../results/xfoil/section_sensitivity.png)
+
+The full geometry-based output contract now checks both transition coordinates
+against the fractional one-based contour-node indices printed in the polar.
+The declared0.002-chord consistency tolerance covers rounding and linear versus
+spline interpolation; it is not a physical transition-accuracy tolerance.
+**This check assumes the campaign's unrotated, unit-chord generating sections.**
+Raw saved x is not a generic chord-projected x/c for arbitrary translated,
+scaled or rotated profiles. No automatic output-column remapping is performed.
+
+The independent [output-layout audit](XFOIL_LAYOUT_AUDIT.md) diagnosed a mismatch
+between the header and data ordering in the official6.996 source. That complete
+local viscous campaign remains withheld, including any old acceptance labels
+written before the schema audit. Its unchanged raw files, source/build receipts,
+and the older6.99 reference used in the audit are preserved under
+[review history](../../results/xfoil/review_history/). Early display/font failures
+and the artifact-upload filename failure are separately identified there.
+
+Reproduce the compact record and figures from the immutable current archive:
+
+```sh
+python scripts/collect_xfoil_evidence.py --archive results/xfoil/section_evidence.zip --output artifacts/xfoil-reduced --source-revision 092ec7f2c2180c8ffdbec044f684e48ae9498daf --workflow-run 48208811796
+```
+
+This collection command requires that revision in the local Git checkout.
+The raw archive is independent of Git and contains every solver command,
+saved panel/pressure/polar file, log and receipt. Some native raw filenames
+contain colons; extract those raw cases on a filesystem that supports them.
+
 On a system with XFOIL and a display:
 
 ```sh

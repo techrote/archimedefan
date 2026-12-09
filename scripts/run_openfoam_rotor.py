@@ -267,7 +267,7 @@ def terminal_fluxes(case:Path,folder:Path,manifest:dict) -> dict:
         geometry=read_patch_geometry(case,name)
         centres=geometry['centres']; sf=geometry['area_vectors']
         areas=np.linalg.norm(sf,axis=1)
-        p=read_patch_scalars(folder/'p',name,size=len(centres))*density
+        p=read_patch_scalars(folder/'p',name,size=len(centres),zero_gradient_case=case)*density
         u=read_patch_vectors(folder/'U',name,size=len(centres))
         phi=read_patch_scalars(folder/'phi',name,size=len(centres))
         radii=np.hypot(centres[:,0],centres[:,1])
@@ -277,6 +277,7 @@ def terminal_fluxes(case:Path,folder:Path,manifest:dict) -> dict:
         ur=(u[:,0]*centres[:,0]+u[:,1]*centres[:,1])/radii
         scale=max(float(np.sum(np.abs(phi))),1e-30)
         patches[name]={'area_mean_static_pressure_pa':float(np.dot(p,areas)/np.sum(areas)),
+            'pressure_boundary_evaluation':'Explicit native boundary values when written; an omitted declared zeroGradient value is evaluated from actual adjacent owner-cell p, matching patchInternalField()',
             'outward_volume_flux_m3_s':float(np.sum(phi)*multiplier),
             'outward_pressure_work_w':float(np.dot(p,phi)*multiplier),
             'outward_total_kinetic_power_w':float(.5*density*multiplier*np.dot(np.sum(u*u,axis=1),phi)),
@@ -296,7 +297,7 @@ def terminal_fluxes(case:Path,folder:Path,manifest:dict) -> dict:
         'efficiency_reported':False}
 
 
-def inspect_case(case:Path,manifest:dict,log:str) -> dict:
+def inspect_case(case:Path,manifest:dict,log:str,*,write_reduction:bool=True) -> dict:
     folders=sorted((p for p in case.iterdir() if p.is_dir() and re.fullmatch(r'\d+(?:\.\d+)?',p.name) and float(p.name)>0),key=lambda p:float(p.name))
     if len(folders)<2 or float(folders[-1].name)!=manifest['iterations'] or float(folders[-1].name)-float(folders[-2].name)<100:
         raise RuntimeError('The declared budget and two complete separated final states are required')
@@ -320,7 +321,7 @@ def inspect_case(case:Path,manifest:dict,log:str) -> dict:
         residuals[name]=max(values[-20:])
     component_max=np.max(np.abs(new_u),axis=0)
     roundoff=max(1e-14,1e-10*speed)
-    significant={name:component_max[i]>roundoff for i,name in enumerate(('Ux','Uy','Uz'))}
+    significant={name:bool(component_max[i]>roundoff) for i,name in enumerate(('Ux','Uy','Uz'))}
     metrics={'velocity_l2_relative_change':float(np.linalg.norm(new_u-old_u)/max(np.linalg.norm(new_u),1e-30)),
         'velocity_linf_relative_change':float(np.max(np.linalg.norm(new_u-old_u,axis=1))/speed),
         'pressure_change_over_dynamic_scale':float(np.max(np.abs(new_p-old_p))*density/pscale),
@@ -340,11 +341,14 @@ def inspect_case(case:Path,manifest:dict,log:str) -> dict:
         'terminal_fluxes':end,'mass_conservation':balance,
         'field_sha256':{folder.name+'/'+name:sha(folder/name) for folder in (previous,final) for name in ('U','p','phi')},
         'mesh_manifest_sha256':sha(case/'mesh_manifest.json'),'case_manifest_sha256':sha(case/'case_manifest.json'),
+        'reduction_source_sha256':sha(Path(__file__)),
+        'field_reader_source_sha256':sha(ROOT/'src/archimedefan/foam_io.py'),
         'gap_geometry_gate_pass':manifest['gap_geometry_gate_pass'],
         'spatial_solution_qualified':False,'physical_fan_validated':False,'physical_rotor_qualified':False,
         'shaft_power_reported':False,'force_output_files':[str(p.relative_to(case)) for p in (case/'postProcessing').rglob('*.dat')] if (case/'postProcessing').exists() else [],
         'interpretation':'A converged steady laminar periodic branch is a conditional model result; no physical ring benefit, stability, noise or safety conclusion follows'}
-    (case/'flow_reduction.json').write_text(json.dumps(row,indent=2,allow_nan=False)+'\n')
+    if write_reduction:
+        (case/'flow_reduction.json').write_text(json.dumps(row,indent=2,allow_nan=False)+'\n')
     return row
 
 

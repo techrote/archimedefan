@@ -21,6 +21,11 @@ ring windage, area changes and blade losses. The calculated efficiency differenc
 changes sign across explicitly chosen closure assumptions; those scenarios do
 not establish a physical probability of improvement.
 
+Read the [integrated research results](docs/research/RESULTS.md) for the actual
+comparative findings, uncertainty interpretation and retained failures. It
+distinguishes completed numerical evidence from the separate
+blade-sector pilot and physical questions that remain open.
+
 The [executed OpenFOAM record](results/openfoam/execution_receipt.json) contains
 eight annular base-flow cases, raw solver fields and mesh-angle/radial refinement.
 An [independent audit](docs/research/OPENFOAM_AUDIT.md) reconstructs cell geometry
@@ -176,6 +181,11 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Independent OpenFOAM benchmark](docs/research/OPENFOAM_BENCHMARK.md) | External solver setup, mesh/refinement checks and execution limitations |
 | [Independent CFD evidence audit](docs/research/OPENFOAM_AUDIT.md) | Separate geometry formulas, all-face flux balance and profile-error reconstruction from actual solver files |
 | [Structural screening](docs/research/STRUCTURE.md) | Ideal-annulus verification, material assumptions and exclusions |
+| [Free tip-coupling counterexample](docs/research/TIP_COUPLING.md) | Separate dimensionless stiffness/mass competition, with no physical frequencies or rotor limits |
+| [Rotating-frame verification](docs/research/OPENFOAM_MRF_VERIFICATION.md) | Six actual annular cases, frame invariance and complete archived fields |
+| [Native force verification](docs/research/OPENFOAM_FORCE_QUALIFICATION.md) | Eight exact wall-force/torque cases, frame/sign checks and qualified saved-field replay |
+| [Blade-sector pilot](docs/research/OPENFOAM_ROTOR_PILOT.md) | Matched actual helical meshes, explicit laminar boundary conditions and separate convergence gates |
+| [Conventional section study](docs/research/XFOIL_SECTIONS.md) | Exact XFOIL verification,576 executed section records, transition assumptions and output-schema review |
 | [Experimental methods](docs/research/EXPERIMENTS.md) | Instrumentation, calibrated measurements, covariance and data reduction |
 | [Independent experimental review](docs/research/EXPERIMENT_REVIEW.md) | Pressure and flow observables, signed gap flux, mechanism discrimination and unquantified bias |
 | [Prospective study design](docs/research/EXPERIMENT_DESIGN.md) | Paired effects, calibration floors, sample-size assumptions, preregistration and mechanism identifiability |

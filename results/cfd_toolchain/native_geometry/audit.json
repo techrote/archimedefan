@@ -1,0 +1,46 @@
+{
+  "model": "native_annular_geometry_output_audit_v1",
+  "case": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/force-qualification/n8_a64_physical10_frame0",
+  "iteration": 60.0,
+  "cell_count": 2048,
+  "native_cell_centre_max_distance_m": 5.595827795326124e-17,
+  "native_cell_volume_max_relative_error": 1.3011813848606835e-13,
+  "native_volume_sum_m3": 5.057738480379591e-07,
+  "independent_signed_tetra_volume_sum_m3": 5.057738480379592e-07,
+  "exact_polygon_volume_m3": 5.057738480379584e-07,
+  "native_total_volume_relative_error": 1.5543122344752192e-15,
+  "walls": {
+    "inner": {
+      "face_count": 256,
+      "native_C_vs_independent_Cf_max_distance_m": 4.390469970575382e-17,
+      "native_C_vs_owner_cell_centre_min_distance_m": 6.251417116147486e-05,
+      "expected_chord_face_radius_m": 0.07999732271339209,
+      "native_C_radius_max_error_m": 5.551115123125783e-17,
+      "native_C_z_max_error_m": 3.469446951953614e-18
+    },
+    "outer": {
+      "face_count": 256,
+      "native_C_vs_independent_Cf_max_distance_m": 4.6579828820786206e-17,
+      "native_C_vs_owner_cell_centre_min_distance_m": 6.24818213920977e-05,
+      "expected_chord_face_radius_m": 0.08099728924730949,
+      "native_C_radius_max_error_m": 5.551115123125783e-17,
+      "native_C_z_max_error_m": 3.469446951953614e-18
+    }
+  },
+  "native_field_sha256": {
+    "C": "5095fcf5d0804fe8d1e6a70bad4e6499d2bc6cf84d4c501a524ef7fb7f461185",
+    "V": "6794c315cedad50da06b42f00be486948bf26144fb32665994912c981b4f4f36"
+  },
+  "source_sha256": {
+    "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/scripts/audit_native_annular_geometry.py": "6edf7688f688270a3498484c30026a0c23948695ee7876e6ea71208e18f00425",
+    "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/src/archimedefan/foam_io.py": "5f12d7cf718ea6e06090d94ec411e4ceb36e443e678e6ffac9780566c9040e45"
+  },
+  "log_sha256": {
+    "log.writeCellCentres": "9502d19045474d7633e5a9eb187e3a40abc65aaa46a5311cdcf2e75b90916954",
+    "log.writeCellVolumes": "b12b00417809ba34f1da0490fdec3109132daa1a63d2c13780676842b8a1bf90"
+  },
+  "scope": "Planar annular benchmark only; native wall values directly distinguished from owner-cell centres",
+  "not_rotor_performance_or_safety_evidence": true,
+  "boundary_values_are_face_centres_verified": true,
+  "status": "executed_native_geometry_audit_pass"
+}

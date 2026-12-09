@@ -1,0 +1,47 @@
+[1796781997.667966] [d1ee1b338933:280  :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1912                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _389a4693-20260127 OPENFOAM=1912 patch=260127
+Arch   : "LSB;label=32;scalar=64"
+Exec   : postProcess -func writeCellCentres -latestTime
+Date   : Dec 09 2026
+Time   : 02:06:37
+Host   : d1ee1b338933
+PID    : 280
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/force-qualification/n8_a64_physical10_frame0
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 60
+
+Time = 60
+
+Reading fields:
+
+Executing functionObjects
+    Writing cell-centre field C to 60
+    Writing the x component field of the cell-centres Cx to 60
+    Writing the y component field of the cell-centres Cy to 60
+    Writing the z component field of the cell-centres Cz to 60
+
+End
+

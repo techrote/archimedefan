@@ -1,16 +1,21 @@
 # Independent finite-entry evidence review
 
 The reviewer's [read-only auditor](../../scripts/audit_openfoam_entry_evidence.py)
-was executed on four immutable short-chamber cases: N8 and N16 radial
+was executed on six immutable short-chamber cases: N8, N16 and N32 radial
 resolutions at the selected numerical rotation conditions 0 and 10 RPM. These
 are laminar CFD inputs, not physical rotor operating instructions. Full results,
 runtime, thresholds, source hashes and hashes of the consumed evidence are in
-[openfoam_entry_audit.json](../../results/independent_review/openfoam_entry_audit.json).
+[openfoam_entry_refinement_audit.json](../../results/independent_review/openfoam_entry_refinement_audit.json).
+The earlier four-case receipt remains unchanged. The
+[separate reduction](../../scripts/reduce_openfoam_entry_audit.py) and
+[comparison record](../../results/independent_review/openfoam_entry_refinement_summary.json)
+combine already-executed audits and preserve the restart provenance.
 
-All four cases pass the independent geometry, field-reduction and actual-face
+All six cases pass the independent geometry, field-reduction and actual-face
 flux checks. Independently recomputed iteration checks also pass. **This does
-not establish spatial convergence or physical validation.** The paired
-rotation contrast changes between the two resolutions.
+not establish an asymptotic spatial error bound or physical validation.**
+The paired rotation contrast is much closer at the two finest resolutions,
+but its three-level sequence is non-monotone.
 
 ## Independent calculation
 
@@ -37,12 +42,37 @@ axisymmetric wedge assumption; it does not create resolved azimuthal
 nonuniformity. Volume flux is mass-equivalent for relative conservation checks
 only because these cases use constant density.
 
-Across the four cases, the maximum centroid discrepancy is \(6.94\times10^{-17}\)
-m and the maximum cell-volume relative discrepancy is \(6.53\times10^{-13}\).
+Across the six cases, the maximum centroid discrepancy is \(6.94\times10^{-17}\)
+m and the maximum cell-volume relative discrepancy is \(1.73\times10^{-12}\).
 The largest sum of absolute cell flux imbalances divided by the axial wedge
 flow is \(9.72\times10^{-11}\); the largest global boundary imbalance is
-\(1.07\times10^{-13}\) on that scale. These small numbers verify reduction and
+\(1.10\times10^{-13}\) on that scale. These small numbers verify reduction and
 discrete conservation. They are not estimates of physical flow accuracy.
+
+## Preserved interruption and restart
+
+The N32 zero-rotation case completed its 6,000 declared iterations without a
+restart. The first N32 rotating attempt was interrupted by an environment
+reset after saving a complete state at iteration 3,100. That attempt is not
+counted as a completed case. A fresh directory copied that state and completed
+the same total 6,000-iteration target; the independent final-state audit uses
+its iterations 5,900 and 6,000.
+
+The original interrupted directory, source manifest, control dictionary,
+log and U/p/phi at 3,100 remain unchanged. The independent reduction verifies
+each against its recorded hash and checks the copied initial state byte for
+byte. The completed restart retains the original mesh and physical inputs;
+`startFrom latestTime` is explicitly recorded. These are separate paths:
+
+- Uninterrupted zero case: `finite-end-refine-short-zero-v2/L5_G10_rpm0/n32`.
+- Interrupted rotating source: `finite-end-refine-short-rotating-v2/L5_G10_rpm10/n32`.
+- Completed fresh rotating fork: `finite-end-refine-short-rotating-resumed`.
+
+All paths are beneath the CFD artifact root. The restart used 260.210 seconds
+of additional solver execution, as recorded by the primary receipt. This
+duration is not a convergence measure. The independent audit rechecked only
+the newly completed rotating state; previously sufficient case audits were
+retained and combined without repeating them.
 
 ## Observed mesh sensitivity
 
@@ -52,14 +82,26 @@ Values below use the actual outlet phi, scaled to the complete annulus.
 |---|---:|---:|---:|
 | N8 | 1.9159730183e-5 | 1.9156441703e-5 | −0.0171635% |
 | N16 | 1.8603858581e-5 | 1.8601946094e-5 | −0.0102801% |
+| N32 | 1.8404392367e-5 | 1.8402488610e-5 | −0.0103440% |
 
 The rotating-case N8 flow exceeds its N16 value by 2.98085% when normalized by
-N16. That absolute-flow change is not itself an error bound for the paired
-contrast: correlated discretization errors may cancel. The paired contrast
-also visibly changes here, from −0.01716% to −0.01028%, so it has not been
-qualified by this two-level review. Additional refinements must assess the
-contrast as well as each absolute flow. Two levels do not establish an
-asymptotic convergence order or a defensible extrapolation uncertainty.
+N16; its N16 value exceeds N32 by 1.08386%. The corresponding final change for
+zero rotation is 1.08380%. The monotone absolute-flow sequences yield descriptive
+three-level orders of 1.4751 and 1.4786, respectively, along this particular
+coupled radial/axial refinement. Three values alone do not establish that an
+asymptotic error law has been reached; no extrapolated uncertainty bound is
+asserted.
+
+Those absolute-flow changes are not error bars for the paired contrast:
+correlated discretization errors may cancel. The paired contrast changes from
+−0.0102801% to −0.0103440% on the two finest meshes, a 0.6185% change relative
+to the finest contrast's magnitude. Its absolute change is 0.00006398 percentage
+points. This is much smaller than the coarse-to-medium change, but the
+three-level contrast sequence reverses direction. The reducer therefore
+reports **no observed contrast convergence order**; taking absolute values
+of successive differences would spuriously suggest an order near 6.75.
+Agreement of the two finest contrasts is useful numerical evidence under
+these fixed assumptions, not a demonstrated error bar or physical benefit.
 
 The mesh study refines radial and axial discretization at a fixed wedge angle.
 It does not bound wedge-angle, finite-domain or boundary-condition effects.
@@ -68,7 +110,10 @@ establish physical stability against three-dimensional or unsteady disturbances.
 
 ## Pressure and imposed incoming swirl
 
-The pressure difference is imposed between the two chamber ends. The
+The pressure difference is imposed between the two chamber ends and is a
+terminal static-to-static difference. It is not standardized outlet-static
+minus inlet-total fan pressure, and these boundary planes do not have an
+established mapping to a physical fan test installation. The
 fully-developed reference used by the primary study assigns that entire
 difference to the narrow throat length. Thus a reported
 Q/Q_fully_developed ratio includes chamber resistance, contraction/expansion,
@@ -130,7 +175,14 @@ python scripts/audit_openfoam_entry_evidence.py \
   artifacts/finite-end-canonical-n16/L5_G10_rpm0/n16 \
   artifacts/finite-end-canonical-n16/L5_G10_rpm10/n16 \
   artifacts/chambers-two-ended-pilot/L5_G10_rpm0/n8 \
-  --output results/independent_review/openfoam_entry_audit.json
+  artifacts/finite-end-refine-short-zero-v2/L5_G10_rpm0/n32 \
+  artifacts/finite-end-refine-short-rotating-resumed \
+  --output artifacts/review/openfoam_entry_all_cases.json
+
+python scripts/reduce_openfoam_entry_audit.py \
+  artifacts/review/openfoam_entry_all_cases.json \
+  --combined-output results/independent_review/openfoam_entry_refinement_audit.json \
+  --summary-output results/independent_review/openfoam_entry_refinement_summary.json
 ~~~
 
 Absolute case locations in the JSON depend on where the evidence is unpacked;

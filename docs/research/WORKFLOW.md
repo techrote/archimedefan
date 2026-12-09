@@ -55,6 +55,7 @@ also rejects a campaign whose source changed during execution.
 | `aerodynamics/` | Fan scenarios, unsupported points, grid refinement, gap sweep, paired closure draws, equal-power matches and mechanism tradeoff |
 | `duty_matching/` | Fixed useful flow/model static-to-static pressure, separately solved speed and shaft input, retained root scans |
 | `structure/` | Ideal free-annulus FE/closed-solution verification, boundary assumptions and assigned material/dimension sensitivity |
+| `tip_coupling/` | Separate dimensionless free coupling and added-mass counterexample; no identified physical frequencies |
 | `measurements/` | Labelled synthetic observations, calibration covariance, paired comparisons, spectral example and nonlinear uncertainty study |
 | `experimental_design/` | Assumed paired covariance, effect-specific planning, nonaveraging error floors, detection-assurance verification and preregistration template |
 | `figures/` | Standalone scientific figures with scope and source metadata |

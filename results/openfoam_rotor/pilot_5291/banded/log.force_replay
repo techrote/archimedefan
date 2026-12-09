@@ -1,0 +1,87 @@
+[1796783078.895582] [d1ee1b338933:285  :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1912                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _389a4693-20260127 OPENFOAM=1912 patch=260127
+Arch   : "LSB;label=32;scalar=64"
+Exec   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/simpleFoam -case /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2/postprocess_case -postProcess -time 1900,2000
+Date   : Dec 09 2026
+Time   : 02:24:38
+Host   : d1ee1b338933
+PID    : 285
+I/O    : uncollated
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2/postprocess_case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 1900
+
+
+SIMPLE: no convergence criteria found. Calculations will run for 2000 steps.
+
+forces rotorForces:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.2
+    Not including porosity effects
+
+Time = 1900
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+Creating MRF zone list from MRFProperties
+    creating MRF zone: rotorFrame
+No finite volume options present
+forces rotorForces write:
+    Sum of forces
+        Total    : (-5.970538904043682e-06 5.935466847693658e-06 5.219790885100312e-06)
+        Pressure : (9.532670472609025e-07 -5.039159366141808e-07 2.711591410494152e-06)
+        Viscous  : (-6.923805951304584e-06 6.439382784307839e-06 2.50819947460616e-06)
+    Sum of moments
+        Total    : (2.281549291054772e-07 -1.909653706291127e-07 7.323851497107796e-07)
+        Pressure : (8.657144141308872e-08 -6.637307017587724e-08 -6.359566505945331e-08)
+        Viscous  : (1.415834876923885e-07 -1.245923004532355e-07 7.959808147702329e-07)
+
+
+
+Time = 2000
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+Creating MRF zone list from MRFProperties
+    creating MRF zone: rotorFrame
+No finite volume options present
+forces rotorForces write:
+    Sum of forces
+        Total    : (-5.970538904045857e-06 5.935466847687738e-06 5.219790885108415e-06)
+        Pressure : (9.532670472595312e-07 -5.039159366206199e-07 2.711591410500585e-06)
+        Viscous  : (-6.923805951305388e-06 6.439382784308358e-06 2.50819947460783e-06)
+    Sum of moments
+        Total    : (2.281549291057072e-07 -1.909653706294206e-07 7.323851497106329e-07)
+        Pressure : (8.657144141325079e-08 -6.637307017611975e-08 -6.359566505966644e-08)
+        Viscous  : (1.415834876924564e-07 -1.245923004533008e-07 7.959808147702993e-07)
+
+
+
+End
+

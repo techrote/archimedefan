@@ -82,6 +82,21 @@ class OpenFOAMGeometryTests(unittest.TestCase):
             np.testing.assert_equal(read_internal_scalars(path,size=3),[1,2,3])
             with self.assertRaises(ValueError):
                 read_internal_scalars(path,size=2)
+
+    def test_omitted_zero_gradient_value_uses_actual_patch_owner_addressing_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            case=Path(temp);mesh=case/'constant/polyMesh';mesh.mkdir(parents=True)
+            folder=case/'200';folder.mkdir();header='FoamFile { format ascii; }\n'
+            (mesh/'owner').write_text(header+'3\n(0 1 0)\n')
+            (mesh/'neighbour').write_text(header+'1\n(1)\n')
+            (mesh/'boundary').write_text(header+'1\n(\ninlet { nFaces 2; startFace 1; }\n)\n')
+            path=folder/'p';path.write_text('internalField nonuniform List<scalar> 2 (3 7); boundaryField { inlet { type zeroGradient; } }')
+            np.testing.assert_equal(read_patch_scalars(path,'inlet',size=2,zero_gradient_case=case),[7,3])
+            with self.assertRaises(ValueError):
+                read_patch_scalars(path,'inlet',size=2)
+            path.write_text('internalField nonuniform List<scalar> 2 (3 7); boundaryField { inlet { type calculated; } }')
+            with self.assertRaises(ValueError):
+                read_patch_scalars(path,'inlet',size=2,zero_gradient_case=case)
             path.write_text('internalField uniform nan;')
             with self.assertRaises(ValueError):
                 read_internal_scalars(path,size=2)
