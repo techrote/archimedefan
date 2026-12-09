@@ -1,0 +1,230 @@
+{
+  "archive": "results/geometry/audited_cad_models.zip",
+  "bytes": 9362539,
+  "sha256": "f88113cf0fe6633b888ae9d7a763449aae09c533507aae7b2b9a37904ee4db56",
+  "member_count": 35,
+  "uncompressed_bytes": 21865629,
+  "all_member_sha256_verified": true,
+  "manifest": {
+    "schema_version": 1,
+    "scope": "Actual executed audited computational geometry; no hardware qualification",
+    "stl_units": "millimetres",
+    "family_count": 8,
+    "witness_sha256": "8276bee10d4b6dfa416d0e84cf0e292398ac0af59a291619b07bf287a7e09993",
+    "families": {
+      "axial_straight": {
+        "stl_source": "artifacts/conventional-audited/axial_straight.stl",
+        "scad_source": "artifacts/conventional-audited/axial_straight.scad",
+        "stl_bytes": 873684,
+        "scad_bytes": 698262,
+        "geometry_status": "pass",
+        "volume_relative_error": -0.0008612560949943227,
+        "polar_moment_relative_error": -0.002350309976944409
+      },
+      "axial_swept": {
+        "stl_source": "artifacts/conventional-audited/axial_swept.stl",
+        "scad_source": "artifacts/conventional-audited/axial_swept.scad",
+        "stl_bytes": 873684,
+        "scad_bytes": 698023,
+        "geometry_status": "pass",
+        "volume_relative_error": -0.0008711760897238685,
+        "polar_moment_relative_error": -0.0023945900975899104
+      },
+      "banded": {
+        "stl_source": "artifacts/geometry-qualified-final/models/banded.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/banded.scad",
+        "stl_bytes": 3394284,
+        "scad_bytes": 4112,
+        "geometry_status": "pass",
+        "volume_relative_error": -0.0011456594668046716,
+        "polar_moment_relative_error": -0.002078380134299951
+      },
+      "banded_large_splitters": {
+        "stl_source": "artifacts/geometry-qualified-final/models/banded_large_splitters.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/banded_large_splitters.scad",
+        "stl_bytes": 4408284,
+        "scad_bytes": 4112,
+        "geometry_status": "pass",
+        "volume_relative_error": -0.0012008386858990416,
+        "polar_moment_relative_error": -0.002177073543035646
+      },
+      "banded_small_splitters": {
+        "stl_source": "artifacts/geometry-qualified-final/models/banded_small_splitters.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/banded_small_splitters.scad",
+        "stl_bytes": 4408284,
+        "scad_bytes": 4112,
+        "geometry_status": "pass",
+        "volume_relative_error": -0.0012331738693648342,
+        "polar_moment_relative_error": -0.00221821025971225
+      },
+      "conventional_equal_blades": {
+        "stl_source": "artifacts/geometry-qualified-final/models/conventional_equal_clearance.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/conventional_equal_blades.scad",
+        "stl_bytes": 2145084,
+        "scad_bytes": 4113,
+        "geometry_status": "pass",
+        "volume_relative_error": 9.214984516869862e-05,
+        "polar_moment_relative_error": 0.0036422605471500002
+      },
+      "conventional_equal_clearance": {
+        "stl_source": "artifacts/geometry-qualified-final/models/conventional_equal_clearance.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/conventional_equal_clearance.scad",
+        "stl_bytes": 2145084,
+        "scad_bytes": 4116,
+        "geometry_status": "pass",
+        "volume_relative_error": 9.214984516869862e-05,
+        "polar_moment_relative_error": 0.0036422605471500002
+      },
+      "conventional_equal_envelope": {
+        "stl_source": "artifacts/geometry-qualified-final/models/conventional_equal_envelope.fused.stl",
+        "scad_source": "artifacts/geometry-qualified-final/models/conventional_equal_envelope.scad",
+        "stl_bytes": 2145084,
+        "scad_bytes": 4115,
+        "geometry_status": "pass",
+        "volume_relative_error": 0.0004694203390747109,
+        "polar_moment_relative_error": 0.00453811329443865
+      }
+    },
+    "members": {
+      "README.md": {
+        "bytes": 2106,
+        "sha256": "081501592bf24f5fe18659622b1ada4ff48f3fa4eccac967b6e225b421a1d41e"
+      },
+      "audit_witness.json": {
+        "bytes": 20787,
+        "sha256": "8276bee10d4b6dfa416d0e84cf0e292398ac0af59a291619b07bf287a7e09993"
+      },
+      "models/axial_straight/rotor.fused.stl": {
+        "bytes": 873684,
+        "sha256": "01a32bf72b6421b2c1cfaef17484b5b7241e8bd0927d0c77dfba11a97f551c52"
+      },
+      "models/axial_straight/editable.scad": {
+        "bytes": 698262,
+        "sha256": "07507ee3378cdf6bb845ee0b82f60b1a22a380173aa5838a212860eb73da3d14"
+      },
+      "models/axial_straight/parameters.json": {
+        "bytes": 566,
+        "sha256": "2586b57ddf1902e8d8c5d57112e1160e233d56edccc813315110a65a765c38ce"
+      },
+      "models/axial_straight/audit.json": {
+        "bytes": 1773,
+        "sha256": "c4b4c6237c9117fd9e532895c3101cc1ba806381273eac91851d9d36d4748f77"
+      },
+      "models/axial_swept/rotor.fused.stl": {
+        "bytes": 873684,
+        "sha256": "dff4c054e3c903ea5457ceb0a02d92041fdf1284ada0370cb909e5effc09ff7d"
+      },
+      "models/axial_swept/editable.scad": {
+        "bytes": 698023,
+        "sha256": "71bd76ad7001e29af2897c08ac78431a1180d4ed41d4954008b2f3a08d6c8533"
+      },
+      "models/axial_swept/parameters.json": {
+        "bytes": 565,
+        "sha256": "dccd9d8c9db045b4b1d3a558c07e831eac2ccb5317aa8246037d6b443ec9ac0e"
+      },
+      "models/axial_swept/audit.json": {
+        "bytes": 1767,
+        "sha256": "cfd865117f1130922613635805701b73609f126ee8f3cb819d0d547b54e90755"
+      },
+      "models/banded/rotor.fused.stl": {
+        "bytes": 3394284,
+        "sha256": "b272dbda001e3b1f9e9ec1fd7a884d430b8250556485369586b3a3c95eb750cd"
+      },
+      "models/banded/editable.scad": {
+        "bytes": 4112,
+        "sha256": "6047a2808a431b5ddd1fbd5123e576c748ed093c17917c19a344640706543191"
+      },
+      "models/banded/parameters.json": {
+        "bytes": 549,
+        "sha256": "90cb3d470bda91e4d8f236c593a076e2b7c0a18f08e8721ca613aff19059cc63"
+      },
+      "models/banded/audit.json": {
+        "bytes": 1842,
+        "sha256": "8acb311cc55d26d18bb4d5b9d2c7e61dadf1d56206db6b3b97a51ff7807aad96"
+      },
+      "models/banded_large_splitters/rotor.fused.stl": {
+        "bytes": 4408284,
+        "sha256": "1b2f5d3cbad3d03fdf3f63def180a4523f36954cf54e6bd855aa906e1d099708"
+      },
+      "models/banded_large_splitters/editable.scad": {
+        "bytes": 4112,
+        "sha256": "4344f212d120ec9ccb56488f8fae9ff69efcf6801ac2d802d6be5747752ad556"
+      },
+      "models/banded_large_splitters/parameters.json": {
+        "bytes": 549,
+        "sha256": "6213f154f6ba239e1953988abfc3ad8875fe6310dee790404bd7ba8e2e96d620"
+      },
+      "models/banded_large_splitters/audit.json": {
+        "bytes": 1862,
+        "sha256": "e1d12a95bc068ffb9007ffd2207883de75491a798aef8d74c62598043580b4b0"
+      },
+      "models/banded_small_splitters/rotor.fused.stl": {
+        "bytes": 4408284,
+        "sha256": "baa03d8b69c5b9b85e3c71b22f8cce7a42d7aefd5e8fd3b6cf8d041eb30f4e9b"
+      },
+      "models/banded_small_splitters/editable.scad": {
+        "bytes": 4112,
+        "sha256": "ecb629c1322d1ba31389859cce8ed2662f3b216a0225ee6fe490d600d55f03f6"
+      },
+      "models/banded_small_splitters/parameters.json": {
+        "bytes": 549,
+        "sha256": "b7a8f7391bf5bf356997983eea7f942e6e149b270ba04ca40f8da3f68e5337a6"
+      },
+      "models/banded_small_splitters/audit.json": {
+        "bytes": 1862,
+        "sha256": "0ee3641f68ecd47fb6c92148618aee3641ca567b201dab9622494f2ccd1cabab"
+      },
+      "models/conventional_equal_blades/rotor.fused.stl": {
+        "bytes": 2145084,
+        "sha256": "9bedc074006cc92711a3ea93f63b47555a38360f219569452af033389734a3e7"
+      },
+      "models/conventional_equal_blades/editable.scad": {
+        "bytes": 4113,
+        "sha256": "6acc5746ec22ed06167c1e123f6e6f1bc81f14acc596e20478ddfd901950ca31"
+      },
+      "models/conventional_equal_blades/parameters.json": {
+        "bytes": 550,
+        "sha256": "bbedc45a16390ecaa6243da95d9def8084d97e8ab02b64b74b1d388e8c117a9c"
+      },
+      "models/conventional_equal_blades/audit.json": {
+        "bytes": 1886,
+        "sha256": "f291072679a3d4592af32b838a670ef8a3cf99acd68b37a1d554f1e54d8c3c1c"
+      },
+      "models/conventional_equal_clearance/rotor.fused.stl": {
+        "bytes": 2145084,
+        "sha256": "9bedc074006cc92711a3ea93f63b47555a38360f219569452af033389734a3e7"
+      },
+      "models/conventional_equal_clearance/editable.scad": {
+        "bytes": 4116,
+        "sha256": "9cef14805b5bb9915dfe69b51b41c346ae3b7d8c80abe48e7533a772badd2af6"
+      },
+      "models/conventional_equal_clearance/parameters.json": {
+        "bytes": 553,
+        "sha256": "28b1c1992f03f96ca5f66477e71f9da51f305221db4ce4925e0c4a8669bf4e8a"
+      },
+      "models/conventional_equal_clearance/audit.json": {
+        "bytes": 1892,
+        "sha256": "fbbd8531472f047f4cd52c8d6f6c3b4748b34080d2364d2a9501d8afbf4706db"
+      },
+      "models/conventional_equal_envelope/rotor.fused.stl": {
+        "bytes": 2145084,
+        "sha256": "5aabec67f134fc45b0af3c08e4ddf292cd13da3af10d2127fe3bf454364cdfe3"
+      },
+      "models/conventional_equal_envelope/editable.scad": {
+        "bytes": 4115,
+        "sha256": "f5cf82531892ecfaff65a24b06f4816652825e6626c4628cfc27ebe466345f38"
+      },
+      "models/conventional_equal_envelope/parameters.json": {
+        "bytes": 552,
+        "sha256": "9f8b7684a5e6497ecf5c721474053873cf0ecf3a7a969667452e261c03087601"
+      },
+      "models/conventional_equal_envelope/audit.json": {
+        "bytes": 1893,
+        "sha256": "a10af63923c98b011ce8d7ca0a60fefe2729090ba786d7efecc6d5851a63ce2f"
+      }
+    }
+  },
+  "stl_units": "millimetres",
+  "physical_rotor_qualified": false,
+  "git_blob_sha1": "5b0f7bf2c82497e6e8bb2c103e829fbd43836151"
+}
