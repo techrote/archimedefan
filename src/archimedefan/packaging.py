@@ -16,8 +16,15 @@ import zipfile
 from .io import dumps, manifest, provenance, read_json, sha256_file, source_root
 
 
-def _digest(content: bytes) -> dict:
-    return {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
+def _write_file(archive, name, path):
+    """Write and hash the same bytes with bounded memory, including large CFD archives."""
+    digest, size = hashlib.sha256(), 0
+    with path.open("rb") as source, archive.open(name, "w", force_zip64=True) as destination:
+        for chunk in iter(lambda: source.read(1 << 20), b""):
+            destination.write(chunk)
+            digest.update(chunk)
+            size += len(chunk)
+    return {"bytes": size, "sha256": digest.hexdigest()}
 
 
 def create_bundle(campaign, destination, *, repository=None):
@@ -50,17 +57,12 @@ def create_bundle(campaign, destination, *, repository=None):
             raise ValueError("Source bundle does not dereference symlinks: " + relative)
         if not path.is_file():
             raise ValueError("Tracked source file is missing: " + relative)
-        payload["source/" + Path(relative).as_posix()] = path.read_bytes()
-    for key, digest in current_source["source_sha256"].items():
-        relative = "src/" + key if key.startswith("archimedefan/") else key
-        data = payload.get("source/" + relative)
-        if data is None or hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError("A numerical source file is untracked or mismatched: " + relative)
+        payload["source/" + Path(relative).as_posix()] = path
     for path in sorted(evidence.rglob("*")):
         if path.is_file():
             if path.is_symlink() or not path.resolve().is_relative_to(evidence):
                 raise ValueError("Evidence bundle does not dereference symlinks")
-            payload["evidence/" + path.relative_to(evidence).as_posix()] = path.read_bytes()
+            payload["evidence/" + path.relative_to(evidence).as_posix()] = path
     record = {
         "format": "archimedefan_source_evidence_bundle_v1",
         "physical_qualification": False,
@@ -68,15 +70,23 @@ def create_bundle(campaign, destination, *, repository=None):
         "evidence_provenance": data_source,
         "instructions": "Read source/README.md. Install the pinned Python environment, launch the local laboratory, and reproduce into a new empty directory.",
         "integrity_scope": "SHA-256 checks the recorded bytes; this self-contained manifest is not a cryptographic signature or independent experimental validation.",
-        "files": {name: _digest(data) for name, data in sorted(payload.items())},
+        "files": {},
     }
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(prefix=target.name + ".", suffix=".tmp", dir=target.parent, delete=False) as temporary:
         temporary_path = Path(temporary.name)
     try:
         with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-            for name, data in sorted(payload.items()):
-                archive.writestr(name, data)
+            for name, path in sorted(payload.items()):
+                record["files"][name] = _write_file(archive, name, path)
+            for key, digest in current_source["source_sha256"].items():
+                relative = "src/" + key if key.startswith("archimedefan/") else key
+                written = record["files"].get("source/" + relative)
+                if written is None or written["sha256"] != digest:
+                    raise ValueError("A numerical source file is untracked or mismatched: " + relative)
+            for relative, digest in expected.items():
+                if record["files"].get("evidence/" + relative) != digest:
+                    raise ValueError("Campaign bytes changed while bundling: " + relative)
             archive.writestr("bundle-manifest.json", dumps(record).encode("utf-8"))
         verify_bundle(temporary_path)
         temporary_path.replace(target)

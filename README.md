@@ -14,7 +14,7 @@ CAD, measured RPM, calibrated pressure-flow curve, shaft torque, sound-power
 dataset or material qualification. The models here are **parametric research
 proxies**, not a reconstruction of a measured rotor.
 
-The central finding so far is that **an aerodynamic advantage is unresolved**.
+The central finding is that **an aerodynamic advantage is unresolved**.
 Removing the ordinary free blade-tip gap is a geometric consequence, but the
 outer ring-to-housing gap remains. Assumed leakage benefits compete with bypass,
 ring windage, area changes and blade losses. The calculated efficiency difference
@@ -23,14 +23,25 @@ not establish a physical probability of improvement.
 
 Read the [integrated research results](docs/research/RESULTS.md) for the actual
 comparative findings, uncertainty interpretation and retained failures. It
-distinguishes completed numerical evidence from the separate
-blade-sector pilot and physical questions that remain open.
+distinguishes completed numerical evidence, retained rejected cases and physical
+questions that remain open.
 
 The [executed OpenFOAM record](results/openfoam/execution_receipt.json) contains
 eight annular base-flow cases, raw solver fields and mesh-angle/radial refinement.
 An [independent audit](docs/research/OPENFOAM_AUDIT.md) reconstructs cell geometry
 and every face flux using a separate calculation. These are verified simple-flow
-solutions, with no blade-resolved rotor performance claim.
+solutions. Additional records retain six rotating-frame cases, eight qualified
+native-force cases, and a 22-case finite-end annular collection with 18 accepted
+and four rejected final-study cases. The first two actual matched blade-sector
+solutions pass independent flow, wall and saved-field force audits; both have
+negative terminal pressure rise at their imposed low-Reynolds-number condition.
+Spatial and physical fan validation remain unresolved.
+
+The [audited CAD models](results/geometry/audited_cad_models.zip) include eight
+individually checked fused models, editable configurations/SCAD and the exact
+audit records. The [full research report](docs/research/RESULTS.md) connects the
+geometry, flow, structural and measurement studies without transferring results
+between incompatible regimes or pressure definitions.
 
 ## Open the editable laboratory
 
@@ -54,7 +65,7 @@ The browser interface runs locally and includes its own assets.
 | Fan comparisons | Matched helical controls, explicit assumed section/loss parameters, pressure-flow and shaft-power curves, unsupported-domain gaps, paired closure sensitivity equal-shaft-power and equal-flow/pressure matching |
 | Ring–housing flow | Conservative radial finite volumes, independent exact annular Poiseuille/Couette solutions, grid refinement, flow, torque, dissipation and model-validity flags |
 | Executed CFD | Inspect the eight archived OpenFOAM cases, actual radial profiles, analytic overlays, refinement errors, flux balance and source hashes; no live solver run is implied |
-| Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy |
+| Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy; a separate dimensionless stiffness/mass counterexample |
 | Measurements | Labelled CSV import, calibration and covariance, settled repeats, paired comparisons, distinct electrical/shaft efficiencies and downloadable uncertainty records |
 | Study design | Target effect, paired covariance, shared-error floor, modelled detection assurance and the distinction between net performance and mechanism identification |
 | Evidence & methods | Claim status, primary literature, model boundaries and reproduction commands |
@@ -100,7 +111,8 @@ python -m unittest discover -s tests -v
 Use a new or empty output directory. The campaign produces geometry reports,
 the 5,040-case declared geometry-validity sweep, fan scenarios, unsupported
 points, finite-volume convergence, a gap sweep,
-paired closure draws, matched-power results, ideal-annulus verification,
+paired closure draws, matched-power and matched-duty results, ideal-annulus verification,
+dimensionless tip-coupling scenarios,
 synthetic measurement reduction, nonlinear uncertainty checks, scientific
 figures, prospective experiment design, source hashes and an artifact manifest. A failed stage leaves an
 explicit failure record.
@@ -174,7 +186,7 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Workflow and reproducibility](docs/research/WORKFLOW.md) | Installation, commands, output interpretation, provenance and CI |
 | [Evidence and claim ledger](docs/research/EVIDENCE.md) | Physically plausible mechanisms, unsupported claims, missing evidence and primary sources |
 | [Geometry methods](docs/research/GEOMETRY.md) | Parameter equations, matching contracts, validation, tessellation and CAD audit |
-| [Geometry sweep](docs/research/GEOMETRY_SWEEP.md) | Continuous minimum checks, 5,040 parameter combinations and six executed boundary-case CAD exports |
+| [Geometry sweep](docs/research/GEOMETRY_SWEEP.md) | Continuous minimum checks, 5,040 parameter combinations and six selected executed sweep-case CAD exports |
 | [Aerodynamic methods](docs/research/AERODYNAMICS.md) | Equations, energy accounting, closures, applicability and sensitivity |
 | [Same-duty comparison](docs/research/DUTY_MATCHING.md) | Fixed useful flow and model pressure, supported root searches and separately solved shaft input |
 | [Executed aerodynamic record](docs/research/AERODYNAMICS_EXECUTED.md) | Actual numerical results and their source/environment record |
@@ -185,7 +197,7 @@ evaluation. The speed fields in this software are mathematical scenario inputs.
 | [Rotating-frame verification](docs/research/OPENFOAM_MRF_VERIFICATION.md) | Six actual annular cases, frame invariance and complete archived fields |
 | [Native force verification](docs/research/OPENFOAM_FORCE_QUALIFICATION.md) | Eight exact wall-force/torque cases, frame/sign checks and qualified saved-field replay |
 | [Blade-sector pilot](docs/research/OPENFOAM_ROTOR_PILOT.md) | Matched actual helical meshes, explicit laminar boundary conditions and separate convergence gates |
-| [Conventional section study](docs/research/XFOIL_SECTIONS.md) | Exact XFOIL verification,576 executed section records, transition assumptions and output-schema review |
+| [Conventional section study](docs/research/XFOIL_SECTIONS.md) | Exact XFOIL verification, 576 executed section records, transition assumptions and output-schema review |
 | [Experimental methods](docs/research/EXPERIMENTS.md) | Instrumentation, calibrated measurements, covariance and data reduction |
 | [Independent experimental review](docs/research/EXPERIMENT_REVIEW.md) | Pressure and flow observables, signed gap flux, mechanism discrimination and unquantified bias |
 | [Prospective study design](docs/research/EXPERIMENT_DESIGN.md) | Paired effects, calibration floors, sample-size assumptions, preregistration and mechanism identifiability |
