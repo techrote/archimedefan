@@ -39,6 +39,27 @@ def main() -> int:
         'all_actual_final_fields_and_mesh_retained':True,
         'summary_sha256':hashlib.sha256((args.output/'mrf_verification.json').read_bytes()).hexdigest(),
         'source_sha256':summary['source_sha256'],'not_a_fan_prediction':True,'physical_rotor_qualified':False}
+    # Independently usable archives stay below the connector request ceiling.
+    receipt['durable_frame_archives']=[]
+    for frame in sorted({row['frame_rpm'] for row in summary['rows']}):
+        cases={row['case'] for row in summary['rows'] if row['frame_rpm']==frame}
+        name=f'annular_mrf_frame{frame:g}_evidence.zip'.replace('-','minus')
+        target=args.output/name
+        selected={}
+        with zipfile.ZipFile(archive) as original,zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as output:
+            for relative in original.namelist():
+                if relative=='archive_content_sha256.json':
+                    continue
+                first=Path(relative).parts[0]
+                if first.startswith('n') and '_frame' in first and first not in cases:
+                    continue
+                data=original.read(relative)
+                selected[relative]=hashlib.sha256(data).hexdigest()
+                output.writestr(relative,data)
+            output.writestr('archive_content_sha256.json',json.dumps(selected,indent=2)+'\n')
+        receipt['durable_frame_archives'].append({'archive':name,'frame_rpm':frame,
+            'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'bytes':target.stat().st_size,
+            'cases':sorted(cases),'complete_case_inputs_mesh_logs_final_fields':True})
     (args.output/'execution_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt))
     return 0

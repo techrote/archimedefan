@@ -106,8 +106,11 @@ PYTHONPATH=src python scripts/run_openfoam_mrf_annulus.py \
 ```
 
 Use a fresh output directory. `--generate-only` prepares inputs and labels
-them unexecuted. The executed report, input/source hashes and complete raw
-field archive are under `results/openfoam_mrf/`. The source snapshot in the
+them unexecuted. The executed report, input/source hashes and two complete raw
+frame archives are under `results/openfoam_mrf/`. Each frame ZIP contains all
+three grids; they can be extracted into one case directory because their
+common source/report files are identical. A combined ZIP is produced locally.
+The source snapshot in the
 archive identifies the exact code used for these results, including later
 read-only analysis differences. These computational inputs are not physical
 speed recommendations.
