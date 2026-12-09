@@ -1,0 +1,99 @@
+name: Fixed continuation of retained low-flow attempts
+on:
+  push:
+    branches: ["renaissance/computational-aerodynamics-001"]
+    paths:
+      - ".github/workflows/rotor-continuation.yml"
+      - "scripts/ci_rotor_continuation.py"
+      - "scripts/resume_openfoam_rotor.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rotor-continuation-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+jobs:
+  continuation:
+    name: Fixed 2000-to-3000 (${{ matrix.variant }}, Q=${{ matrix.flow }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - variant: banded
+            flow: 0.0001
+            artifact_id: 16243786956
+            archive_bytes: 16197856
+            sha256: e5710f3d8ac2e9142ddf3f0e4073a712dd881b2a2dbea085668ab381e6922e6b
+          - variant: banded
+            flow: 0.0003
+            artifact_id: 16243421459
+            archive_bytes: 16221407
+            sha256: a5ccd619933cf563a697f2ac97531fd8266fbc526250d4fb221105fc8191bb0c
+          - variant: same_blade_free_tip
+            flow: 0.0001
+            artifact_id: 16243985824
+            archive_bytes: 17173132
+            sha256: 67513064b6f9e4411fdd52ba3f91d0dc52ea34470ae497137e05ac0682372663
+          - variant: same_blade_free_tip
+            flow: 0.0003
+            artifact_id: 16241374697
+            archive_bytes: 17111936
+            sha256: b3c146943dfc7c4e598a5975007df763254603024f301fa34ef9b5e14cdf9418
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq
+      - run: sudo apt-get install -y --no-install-recommends openfoam
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - run: python -m unittest discover -s tests -p 'test_rotor_continuation.py'
+      - name: Extract pinned qualified OpenFOAM runtime
+        run: python scripts/fetch_openfoam_maintenance.py --output artifacts/runtime
+      - name: Download exact original artifact through the Actions API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.artifact_id }}
+        run: |
+          mkdir -p artifacts/input
+          gh api --method GET "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > artifacts/input/original-artifact.zip
+      - name: Verify original bytes and execute one fixed continuation
+        run: |
+          python scripts/ci_rotor_continuation.py \
+            --input-archive artifacts/input/original-artifact.zip --outer-archive \
+            --expected-archive-sha256 ${{ matrix.sha256 }} \
+            --expected-archive-bytes ${{ matrix.archive_bytes }} \
+            --source-artifact-id ${{ matrix.artifact_id }} \
+            --variant ${{ matrix.variant }} --flow-m3-s ${{ matrix.flow }} \
+            --project-directory artifacts/runtime/prefix/usr/lib/openfoam/openfoam1912 \
+            --output artifacts/continuation
+      - name: Preserve continuation fields, predecessor checkpoint and failures
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('artifacts/continuation')
+          with zipfile.ZipFile('rotor-continuation-evidence.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file() and p.relative_to(root).parts[0]!='predecessor' and not p.name.endswith('.zip'):
+                      z.write(p,p.as_posix())
+              p=Path('artifacts/runtime/download_receipt.json')
+              if p.exists():z.write(p,p.as_posix())
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: rotor-continuation-${{ matrix.variant }}-Q${{ matrix.flow }}-${{ github.sha }}
+          path: rotor-continuation-evidence.zip
+          if-no-files-found: error
+          retention-days: 30
