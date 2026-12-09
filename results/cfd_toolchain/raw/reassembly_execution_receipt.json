@@ -1,0 +1,17 @@
+{
+  "positive_control": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/native-force-ci48209636657-reassembled.zip",
+    "bytes": 34730592,
+    "sha256": "5ae2bd4b3b55f263598ae372569d11b14033fd4010832db0e6fe27ef318f79e1"
+  },
+  "negative_control": {
+    "status": "checksum_mismatch_rejected",
+    "published_output_absent": true,
+    "reason": "Segment checksum mismatch: native-force-ci48209636657.zip.part01"
+  },
+  "manifest_sha256": "776a8db6458875598b01ff6662070c4c3dce199baa5f34bbd1b6f1ccdd3d979c",
+  "reassembler_sha256": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065",
+  "expected_archive_sha256": "5ae2bd4b3b55f263598ae372569d11b14033fd4010832db0e6fe27ef318f79e1",
+  "actual_archive_sha256": "5ae2bd4b3b55f263598ae372569d11b14033fd4010832db0e6fe27ef318f79e1"
+}
