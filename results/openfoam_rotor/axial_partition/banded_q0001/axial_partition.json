@@ -1,0 +1,122 @@
+{
+  "status": "executed_axial_partition_checks_pass",
+  "checks": {
+    "total_flow_matches_delivered": true,
+    "absolute_relative_flux_equivalence": true,
+    "no_silently_assigned_crossing_faces": true,
+    "band_solid_region_has_no_faces": true
+  },
+  "plane_z_m": 0.0,
+  "selected_internal_faces": 624,
+  "radial_bins": {
+    "blade_passage": {
+      "vertex_ring_edges_m": [
+        0.02,
+        0.078
+      ],
+      "face_count": 528,
+      "actual_axial_area_m2": 0.01699590835092593,
+      "net_axial_volume_flux_m3_s": 0.00010004728864263695,
+      "forward_axial_volume_flux_m3_s": 0.00010729138546764123,
+      "reverse_axial_volume_flux_m3_s": 7.2440968250042915e-06,
+      "net_fraction_of_delivered_flow": 1.0004728864263694,
+      "reverse_fraction_of_absolute_flux": 0.06324762143573254,
+      "area_mean_phi_normal_speed_m_s": 0.005886551432079616
+    },
+    "tip_to_ring_outer": {
+      "vertex_ring_edges_m": [
+        0.078,
+        0.08
+      ],
+      "face_count": 0,
+      "actual_axial_area_m2": 0,
+      "net_axial_volume_flux_m3_s": 0.0,
+      "forward_axial_volume_flux_m3_s": 0.0,
+      "reverse_axial_volume_flux_m3_s": 0.0,
+      "net_fraction_of_delivered_flow": 0.0,
+      "reverse_fraction_of_absolute_flux": null,
+      "area_mean_phi_normal_speed_m_s": null
+    },
+    "ring_outer_to_housing": {
+      "vertex_ring_edges_m": [
+        0.08,
+        0.081
+      ],
+      "face_count": 96,
+      "actual_axial_area_m2": 0.0005056169379299729,
+      "net_axial_volume_flux_m3_s": -4.728868711366978e-08,
+      "forward_axial_volume_flux_m3_s": 0.0,
+      "reverse_axial_volume_flux_m3_s": 4.728868711366978e-08,
+      "net_fraction_of_delivered_flow": -0.00047288687113669777,
+      "reverse_fraction_of_absolute_flux": 1.0,
+      "area_mean_phi_normal_speed_m_s": -9.352670681340819e-05
+    }
+  },
+  "full_annulus_multiplier": 6,
+  "total_axial_volume_flux_m3_s": 9.999999995552328e-05,
+  "declared_delivered_flow_m3_s": 0.0001,
+  "relative_total_flow_difference": -4.447672230512012e-10,
+  "frame_flux_l1_over_delivered_flow": 0.0,
+  "actual_frame_and_flux_dimension_checks": {
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "single_active_cell_zone": "rotorZone",
+    "omega_rad_s": -1.047197551196598,
+    "phi_dimensions": [
+      0,
+      3,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outer_of_blade_tip_net_flow_fraction": -0.00047288687113669777,
+  "crossing_or_unclassified_faces": [],
+  "classification": "Actual face topology between vertex rings; polygonal face area and phi retained without circular-area rescaling",
+  "frame_proof": "Selected faces are normal to z; Omega cross Cf has zero z component. The actual geometric frame-flux sum is audited, so saved relative phi equals inertial axial flux here",
+  "sign": "Positive toward+z; reverse axial flux is separately accumulated before spatial summation",
+  "not_identified": [
+    "Pressure-side-to-suction-side tip leakage",
+    "Blade-region reingestion",
+    "Complete energy or angular-momentum budget"
+  ],
+  "spatial_solution_qualified": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "model": "actual_rotor_axial_plane_flux_partition_v1",
+  "iteration": 3000.0,
+  "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/continued482175/banded_q0001/extracted/artifacts/continuation/flow",
+  "original_flow_criteria_pass": true,
+  "flow_reduction_sha256": "76bb22432fa055cded85b4b53deea3fb2bd74f6a53515896f95b1297db932fbf",
+  "source_sha256": "840429e59b4e2c85bb3c0e7fd05b6a0bc84f2ebce74c6b570dcf2d0f8858b2cf",
+  "polygon_helper_sha256": "00a123a2eb657c72368674d67dd944738d678c14b03c4f33475b2e5e094db410",
+  "original_file_sha256": {
+    "case_manifest.json": "8a549b07156de0d550c1f7f25ef466aea51c17be698211a2aca5b3f256781b13",
+    "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+    "3000/phi": "b67fa8b5e834e7696eed7136558cac57749e6a84ffa52611de52286745073466",
+    "0/U": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986",
+    "0/p": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c",
+    "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+    "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+    "constant/MRFProperties": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33",
+    "system/controlDict": "0314510fb4a47109dcfc19f3906cdc5cb3c5c2bbf097e0c35078679db6f57661",
+    "system/fvSchemes": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845",
+    "system/fvSolution": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed",
+    "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0",
+    "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+    "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+    "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762"
+  },
+  "flow_solver_rerun": false,
+  "original_files_unchanged": true
+}

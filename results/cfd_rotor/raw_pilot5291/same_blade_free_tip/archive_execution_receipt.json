@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "archive": "rotor-pilot5291-same_blade_free_tip.zip",
+  "source_files_before_after_identical": true,
+  "member_count": 40,
+  "archive_bytes": 16209306,
+  "archive_sha256": "64d0872bc492568468e3329f09db4e595459fe6c59922edd910002b4f393a865",
+  "manifest_sha256": "8e0efaaf4cc46d513e87f65a5a872b8fa1dc34348e2cff65467e787dd0e6101c",
+  "segment_count": 3,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/rotor_pilot_archives/same_blade_free_tip/verified-reassembly.zip",
+    "bytes": 16209306,
+    "sha256": "64d0872bc492568468e3329f09db4e595459fe6c59922edd910002b4f393a865"
+  },
+  "reassembly_note": "The temporary verified reconstruction was removed after the successful exact comparison; the original complete ZIP and all segments remain.",
+  "reassembler_sha256": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065"
+}

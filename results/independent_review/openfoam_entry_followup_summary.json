@@ -1,0 +1,135 @@
+{
+  "data_kind": "executed_independent_finite_entry_followup_summary",
+  "source_sha256": "d9d8f3675aa7837bc3413480b2ac8c9afa83b80edabf82c922dec33d127aa094",
+  "python_version": "3.12.16",
+  "input_sha256": {
+    "independent_audit": "7999775e57eb25c9204b9ad89382e5a8ddb27b6a26c0a07ca87fc94c0e16e87d",
+    "primary_collection": "a0dd7e36206199bcc9997933926bb5887c830a0afacbdd03a94eb8dfe73db972"
+  },
+  "independently_reduced_new_cases": [
+    {
+      "collection_id": "long_n32_L60_G10_rpm10_n32",
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-refine-long-lowpressure-v4/L60_G10_rpm10/n32",
+      "outlet_flow_m3_s": 2.2820978251780913e-05,
+      "all_geometry_field_and_iteration_checks_pass": true,
+      "manifest_sha256": "ee66794708ea21505c3812e9920e194c640ddbf66799854f6bd28d1b95483f43",
+      "metrics": {
+        "cell_centroid_max_absolute_difference_m": 9.194034422677078e-17,
+        "cell_volume_max_relative_difference": 1.9614710803996476e-12,
+        "profile_velocity_max_relative_difference": 1.5333772566096087e-16,
+        "profile_pressure_max_relative_difference": 0.0,
+        "cell_area_vector_closure_relative": 9.125552591974599e-14,
+        "cell_flux_l1_over_axial_wedge_flow": 1.4991527822056136e-10,
+        "global_flux_imbalance_over_axial_wedge_flow": 2.4924138032895923e-12
+      }
+    },
+    {
+      "collection_id": "high_long_downstream20_L60_G100_rpm10_n16",
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-long-highpressure-downstream-20-v4/L60_G100_rpm10/n16",
+      "outlet_flow_m3_s": 0.00022531827672916138,
+      "all_geometry_field_and_iteration_checks_pass": true,
+      "manifest_sha256": "1ee3969e6ca8788320a71a17c597232ba45a8b9d9cd2fc309982e522f3005468",
+      "metrics": {
+        "cell_centroid_max_absolute_difference_m": 6.938893903907228e-17,
+        "cell_volume_max_relative_difference": 6.523486090765957e-13,
+        "profile_velocity_max_relative_difference": 8.223049647056413e-17,
+        "profile_pressure_max_relative_difference": 0.0,
+        "cell_area_vector_closure_relative": 3.802034123445458e-14,
+        "cell_flux_l1_over_axial_wedge_flow": 1.9311492029797216e-10,
+        "global_flux_imbalance_over_axial_wedge_flow": 9.189167280722607e-13
+      }
+    },
+    {
+      "collection_id": "angle_half_L5_G10_rpm10_n16",
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-angle-halved-v4/L5_G10_rpm10/n16",
+      "outlet_flow_m3_s": 1.8601869533051892e-05,
+      "all_geometry_field_and_iteration_checks_pass": true,
+      "manifest_sha256": "7ac1dfef9ed9e538cb34a2856f6b8d6d02d642f144245a5dd833d664a7cd9d9f",
+      "metrics": {
+        "cell_centroid_max_absolute_difference_m": 5.551115123125783e-17,
+        "cell_volume_max_relative_difference": 9.759284888349392e-13,
+        "profile_velocity_max_relative_difference": 8.335190234304479e-17,
+        "profile_pressure_max_relative_difference": 0.0,
+        "cell_area_vector_closure_relative": 5.197541189145165e-14,
+        "cell_flux_l1_over_axial_wedge_flow": 3.339042714906904e-11,
+        "global_flux_imbalance_over_axial_wedge_flow": 3.671672472753491e-13
+      }
+    },
+    {
+      "collection_id": "downstream20_L5_G100_rpm10_n16",
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-downstream-20-v4/L5_G100_rpm10/n16",
+      "outlet_flow_m3_s": 0.00016601393571045065,
+      "all_geometry_field_and_iteration_checks_pass": true,
+      "manifest_sha256": "ff104e6d646cd3e60438182ab414092da59c207f052fb5ccbcbe50776baa6ed4",
+      "metrics": {
+        "cell_centroid_max_absolute_difference_m": 6.938893903907228e-17,
+        "cell_volume_max_relative_difference": 6.523486090765957e-13,
+        "profile_velocity_max_relative_difference": 5.56634421133098e-17,
+        "profile_pressure_max_relative_difference": 0.0,
+        "cell_area_vector_closure_relative": 5.719067200726879e-14,
+        "cell_flux_l1_over_axial_wedge_flow": 3.817501563426833e-11,
+        "global_flux_imbalance_over_axial_wedge_flow": 8.873966195714395e-13
+      }
+    }
+  ],
+  "reference_scope": "Coarser long-flow and high-pressure baseline values below come from the cited primary collection. Only the four new case states were newly independently reconstructed in this followup.",
+  "long_low_pressure_refinement": {
+    "radial_counts": [
+      8,
+      16,
+      32
+    ],
+    "outlet_flows_m3_s": [
+      2.3516617393404972e-05,
+      2.2966406001691373e-05,
+      2.2820978251780913e-05
+    ],
+    "last_change_over_fine_flow": 0.006372546711450057,
+    "descriptive_observed_order": 1.9196834253662347,
+    "interpretation": "Joint radial/axial refinement at fixed angle. Three values do not establish an asymptotic error law or rigorous spatial-error bound."
+  },
+  "short_low_pressure_angle_check": {
+    "angles_deg": [
+      0.125,
+      0.0625
+    ],
+    "outlet_flows_m3_s": [
+      1.860194609370879e-05,
+      1.8601869533051892e-05
+    ],
+    "new_minus_original_over_original": -4.115733725607029e-06,
+    "interpretation": "One halving shows small absolute-Q angular sensitivity. There is no corresponding half-angle zero-RPM case, so this does not independently verify angular sensitivity of the small paired RPM contrast."
+  },
+  "short_high_pressure_downstream_extension": {
+    "lengths_over_gap": [
+      10,
+      20
+    ],
+    "outlet_flows_m3_s": [
+      0.00016759191589798918,
+      0.00016601393571045065
+    ],
+    "new_minus_original_over_original": -0.009415610407479513,
+    "interpretation": "Changes chamber resistance and boundary position, with the same total cell count and changed axial cell spacing. This is a conditional domain/discretization sensitivity, not an isolated boundary-error estimate."
+  },
+  "high_pressure_long_extended_case": {
+    "outlet_flow_m3_s": 0.00022531827672916138,
+    "original_10gap_case_status": "execution_failed",
+    "interpretation": "The accepted changed domain does not replace or retroactively qualify the rejected original domain."
+  },
+  "rejected_original_cases_retained": [
+    "canonical_L20_G100_rpm0_n16",
+    "canonical_L20_G100_rpm10_n16",
+    "canonical_L60_G100_rpm0_n16",
+    "canonical_L60_G100_rpm10_n16"
+  ],
+  "collection_counts": {
+    "executed_rows": 22,
+    "accepted_iterative_and_flux_rows": 18,
+    "rejected_rows": 4,
+    "pending_studies": 0
+  },
+  "flow_solved": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false
+}

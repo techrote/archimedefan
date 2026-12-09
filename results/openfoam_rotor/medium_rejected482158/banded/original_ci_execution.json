@@ -1,0 +1,55 @@
+{
+  "variant": "banded",
+  "original_archive_sha256": "73db1d4ceb857780ab35ac2edb43b0d7cbdecf55839b8884c2317fa3483b88b2",
+  "native_overlay_sha256": "699c11e858911b2feaccbaefaca66ccf3e609603deb6138a8ac0759e3e304aaf",
+  "selection": "First completed matched condition with independently accepted flow and native-force audits; pressure rise is negative in both original cases",
+  "flow_m3_s": 0.0006,
+  "rpm_magnitude": 10,
+  "refinement_factor": 2,
+  "iteration_budget": 600,
+  "solver_timeout_seconds": 2400,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "commands": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "archimedefan.cfd_mesh",
+        "--refinement",
+        "2",
+        "--output",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/refinement/mesh"
+      ],
+      "returncode": 0,
+      "log": "orchestration-0.log",
+      "log_sha256": "619730ff5c120b20c880ec082493215e2cdbf8b3d602b5748ad289180723ad9b"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "/home/runner/work/archimedefan/archimedefan/scripts/run_openfoam_rotor_refinement.py",
+        "--mesh-case",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/refinement/mesh",
+        "--source-case",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/refinement/source/flow",
+        "--source-native-audit",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/refinement/native/banded",
+        "--project-directory",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/runtime/prefix/usr/lib/openfoam/openfoam1912",
+        "--qualification-json",
+        "/home/runner/work/archimedefan/archimedefan/results/cfd_toolchain/ci_48209636657/force_qualification.json",
+        "--output",
+        "/home/runner/work/archimedefan/archimedefan/artifacts/refinement/flow",
+        "--iterations",
+        "600",
+        "--timeout",
+        "2400"
+      ],
+      "returncode": 1,
+      "log": "orchestration-1.log",
+      "log_sha256": "bf31578cfe42e9838b6fef2c6daa5f33d031cff74f12d3341e5a695e1837950c"
+    }
+  ],
+  "status": "incomplete_or_failed"
+}

@@ -1,0 +1,10 @@
+{
+  "inner_radius_m": 0.078,
+  "outer_radius_m": 0.08,
+  "axial_length_m": 0.06,
+  "density_kg_m3": 1270,
+  "young_modulus_pa": 2000000000,
+  "poisson_ratio": 0.38,
+  "rpm": 1000,
+  "constraint": "plane_stress"
+}

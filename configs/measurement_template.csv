@@ -1,0 +1,1 @@
+record_id,data_kind,specimen_id,point_id,restriction_id,calibration_session,pair_id,rpm,static_pressure_pa,volume_flow_m3_s,orifice_dp_pa,voltage_v,current_a,torque_nm,timestamp_utc,notes

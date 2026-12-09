@@ -1,0 +1,83 @@
+{
+  "source": "GitHub Actions artifact metadata API",
+  "repository": "techrote/archimedefan",
+  "run_id": 48214225573,
+  "artifacts": [
+    {
+      "id": 16243985824,
+      "name": "rotor-pilot-same_blade_free_tip-Q0.0001-bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+      "size_in_bytes": 17173132,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243985824",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243985824/zip",
+      "expired": false,
+      "created_at": "2026-12-09T02:49:40Z",
+      "expires_at": "2027-01-08T02:49:38Z",
+      "updated_at": "2026-12-09T02:49:40Z",
+      "digest": "sha256:67513064b6f9e4411fdd52ba3f91d0dc52ea34470ae497137e05ac0682372663",
+      "workflow_run": {
+        "id": 48214225573,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "bfa12a8abd1c626cfc87b31aea2f501fb786861a"
+      }
+    },
+    {
+      "id": 16243786956,
+      "name": "rotor-pilot-banded-Q0.0001-bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+      "size_in_bytes": 16197856,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243786956",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243786956/zip",
+      "expired": false,
+      "created_at": "2026-12-09T02:54:21Z",
+      "expires_at": "2027-01-08T02:54:19Z",
+      "updated_at": "2026-12-09T02:54:21Z",
+      "digest": "sha256:e5710f3d8ac2e9142ddf3f0e4073a712dd881b2a2dbea085668ab381e6922e6b",
+      "workflow_run": {
+        "id": 48214225573,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "bfa12a8abd1c626cfc87b31aea2f501fb786861a"
+      }
+    },
+    {
+      "id": 16243421459,
+      "name": "rotor-pilot-banded-Q0.0003-bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+      "size_in_bytes": 16221407,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243421459",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16243421459/zip",
+      "expired": false,
+      "created_at": "2026-12-09T02:48:12Z",
+      "expires_at": "2027-01-08T02:48:08Z",
+      "updated_at": "2026-12-09T02:48:12Z",
+      "digest": "sha256:a5ccd619933cf563a697f2ac97531fd8266fbc526250d4fb221105fc8191bb0c",
+      "workflow_run": {
+        "id": 48214225573,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "bfa12a8abd1c626cfc87b31aea2f501fb786861a"
+      }
+    },
+    {
+      "id": 16241374697,
+      "name": "rotor-pilot-same_blade_free_tip-Q0.0003-bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+      "size_in_bytes": 17111936,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16241374697",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16241374697/zip",
+      "expired": false,
+      "created_at": "2026-12-09T02:49:20Z",
+      "expires_at": "2027-01-08T02:49:17Z",
+      "updated_at": "2026-12-09T02:49:20Z",
+      "digest": "sha256:b3c146943dfc7c4e598a5975007df763254603024f301fa34ef9b5e14cdf9418",
+      "workflow_run": {
+        "id": 48214225573,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "bfa12a8abd1c626cfc87b31aea2f501fb786861a"
+      }
+    }
+  ]
+}

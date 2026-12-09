@@ -1,0 +1,593 @@
+{
+  "status": "executed_conditional_entry_study",
+  "started_at_utc": "2026-12-09T00:34:41.054444+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openfoam_version": "v1912"
+  },
+  "source_sha256": {
+    "scripts/run_openfoam_entrance.py": "d7060965c25241d2e36cee80220283fba87cbe1d19e5bbca00fba610ee14a630",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "814dc242fd6b9ad636407ebea13d3f5f7c0e13d470ed49327d0e16d8ca23aa1d",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "configuration_file_sha256": "08dc7bf811bbb803f6220642684a6c6173a3b96a094d282c33aebf834dece600",
+  "cases": {
+    "L5_G10_rpm0": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.005,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.05,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "executed_conditional_finite_entry",
+          "config": {
+            "inner_radius_m": 0.08,
+            "outer_radius_m": 0.081,
+            "length_m": 0.005,
+            "density_kg_m3": 1.2,
+            "dynamic_viscosity_pa_s": 1.81e-05,
+            "rpm": 0,
+            "outer_rpm": 0.0,
+            "delta_pressure_pa": 0.05,
+            "cells": 8
+          },
+          "radial_cells": 8,
+          "mesh_cells": 384,
+          "last_iteration": 1000.0,
+          "wedge_angle_deg": 0.125,
+          "inlet_flow_m3_s": 2.2665650160926552e-05,
+          "outlet_flow_m3_s": 2.2665650160927107e-05,
+          "flow_m3_s": 2.266565016092683e-05,
+          "fully_developed_flow_m3_s": 2.3287187758783136e-05,
+          "flow_to_fully_developed_ratio": 0.9733098902154089,
+          "axial_reynolds_hydraulic_diameter": 5.941896728051548,
+          "length_over_gap": 4.999999999999996,
+          "imposed_static_pressure_pa": 0.05,
+          "rpm": 0,
+          "tail_max_axial_profile_relative_l2": 0.013859584507531551,
+          "tail_pressure_gradient_pa_m": 9.43817070104102,
+          "tail_gradient_to_fully_developed_ratio": 0.9696984275945457,
+          "long_domain_recovery_screen_pass": null,
+          "outlet_reverse_flow_fraction": -0.0,
+          "mass_conservation": {
+            "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+            "cell_count": 384,
+            "face_count": 1592,
+            "patches": {
+              "inner": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "outer": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "wedgeMinus": {
+                "outward_volume_flux_m3_s": 1.3003919081542877e-22,
+                "positive_volume_flux_m3_s": 1.8298134032566386e-22,
+                "negative_volume_flux_m3_s": -5.294214951023506e-23
+              },
+              "wedgePlus": {
+                "outward_volume_flux_m3_s": -1.3013781228063405e-22,
+                "positive_volume_flux_m3_s": 5.429304107088106e-23,
+                "negative_volume_flux_m3_s": -1.8443085335151513e-22
+              },
+              "front": {
+                "outward_volume_flux_m3_s": -7.870017416988387e-09,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -7.870017416988387e-09
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 7.870017416988578e-09,
+                "positive_volume_flux_m3_s": 7.870017416988578e-09,
+                "negative_volume_flux_m3_s": 0.0
+              }
+            },
+            "sum_abs_cell_flux_imbalance_over_axial_flux": 1.04357417496519e-11,
+            "max_abs_cell_flux_imbalance_over_axial_flux": 1.3356915627972291e-13,
+            "signed_global_flux_imbalance_over_axial_flux": 2.439125178581574e-14
+          },
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "profile_norm": "Unweighted discrete cell-sample L2; developed reference scaled to actual delivered volume flux.",
+          "physical_leakage_prediction_validated": false,
+          "physical_rotor_qualification": false,
+          "wall_torque_reported": false,
+          "corner_caveat": "Sharp uniform-inlet/no-slip corner can affect convergence; no integrated corner torque or calibrated entrance-loss coefficient is inferred.",
+          "convergence_audit": {
+            "pass": true,
+            "tests": {
+              "velocity_l2_relative_change": true,
+              "velocity_max_relative_change": true,
+              "pressure_change_over_imposed_pressure": true,
+              "axial_flux_relative_change": true,
+              "significant_component_initial_residual": true,
+              "pressure_initial_residual": true,
+              "cellwise_flux_l1_relative": true
+            },
+            "criteria": {
+              "significant_component_initial_residual_max": 1e-08,
+              "pressure_initial_residual_max": 1e-08,
+              "velocity_l2_relative_change_max": 1e-07,
+              "velocity_max_relative_change_max": 1e-07,
+              "pressure_change_over_imposed_pressure_max": 1e-07,
+              "axial_flux_relative_change_max": 1e-07,
+              "minimum_snapshot_iteration_separation": 100,
+              "roundoff_component_relative_speed_threshold": 1e-10,
+              "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+              "cellwise_flux_l1_relative_max": 1e-06
+            },
+            "snapshot_iterations": [
+              900.0,
+              1000.0
+            ],
+            "metrics": {
+              "velocity_l2_relative_change": 1.135914983060095e-11,
+              "velocity_max_relative_change": 2.1643103268778643e-11,
+              "pressure_change_over_imposed_pressure": 8.374800852806173e-12,
+              "axial_flux_relative_change": 1.0846867890177675e-13
+            },
+            "maximum_velocity_component_m_s": {
+              "Ux": 0.007964618026514773,
+              "Uy": 3.703985903233126e-16,
+              "Uz": 0.06520118572307541
+            },
+            "zero_component_exclusion_threshold_m_s": 6.520118573666842e-12,
+            "excluded_roundoff_components": [
+              "Uy"
+            ],
+            "maximum_initial_residual_over_last20_solves": {
+              "Ux": 3.112388903531704e-10,
+              "Uy": 0.0002704050892128769,
+              "Uz": 1.3853445883047e-12,
+              "p": 2.908855449032904e-11
+            },
+            "solver_blanket_convergence_message_present": false
+          },
+          "input_manifest_sha256": "022ec46d4332cdc3d550448a63f6b9e584dcc89ad912a36629b4001405ec1180"
+        }
+      ]
+    },
+    "L5_G10_rpm30": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.005,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 30,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.05,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "executed_conditional_finite_entry",
+          "config": {
+            "inner_radius_m": 0.08,
+            "outer_radius_m": 0.081,
+            "length_m": 0.005,
+            "density_kg_m3": 1.2,
+            "dynamic_viscosity_pa_s": 1.81e-05,
+            "rpm": 30,
+            "outer_rpm": 0.0,
+            "delta_pressure_pa": 0.05,
+            "cells": 8
+          },
+          "radial_cells": 8,
+          "mesh_cells": 384,
+          "last_iteration": 1000.0,
+          "wedge_angle_deg": 0.125,
+          "inlet_flow_m3_s": 2.266408337021933e-05,
+          "outlet_flow_m3_s": 2.266408337021656e-05,
+          "flow_m3_s": 2.2664083370217944e-05,
+          "fully_developed_flow_m3_s": 2.3287187758783136e-05,
+          "flow_to_fully_developed_ratio": 0.9732426089822641,
+          "axial_reynolds_hydraulic_diameter": 5.9414859871938805,
+          "length_over_gap": 4.999999999999996,
+          "imposed_static_pressure_pa": 0.05,
+          "rpm": 30,
+          "tail_max_axial_profile_relative_l2": 0.013862250630686386,
+          "tail_pressure_gradient_pa_m": 9.437518019132655,
+          "tail_gradient_to_fully_developed_ratio": 0.969698401203542,
+          "long_domain_recovery_screen_pass": null,
+          "outlet_reverse_flow_fraction": -0.0,
+          "mass_conservation": {
+            "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+            "cell_count": 384,
+            "face_count": 1592,
+            "patches": {
+              "inner": {
+                "outward_volume_flux_m3_s": -2.748576756727626e-54,
+                "positive_volume_flux_m3_s": 1.430079797497653e-55,
+                "negative_volume_flux_m3_s": -2.8915847364773915e-54
+              },
+              "outer": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "wedgeMinus": {
+                "outward_volume_flux_m3_s": -5.687216491057599e-07,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -5.687216491057599e-07
+              },
+              "wedgePlus": {
+                "outward_volume_flux_m3_s": 5.687216491057612e-07,
+                "positive_volume_flux_m3_s": 5.687216491057612e-07,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "front": {
+                "outward_volume_flux_m3_s": -7.869473392437268e-09,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -7.869473392437268e-09
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 7.869473392436305e-09,
+                "positive_volume_flux_m3_s": 7.869473392436305e-09,
+                "negative_volume_flux_m3_s": 0.0
+              }
+            },
+            "sum_abs_cell_flux_imbalance_over_axial_flux": 4.1763844048000375e-11,
+            "max_abs_cell_flux_imbalance_over_axial_flux": 8.887864450627858e-13,
+            "signed_global_flux_imbalance_over_axial_flux": 3.20757578199081e-14
+          },
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "profile_norm": "Unweighted discrete cell-sample L2; developed reference scaled to actual delivered volume flux.",
+          "physical_leakage_prediction_validated": false,
+          "physical_rotor_qualification": false,
+          "wall_torque_reported": false,
+          "corner_caveat": "Sharp uniform-inlet/no-slip corner can affect convergence; no integrated corner torque or calibrated entrance-loss coefficient is inferred.",
+          "convergence_audit": {
+            "pass": true,
+            "tests": {
+              "velocity_l2_relative_change": true,
+              "velocity_max_relative_change": true,
+              "pressure_change_over_imposed_pressure": true,
+              "axial_flux_relative_change": true,
+              "significant_component_initial_residual": true,
+              "pressure_initial_residual": true,
+              "cellwise_flux_l1_relative": true
+            },
+            "criteria": {
+              "significant_component_initial_residual_max": 1e-08,
+              "pressure_initial_residual_max": 1e-08,
+              "velocity_l2_relative_change_max": 1e-07,
+              "velocity_max_relative_change_max": 1e-07,
+              "pressure_change_over_imposed_pressure_max": 1e-07,
+              "axial_flux_relative_change_max": 1e-07,
+              "minimum_snapshot_iteration_separation": 100,
+              "roundoff_component_relative_speed_threshold": 1e-10,
+              "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+              "cellwise_flux_l1_relative_max": 1e-06
+            },
+            "snapshot_iterations": [
+              900.0,
+              1000.0
+            ],
+            "metrics": {
+              "velocity_l2_relative_change": 2.9889543545708116e-12,
+              "velocity_max_relative_change": 6.635824935479972e-12,
+              "pressure_change_over_imposed_pressure": 2.1660173654680644e-12,
+              "axial_flux_relative_change": 4.20450300193183e-15
+            },
+            "maximum_velocity_component_m_s": {
+              "Ux": 0.007970588166098235,
+              "Uy": 0.2355597025412687,
+              "Uz": 0.06537268351523665
+            },
+            "zero_component_exclusion_threshold_m_s": 2.3609938842338015e-11,
+            "excluded_roundoff_components": [],
+            "maximum_initial_residual_over_last20_solves": {
+              "Ux": 8.485207747355547e-11,
+              "Uy": 8.78252196970485e-14,
+              "Uz": 5.604631141023365e-13,
+              "p": 1.053972409572083e-11
+            },
+            "solver_blanket_convergence_message_present": false
+          },
+          "input_manifest_sha256": "24237d4459d40567814ca4f4c6d523fc3ed993c56e07309c35a298607771f755"
+        }
+      ]
+    },
+    "L60_G100_rpm0": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.06,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 0,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 6.0,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "executed_conditional_finite_entry",
+          "config": {
+            "inner_radius_m": 0.08,
+            "outer_radius_m": 0.081,
+            "length_m": 0.06,
+            "density_kg_m3": 1.2,
+            "dynamic_viscosity_pa_s": 1.81e-05,
+            "rpm": 0,
+            "outer_rpm": 0.0,
+            "delta_pressure_pa": 6.0,
+            "cells": 8
+          },
+          "radial_cells": 8,
+          "mesh_cells": 384,
+          "last_iteration": 1000.0,
+          "wedge_angle_deg": 0.125,
+          "inlet_flow_m3_s": 0.0002365229540759934,
+          "outlet_flow_m3_s": 0.0002365229540731155,
+          "flow_m3_s": 0.00023652295407455446,
+          "fully_developed_flow_m3_s": 0.00023287187758783134,
+          "flow_to_fully_developed_ratio": 1.0156784774724292,
+          "axial_reynolds_hydraulic_diameter": 62.005499817844765,
+          "length_over_gap": 59.99999999999994,
+          "imposed_static_pressure_pa": 6.0,
+          "rpm": 0,
+          "tail_max_axial_profile_relative_l2": 0.013859582433927606,
+          "tail_pressure_gradient_pa_m": 98.49018169041578,
+          "tail_gradient_to_fully_developed_ratio": 0.9696984220391665,
+          "long_domain_recovery_screen_pass": false,
+          "outlet_reverse_flow_fraction": -0.0,
+          "mass_conservation": {
+            "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+            "cell_count": 384,
+            "face_count": 1592,
+            "patches": {
+              "inner": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "outer": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "wedgeMinus": {
+                "outward_volume_flux_m3_s": -1.935983932096459e-20,
+                "positive_volume_flux_m3_s": 4.3678515356193394e-20,
+                "negative_volume_flux_m3_s": -6.303835467715798e-20
+              },
+              "wedgePlus": {
+                "outward_volume_flux_m3_s": 1.9351615552861357e-20,
+                "positive_volume_flux_m3_s": 6.304364878564609e-20,
+                "negative_volume_flux_m3_s": -4.369203323278474e-20
+              },
+              "front": {
+                "outward_volume_flux_m3_s": -8.212602572083104e-08,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -8.212602572083104e-08
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 8.212602571983177e-08,
+                "positive_volume_flux_m3_s": 8.212602571983177e-08,
+                "negative_volume_flux_m3_s": 0.0
+              }
+            },
+            "sum_abs_cell_flux_imbalance_over_axial_flux": 1.390543103503326e-11,
+            "max_abs_cell_flux_imbalance_over_axial_flux": 2.981899268416617e-13,
+            "signed_global_flux_imbalance_over_axial_flux": -1.2167265940203852e-11
+          },
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "profile_norm": "Unweighted discrete cell-sample L2; developed reference scaled to actual delivered volume flux.",
+          "physical_leakage_prediction_validated": false,
+          "physical_rotor_qualification": false,
+          "wall_torque_reported": false,
+          "corner_caveat": "Sharp uniform-inlet/no-slip corner can affect convergence; no integrated corner torque or calibrated entrance-loss coefficient is inferred.",
+          "convergence_audit": {
+            "pass": true,
+            "tests": {
+              "velocity_l2_relative_change": true,
+              "velocity_max_relative_change": true,
+              "pressure_change_over_imposed_pressure": true,
+              "axial_flux_relative_change": true,
+              "significant_component_initial_residual": true,
+              "pressure_initial_residual": true,
+              "cellwise_flux_l1_relative": true
+            },
+            "criteria": {
+              "significant_component_initial_residual_max": 1e-08,
+              "pressure_initial_residual_max": 1e-08,
+              "velocity_l2_relative_change_max": 1e-07,
+              "velocity_max_relative_change_max": 1e-07,
+              "pressure_change_over_imposed_pressure_max": 1e-07,
+              "axial_flux_relative_change_max": 1e-07,
+              "minimum_snapshot_iteration_separation": 100,
+              "roundoff_component_relative_speed_threshold": 1e-10,
+              "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+              "cellwise_flux_l1_relative_max": 1e-06
+            },
+            "snapshot_iterations": [
+              900.0,
+              1000.0
+            ],
+            "metrics": {
+              "velocity_l2_relative_change": 2.7029863162544746e-11,
+              "velocity_max_relative_change": 1.0341363395755591e-10,
+              "pressure_change_over_imposed_pressure": 5.789731194472125e-12,
+              "axial_flux_relative_change": 7.259639201129017e-12
+            },
+            "maximum_velocity_component_m_s": {
+              "Ux": 0.04576168422681106,
+              "Uy": 7.21738367064842e-15,
+              "Uz": 0.6803715778810944
+            },
+            "zero_component_exclusion_threshold_m_s": 6.803715778812135e-11,
+            "excluded_roundoff_components": [
+              "Uy"
+            ],
+            "maximum_initial_residual_over_last20_solves": {
+              "Ux": 2.640228649711899e-10,
+              "Uy": 0.06456630365480034,
+              "Uz": 8.11772054695737e-12,
+              "p": 1.422752172407601e-11
+            },
+            "solver_blanket_convergence_message_present": false
+          },
+          "input_manifest_sha256": "095155389822a5ad001b323e4751568ce6430ea222cc8de929ea1da994684362"
+        }
+      ]
+    },
+    "L60_G100_rpm30": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.06,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 30,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 6.0,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "executed_conditional_finite_entry",
+          "config": {
+            "inner_radius_m": 0.08,
+            "outer_radius_m": 0.081,
+            "length_m": 0.06,
+            "density_kg_m3": 1.2,
+            "dynamic_viscosity_pa_s": 1.81e-05,
+            "rpm": 30,
+            "outer_rpm": 0.0,
+            "delta_pressure_pa": 6.0,
+            "cells": 8
+          },
+          "radial_cells": 8,
+          "mesh_cells": 384,
+          "last_iteration": 1000.0,
+          "wedge_angle_deg": 0.125,
+          "inlet_flow_m3_s": 0.00023652261746544907,
+          "outlet_flow_m3_s": 0.00023652261746889545,
+          "flow_m3_s": 0.00023652261746717225,
+          "fully_developed_flow_m3_s": 0.00023287187758783134,
+          "flow_to_fully_developed_ratio": 1.01567703201072,
+          "axial_reynolds_hydraulic_diameter": 62.00541157478583,
+          "length_over_gap": 59.99999999999994,
+          "imposed_static_pressure_pa": 6.0,
+          "rpm": 30,
+          "tail_max_axial_profile_relative_l2": 0.013859735924927652,
+          "tail_pressure_gradient_pa_m": 98.49002831133407,
+          "tail_gradient_to_fully_developed_ratio": 0.9696982919497048,
+          "long_domain_recovery_screen_pass": false,
+          "outlet_reverse_flow_fraction": -0.0,
+          "mass_conservation": {
+            "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+            "cell_count": 384,
+            "face_count": 1592,
+            "patches": {
+              "inner": {
+                "outward_volume_flux_m3_s": -1.8356432580275172e-55,
+                "positive_volume_flux_m3_s": 1.1440638379981175e-55,
+                "negative_volume_flux_m3_s": -2.979707096025635e-55
+              },
+              "outer": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "wedgeMinus": {
+                "outward_volume_flux_m3_s": -7.1374865923705925e-06,
+                "positive_volume_flux_m3_s": 4.8134511225406225e-12,
+                "negative_volume_flux_m3_s": -7.137491405821715e-06
+              },
+              "wedgePlus": {
+                "outward_volume_flux_m3_s": 7.137486592370612e-06,
+                "positive_volume_flux_m3_s": 7.1374914058217345e-06,
+                "negative_volume_flux_m3_s": -4.813451122542588e-12
+              },
+              "front": {
+                "outward_volume_flux_m3_s": -8.212590884216981e-08,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -8.212590884216981e-08
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 8.212590884336647e-08,
+                "positive_volume_flux_m3_s": 8.212590884336647e-08,
+                "negative_volume_flux_m3_s": 0.0
+              }
+            },
+            "sum_abs_cell_flux_imbalance_over_axial_flux": 1.6151182062462603e-11,
+            "max_abs_cell_flux_imbalance_over_axial_flux": 3.770157245386338e-13,
+            "signed_global_flux_imbalance_over_axial_flux": 1.480254488502836e-11
+          },
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "profile_norm": "Unweighted discrete cell-sample L2; developed reference scaled to actual delivered volume flux.",
+          "physical_leakage_prediction_validated": false,
+          "physical_rotor_qualification": false,
+          "wall_torque_reported": false,
+          "corner_caveat": "Sharp uniform-inlet/no-slip corner can affect convergence; no integrated corner torque or calibrated entrance-loss coefficient is inferred.",
+          "convergence_audit": {
+            "pass": true,
+            "tests": {
+              "velocity_l2_relative_change": true,
+              "velocity_max_relative_change": true,
+              "pressure_change_over_imposed_pressure": true,
+              "axial_flux_relative_change": true,
+              "significant_component_initial_residual": true,
+              "pressure_initial_residual": true,
+              "cellwise_flux_l1_relative": true
+            },
+            "criteria": {
+              "significant_component_initial_residual_max": 1e-08,
+              "pressure_initial_residual_max": 1e-08,
+              "velocity_l2_relative_change_max": 1e-07,
+              "velocity_max_relative_change_max": 1e-07,
+              "pressure_change_over_imposed_pressure_max": 1e-07,
+              "axial_flux_relative_change_max": 1e-07,
+              "minimum_snapshot_iteration_separation": 100,
+              "roundoff_component_relative_speed_threshold": 1e-10,
+              "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+              "cellwise_flux_l1_relative_max": 1e-06
+            },
+            "snapshot_iterations": [
+              900.0,
+              1000.0
+            ],
+            "metrics": {
+              "velocity_l2_relative_change": 1.0280228893757961e-11,
+              "velocity_max_relative_change": 5.0340301448732916e-11,
+              "pressure_change_over_imposed_pressure": 2.2561411072707927e-12,
+              "axial_flux_relative_change": 3.0644977693085515e-12
+            },
+            "maximum_velocity_component_m_s": {
+              "Ux": 0.04736586317903903,
+              "Uy": 0.2355146469853784,
+              "Uz": 0.6803777015754051
+            },
+            "zero_component_exclusion_threshold_m_s": 6.948320416496492e-11,
+            "excluded_roundoff_components": [],
+            "maximum_initial_residual_over_last20_solves": {
+              "Ux": 2.300201116375863e-10,
+              "Uy": 1.926527518066799e-12,
+              "Uz": 4.69603474772063e-12,
+              "p": 1.518242339814504e-11
+            },
+            "solver_blanket_convergence_message_present": false
+          },
+          "input_manifest_sha256": "e42ff8de4d63dea90dbef4afd98136559ae58752cbf4a30f49e45a90983d936b"
+        }
+      ]
+    }
+  },
+  "physical_leakage_prediction_validated": false,
+  "physical_rotor_qualification": false,
+  "elapsed_seconds": 17.887727208995784
+}

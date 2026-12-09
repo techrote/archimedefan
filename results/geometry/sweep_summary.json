@@ -1,0 +1,435 @@
+{
+  "accepted_count": 2192,
+  "accepted_ranges": {
+    "continuous_minimum_circumferential_passage_mm": {
+      "max": 38.68790204786391,
+      "min": 0.255954789222371
+    },
+    "continuous_minimum_normal_thickness_mm": {
+      "max": 2.0452101239598894,
+      "min": 0.9808070538990862
+    },
+    "minimum_circumferential_passage_mm": {
+      "max": 38.68790204786391,
+      "min": 0.255954789222371
+    },
+    "minimum_normal_thickness_mm": {
+      "max": 2.0452101239598894,
+      "min": 0.9808070538990862
+    },
+    "polar_volume_moment_m5": {
+      "max": 2.3126098442492774e-06,
+      "min": 2.3943848368757786e-07
+    },
+    "rotor_volume_m3": {
+      "max": 0.0007192997685027932,
+      "min": 0.00012253948916038054
+    },
+    "section_blockage_fraction": {
+      "max": 0.5579614886694503,
+      "min": 0.02362347782161742
+    },
+    "swept_area_m2": {
+      "max": 0.018449442681177562,
+      "min": 0.016889202105698727
+    }
+  },
+  "axes": {
+    "band_thickness_mm": [
+      0.4,
+      0.8,
+      1.2,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "blade_count": [
+      3,
+      6,
+      12,
+      24
+    ],
+    "housing_clearance_mm": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "splitter_pattern": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.2
+      ],
+      [
+        1,
+        0.4
+      ],
+      [
+        1,
+        0.65
+      ],
+      [
+        1,
+        0.79
+      ],
+      [
+        2,
+        0.4
+      ],
+      [
+        3,
+        0.65
+      ]
+    ],
+    "twist_deg": [
+      20.0,
+      50.0,
+      70.0,
+      100.0,
+      140.0,
+      170.0
+    ]
+  },
+  "cad_requested": false,
+  "cad_subset": {
+    "baseline": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 1.0,
+          "blade_tip_radius_mm": 78.0,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 17.743951023931956,
+          "minimum_normal_thickness_mm": 1.2881284958535013,
+          "rotor_housing_gap_mm": 1.0
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    },
+    "long_outer_splitters": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 1,
+        "splitter_span_fraction": 0.79,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 1.0,
+          "blade_tip_radius_mm": 78.0,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 14.449408598753257,
+          "minimum_normal_thickness_mm": 1.2881284958535013,
+          "rotor_housing_gap_mm": 1.0,
+          "splitter_inner_radius_mm": 32.18
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    },
+    "many_main_blades": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 24,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 1.0,
+          "blade_tip_radius_mm": 78.0,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 2.0359877559829886,
+          "minimum_normal_thickness_mm": 1.2881284958535013,
+          "rotor_housing_gap_mm": 1.0
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    },
+    "steep_twist": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 100
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 1.0,
+          "blade_tip_radius_mm": 78.0,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 17.743951023931956,
+          "minimum_normal_thickness_mm": 0.9933096241468394,
+          "rotor_housing_gap_mm": 1.0
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    },
+    "thick_band_dense_splitters": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 4,
+        "banded": true,
+        "blade_count": 12,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 3,
+        "splitter_span_fraction": 0.65,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 1.0,
+          "blade_tip_radius_mm": 76.0,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 2.7836278784231587,
+          "minimum_normal_thickness_mm": 1.310598966890229,
+          "rotor_housing_gap_mm": 1.0,
+          "splitter_inner_radius_mm": 39.6
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    },
+    "thin_band_tight_gap": {
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 0.8,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 0.25,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "status": "not_requested",
+      "validation": {
+        "checks": {
+          "band_housing_gap_mm": 0.25,
+          "blade_tip_radius_mm": 79.2,
+          "constraint_method": "continuous_piecewise_polynomial_stationary_points",
+          "free_tip_gap_mm": null,
+          "minimum_circumferential_passage_mm": 17.743951023931956,
+          "minimum_normal_thickness_mm": 1.2748823030905123,
+          "rotor_housing_gap_mm": 0.25
+        },
+        "errors": [],
+        "valid": true,
+        "warnings": [
+          "Unmeasured parametric proxy; only approximate 160 mm diameter and 60 mm depth originate from prototype observations",
+          "Minimum wall and clearance are geometric screening inputs, not certified manufacturing tolerances",
+          "Root collars are radial thickening, not true three-dimensional junction fillets",
+          "Motor mount, print anisotropy, thermal expansion, rotor deflection and containment are not qualified"
+        ]
+      }
+    }
+  },
+  "case_count": 5040,
+  "continuous_constraint_audit": {
+    "accepted_cases_failing_continuous_check": [],
+    "distinct_constraint_geometries": 548,
+    "maximum_sampled_normal_overestimate_mm": 0.0024505918295323337,
+    "maximum_sampled_passage_overestimate_mm": 0.0,
+    "method": "stationary roots of piecewise polynomial thickness and passage functions",
+    "note": "This continuous engine drives live acceptance; the historical 129-radius rule is retained only to quantify sampling error.",
+    "status": "pass"
+  },
+  "experiment": "nominal_geometry_design_space",
+  "fixed_base_config": {
+    "axial_length_mm": 60.0,
+    "band_thickness_mm": 2.0,
+    "banded": true,
+    "blade_count": 6,
+    "blade_thickness_mm": 2.4,
+    "bore_diameter_mm": 8.0,
+    "housing_clearance_mm": 1.0,
+    "housing_wall_mm": 3.0,
+    "hub_diameter_mm": 40.0,
+    "join_overlap_mm": 0.6,
+    "minimum_clearance_mm": 0.25,
+    "minimum_wall_mm": 0.8,
+    "outer_diameter_mm": 160.0,
+    "reference_mode": "equal_blades",
+    "root_flare_mm": 0.8,
+    "root_flare_span_mm": 4.0,
+    "splitter_count_per_passage": 0,
+    "splitter_span_fraction": 0.0,
+    "sweep_deg": 20.0,
+    "twist_deg": 70.0
+  },
+  "independent_integral_audit": {
+    "distinct_occupancy_geometries": 137,
+    "max_absolute_polar_relative_error": 8.889093481290189e-07,
+    "max_absolute_volume_relative_error": 4.440892098500626e-16,
+    "method": "piecewise radial shell occupancy midpoint quadrature",
+    "relative_tolerance": 1e-05,
+    "samples_per_interval": 256,
+    "status": "pass"
+  },
+  "limitations": [
+    "Sampled finite grid, not an optimized design or a continuous feasible envelope",
+    "Minimum wall and gap are explicit editable nominal assumptions, not printing or operating limits",
+    "Local normal thickness uses the documented thin-surface approximation with continuous polynomial extrema",
+    "Band thickness changes exposed blade radius, so swept area and solid volume change together",
+    "No density, strength, speed, rotor balance, dynamic clearance or physical manufacturing qualification is inferred"
+  ],
+  "physical_rotor_qualified": false,
+  "python": "3.12.16",
+  "rejected_count": 2848,
+  "rejection_count_note": "A case may violate several rules. Early validation exits can leave later constraints unevaluated.",
+  "reported_rejection_categories": {
+    "band_below_declared_wall": 840,
+    "blade_below_declared_normal_wall": 1120,
+    "housing_gap_below_declared_clearance": 1008,
+    "insufficient_blade_or_splitter_passage": 72,
+    "join_overlap_exits_wall": 840
+  },
+  "schema_version": 1,
+  "scope": "geometric_constraints_and_discretization_only",
+  "source_sha256": {
+    "cad.py": "fcf2e3968d6dddca05489670bd126e85c161b8bfad19fe6bcbbecda5ba2628a0",
+    "geometry.py": "bd9ab2fff37f35717bab268e0afaeb87b7c5a3348e5ee896c00fecbce9434f0f",
+    "geometry_sweep.py": "55b0aeeda86ebe54f8e52880d344c6fc2d99756cb4afebe3106446ac2f360275"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,8 @@
+# Preserve evidence bytes exactly; equation/UI sources use LF on every platform.
+* -text
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

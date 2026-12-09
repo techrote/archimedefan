@@ -1,0 +1,12 @@
+{
+  "output": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/banded",
+  "artifact_id": 16244564236,
+  "bytes": 158316830,
+  "sha256": "2ec81bea0ab574e7399cbd180b817dbb7ac86bee699e31c15eb7b41a6ac73c2c",
+  "nested": "rotor-refinement-evidence.zip",
+  "source_run_id": 48215836498,
+  "source_head_sha": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+  "inner_sha256": "bd26725ba045c998ff4e03bc752fdba7ffc56234a2fa3179a3893596530c0eec",
+  "inner_bytes": 182139742,
+  "download_hash_and_crc_verified": true
+}

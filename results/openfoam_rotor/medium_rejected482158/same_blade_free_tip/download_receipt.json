@@ -1,0 +1,12 @@
+{
+  "output": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/same_blade_free_tip",
+  "artifact_id": 16245212573,
+  "bytes": 171277876,
+  "sha256": "f57fe41e66bda9740ed068e453e3cfde8aa917cd15fcbbed8702f4d2c435f827",
+  "nested": "rotor-refinement-evidence.zip",
+  "source_run_id": 48215836498,
+  "source_head_sha": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+  "inner_sha256": "46a7d1ae13d1aac520f10b019e7c3aebcacdb661111008a2cdf6fc654b4e997c",
+  "inner_bytes": 196014030,
+  "download_hash_and_crc_verified": true
+}

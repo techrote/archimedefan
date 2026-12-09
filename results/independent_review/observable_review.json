@@ -1,0 +1,124 @@
+{
+  "data_kind": "executed_observable_semantics_review",
+  "reviewed_integration_commit": "f0df28042cd266ec1321b5be26680ebd10962e1f",
+  "reviewed_geometry_area_commit": "fd318773e5eca2e34f5c4e941122dd26e37d4fac",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "test_results": [
+    {
+      "module": "tests/test_measurements.py",
+      "tests": 27,
+      "result": "passed_after_partial_pairing_fix"
+    },
+    {
+      "module": "tests/test_experimental_design.py",
+      "tests": 9,
+      "result": "passed"
+    }
+  ],
+  "numerical_comparison_to_prior_outputs": {
+    "measurement_group_numerics_unchanged": true,
+    "measurement_covariance_unchanged": true,
+    "measurement_comparison_numerics_unchanged": true,
+    "nonlinear_ratio_numerics_unchanged_excluding_new_station_descriptors": true,
+    "design_probability_curves_unchanged": true,
+    "design_uncertainty_components_unchanged": true,
+    "design_monte_carlo_results_unchanged": true
+  },
+  "comparison_receipt": "Six exact numerical comparisons passed during campaign regeneration. The nonlinear-study comparison initially differed only by four added station descriptors; a separate exact-source f0df recomputation confirmed all numerical content unchanged after excluding those descriptors.",
+  "nonlinear_metadata_differences": [
+    {
+      "path": "/cases/0/config/pressure_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/0/config/flow_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/1/config/pressure_station_reference",
+      "kind": "added"
+    },
+    {
+      "path": "/cases/1/config/flow_station_reference",
+      "kind": "added"
+    }
+  ],
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -p test_measurements.py -v",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -p test_experimental_design.py -v",
+    "from archimedefan.measurements import measurement_demo; measurement_demo(\"results/measurements\")",
+    "from archimedefan.experimental_design import experimental_design_study; experimental_design_study(\"results/experimental_design\")"
+  ],
+  "source_and_document_sha256": {
+    "src/archimedefan/measurements.py": "22ff45c431eb77a9ec45375adfb473d9a4a40368ab6a2b431852ae65126c23da",
+    "src/archimedefan/experimental_design.py": "db4401413a4fe1044879241d46dd907bcbd3dc6141be190226380c3becbd815f",
+    "tests/test_measurements.py": "81d6deb86b4219fe641f5992545f3a8093dc8f8bf9f106e49e6fec41606a235a",
+    "tests/test_experimental_design.py": "da3d0a678894efff7481e9d619680d4e3e0df4596a27a45500f1d222d5bb9b24",
+    "docs/research/EXPERIMENTS.md": "45960bf72e079da7d6092c701a6dc76525d23e56a602f85a792aaf13bf334db1",
+    "docs/research/EXPERIMENT_DESIGN.md": "17f52ace3882c50b0d88896f4c542cc4d2c8d87938b468326bc7461fd7702f3d",
+    "docs/research/EXPERIMENT_REVIEW.md": "577f34c33c2f3829e25f454b472bc29a0dd270ca8b17def51e16453eb2a67bfd",
+    "configs/measurement_demo.json": "84ecd44f5f49dffcb331f103dc08663d31e0231ee154656c98a67d1244d6e9be",
+    "configs/measurement_run_manifest.template.json": "81949b8431ed35c72cf666506f9b58aa8420c2adbeedef4f4f9d92065ad3bc98"
+  },
+  "output_sha256": {
+    "results/measurements/measurement_reduction.json": "7e1c7e76be62309bb2273f250eee21312d0746b78e3f7cb8a586306a29451b1d",
+    "results/measurements/measurement_config.json": "aa863da3c2fba133848eb404c7ac58df9db8ba06d0c2070e0888c02d442c8264",
+    "results/experimental_design/design_study.json": "c8449c97b39d4dbbaf3c91f9de0d3ffddb3c0eebd2c390726fbb5a075ce28509",
+    "results/experimental_design/preregistration_template.json": "b54d09608e5355fca1ecdabe3ef36d60c72f094033ccbfb9e881652a94fe72fe",
+    "results/experimental_design/execution_receipt.json": "bfe790805e5b7eeadd471fbbfaa7f7222a76570a562c1384db7094c7d646a047"
+  },
+  "observable_contract_example": {
+    "pressure": {
+      "kind": "static_to_static",
+      "equation": "p_static(outlet) - p_static(inlet)",
+      "input_column": "static_pressure_pa",
+      "station_reference": "not_supplied",
+      "station_reference_status": "not_supplied",
+      "standardized_fan_static_pressure_established": false,
+      "distinction": "Outlet static minus inlet total pressure is a different observable. No inlet kinetic-pressure subtraction is inferred."
+    },
+    "flow": {
+      "reference": "not_supplied",
+      "station_reference_status": "not_supplied",
+      "method_quantity": "volume_flow_at_supplied_calibration_reference",
+      "delivered_fan_flow_equivalence": "not_verified",
+      "geometric_flow_allocation": "none",
+      "scope": "No density/reference-plane conversion or split between blade-passage, bypass and net housing flow is inferred from geometric areas."
+    },
+    "efficiency": {
+      "shaft_equation": "Q * (p_static(outlet) - p_static(inlet)) / (torque * omega)",
+      "electrical_equation": "Q * (p_static(outlet) - p_static(inlet)) / (voltage * current)",
+      "aggregation": "Mean of per-repeat derived quantities; not a ratio formed from unrelated group averages.",
+      "legacy_metric_names": true,
+      "standardized_fan_efficiency_established": false
+    },
+    "comparison_scope": "Pressure and flow stations, density reference, leakage boundary and kinetic-energy accounting must be mapped before comparing rig observations with a model or a published fan curve. Equal geometric area alone does not establish that mapping."
+  },
+  "scope": "Schema/metadata and protocol review; no new rotor performance evidence, structural qualification or CFD solve.",
+  "additional_targeted_verification": [
+    {
+      "test": "test_measurements.MeasurementTests.test_paired_group_difference_cancels_shared_offset",
+      "result": "passed",
+      "purpose": "Pressure offset cancels from a direct pressure contrast but remains in efficiency contrast with unequal denominators."
+    },
+    {
+      "test": "test_experimental_design.ExperimentalDesignTests.test_executed_study_and_preregistration_are_reproducible",
+      "result": "passed",
+      "purpose": "Cubic/orifice affinity example rank1; ideal laminar Couette/Poiseuille counterpart rank2."
+    }
+  ],
+  "partial_pairing_review": {
+    "status": "executed",
+    "effect_estimate_retained": true,
+    "shared_type_b_retained": true,
+    "type_a_and_combined_uncertainty_unavailable": true,
+    "exact_finite_enumeration_artifact": "results/independent_review/partial_pairing_example.json",
+    "artifact_sha256": "1a31e97de2de74a328f1723aa81d63ec512a93e9e34da59113728d056b012f58",
+    "complete_pair_demo_numerical_metrics_unchanged": true,
+    "reason": "Known overlapping blocks invalidate silent independence. Depending on their covariance, ignoring partial pairing can understate or overstate contrast variance."
+  }
+}

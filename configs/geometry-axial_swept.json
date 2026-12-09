@@ -1,0 +1,19 @@
+{
+  "outer_diameter_mm": 160,
+  "hub_diameter_mm": 40,
+  "bore_diameter_mm": 8,
+  "axial_envelope_mm": 60,
+  "housing_clearance_mm": 1,
+  "housing_wall_mm": 3,
+  "blade_count": 6,
+  "chord_root_mm": 20,
+  "chord_tip_mm": 28,
+  "pitch_root_deg": 55,
+  "pitch_tip_deg": 25,
+  "sweep_deg": 15,
+  "thickness_ratio": 0.12,
+  "trailing_edge_thickness_mm": 0.8,
+  "root_overlap_mm": 0.6,
+  "minimum_clearance_mm": 0.25,
+  "minimum_wall_mm": 0.8
+}

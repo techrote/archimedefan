@@ -1,0 +1,408 @@
+{
+  "checkpoint": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+  "workflow_run": 48200818057,
+  "url": "https://github.com/techrote/archimedefan/actions/runs/48200818057",
+  "observed_utc": "2026-12-09T01:14:00Z",
+  "all_jobs_success": true,
+  "numerical_tests": 166,
+  "jobs": [
+    {
+      "id": 147952384033,
+      "name": "Fused CAD qualification",
+      "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:02:26Z",
+      "completed_at": "2026-12-09T01:04:00Z",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48200818057/job/147952384033",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update -qq",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get install -y --no-install-recommends openscad",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute all comparative fused solids and independent mesh audits",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute selected geometry boundary cases and continuous sweep audit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147952384366,
+      "name": "Numerical methods (windows-2022)",
+      "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T00:59:50Z",
+      "completed_at": "2026-12-09T01:02:06Z",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48200818057/job/147952384366",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned numerical environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install research package",
+          "conclusion": "success"
+        },
+        {
+          "name": "Numerical, geometry, data and integration tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute full reproducible research campaign",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147952384475,
+      "name": "Browser laboratory (Chromium and Firefox)",
+      "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:03:10Z",
+      "completed_at": "2026-12-09T01:04:25Z",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48200818057/job/147952384475",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install playwright==1.62.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium firefox",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute interactive workflows and artifact exports in both browsers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147952384488,
+      "name": "Independent OpenFOAM annular benchmark",
+      "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:05:36Z",
+      "completed_at": "2026-12-09T01:08:00Z",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48200818057/job/147952384488",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update -qq",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get install -y --no-install-recommends openfoam",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute independent solver, mesh checks and exact-solution comparison",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independently audit cell geometry, all face fluxes and solution profiles",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147952384489,
+      "name": "Numerical methods (ubuntu-24.04)",
+      "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:04:29Z",
+      "completed_at": "2026-12-09T01:05:56Z",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48200818057/job/147952384489",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned numerical environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install research package",
+          "conclusion": "success"
+        },
+        {
+          "name": "Numerical, geometry, data and integration tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Execute full reproducible research campaign",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16237126517,
+      "name": "numerical-evidence-ubuntu-24.04-d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "size_in_bytes": 13108755,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237126517",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237126517/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:05:53Z",
+      "expires_at": "2027-01-08T01:05:51Z",
+      "updated_at": "2026-12-09T01:05:53Z",
+      "digest": "sha256:b95b97b62f9c7c02b6b1672c0318bb9de14d4fc6fc57a577cb18853d2206389d",
+      "workflow_run": {
+        "id": 48200818057,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564"
+      }
+    },
+    {
+      "id": 16236965982,
+      "name": "geometry-evidence-d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "size_in_bytes": 38173192,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236965982",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236965982/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:03:59Z",
+      "expires_at": "2027-01-08T01:03:56Z",
+      "updated_at": "2026-12-09T01:03:59Z",
+      "digest": "sha256:4de85d0c732947f5aeda29410eeb830c9af1d13f6a3d3ab74de297f8505104ea",
+      "workflow_run": {
+        "id": 48200818057,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564"
+      }
+    },
+    {
+      "id": 16236836282,
+      "name": "browser-evidence-d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "size_in_bytes": 7571617,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236836282",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236836282/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:04:22Z",
+      "expires_at": "2027-01-08T01:04:21Z",
+      "updated_at": "2026-12-09T01:04:22Z",
+      "digest": "sha256:433eeb99ea9785f5f7023ed2936a3806bb57f0597b0963e6968221ce19840ab6",
+      "workflow_run": {
+        "id": 48200818057,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564"
+      }
+    },
+    {
+      "id": 16236466283,
+      "name": "numerical-evidence-windows-2022-d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "size_in_bytes": 12944190,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236466283",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236466283/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:02:03Z",
+      "expires_at": "2027-01-08T01:02:00Z",
+      "updated_at": "2026-12-09T01:02:03Z",
+      "digest": "sha256:dcb99640b71e80fb5f8e335b191af10d54be927c2c20f2beac170170d393127d",
+      "workflow_run": {
+        "id": 48200818057,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564"
+      }
+    },
+    {
+      "id": 16236117572,
+      "name": "openfoam-evidence-d47de6ec64948068d2253a69f427c16ccbdfa564",
+      "size_in_bytes": 4352436,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236117572",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16236117572/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:07:57Z",
+      "expires_at": "2027-01-08T01:07:54Z",
+      "updated_at": "2026-12-09T01:07:57Z",
+      "digest": "sha256:bf683c4fc21af066ae50386be2c3a902d6f7f7b107a330b06b4d25ed136a4169",
+      "workflow_run": {
+        "id": 48200818057,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "d47de6ec64948068d2253a69f427c16ccbdfa564"
+      }
+    }
+  ],
+  "scope": "Exact checkpoint qualification of source, numerical checks, CAD exports, browser workflows and annular baseline. Not physical fan validation or rotor structural certification. Later commits require separate qualification."
+}

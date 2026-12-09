@@ -1,0 +1,19 @@
+{
+  "scope": "Preserve exact initial primary summary digests cited by independent review. Current guarded reducer additionally checks actual MRF inputs and volumetric phi dimensions; actual per-face CSVs are byte-identical. No solver or reducer rerun in this retention step.",
+  "cases": [
+    {
+      "case": "banded_q0006",
+      "initial_primary_receipt_sha256": "cbc474ec0bd0773baa515c12ea85f8271fd93197062bdd98d5720eeca729df9f",
+      "current_primary_receipt_sha256": "2c1c01756373207c75a49fce004739dcc57dc4fac2cc2b507a9984eb916543e7",
+      "identical_per_face_csv_sha256": "7c2f3173b7f93423c719030deef21077efbc2ba6204baaeaf5f95bb13868366e",
+      "per_face_csv_byte_identity_executed": true
+    },
+    {
+      "case": "free_q0006",
+      "initial_primary_receipt_sha256": "e392ded62d44119ccb4097e1bcea93bfab2b2c2275dd7fb0b08f74600521340c",
+      "current_primary_receipt_sha256": "32a894f9db074a2a4fc0dc9092091a2a36aa641be50fb9f3e82931c47e0a9ea4",
+      "identical_per_face_csv_sha256": "dccea9c5e335fcd302cba0ab3f6eac200585aa8325fc2450de4bd9d9ffed8fb9",
+      "per_face_csv_byte_identity_executed": true
+    }
+  ]
+}

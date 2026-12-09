@@ -1,0 +1,23 @@
+{
+  "status": "executed_pilot_card_api_preflight_pass",
+  "recorded_at_utc": "2026-12-09T03:05:32.482749+00:00",
+  "python": "3.12.16",
+  "unit_test_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -p 'test_blade_pilot_evidence.py' -v",
+  "unit_tests_run": 9,
+  "unit_tests_passed": 9,
+  "reported_unittest_runtime_seconds": 0.767,
+  "python_compilation_pass": true,
+  "javascript_v8_syntax_parse_pass": true,
+  "browser_execution_status": "pending_CI",
+  "flow_solver_executed": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "source_sha256": {
+    "src/archimedefan/solver_evidence.py": "f625f1ca55002c6695f2f1a40b9736c223fa39c781b7de3d6d5aaf09488795ff",
+    "src/archimedefan/laboratory.py": "5f55a4d472a80c23cacb24d3192bbbcab47b09d5e47d8187ce67849d3aba119a",
+    "src/archimedefan/web/app.js": "ae5eb81820de57308687a08fe3d8e25fb38b3d5f428d39b1e94b987d0b292cb4",
+    "tests/test_blade_pilot_evidence.py": "c3ad96b1a9b84031cea9d3bf8cc6bcd5e0b9ced3290a662c1dd6e9bdcfe8c51e",
+    "scripts/qualify_browser.py": "7b83ab251a09a95bbf3a051981585219591fa61a6730186e698468e0ff27f236"
+  },
+  "index_sha256": "526e4564002bafb4342e16d19092a35bdf473294a516e5da373d155f61b68f81"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "archive_controls_pass",
+  "source_sha256": "dc766014222ac87f94f120fb28eff940f6ef027182550686fd124c6562d20931",
+  "synthetic_interrupted_control": {
+    "status": "archive_integrity_pass",
+    "label": "synthetic-interrupted-control",
+    "archive": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/generic_archiver_control/synthetic_interrupted_archive/synthetic-interrupted-control.zip",
+    "manifest": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/generic_archiver_control/synthetic_interrupted_archive/manifest.json",
+    "archive_bytes": 897,
+    "archive_sha256": "5e20780957f48f4818198aa573d1d5ca5ebcf560a3b049fc0feb259cfe530e6b",
+    "member_count": 4,
+    "segment_count": 1
+  },
+  "synthetic_failure_status_preserved": true,
+  "synthetic_missing_p_phi_preserved_as_missing": true,
+  "nested_output_rejected_before_creation": true,
+  "nested_output_error": "Use an existing source directory and a fresh output directory outside it",
+  "actual_original_banded_case_control": {
+    "status": "archive_integrity_pass",
+    "label": "original-banded-generic-control",
+    "archive": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/generic_archiver_control/original_banded_archive/original-banded-generic-control.zip",
+    "manifest": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/generic_archiver_control/original_banded_archive/manifest.json",
+    "archive_bytes": 15175418,
+    "archive_sha256": "ee2b5fcde7bf41eadf80fc0ad8336c0ebe1d1a2c7c4f25ba11a8013e581bc866",
+    "member_count": 40,
+    "segment_count": 3
+  },
+  "all_40_original_member_hashes_match_published_manifest": true,
+  "saved_states_preserved": [
+    "1900",
+    "2000"
+  ],
+  "no_numerical_solver_executed": true,
+  "proof_scope": "Archive integrity and failure preservation only; synthetic control is not CFD evidence"
+}

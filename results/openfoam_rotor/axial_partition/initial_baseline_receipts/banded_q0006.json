@@ -1,0 +1,91 @@
+{
+  "status": "executed_axial_partition_checks_pass",
+  "checks": {
+    "total_flow_matches_delivered": true,
+    "absolute_relative_flux_equivalence": true,
+    "no_silently_assigned_crossing_faces": true,
+    "band_solid_region_has_no_faces": true
+  },
+  "plane_z_m": 0.0,
+  "selected_internal_faces": 624,
+  "radial_bins": {
+    "blade_passage": {
+      "vertex_ring_edges_m": [
+        0.02,
+        0.078
+      ],
+      "face_count": 528,
+      "actual_axial_area_m2": 0.01699590835092593,
+      "net_axial_volume_flux_m3_s": 0.0005999419058791678,
+      "forward_axial_volume_flux_m3_s": 0.0005999419058791678,
+      "reverse_axial_volume_flux_m3_s": 0.0,
+      "net_fraction_of_delivered_flow": 0.9999031764652797,
+      "reverse_fraction_of_absolute_flux": 0.0,
+      "area_mean_phi_normal_speed_m_s": 0.03529919634136431
+    },
+    "tip_to_ring_outer": {
+      "vertex_ring_edges_m": [
+        0.078,
+        0.08
+      ],
+      "face_count": 0,
+      "actual_axial_area_m2": 0,
+      "net_axial_volume_flux_m3_s": 0.0,
+      "forward_axial_volume_flux_m3_s": 0.0,
+      "reverse_axial_volume_flux_m3_s": 0.0,
+      "net_fraction_of_delivered_flow": 0.0,
+      "reverse_fraction_of_absolute_flux": null,
+      "area_mean_phi_normal_speed_m_s": null
+    },
+    "ring_outer_to_housing": {
+      "vertex_ring_edges_m": [
+        0.08,
+        0.081
+      ],
+      "face_count": 96,
+      "actual_axial_area_m2": 0.0005056169379299729,
+      "net_axial_volume_flux_m3_s": 5.8094077301543026e-08,
+      "forward_axial_volume_flux_m3_s": 5.8094077301543026e-08,
+      "reverse_axial_volume_flux_m3_s": 0.0,
+      "net_fraction_of_delivered_flow": 9.682346216923839e-05,
+      "reverse_fraction_of_absolute_flux": 0.0,
+      "area_mean_phi_normal_speed_m_s": 0.00011489741134738046
+    }
+  },
+  "full_annulus_multiplier": 6,
+  "total_axial_volume_flux_m3_s": 0.0005999999999564693,
+  "declared_delivered_flow_m3_s": 0.0006,
+  "relative_total_flow_difference": -7.255096523550719e-11,
+  "frame_flux_l1_over_delivered_flow": 0.0,
+  "outer_of_blade_tip_net_flow_fraction": 9.682346216923839e-05,
+  "crossing_or_unclassified_faces": [],
+  "classification": "Actual face topology between vertex rings; polygonal face area and phi retained without circular-area rescaling",
+  "frame_proof": "Selected faces are normal to z; Omega cross Cf has zero z component. The actual geometric frame-flux sum is audited, so saved relative phi equals inertial axial flux here",
+  "sign": "Positive toward+z; reverse axial flux is separately accumulated before spatial summation",
+  "not_identified": [
+    "Pressure-side-to-suction-side tip leakage",
+    "Blade-region reingestion",
+    "Complete energy or angular-momentum budget"
+  ],
+  "spatial_solution_qualified": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "model": "actual_rotor_axial_plane_flux_partition_v1",
+  "iteration": 2000.0,
+  "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/banded/extracted/artifacts/rotor/flow",
+  "original_flow_criteria_pass": true,
+  "flow_reduction_sha256": "f34a54f1c707f0463aebd9bd268cab0134b8ef9eb5ad837b6cbddb9ccaedf139",
+  "source_sha256": "40442e3f39230527b8b3ed80e44355512798605df53bf806e5e5625c5069edeb",
+  "polygon_helper_sha256": "00a123a2eb657c72368674d67dd944738d678c14b03c4f33475b2e5e094db410",
+  "original_file_sha256": {
+    "case_manifest.json": "49a56fa24e8928672db4b4124d2a8f9a14ee20cad1b7fd72de4c05f0e57551b9",
+    "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+    "2000/phi": "fb1d7528b0c722c8effa8324e0fbcd2bccc39ecd759629b8e448d04bff455104",
+    "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0",
+    "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+    "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+    "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762"
+  },
+  "flow_solver_rerun": false,
+  "original_files_unchanged": true
+}

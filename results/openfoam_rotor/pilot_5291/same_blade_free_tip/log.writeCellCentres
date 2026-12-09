@@ -1,0 +1,39 @@
+[1796783154.865540] [d1ee1b338933:281  :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1912                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _389a4693-20260127 OPENFOAM=1912 patch=260127
+Arch   : "LSB;label=32;scalar=64"
+Exec   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/postProcess -case /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-free-v2/postprocess_case -func writeCellCentres -latestTime
+Date   : Dec 09 2026
+Time   : 02:25:54
+Host   : d1ee1b338933
+PID    : 281
+I/O    : uncollated
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-free-v2/postprocess_case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 2000
+
+Time = 2000
+
+Reading fields:
+
+Executing functionObjects
+    Writing cell-centre field C to 2000
+    Writing the x component field of the cell-centres Cx to 2000
+    Writing the y component field of the cell-centres Cy to 2000
+    Writing the z component field of the cell-centres Cz to 2000
+
+End
+

@@ -1,0 +1,38 @@
+{
+  "witness": "initial_local_execution",
+  "interpretation": "Superseded by complete integrated CI and campaign reruns",
+  "initial_tests_passed": 22,
+  "recovered_host_tests_passed": 32,
+  "coarse_openscad": {
+    "radial_segments": 8,
+    "axial_segments": 16,
+    "circumferential_segments": 48,
+    "render_seconds": 6.811,
+    "connected_components": 1,
+    "mesh_valid": true,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_triangles": 0,
+    "inconsistent_edges": 0,
+    "vertices": 2808,
+    "triangles": 5640,
+    "volume_mm3": 183328.88396898392,
+    "continuous_proxy_volume_mm3": 183210.8914507713,
+    "relative_volume_error": 0.0006440256759752128,
+    "bounds_mm": [
+      160,
+      160,
+      60
+    ]
+  },
+  "step_attempt": {
+    "status": "killed",
+    "exit_code": 137,
+    "qualified": false
+  },
+  "symmetric_twist_helper": {
+    "status_at_checkpoint": "awaiting_execution",
+    "tests_added": 5
+  },
+  "raw_initial_stl": "Recorded on execution workspace before outage; not included in this remote checkpoint"
+}

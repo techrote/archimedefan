@@ -1,0 +1,518 @@
+{
+  "source_commit": "fb1016119dad9e6456e353187b603269ffe9165d",
+  "source_tree": "621965467462870f6c9f2437467c7c117cd7d34f",
+  "workflow_run": 48221707043,
+  "url": "https://github.com/techrote/archimedefan/actions/runs/48221707043",
+  "all_jobs_success": true,
+  "jobs": [
+    {
+      "id": 148023260233,
+      "name": "Fused CAD qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48221707043,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run sudo apt-get update -qq",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run sudo apt-get install -y --no-install-recommends openscad",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Execute all comparative fused solids and independent mesh audits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Execute selected geometry boundary cases and continuous sweep audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 148023260472,
+      "name": "Independent OpenFOAM annular benchmark",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48221707043,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run sudo apt-get update -qq",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run sudo apt-get install -y --no-install-recommends openfoam",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Execute independent solver, mesh checks and exact-solution comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Independently audit cell geometry, all face fluxes and solution profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 148023260517,
+      "name": "Numerical methods (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48221707043,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned numerical environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install research package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Numerical, geometry, data and integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Execute full reproducible research campaign",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 148023260519,
+      "name": "Numerical methods (windows-2022)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48221707043,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned numerical environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install research package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Numerical, geometry, data and integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Execute full reproducible research campaign",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 148023260532,
+      "name": "Browser laboratory (Chromium and Firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48221707043,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install --no-deps -e .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python -m pip install playwright==1.62.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Execute interactive workflows and artifact exports in both browsers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16246690789,
+      "name": "numerical-evidence-windows-2022-fb1016119dad9e6456e353187b603269ffe9165d",
+      "size_in_bytes": 403362857,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246690789",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246690789/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:36:31Z",
+      "expires_at": "2027-01-08T03:36:17Z",
+      "updated_at": "2026-12-09T03:36:31Z",
+      "digest": "sha256:30cff924df9c2b7d269da3ebb729cc58b212800c010ca71f050f99dae9084f87",
+      "workflow_run": {
+        "id": 48221707043,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "fb1016119dad9e6456e353187b603269ffe9165d"
+      }
+    },
+    {
+      "id": 16246211645,
+      "name": "openfoam-evidence-fb1016119dad9e6456e353187b603269ffe9165d",
+      "size_in_bytes": 4349388,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246211645",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246211645/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:35:01Z",
+      "expires_at": "2027-01-08T03:34:58Z",
+      "updated_at": "2026-12-09T03:35:01Z",
+      "digest": "sha256:ba72b564cf3b77a13befa50f81a9ab7b851107a6b9a0404bc80c8ec64e57a916",
+      "workflow_run": {
+        "id": 48221707043,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "fb1016119dad9e6456e353187b603269ffe9165d"
+      }
+    },
+    {
+      "id": 16246117004,
+      "name": "numerical-evidence-ubuntu-24.04-fb1016119dad9e6456e353187b603269ffe9165d",
+      "size_in_bytes": 403529093,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246117004",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246117004/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:35:32Z",
+      "expires_at": "2027-01-08T03:35:21Z",
+      "updated_at": "2026-12-09T03:35:32Z",
+      "digest": "sha256:665824c92a63581e3541fb4704da5bac91f74f584e6e23e9cbbca51ae1791e6a",
+      "workflow_run": {
+        "id": 48221707043,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "fb1016119dad9e6456e353187b603269ffe9165d"
+      }
+    },
+    {
+      "id": 16246047339,
+      "name": "browser-evidence-fb1016119dad9e6456e353187b603269ffe9165d",
+      "size_in_bytes": 10594124,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246047339",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16246047339/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:35:49Z",
+      "expires_at": "2027-01-08T03:35:48Z",
+      "updated_at": "2026-12-09T03:35:49Z",
+      "digest": "sha256:0ea1649271efafd3ad8c02465594f0b57ad0f36440682e3d230989537e888e92",
+      "workflow_run": {
+        "id": 48221707043,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "fb1016119dad9e6456e353187b603269ffe9165d"
+      }
+    },
+    {
+      "id": 16245652355,
+      "name": "geometry-evidence-fb1016119dad9e6456e353187b603269ffe9165d",
+      "size_in_bytes": 38173180,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16245652355",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16245652355/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:35:20Z",
+      "expires_at": "2027-01-08T03:35:16Z",
+      "updated_at": "2026-12-09T03:35:20Z",
+      "digest": "sha256:f41c54908bf0c18e3e496b29a58cb352b2fbe8dff1af24da29014c09a572d502",
+      "workflow_run": {
+        "id": 48221707043,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "fb1016119dad9e6456e353187b603269ffe9165d"
+      }
+    }
+  ],
+  "physical_qualification": false,
+  "interpretation": "Actual software, numerical, CAD and browser qualification of the exact frozen source. This does not accept the separate rejected higher-resolution rotor flows or establish physical prototype performance. Subsequent delivery edits add documentation and immutable evidence only; numerical-source hashes are checked when packaging."
+}

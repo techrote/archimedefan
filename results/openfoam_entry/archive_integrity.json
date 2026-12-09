@@ -1,0 +1,225 @@
+{
+  "status": "all_finite_end_archives_verified",
+  "final_study_archives": 22,
+  "development_archives": 5,
+  "total_bytes": 64133035,
+  "rows": [
+    {
+      "path": "raw_cases/canonical_L5_G10_rpm0_n16.zip",
+      "sha256": "8ba7d6111ec8fe40ee545f5462ee34caae897336ff126d9f9ee7b2a916f92c9e",
+      "bytes": 1862492,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L5_G10_rpm10_n16.zip",
+      "sha256": "23f282bcdc4161f5e8509288372fd85a16e469ace9884f36d63c038cd8c45b1b",
+      "bytes": 1983256,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L5_G100_rpm0_n16.zip",
+      "sha256": "14f81f3118793deb80464e7f79af9a1aff81976f68ae86377ecbdbbdef416437",
+      "bytes": 1864639,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L5_G100_rpm10_n16.zip",
+      "sha256": "10265ed696b583269ddb8f1e071e041899c73e5d202ae8086acab144f2fd6017",
+      "bytes": 1924081,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L20_G10_rpm0_n16.zip",
+      "sha256": "21128f0c51d9f8f02746694cb3d7677a2e7db14db8f5b6d29b67525107b2e1eb",
+      "bytes": 1846832,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L20_G10_rpm10_n16.zip",
+      "sha256": "5c9322a06854d4d13b282c94cf7009e4650e8326a96bd3105ac1fe1b276363d3",
+      "bytes": 1955068,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L20_G100_rpm0_n16.zip",
+      "sha256": "49ae14c5340abd5a6f7b99f6014853f398fc7b669801d90d1d63c14ed0ad595c",
+      "bytes": 1850245,
+      "member_count": 37,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L20_G100_rpm10_n16.zip",
+      "sha256": "16766373decf47e7f8b7ca7a421a3776dbc85ed4244f136b928a72f35ba0cbbe",
+      "bytes": 1906054,
+      "member_count": 37,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L60_G10_rpm0_n16.zip",
+      "sha256": "57b88ae9a7e6f9b8cad945e9b63e2781e9b77ed069f850f85c5d60bc9a32f13e",
+      "bytes": 1885190,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L60_G10_rpm10_n16.zip",
+      "sha256": "d56ecfaa8f634bc568a1121d0591e84d30766a7b58e17f8e0f71010a40863ec1",
+      "bytes": 1961597,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L60_G100_rpm0_n16.zip",
+      "sha256": "ebd60fe7636f794d4e154456243604be1a1660cb13fc11c820401db5132f9f3c",
+      "bytes": 1864517,
+      "member_count": 37,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/canonical_L60_G100_rpm10_n16.zip",
+      "sha256": "f93abe6332bda19d79c2031bcda04149597266ee0a810f2eb5fc91eb16200d6e",
+      "bytes": 1910777,
+      "member_count": 37,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/short_n8_zero_L5_G10_rpm0_n8.zip",
+      "sha256": "ffb8e880702e1338ae5fdcbe80b69f4ba6cc9442fa7f0b918fc4533b1fddf541",
+      "bytes": 621301,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/short_n8_rotating_L5_G10_rpm10_n8.zip",
+      "sha256": "13f7d661bef4b9199c9afb986ce38a23e5690ffd91c3f6d068778648057e87cb",
+      "bytes": 874655,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/short_n32_zero_L5_G10_rpm0_n32.zip",
+      "sha256": "768b25f984288f52d1387a603d8192c757afe782cfd6f0b6f79f80a0a289af8c",
+      "bytes": 7005859,
+      "member_count": 39,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/long_n8_L60_G10_rpm10_n8.zip",
+      "sha256": "95cae24f065ec8650297a70b29b073f432109c43b85e959037f0c41fff50fec2",
+      "bytes": 669977,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/upstream20_L5_G100_rpm10_n16.zip",
+      "sha256": "c10e01b53b4d66b3fc88ad5bbb2475e33e4e393324f95931b21005a77e1d720d",
+      "bytes": 1914745,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/downstream20_L5_G100_rpm10_n16.zip",
+      "sha256": "228a502117808e16e2250a45d84ec33a6907ce243cbb55e7ccae29986d06e923",
+      "bytes": 1915469,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/high_long_downstream20_L60_G100_rpm10_n16.zip",
+      "sha256": "ad2bf3b9b3626b4b1cc914da3f6d832ef68a22aa847a1b3e349c3193717a8b55",
+      "bytes": 1915122,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/angle_half_L5_G10_rpm10_n16.zip",
+      "sha256": "497d51c9d50b0ea2ae663727ae3cf4dc68c96838bfce10fdab704b2ef77c3ddc",
+      "bytes": 1998188,
+      "member_count": 38,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/long_n32_L60_G10_rpm10_n32.zip",
+      "sha256": "d7c894bff418c57356e4577bedbbd7e5eef6568a328d02e24bfe75390ce95b2f",
+      "bytes": 6898602,
+      "member_count": 39,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/short_n32_rotating_resumed.zip",
+      "sha256": "b544bdf5213f48467339b3f118e4533fd7bdaac5dd0e0055f783bc78fc17724c",
+      "bytes": 8972687,
+      "member_count": 44,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/original_blanket_residual_failure.zip",
+      "sha256": "ed6e8f19c6039fe8acf9384eb9ab4b747341ee30ff2aa40534133acaf80be9a4",
+      "bytes": 833780,
+      "member_count": 32,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/sharp_inlet_coarse_unresolved.zip",
+      "sha256": "a1e1cbbdcfca54bcab65025612a4c3768ac0b5a425c773635ca292a4197e89e7",
+      "bytes": 228476,
+      "member_count": 33,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/sharp_inlet_refined_unresolved.zip",
+      "sha256": "47dc0dec0169dc667285a4c90bb40f91ebd66af0cbaf7832772a1c65d9d92028",
+      "bytes": 456994,
+      "member_count": 33,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/upstream_chamber_30rpm_failure.zip",
+      "sha256": "c2cdd5b74b809de8df8ba09fc9f6853bf36a5849116e98d20f2a5e923eba7186",
+      "bytes": 378022,
+      "member_count": 32,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    },
+    {
+      "path": "raw_cases/interrupted_n32_rotating_source.zip",
+      "sha256": "15f28483534c3a896816ade566a27df473f4e3bad813d0434f40e0990902c260",
+      "bytes": 6634410,
+      "member_count": 36,
+      "all_member_hashes_pass": true,
+      "crc_pass": true
+    }
+  ],
+  "scope": "Integrity and completeness relative to recorded inventories, not numerical or physical validation"
+}

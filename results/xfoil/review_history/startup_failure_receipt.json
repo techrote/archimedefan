@@ -1,0 +1,28 @@
+{
+  "scope": "Execution/startup infrastructure failures, not aerodynamic results.",
+  "local_stock699_headless": "SIGFPE observed; raw commands/logs retained, original stock subprocess did not write a separate exit-status receipt.",
+  "source699_headless": "Receipt and debug trace identify GETWINSIZE dividing by uninitialized G_SCALE before fluid calculation. Arithmetic traps remain enabled.",
+  "local_display": "Xvfb could not establish a listening socket; its raw log is retained. No system security settings were changed.",
+  "initial_ci": {
+    "run_id": 48206654292,
+    "commit": "5d80aa68a2f8bac465abfea5efa52d24bad90935",
+    "failure": "X_OpenFont BadName before fluid solution; adding xfonts-base resolved this dependency."
+  },
+  "intermediate_ci": {
+    "run_id": 48207038609,
+    "commit": "e36246d77b86561e69895314088baa38e671074a",
+    "numerical_step": "Passed exact verification and completed192curves/576accepted point records.",
+    "failure": "Artifact upload rejected XFOIL colon-bearing raw filenames; numerical fields were not downloadable from that failed upload.",
+    "resolution": "The next workflow archives all raw filenames inside ZIP. Actual current092ec7f output is preserved separately."
+  },
+  "files": {
+    "startup_and_display_failures.zip": {
+      "bytes": 11645,
+      "sha256": "5e410dea5f5287744d88cf3e79f15a0274b6a493bf59d2239396a1e9cd2fc51b"
+    },
+    "initial_ci_missing_font.zip": {
+      "bytes": 41949,
+      "sha256": "e4564614cf78a539fec0283f05a1e596791f19bc37ad592e59c78deac3915b2e"
+    }
+  }
+}

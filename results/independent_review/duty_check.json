@@ -1,0 +1,51 @@
+{
+  "data_kind": "executed_independent_duty_reduction_check",
+  "module_sha256": "a360666c055289b977be03fd117b7ca37a60772cb603e71053589a965e88f8a2",
+  "aerodynamics_module_sha256": "95696d60c049009c749a02455f1be267685624cc0e375f6abafd2f93243a4bb1",
+  "target_pressure_pa": 9.067519625653667,
+  "flow_m3_s": 0.075,
+  "rows": [
+    {
+      "name": "banded_proxy",
+      "primary_root_rpm": 1169.3962060556853,
+      "independent_bisection_rpm": 1169.3962060557408,
+      "root_difference_rpm": 5.547917680814862e-11,
+      "independent_pressure_residual_pa": 6.572520305780927e-14,
+      "shaft_power_w": 1.4808045608900593,
+      "scan_points": 129,
+      "detected_brackets": 1,
+      "exact_scan_roots": 0
+    },
+    {
+      "name": "conventional_equal_blades",
+      "primary_root_rpm": 1199.9999999999231,
+      "independent_bisection_rpm": 1199.9999999999993,
+      "root_difference_rpm": 7.617018127348274e-11,
+      "independent_pressure_residual_pa": -2.842170943040401e-14,
+      "shaft_power_w": 1.4873505604201143,
+      "scan_points": 129,
+      "detected_brackets": 1,
+      "exact_scan_roots": 0
+    }
+  ],
+  "same_air_power_efficiency_delta": 0.0020212249596707646,
+  "reported_efficiency_delta": 0.0020212249597018617,
+  "identity_residual": -3.109708671122924e-14,
+  "shaft_power_delta_fraction": -0.004401114104599424,
+  "scope": "Independent 129-point scan/bisection for one nominal two-design duty. Not a global uniqueness proof, physical validation or standard fan-static comparison.",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "numerical_method": {
+    "search_rpm_bounds": [
+      600,
+      2400
+    ],
+    "independent_scan_points": 129,
+    "bisection_max_iterations": 42,
+    "primary_scan_points": 65,
+    "scope": "No additional solver equation; independent inversion/reduction of the same declared aerodynamic model."
+  }
+}

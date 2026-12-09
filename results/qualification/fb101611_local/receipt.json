@@ -1,0 +1,38 @@
+{
+  "source_commit": "fb1016119dad9e6456e353187b603269ffe9165d",
+  "source_tree": "621965467462870f6c9f2437467c7c117cd7d34f",
+  "source_was_clean": true,
+  "tests": {
+    "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -v",
+    "count": 231,
+    "duration_seconds_reported": 19.591,
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "campaign": {
+    "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m archimedefan campaign --out artifacts/final-campaign --samples 128 --seed 50401",
+    "status": "computational_workflow_completed",
+    "artifact_count": 80,
+    "source_hashes_verified_unchanged": true
+  },
+  "physical_qualification": false,
+  "prototype_measurements_used": false,
+  "files": {
+    "campaign_summary.json": {
+      "bytes": 14739,
+      "sha256": "33d90ccd65cf8f4a25ab8f17ab66bd7d00cbddc2d4f92ce81f75dbf899e07987"
+    },
+    "campaign_manifest.json": {
+      "bytes": 11652,
+      "sha256": "38344175cb76c04506a4aa95a5e824269e8a592e48a78d54a75e13010bae8076"
+    },
+    "tests.log": {
+      "bytes": 34548,
+      "sha256": "fd33b68f2aa1d628599f2804eb6f9d4b0ae3403d67c3423aee9fb0638edc05ec"
+    },
+    "campaign_provenance.json": {
+      "bytes": 12865,
+      "sha256": "d5504ce6642dd744274d6a54abea462174a8a325c40f216860191b50075d726d"
+    }
+  }
+}

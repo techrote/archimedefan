@@ -1,0 +1,32 @@
+{
+  "source_index": "https://dl.openfoam.com/repos/deb/dists/bookworm/main/binary-amd64/Packages.gz",
+  "started_at_utc": "2026-12-09T01:54:15.789055+00:00",
+  "installation": "dpkg-deb --extract into an isolated prefix; package scripts are not run",
+  "local_source_or_binary_modifications": false,
+  "packages": [
+    {
+      "package": "openfoam1912",
+      "version": "1912.260127-1",
+      "filename": "dists/bookworm/main/pool/1912_260127/binary-amd64/openfoam1912_1912.260127-1_amd64.deb",
+      "bytes": 68626352,
+      "sha256": "51531968a2d505d501b13bc9b2e0bc3eb1a8234ee370f4ba42698cd5c1bd2b8b",
+      "installed_kib": 417907,
+      "url": "https://dl.openfoam.com/repos/deb/dists/bookworm/main/pool/1912_260127/binary-amd64/openfoam1912_1912.260127-1_amd64.deb",
+      "verified_sha256": "51531968a2d505d501b13bc9b2e0bc3eb1a8234ee370f4ba42698cd5c1bd2b8b",
+      "elapsed_seconds": 4.131425870000385
+    },
+    {
+      "package": "openfoam1912-common",
+      "version": "1912.260127-1",
+      "filename": "dists/bookworm/main/pool/1912_260127/binary-all/openfoam1912-common_1912.260127-1_all.deb",
+      "bytes": 1104528,
+      "sha256": "1155cf90c38722a0a5b24df65fd976fe93d3e9851db6a02eca3cca19660b0c67",
+      "installed_kib": 6002,
+      "url": "https://dl.openfoam.com/repos/deb/dists/bookworm/main/pool/1912_260127/binary-all/openfoam1912-common_1912.260127-1_all.deb",
+      "verified_sha256": "1155cf90c38722a0a5b24df65fd976fe93d3e9851db6a02eca3cca19660b0c67",
+      "elapsed_seconds": 0.12658185300097102
+    }
+  ],
+  "project_directory": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912",
+  "completed_at_utc": "2026-12-09T01:54:20.051567+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "status": "executed_with_failures",
+  "started_at_utc": "2026-12-09T01:02:34.215836+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openfoam_version": "v1912"
+  },
+  "source_sha256": {
+    "scripts/run_openfoam_entrance.py": "4fd4b2d9f114e2a9d0b10b5b81232b59d5ef9877a53aa4ae41df6ee6de66d683",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "8bfe425be46693164b1311a4db43176a3acfb386beca9575b761f0f79f80bc70",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "configuration_file_sha256": "a705ed666f8d6255e61487d1476964742783ec8b26e8e8dfeb4b6517abf3a281",
+  "cases": {
+    "L5_G10_rpm10": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.005,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.05,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "execution_failed",
+          "radial_cells": 16,
+          "error": "mapFields exited 1; see /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/finite-end-mapping-pilot/L5_G10_rpm10/n16/log.mapFields"
+        }
+      ]
+    }
+  },
+  "run_controls": {
+    "cases": [
+      "L5_G10_rpm10"
+    ],
+    "radial_counts": [
+      16
+    ],
+    "iterations": 2000,
+    "momentum_relaxation": 0.9,
+    "wedge_angle_deg": 0.125,
+    "entry_geometry": "annular_chamber",
+    "upstream_length_over_gap": 10.0,
+    "downstream_length_over_gap": 10.0,
+    "chamber_width_ratio": 5
+  },
+  "physical_leakage_prediction_validated": false,
+  "physical_rotor_qualification": false,
+  "elapsed_seconds": 15.976821589996689
+}

@@ -1,0 +1,23 @@
+{
+  "status": "download_extraction_archive_link_pass",
+  "artifact_id": 16245212573,
+  "source_workflow_run_id": 48215836498,
+  "source_commit": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+  "outer_artifact_path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/same_blade_free_tip/outer.zip",
+  "outer_artifact_bytes": 171277876,
+  "outer_artifact_sha256": "f57fe41e66bda9740ed068e453e3cfde8aa917cd15fcbbed8702f4d2c435f827",
+  "nested_evidence_zip_name": "rotor-refinement-evidence.zip",
+  "extracted_directory_name": "extracted",
+  "nested_evidence_zip_bytes": 196014030,
+  "nested_evidence_zip_sha256": "46a7d1ae13d1aac520f10b019e7c3aebcacdb661111008a2cdf6fc654b4e997c",
+  "new_archive_sha256": "0fe907122d1f6ecefc00fcec0a23571318a31f1bb96a772807e5a81a6a9f3289",
+  "new_archive_bytes": 194957384,
+  "archive_manifest_sha256": "594993fbf5dd0d2e078c71d2bc0638e5fd2df99ff39fb48beb6263adef74ee5c",
+  "member_count": 62,
+  "all_outer_and_nested_zip_crcs": true,
+  "outer_member_matches_nested_zip": true,
+  "all_downloaded_extracted_archived_members_identical": true,
+  "normalized_archive_metadata": "New archive uses a recorded prefix, timestamps and modes; every original file's bytes are unchanged",
+  "numerical_qualification_inferred": false,
+  "verification_script_sha256": "db68d131cf03258ba38343a33db4e09e37f22f67ffe64eec424768b01eb230e1"
+}

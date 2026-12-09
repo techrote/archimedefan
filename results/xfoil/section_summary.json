@@ -1,0 +1,623 @@
+{
+  "inviscid_verification": {
+    "checks": {
+      "finest_cp_relative_l2": true,
+      "finest_lift_relative_error": true,
+      "finest_pressure_drag_absolute": true,
+      "finest_pressure_integrated_lift_relative_error": true,
+      "odd_lift_absolute": true,
+      "zero_lift_absolute": true
+    },
+    "drag_warning": "XFOIL writes inviscid CD as zero by construction. This audit instead integrates its actual saved Cp on its actual panel polygon; the hard-coded CD column is not treated as verification.",
+    "gates": {
+      "finest_cp_relative_l2": 0.01,
+      "finest_lift_relative_error": 0.002,
+      "finest_pressure_drag_absolute": 0.0002,
+      "finest_pressure_integrated_lift_relative_error": 0.002,
+      "odd_lift_absolute": 0.0001,
+      "zero_lift_absolute": 0.0001
+    },
+    "mapping": {
+      "clockwise_circulation_over_speed": "4*pi*(1+epsilon)*sin(alpha)",
+      "epsilon": 0.1,
+      "generating_circle_radius": 1.1,
+      "mapping": "Z=zeta+1/zeta; zeta=-epsilon+(1+epsilon)*exp(i*theta)",
+      "scope": "Exact incompressible inviscid isolated-airfoil verification; no viscous validation.",
+      "unnormalized_chord": 4.033333333333333,
+      "unnormalized_leading_edge": -2.033333333333333
+    },
+    "reference_source": "https://ocw.mit.edu/courses/18-354j-nonlinear-dynamics-ii-continuum-systems-spring-2015/62405b4d167552f452b8df52513a0ef8_MIT18_354JS15_Ch20.pdf",
+    "rows": [
+      {
+        "case": "verification/panels80",
+        "case_receipt_sha256": "491438668f094c8d31a4df0e9fd9e334779012603f6d2e0038cc44ccb4eb27bd",
+        "cp_relative_l2": 0.012563132374877724,
+        "lift_relative_error": 0.001732966529593205,
+        "maximum_generating_circle_mismatch": 3.4196947718001525e-08,
+        "odd_lift_absolute": 0.0,
+        "panels": 80,
+        "point_records": [
+          {
+            "alpha_deg": -4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00082,
+              "CL": -0.4774,
+              "CM": 0.0017,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": -2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.0008,
+              "CL": -0.2388,
+              "CM": 0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 0,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00079,
+              "CL": -0.0,
+              "CM": 0.0,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 0.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.0008,
+              "CL": 0.2388,
+              "CM": -0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00082,
+              "CL": 0.4774,
+              "CM": -0.0017,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          }
+        ],
+        "pressure_drag_absolute": 0.0008223647745235416,
+        "pressure_force": {
+          "cd_pressure": -0.0008223647745235416,
+          "cl": 0.47741059219106413,
+          "cx": -0.03412284097460799,
+          "cy": 0.4761902787162571
+        },
+        "pressure_integrated_lift_relative_error": 0.00152061511663093,
+        "status": "executed",
+        "zero_lift_absolute": 0.0
+      },
+      {
+        "case": "verification/panels160",
+        "case_receipt_sha256": "80cd33c064fe8e01126106376975b22effff0fdc7457f342f680d6e4860fafe2",
+        "cp_relative_l2": 0.005218684663229191,
+        "lift_relative_error": 0.0008968969873233146,
+        "maximum_generating_circle_mismatch": 2.7949626613121836e-08,
+        "odd_lift_absolute": 0.0,
+        "panels": 160,
+        "point_records": [
+          {
+            "alpha_deg": -4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00022,
+              "CL": -0.4778,
+              "CM": 0.0018,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": -2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00021,
+              "CL": -0.239,
+              "CM": 0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 0,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00021,
+              "CL": 0.0,
+              "CM": -0.0,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 0.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00021,
+              "CL": 0.239,
+              "CM": -0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -0.00022,
+              "CL": 0.4778,
+              "CM": -0.0018,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          }
+        ],
+        "pressure_drag_absolute": 0.00022099662878521942,
+        "pressure_force": {
+          "cd_pressure": -0.00022099662878521942,
+          "cl": 0.47777361149374364,
+          "cx": -0.03354826067790401,
+          "cy": 0.4765943630434293
+        },
+        "pressure_integrated_lift_relative_error": 0.000761379155030939,
+        "status": "executed",
+        "zero_lift_absolute": 0.0
+      },
+      {
+        "case": "verification/panels320",
+        "case_receipt_sha256": "e17e5c94808db93f14ec2ae8a05fe22b1e9bcab6b693f2eec12cfa1ab28b03d3",
+        "cp_relative_l2": 0.0026389586033317438,
+        "lift_relative_error": 0.0004788622161882028,
+        "maximum_generating_circle_mismatch": 4.034891865067891e-08,
+        "odd_lift_absolute": 0.0,
+        "panels": 320,
+        "point_records": [
+          {
+            "alpha_deg": -4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -6e-05,
+              "CL": -0.478,
+              "CM": 0.0018,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": -2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -6e-05,
+              "CL": -0.2391,
+              "CM": 0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": -2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 0,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -6e-05,
+              "CL": -0.0,
+              "CM": 0.0,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 0.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 2,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -6e-05,
+              "CL": 0.2391,
+              "CM": -0.0009,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 2.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          },
+          {
+            "alpha_deg": 4,
+            "final_rms": null,
+            "polar_row": {
+              "Bot_Itr": 0.0,
+              "Bot_Xtr": 0.0,
+              "CD": 0.0,
+              "CDp": -6e-05,
+              "CL": 0.478,
+              "CM": -0.0018,
+              "Top_Itr": 0.0,
+              "Top_Xtr": 0.0,
+              "alpha": 4.0
+            },
+            "reasons": [],
+            "status": "accepted_numerical_point",
+            "transition_output_contract": null
+          }
+        ],
+        "pressure_drag_absolute": 5.9753002856113846e-05,
+        "pressure_force": {
+          "cd_pressure": -5.9753002856113846e-05,
+          "cl": 0.47795562011251486,
+          "cx": -0.033400106112780104,
+          "cy": 0.47678717608511134
+        },
+        "pressure_integrated_lift_relative_error": 0.0003807176098395981,
+        "status": "executed",
+        "zero_lift_absolute": 0.0
+      }
+    ],
+    "scope": "Inviscid numerical verification only; not validation of viscous transition, separation, 3D blades or a rotating fan.",
+    "status": "pass"
+  },
+  "no_asymptotic_error_bound": true,
+  "panel_sensitivity_note": "Last-two-level differences; zeros can reflect printed coefficient precision. Not physical confidence intervals.",
+  "panel_sensitivity_summary": [
+    {
+      "maximum_absolute_cl_change": 0.0029000000000000137,
+      "maximum_relative_cd_change": 0.003950834064969211,
+      "profile": "naca0012",
+      "supported_groups": 48,
+      "total_groups": 48
+    },
+    {
+      "maximum_absolute_cl_change": 0.001700000000000007,
+      "maximum_relative_cd_change": 0.0012755102040815647,
+      "profile": "cad_root",
+      "supported_groups": 48,
+      "total_groups": 48
+    },
+    {
+      "maximum_absolute_cl_change": 0.0010000000000000009,
+      "maximum_relative_cd_change": 0.001249479383590102,
+      "profile": "cad_mid",
+      "supported_groups": 48,
+      "total_groups": 48
+    },
+    {
+      "maximum_absolute_cl_change": 0.0018000000000000238,
+      "maximum_relative_cd_change": 0.0006802721088436936,
+      "profile": "cad_tip",
+      "supported_groups": 48,
+      "total_groups": 48
+    }
+  ],
+  "protocol": {
+    "branches": {
+      "negative": [
+        0,
+        -2,
+        -4
+      ],
+      "positive": [
+        0,
+        2,
+        4
+      ]
+    },
+    "interpretation": "Declared isolated planar-section sensitivity grid. Reynolds numbers and transition parameters are computational assumptions. No section is assigned to the broad helical rotor, and no physical operating point or rotor curve is inferred.",
+    "inviscid_verification_angles_deg": [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "inviscid_verification_panels": [
+      80,
+      160,
+      320
+    ],
+    "iteration_limit": 200,
+    "joukowski_epsilon": 0.1,
+    "ncrit": [
+      1,
+      9
+    ],
+    "per_case_timeout_s": 30,
+    "profiles": [
+      "naca0012",
+      "cad_root",
+      "cad_mid",
+      "cad_tip"
+    ],
+    "reynolds": [
+      10000,
+      20000,
+      50000,
+      100000
+    ],
+    "schema_version": 1,
+    "viscous_panels": [
+      80,
+      160,
+      320
+    ]
+  },
+  "receipt": {
+    "checked_case_files": 1362,
+    "collector_source_sha256": "7e12e3b75296f7a3694be665773a4fb18d7b130fe3a6b7e764c739200fe58fd5",
+    "executable_sha256": "f190881a00760a8f5c316b4987e2e6327229db3945d3b2fed3bbc962287a0798",
+    "executed_curves": 192,
+    "inviscid_verification_status": "pass",
+    "maximum_transition_geometry_x_over_c_mismatch": 5.345100000000991e-05,
+    "package_versions": "xfoil\t6.99.dfsg+1-3\nxvfb\t2:21.1.12-1ubuntu1.9\n",
+    "physical_viscous_validation": false,
+    "point_counts": {
+      "accepted_numerical_point": 576,
+      "unavailable": 0
+    },
+    "raw_archive": "section_evidence.zip",
+    "raw_archive_bytes": 4332905,
+    "raw_archive_sha256": "93bbafa571691ff8040f1596777ab528fd37c602de6956d7d32a7f80a57e112f",
+    "raw_filename_note": "XFOIL generated colon-bearing filenames. They remain unchanged inside the ZIP; extract raw cases on a filesystem that supports them.",
+    "rotor_performance_prediction": false,
+    "runtime": {
+      "elapsed_s": 28.60600910400001,
+      "git_commit": "092ec7f2c2180c8ffdbec044f684e48ae9498daf",
+      "numpy": "2.3.5",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.12.16"
+    },
+    "scope": "Conditional isolated-section numerical results. Inviscid verification does not validate the viscous closure. Transition assumptions, failed points, panel sensitivity, blunt-edge separation and planar/CAD mismatch remain material. No rotor efficiency, blade-element polar calibration, structural qualification or physical operating limits are supplied.",
+    "source_revision": "092ec7f2c2180c8ffdbec044f684e48ae9498daf",
+    "source_sha256": {
+      "configs/xfoil_sections.json": "bd9b9a24d45c4d938c12aa5c8ac6e24390f14e1c7ecc6284231dbf169ca5b3ad",
+      "scripts/run_xfoil_sections.py": "e2559d68a04e2ea9cc1f929fb16578324ae96b99220df1bca96bec17fbf9aa09",
+      "src/archimedefan/airfoil_sections.py": "f2668aecc65928258a1d6f2e4ce4f87d88b4637b233f03da7bceedf09d853acc",
+      "src/archimedefan/conventional_geometry.py": "64d7b7244676d9bbc34d4009e31c178a503b12c358995b7b7c249bd55ec9c21a"
+    },
+    "status": "executed_isolated_section_numerical_study",
+    "summary_member": "xfoil/campaign/section_study.json",
+    "summary_sha256": "f46984d03d3b6282925d340a667b07654e2bb37f03f95677a97d075949fefb1d",
+    "workflow_run_id": 48208811796,
+    "workflow_url": "https://github.com/techrote/archimedefan/actions/runs/48208811796"
+  },
+  "scope": "Isolated planar generating sections of the separate axial reference. No helical-rotor calibration, fan ranking or physical qualification.",
+  "sections": {
+    "cad_mid": {
+      "cad_parameters": {
+        "axial_envelope_mm": 60.0,
+        "blade_count": 6,
+        "bore_diameter_mm": 8.0,
+        "chord_root_mm": 20.0,
+        "chord_tip_mm": 28.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "pitch_root_deg": 55.0,
+        "pitch_tip_deg": 25.0,
+        "root_overlap_mm": 0.6,
+        "sweep_deg": 0.0,
+        "thickness_ratio": 0.12,
+        "trailing_edge_thickness_mm": 0.8
+      },
+      "chord_mm": 24.0,
+      "chord_over_radius": 0.48,
+      "kind": "planar_generating_section_of_separate_axial_CAD",
+      "name": "cad_mid",
+      "omitted_operations": [
+        "quarter-chord placement",
+        "pitch rotation",
+        "spanwise sweep",
+        "cylinder wrapping"
+      ],
+      "pitch_from_tangent_deg": 40.0,
+      "points": 801,
+      "prototype_equivalence": false,
+      "radial_fraction": 0.5,
+      "radius_mm": 50.0,
+      "sampled_maximum_thickness_over_chord": 0.12028914976463499,
+      "scope": "The CAD uses a modified NACA thickness polynomial with an explicit u^4 trailing-edge correction. This planar generating section is not the final cylindrical surface or an aerodynamic equivalent of the helical fan.",
+      "solidity": 0.45836623610465854,
+      "trailing_edge_over_chord": 0.03333333333333333
+    },
+    "cad_root": {
+      "cad_parameters": {
+        "axial_envelope_mm": 60.0,
+        "blade_count": 6,
+        "bore_diameter_mm": 8.0,
+        "chord_root_mm": 20.0,
+        "chord_tip_mm": 28.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "pitch_root_deg": 55.0,
+        "pitch_tip_deg": 25.0,
+        "root_overlap_mm": 0.6,
+        "sweep_deg": 0.0,
+        "thickness_ratio": 0.12,
+        "trailing_edge_thickness_mm": 0.8
+      },
+      "chord_mm": 20.0,
+      "chord_over_radius": 1.0,
+      "kind": "planar_generating_section_of_separate_axial_CAD",
+      "name": "cad_root",
+      "omitted_operations": [
+        "quarter-chord placement",
+        "pitch rotation",
+        "spanwise sweep",
+        "cylinder wrapping"
+      ],
+      "pitch_from_tangent_deg": 55.0,
+      "points": 801,
+      "prototype_equivalence": false,
+      "radial_fraction": 0.0,
+      "radius_mm": 20.0,
+      "sampled_maximum_thickness_over_chord": 0.12034686812949662,
+      "scope": "The CAD uses a modified NACA thickness polynomial with an explicit u^4 trailing-edge correction. This planar generating section is not the final cylindrical surface or an aerodynamic equivalent of the helical fan.",
+      "solidity": 0.954929658551372,
+      "trailing_edge_over_chord": 0.04
+    },
+    "cad_tip": {
+      "cad_parameters": {
+        "axial_envelope_mm": 60.0,
+        "blade_count": 6,
+        "bore_diameter_mm": 8.0,
+        "chord_root_mm": 20.0,
+        "chord_tip_mm": 28.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "pitch_root_deg": 55.0,
+        "pitch_tip_deg": 25.0,
+        "root_overlap_mm": 0.6,
+        "sweep_deg": 0.0,
+        "thickness_ratio": 0.12,
+        "trailing_edge_thickness_mm": 0.8
+      },
+      "chord_mm": 28.0,
+      "chord_over_radius": 0.35,
+      "kind": "planar_generating_section_of_separate_axial_CAD",
+      "name": "cad_tip",
+      "omitted_operations": [
+        "quarter-chord placement",
+        "pitch rotation",
+        "spanwise sweep",
+        "cylinder wrapping"
+      ],
+      "pitch_from_tangent_deg": 25.0,
+      "points": 801,
+      "prototype_equivalence": false,
+      "radial_fraction": 1.0,
+      "radius_mm": 80.0,
+      "sampled_maximum_thickness_over_chord": 0.12024845184642007,
+      "scope": "The CAD uses a modified NACA thickness polynomial with an explicit u^4 trailing-edge correction. This planar generating section is not the final cylindrical surface or an aerodynamic equivalent of the helical fan.",
+      "solidity": 0.33422538049298023,
+      "trailing_edge_over_chord": 0.028571428571428574
+    },
+    "naca0012": {
+      "kind": "unmodified_planar_NACA_0012_finite_TE",
+      "name": "naca0012",
+      "points": 801,
+      "prototype_equivalence": false,
+      "sampled_maximum_thickness_over_chord": 0.1200333942932891,
+      "thickness_ratio_parameter": 0.12,
+      "trailing_edge_over_chord": 0.0025199999999999554
+    }
+  }
+}

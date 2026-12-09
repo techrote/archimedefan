@@ -1,0 +1,470 @@
+{
+  "format": "sha256_segmented_binary_v1",
+  "schema_version": 1,
+  "label": "rotor-lowq482142-free-Q0.0001",
+  "evidence_kind": "original_low_flow_rotor_attempt",
+  "recorded_utc": "2026-12-09T02:51:43.527721+00:00",
+  "archive_file": "rotor-lowq482142-free-Q0.0001.zip",
+  "archive_bytes": 19981618,
+  "archive_sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e",
+  "segments": [
+    {
+      "index": 1,
+      "file": "rotor-lowq482142-free-Q0.0001.zip.part01",
+      "offset": 0,
+      "bytes": 7000000,
+      "sha256": "99d92b55d2dc654e6c40e91c7e198396cbc5018b22b36ae5de52adb17d0d6a70",
+      "git_blob_sha1": "a9f264f822569670c1db1066dfb583d620f2973f"
+    },
+    {
+      "index": 2,
+      "file": "rotor-lowq482142-free-Q0.0001.zip.part02",
+      "offset": 7000000,
+      "bytes": 7000000,
+      "sha256": "8c9ae0ccab5d7ed2970c0334d29f04cd8e4ec8ece8a61ab77c6b79e508fa0e62",
+      "git_blob_sha1": "0b57a2737538aa082f66d94405e18573439bedca"
+    },
+    {
+      "index": 3,
+      "file": "rotor-lowq482142-free-Q0.0001.zip.part03",
+      "offset": 14000000,
+      "bytes": 5981618,
+      "sha256": "3716acdb5000482b96a0a902ee4ffaa774f4a16380a5ea7d42f1f4f7c6a6f0d3",
+      "git_blob_sha1": "a882f91ffef8069dfca2ee099ce939af2f0f5d64"
+    }
+  ],
+  "zip_member_root": "evidence/",
+  "zip_timestamp": "1980-01-01T00:00:00",
+  "zip_member_mode": "100644",
+  "source_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/free_q0001/extracted",
+  "source_workflow_run_id": 48214225573,
+  "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+  "member_count": 57,
+  "source_bytes": 65550606,
+  "members": [
+    {
+      "path": "artifacts/rotor/ci_execution.json",
+      "bytes": 2252,
+      "sha256": "0312f94cae173e1b2b37da60e5f347c5b35238ecbc8ef60bbe49b510065cbddd"
+    },
+    {
+      "path": "artifacts/rotor/flow/0/U",
+      "bytes": 24956,
+      "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+    },
+    {
+      "path": "artifacts/rotor/flow/0/p",
+      "bytes": 320,
+      "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/U",
+      "bytes": 6205651,
+      "sha256": "502660348115b603e73cc5bc5bf0f1a95428cb9b2a38e6ddd24216fe5fc2a7a1"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/p",
+      "bytes": 2052753,
+      "sha256": "f23bf5620f2741ea5a080a6902784c650859e205e0b9fe72f1b7fbb2a860cff0"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/phi",
+      "bytes": 6230008,
+      "sha256": "e5ebb3166d350a9f798b52bae183fcda703954b2beed2e5ca7b12c001d0148e4"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "af5ed5af928f640ce1040b01c6b23167d0949f6ec0079846f6e1d405cc2738fd"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1453,
+      "sha256": "6b380193edcdef627a3a3861179f49d1799d97bfacbe43ad8f3b47dfcb007abd"
+    },
+    {
+      "path": "artifacts/rotor/flow/1900/uniform/time",
+      "bytes": 972,
+      "sha256": "d993553683cd1ceebf465140d2a54d1439eca2412a2fd1f5d71ca9fbd51033cf"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/U",
+      "bytes": 6205626,
+      "sha256": "788884871463e689e80858e8b57c2ff2acbbeeca4360b0573c120b6728bbe818"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/p",
+      "bytes": 2052697,
+      "sha256": "0c594983b0432a136c04937a7ef0aa2a8af7765c967f544ab224249c6c99edfc"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/phi",
+      "bytes": 6230204,
+      "sha256": "8a0368e4217217097d0db61f593b5bda080bc926a1f15c3fcded2c08e2723dc2"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "bd3ee3f11a1ffa3e82babb5da218e625cc130042dd8196d55432507e8c4967f9"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1454,
+      "sha256": "2b020ee9c340291b4e122f624fa355012bd2640a758ae8a258883fa5b1cbd00d"
+    },
+    {
+      "path": "artifacts/rotor/flow/2000/uniform/time",
+      "bytes": 972,
+      "sha256": "39eed15de7519d222c5a798b0a494672894d4c494bbc4c70e5af0fea68be82b7"
+    },
+    {
+      "path": "artifacts/rotor/flow/case_manifest.json",
+      "bytes": 5973,
+      "sha256": "72029afeec2a767d9f1f7bbdc1e64efeed95609f37e3144b8924e0332a1b3526"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/MRFProperties",
+      "bytes": 238,
+      "sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/boundary",
+      "bytes": 39929,
+      "sha256": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/cellZones",
+      "bytes": 211395,
+      "sha256": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/faces",
+      "bytes": 7461751,
+      "sha256": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/neighbour",
+      "bytes": 1567852,
+      "sha256": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/owner",
+      "bytes": 1651862,
+      "sha256": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/polyMesh/points",
+      "bytes": 5768491,
+      "sha256": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/transportProperties",
+      "bytes": 159,
+      "sha256": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80"
+    },
+    {
+      "path": "artifacts/rotor/flow/constant/turbulenceProperties",
+      "bytes": 115,
+      "sha256": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+    },
+    {
+      "path": "artifacts/rotor/flow/flow_reduction.json",
+      "bytes": 49467,
+      "sha256": "048aabf74af50d3828c245ee1ce7c31824b21474f44cfd813f119ebf8132a3dc"
+    },
+    {
+      "path": "artifacts/rotor/flow/log.checkMesh",
+      "bytes": 40346,
+      "sha256": "9edd8d7c569320ed0e24e9a55c0b97ba66e90df7723bb611ef078f6a627c7f6d"
+    },
+    {
+      "path": "artifacts/rotor/flow/log.simpleFoam",
+      "bytes": 1878911,
+      "sha256": "3e01c964c36f3a3d9ebb85343d8de4354738c527513d4c9bbd50824c510aa7cc"
+    },
+    {
+      "path": "artifacts/rotor/flow/mesh_manifest.json",
+      "bytes": 32615,
+      "sha256": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54"
+    },
+    {
+      "path": "artifacts/rotor/flow/postProcessing/rotorForces/0/force.dat",
+      "bytes": 487863,
+      "sha256": "e338e9bf397f7087d2e19b21fe23b0d82c4fb0e8d3d4515450516240b155138b"
+    },
+    {
+      "path": "artifacts/rotor/flow/postProcessing/rotorForces/0/moment.dat",
+      "bytes": 482243,
+      "sha256": "da59118ad1da2c76d278d507a8483d98ffcf5759df29c540dca66a752f320dc8"
+    },
+    {
+      "path": "artifacts/rotor/flow/receipt.checkMesh.json",
+      "bytes": 321,
+      "sha256": "b123f1522ce766fa0815e98b065df91eade5ee3f39795818e3f63e46e5d0f316"
+    },
+    {
+      "path": "artifacts/rotor/flow/receipt.simpleFoam.json",
+      "bytes": 277,
+      "sha256": "1f6312ec01b612bc830d8de19eb06ce0e3c71a67e6deb15afe1d45e00ba50fea"
+    },
+    {
+      "path": "artifacts/rotor/flow/rotor_study.json",
+      "bytes": 59424,
+      "sha256": "6f40098535892575eb489510e0c2cae41c1c664280b52a0b61fbaf98a9944be1"
+    },
+    {
+      "path": "artifacts/rotor/flow/source_snapshot/scripts/run_openfoam_annulus.py",
+      "bytes": 20998,
+      "sha256": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73"
+    },
+    {
+      "path": "artifacts/rotor/flow/source_snapshot/scripts/run_openfoam_rotor.py",
+      "bytes": 23511,
+      "sha256": "27a5739d39ba2a3ddd3ec1d90107db96bf4bc4eab4187d518aab3c9e5e146915"
+    },
+    {
+      "path": "artifacts/rotor/flow/source_snapshot/src/archimedefan/foam_io.py",
+      "bytes": 17103,
+      "sha256": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca"
+    },
+    {
+      "path": "artifacts/rotor/flow/system/controlDict",
+      "bytes": 585,
+      "sha256": "15371b3c3be1aae9f9e00c6b7c56803bfe0e0e88edda3e5816e126d572779f96"
+    },
+    {
+      "path": "artifacts/rotor/flow/system/fvSchemes",
+      "bytes": 468,
+      "sha256": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845"
+    },
+    {
+      "path": "artifacts/rotor/flow/system/fvSolution",
+      "bytes": 442,
+      "sha256": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/boundary",
+      "bytes": 39929,
+      "sha256": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/cellZones",
+      "bytes": 211395,
+      "sha256": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/faces",
+      "bytes": 7461751,
+      "sha256": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/neighbour",
+      "bytes": 1567852,
+      "sha256": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/owner",
+      "bytes": 1651862,
+      "sha256": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/rotor/mesh/constant/polyMesh/points",
+      "bytes": 5768491,
+      "sha256": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+    },
+    {
+      "path": "artifacts/rotor/mesh/mesh_manifest.json",
+      "bytes": 32615,
+      "sha256": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54"
+    },
+    {
+      "path": "artifacts/rotor/mesh/system/controlDict",
+      "bytes": 273,
+      "sha256": "2728f87e0724adc7ba506fffd670d2bbe3f047995a00343c411f68300a2acc28"
+    },
+    {
+      "path": "artifacts/rotor/mesh/system/fvSchemes",
+      "bytes": 324,
+      "sha256": "0db8b4ab5a470a6a30ff4b32d202c5dffecd9d00066af5d3dfcf8b2b4c92b315"
+    },
+    {
+      "path": "artifacts/rotor/mesh/system/fvSolution",
+      "bytes": 86,
+      "sha256": "f5308d30634de746599a384973c749418783dec478d3e9c3456300c2a034aae8"
+    },
+    {
+      "path": "artifacts/rotor/orchestration-0.log",
+      "bytes": 165,
+      "sha256": "0aef8ce08fe5679c623fcba0cc44bd39163ae71ac338695f134f4a341c7dc125"
+    },
+    {
+      "path": "artifacts/rotor/orchestration-1.log",
+      "bytes": 89,
+      "sha256": "1e5b957dce7734ce224d6c45f3b6ac68197c778ba686bc45911a9de8997a3210"
+    },
+    {
+      "path": "artifacts/runtime/download_receipt.json",
+      "bytes": 1717,
+      "sha256": "36afd7da6eb3823cc016075d7eae0ccb6f7b8706a0e3c0dda87e7b9a9f6e1f83"
+    }
+  ],
+  "observations": {
+    "source_reports": [
+      {
+        "path": "artifacts/rotor/ci_execution.json",
+        "sha256": "0312f94cae173e1b2b37da60e5f347c5b35238ecbc8ef60bbe49b510065cbddd",
+        "original_values": {
+          "status": "incomplete_or_failed",
+          "variant": "same_blade_free_tip",
+          "requested_full_housing_flow_m3_s": 0.0001
+        }
+      },
+      {
+        "path": "artifacts/rotor/flow/flow_reduction.json",
+        "sha256": "048aabf74af50d3828c245ee1ce7c31824b21474f44cfd813f119ebf8132a3dc",
+        "original_values": {
+          "status": "executed_criteria_not_met",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false,
+          "spatial_solution_qualified": false,
+          "criteria_pass": false
+        }
+      },
+      {
+        "path": "artifacts/rotor/flow/receipt.checkMesh.json",
+        "sha256": "b123f1522ce766fa0815e98b065df91eade5ee3f39795818e3f63e46e5d0f316",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.9057594729999892
+        }
+      },
+      {
+        "path": "artifacts/rotor/flow/receipt.simpleFoam.json",
+        "sha256": "1f6312ec01b612bc830d8de19eb06ce0e3c71a67e6deb15afe1d45e00ba50fea",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 796.288071253
+        }
+      },
+      {
+        "path": "artifacts/rotor/flow/rotor_study.json",
+        "sha256": "6f40098535892575eb489510e0c2cae41c1c664280b52a0b61fbaf98a9944be1",
+        "original_values": {
+          "status": "executed_criteria_not_met",
+          "elapsed_seconds": 802.851559501,
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false
+        },
+        "solver_execution": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 796.288071253,
+          "log_sha256": "3e01c964c36f3a3d9ebb85343d8de4354738c527513d4c9bbd50824c510aa7cc"
+        },
+        "check_mesh": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.9057594729999892,
+          "log_sha256": "9edd8d7c569320ed0e24e9a55c0b97ba66e90df7723bb611ef078f6a627c7f6d"
+        }
+      }
+    ],
+    "saved_state_inventory": [
+      {
+        "directory": "artifacts/rotor/flow/0",
+        "time_or_iteration_label": "0",
+        "present_fields": {
+          "U": {
+            "bytes": 24956,
+            "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+          },
+          "p": {
+            "bytes": 320,
+            "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+          }
+        },
+        "U_p_phi_all_present": false,
+        "missing_fields": [
+          "phi"
+        ],
+        "is_zero_directory": true
+      },
+      {
+        "directory": "artifacts/rotor/flow/1900",
+        "time_or_iteration_label": "1900",
+        "present_fields": {
+          "U": {
+            "bytes": 6205651,
+            "sha256": "502660348115b603e73cc5bc5bf0f1a95428cb9b2a38e6ddd24216fe5fc2a7a1"
+          },
+          "p": {
+            "bytes": 2052753,
+            "sha256": "f23bf5620f2741ea5a080a6902784c650859e205e0b9fe72f1b7fbb2a860cff0"
+          },
+          "phi": {
+            "bytes": 6230008,
+            "sha256": "e5ebb3166d350a9f798b52bae183fcda703954b2beed2e5ca7b12c001d0148e4"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/rotor/flow/2000",
+        "time_or_iteration_label": "2000",
+        "present_fields": {
+          "U": {
+            "bytes": 6205626,
+            "sha256": "788884871463e689e80858e8b57c2ff2acbbeeca4360b0573c120b6728bbe818"
+          },
+          "p": {
+            "bytes": 2052697,
+            "sha256": "0c594983b0432a136c04937a7ef0aa2a8af7765c967f544ab224249c6c99edfc"
+          },
+          "phi": {
+            "bytes": 6230204,
+            "sha256": "8a0368e4217217097d0db61f593b5bda080bc926a1f15c3fcded2c08e2723dc2"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      }
+    ],
+    "interpretation": "Original report values and byte-level field presence only; archive success does not change any original numerical status or imply state convergence"
+  },
+  "qualification_inferred_by_archiving": false,
+  "checks": {
+    "source_tree_unchanged": true,
+    "all_zip_crcs": true,
+    "all_zip_member_sha256": true
+  },
+  "source_script_sha256": {
+    "archive_numerical_evidence.py": "dc766014222ac87f94f120fb28eff940f6ef027182550686fd124c6562d20931",
+    "archive_rotor_pilot_fields.py": "86d5f5abd86799def3d83530662ce72eabd5be02af723cca0972dd92e47cad41",
+    "reassemble_force_evidence.py": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065"
+  }
+}

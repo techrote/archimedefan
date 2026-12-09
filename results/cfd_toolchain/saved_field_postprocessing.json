@@ -1,0 +1,165 @@
+{
+  "model": "native_saved_field_force_verification_v1",
+  "status": "executed_saved_field_postprocessing_pass",
+  "source_case": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/force-qualification/n8_a64_physical10_frame0",
+  "copied_case": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/saved_field_force_copy",
+  "field_time": 60.0,
+  "command": [
+    "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/simpleFoam",
+    "-postProcess",
+    "-latestTime"
+  ],
+  "solver_iterations_executed": false,
+  "field_sha256_before": {
+    "U": "452e04f2c74bc4d04e39fdcecd979a6cb7aa2a2e6c65c5fd63a30347dfe1b4fb",
+    "p": "99b48f5bcfd7ebebbfb78027cf10c96571b2624b9f500f327d782bb3d4c73287",
+    "phi": "d8cc81dfc426a17a83cababfbe9235279fd8f5cfe88d836203b3133e4eb9ac1f"
+  },
+  "field_sha256_after": {
+    "U": "452e04f2c74bc4d04e39fdcecd979a6cb7aa2a2e6c65c5fd63a30347dfe1b4fb",
+    "p": "99b48f5bcfd7ebebbfb78027cf10c96571b2624b9f500f327d782bb3d4c73287",
+    "phi": "d8cc81dfc426a17a83cababfbe9235279fd8f5cfe88d836203b3133e4eb9ac1f"
+  },
+  "source_fields_sha256": {
+    "U": "452e04f2c74bc4d04e39fdcecd979a6cb7aa2a2e6c65c5fd63a30347dfe1b4fb",
+    "p": "99b48f5bcfd7ebebbfb78027cf10c96571b2624b9f500f327d782bb3d4c73287",
+    "phi": "d8cc81dfc426a17a83cababfbe9235279fd8f5cfe88d836203b3133e4eb9ac1f"
+  },
+  "saved_fields_byte_identical": true,
+  "load_differences_scaled_by_original_total_norm": {
+    "force": {
+      "total": 8.320049004216457e-17,
+      "pressure": 2.509460434462535e-43,
+      "viscous": 8.320049004216457e-17,
+      "porous": 0.0
+    },
+    "moment": {
+      "total": 3.78478440502372e-16,
+      "pressure": 8.912709636995559e-29,
+      "viscous": 3.78478440502372e-16,
+      "porous": 0.0
+    }
+  },
+  "tolerance": 1e-10,
+  "reductions": {
+    "force": {
+      "original": {
+        "sample_count": 60,
+        "last_iteration": 60.0,
+        "total": [
+          2.2052084265679477e-09,
+          -7.415181335639394e-07,
+          4.197056783115243e-07
+        ],
+        "pressure": [
+          -8.249084404091172e-17,
+          1.3111697312412372e-17,
+          -1.1444589739684133e-35
+        ],
+        "viscous": [
+          2.2052085090587916e-09,
+          -7.415181335770511e-07,
+          4.197056783115243e-07
+        ],
+        "porous": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last_relative_change": 1.0428317859175623e-09,
+        "sha256": "d86d804442ec91a6ec38ccc3fb2208653015895c297047bd1919ba97b557d073"
+      },
+      "postprocessed": {
+        "sample_count": 1,
+        "last_iteration": 60.0,
+        "total": [
+          2.2052084265679006e-09,
+          -7.415181335639394e-07,
+          4.1970567831152425e-07
+        ],
+        "pressure": [
+          -8.249084404091172e-17,
+          1.3111697312412372e-17,
+          -1.1444589739683919e-35
+        ],
+        "viscous": [
+          2.2052085090587444e-09,
+          -7.415181335770511e-07,
+          4.1970567831152425e-07
+        ],
+        "porous": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last_relative_change": null,
+        "sha256": "35e2fb15d26b242458c7f6bf5b9cbb46e08391375ac650120e2c2592a06fd7bb"
+      },
+      "postprocessed_file": "postProcessing/innerForces/0/force.dat"
+    },
+    "moment": {
+      "original": {
+        "sample_count": 60,
+        "last_iteration": 60.0,
+        "total": [
+          2.2245544006922798e-09,
+          -3.205582102204381e-08,
+          -6.21185059725439e-08
+        ],
+        "pressure": [
+          -3.9346917827858746e-20,
+          -2.4770875236739354e-19,
+          -9.864043295490143e-34
+        ],
+        "viscous": [
+          2.2245544007316267e-09,
+          -3.20558210217961e-08,
+          -6.21185059725439e-08
+        ],
+        "porous": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last_relative_change": 1.0238845954948878e-09,
+        "sha256": "2c73facfb0dc81124443dac8f1aa38e4395003c27a6bef02f341ee6d1952472b"
+      },
+      "postprocessed": {
+        "sample_count": 1,
+        "last_iteration": 60.0,
+        "total": [
+          2.2245544006922798e-09,
+          -3.205582102204381e-08,
+          -6.211850597254387e-08
+        ],
+        "pressure": [
+          -3.934691782785874e-20,
+          -2.4770875236739354e-19,
+          -9.847821473448796e-34
+        ],
+        "viscous": [
+          2.2245544007316267e-09,
+          -3.20558210217961e-08,
+          -6.211850597254387e-08
+        ],
+        "porous": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last_relative_change": null,
+        "sha256": "e7cbdc75e2eb8272dad819c179db29ed089e39792ee425277a16b3658f32332c"
+      },
+      "postprocessed_file": "postProcessing/innerForces/0/moment.dat"
+    }
+  },
+  "runtime_sha256": {
+    "simpleFoam": "dd027d0eb388fb99c8c6ca390a738e188cfdbb655950e9f53eff350f8fa7710d",
+    "libOpenFOAM.so": "1fb4fbbd6e9d6adc9060a09a0becf4f4afbb99b7e6dca34b6a638bde9c921ec2",
+    "libforces.so": "3b7a9d654d3382e9993988f83bf3df7bfdf8afc6f4113fe52a9f277555ec3202"
+  },
+  "source_sha256": "c7cfbd40dd0514bb9e5dcd90878d35e0c5325c755d7f9598129c9bcfd28c8a8c",
+  "log_sha256": "1c133a9c0c4bd27526bc23f6a4978a2689dda879716158370d7dfbcd92dfda45",
+  "scope": "Exact annular laminar benchmark; native stress construction and saved-field provenance verified",
+  "not_rotor_performance_or_safety_evidence": true
+}

@@ -1,0 +1,876 @@
+{
+  "format": "sha256_segmented_binary_v1",
+  "schema_version": 1,
+  "label": "rotor-continuation482175-banded-Q0.0001",
+  "evidence_kind": "original_rotor_continuation_attempt",
+  "recorded_utc": "2026-12-09T03:13:55.334821+00:00",
+  "archive_file": "rotor-continuation482175-banded-Q0.0001.zip",
+  "archive_bytes": 42638606,
+  "archive_sha256": "74ff54ddd37d6993d7d94268c945d25c141089c5eb4d0ebac476e30ce24ce4cd",
+  "segments": [
+    {
+      "index": 1,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part01",
+      "offset": 0,
+      "bytes": 7000000,
+      "sha256": "4f6365b40841380d56452562c1fd56c8d7092e2cdb4dc6cf6c904800e39d9a02",
+      "git_blob_sha1": "1658ee35219bbd4df7279ef1bf1f0c685b4909b4"
+    },
+    {
+      "index": 2,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part02",
+      "offset": 7000000,
+      "bytes": 7000000,
+      "sha256": "7737352f0a2d4708cacfa67659bb6a901a6d01149b7f08a021b19357c4e6e028",
+      "git_blob_sha1": "d8b5a0057c966b0d30dbdb58f387b62b89e938ba"
+    },
+    {
+      "index": 3,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part03",
+      "offset": 14000000,
+      "bytes": 7000000,
+      "sha256": "ded171c04408b04c9febb31bf72015d840902a072311a8925f432e57c2edf88c",
+      "git_blob_sha1": "8fbe213cb7a2148532e3cd648d2bfd936e26b8fa"
+    },
+    {
+      "index": 4,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part04",
+      "offset": 21000000,
+      "bytes": 7000000,
+      "sha256": "cb4a5d64ed5cbfb56fa99dec545006f3d59cf2df0764e6685ea1687019b00b96",
+      "git_blob_sha1": "1d0c1a4f522bc4bb2b480a04c2d29162611b73ba"
+    },
+    {
+      "index": 5,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part05",
+      "offset": 28000000,
+      "bytes": 7000000,
+      "sha256": "01de7bbfa5e02ed84647bbe05a32020426f738a25eb76bb1da0fda00426e015a",
+      "git_blob_sha1": "9a0dcfb27c817d526951f269585de09dceb8ebb2"
+    },
+    {
+      "index": 6,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part06",
+      "offset": 35000000,
+      "bytes": 7000000,
+      "sha256": "75b518605c2378bd734db9c756f117da115fd89017772a78ceaabb2c28ec74e6",
+      "git_blob_sha1": "0d32686c13a282477d7ed88f039a8b9706796112"
+    },
+    {
+      "index": 7,
+      "file": "rotor-continuation482175-banded-Q0.0001.zip.part07",
+      "offset": 42000000,
+      "bytes": 638606,
+      "sha256": "58ee8f6f4baf0dc37e95fd75a6f4b99222c4a07873358b48f4912f8e7a9723aa",
+      "git_blob_sha1": "da312820305db05e53a539cbe71dc7705fd22635"
+    }
+  ],
+  "zip_member_root": "evidence/",
+  "zip_timestamp": "1980-01-01T00:00:00",
+  "zip_member_mode": "100644",
+  "source_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/continued482175/banded_q0001/extracted",
+  "source_workflow_run_id": 48217576009,
+  "source_commit": "7d0aae1ae83c61343208bba232264fddb6b8876c",
+  "member_count": 99,
+  "source_bytes": 128327956,
+  "members": [
+    {
+      "path": "artifacts/continuation/ci_execution.json",
+      "bytes": 2643,
+      "sha256": "f00d12ea59ec5dc41b406cfac5a3529deb55235c0bd7f3e55e1d4e43b5fbc428"
+    },
+    {
+      "path": "artifacts/continuation/flow/0/U",
+      "bytes": 24956,
+      "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+    },
+    {
+      "path": "artifacts/continuation/flow/0/p",
+      "bytes": 320,
+      "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/U",
+      "bytes": 5893696,
+      "sha256": "b46611f34dc1501112aa22f75f026c4ffa900e07465d4d19628a4c78555a3e4b"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/p",
+      "bytes": 1923339,
+      "sha256": "0805bfcbb6937de1f27677c71a74cc49dfe714f4b4a2451a138c10832296aa66"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/phi",
+      "bytes": 5795417,
+      "sha256": "69a37f0269b55625393e61e571251ab5f8dd950d72f2952eb6a1a6115a5b703c"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "5ff8442ca6532cd93191feaf33280bdd0bf51927360484e6f4d71d37de880b1c"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1451,
+      "sha256": "3dee4c0aa8e4dda2aa98b509e7970bff352bc73bb2a8745473efd89d7d2d48ec"
+    },
+    {
+      "path": "artifacts/continuation/flow/2000/uniform/time",
+      "bytes": 972,
+      "sha256": "39eed15de7519d222c5a798b0a494672894d4c494bbc4c70e5af0fea68be82b7"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/U",
+      "bytes": 5894230,
+      "sha256": "369f91991917930bed3ad3c815aae855ec854df5098693d8c4f44ccf7cb9e7d7"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/p",
+      "bytes": 1923621,
+      "sha256": "eebc8a3efbe45d8661bbaca80eb3bbd2bcf8b0b1363cba69c0e8bb3d7fcfa3a6"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/phi",
+      "bytes": 5795677,
+      "sha256": "0e0612b2d43e602219fd07750d313dfe92dfd3f8cbca40f8b936dee2fa9ac33e"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "f0c747371659ad69a563041807fec51e762379a6fc7e74e37d050d7031f8c9f3"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1452,
+      "sha256": "4ab61db45d07aa706a913910e4a9ddbd86782d54894f483ff1d179493b3770e1"
+    },
+    {
+      "path": "artifacts/continuation/flow/2900/uniform/time",
+      "bytes": 972,
+      "sha256": "aa522e97c186aae7741bf480d838e0e2e5e9db6057ff18e646e089c10f4afb7a"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/U",
+      "bytes": 5893824,
+      "sha256": "1c1fdeb9c3bbed60934b19f2a44e35ac451c3149763236eef4a4a1248b32ca52"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/p",
+      "bytes": 1923460,
+      "sha256": "c58a4f38dfb0d1b7a9a8de6dac1a08ded3888664863ed45efe0185fc5b0be62c"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/phi",
+      "bytes": 5795400,
+      "sha256": "b67fa8b5e834e7696eed7136558cac57749e6a84ffa52611de52286745073466"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "ee62a42ef25f97f00f64dd3979c84d84bc742642fe829a215985e4e670dfd33f"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1451,
+      "sha256": "c3434d67fea294e21147c4a5a9e64c4c01080d20ebeaa14a80ef8f08c551e121"
+    },
+    {
+      "path": "artifacts/continuation/flow/3000/uniform/time",
+      "bytes": 972,
+      "sha256": "eaee378d8cecbe2f89f5b448922f8de26a8c7baf46a7a6f9943be7db695f4525"
+    },
+    {
+      "path": "artifacts/continuation/flow/case_manifest.json",
+      "bytes": 10148,
+      "sha256": "8a549b07156de0d550c1f7f25ef466aea51c17be698211a2aca5b3f256781b13"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/MRFProperties",
+      "bytes": 238,
+      "sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/boundary",
+      "bytes": 40117,
+      "sha256": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/cellZones",
+      "bytes": 174531,
+      "sha256": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/faces",
+      "bytes": 6981367,
+      "sha256": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/neighbour",
+      "bytes": 1453420,
+      "sha256": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/owner",
+      "bytes": 1545110,
+      "sha256": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/polyMesh/points",
+      "bytes": 5477527,
+      "sha256": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/transportProperties",
+      "bytes": 159,
+      "sha256": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80"
+    },
+    {
+      "path": "artifacts/continuation/flow/constant/turbulenceProperties",
+      "bytes": 115,
+      "sha256": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+    },
+    {
+      "path": "artifacts/continuation/flow/flow_reduction.json",
+      "bytes": 49948,
+      "sha256": "76bb22432fa055cded85b4b53deea3fb2bd74f6a53515896f95b1297db932fbf"
+    },
+    {
+      "path": "artifacts/continuation/flow/log.checkMesh",
+      "bytes": 40881,
+      "sha256": "1a5edad33b5f367c25c5ef681722dd1225a814ac99875aa36aa8345da204fc0f"
+    },
+    {
+      "path": "artifacts/continuation/flow/log.simpleFoam",
+      "bytes": 938039,
+      "sha256": "849f818acf84e0c4772e092e8fc2edc93f3b16efb2ce9eff7dbd123b20bd529a"
+    },
+    {
+      "path": "artifacts/continuation/flow/mesh_manifest.json",
+      "bytes": 32926,
+      "sha256": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a"
+    },
+    {
+      "path": "artifacts/continuation/flow/postProcessing/rotorForces/2000/force.dat",
+      "bytes": 243242,
+      "sha256": "d168e32cd1ae2f9e1e7029122fba5bef1425c39e694eba9a331c892c289c4f7f"
+    },
+    {
+      "path": "artifacts/continuation/flow/postProcessing/rotorForces/2000/moment.dat",
+      "bytes": 241242,
+      "sha256": "59289ed49b3d6d15c32270ea6fed23f4c53ab60fb737186ebb0cc6c3cf97e3ea"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_receipts/case_manifest.json",
+      "bytes": 6035,
+      "sha256": "f70827eceaca2eb7e84f731ede0f72c6fa0b83753b554d83b174e1501879a0dc"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_receipts/ci_execution.json",
+      "bytes": 2217,
+      "sha256": "00ade44701f5a1a162be276f9978455cff55aa89345b8b979fd74277e19b6d08"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_receipts/flow_reduction.json",
+      "bytes": 49954,
+      "sha256": "f086989120bac2236cda4626620f83b27f5cf8a9b7c1c912355cf56c974dbf58"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_receipts/receipt.simpleFoam.json",
+      "bytes": 278,
+      "sha256": "dba5229003f0c435516b0389da30e4e93ec037f3f6eec914e3d34cfebb9c2ef1"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_receipts/rotor_study.json",
+      "bytes": 60011,
+      "sha256": "009b791aacb4728c85c6776c03013763b75fe36a062ecb1dee06fdc28bf17b38"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_state/2000/U",
+      "bytes": 5893696,
+      "sha256": "b46611f34dc1501112aa22f75f026c4ffa900e07465d4d19628a4c78555a3e4b"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_state/2000/p",
+      "bytes": 1923339,
+      "sha256": "0805bfcbb6937de1f27677c71a74cc49dfe714f4b4a2451a138c10832296aa66"
+    },
+    {
+      "path": "artifacts/continuation/flow/predecessor_state/2000/phi",
+      "bytes": 5795417,
+      "sha256": "69a37f0269b55625393e61e571251ab5f8dd950d72f2952eb6a1a6115a5b703c"
+    },
+    {
+      "path": "artifacts/continuation/flow/receipt.checkMesh.json",
+      "bytes": 321,
+      "sha256": "8c534c6c93c1bd83209c19d7c1ef180a7559065d075571ba23f8991b8797e607"
+    },
+    {
+      "path": "artifacts/continuation/flow/receipt.simpleFoam.json",
+      "bytes": 277,
+      "sha256": "78f7350497e03853fe5e7305aa501aef88077f35fb81d6353cd4f7b1f4ce5f44"
+    },
+    {
+      "path": "artifacts/continuation/flow/rotor_study.json",
+      "bytes": 68865,
+      "sha256": "4d361fa596b801c2703953fd62679993e5ae870755b2243154229067fff0ae5e"
+    },
+    {
+      "path": "artifacts/continuation/flow/source_snapshot/scripts/resume_openfoam_rotor.py",
+      "bytes": 9988,
+      "sha256": "df37b9319bd1d3fe32b7eb1ad6c6d37708bdccaff74e1b037f39ea55a89c5891"
+    },
+    {
+      "path": "artifacts/continuation/flow/source_snapshot/scripts/run_openfoam_annulus.py",
+      "bytes": 20998,
+      "sha256": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73"
+    },
+    {
+      "path": "artifacts/continuation/flow/source_snapshot/scripts/run_openfoam_rotor.py",
+      "bytes": 23511,
+      "sha256": "27a5739d39ba2a3ddd3ec1d90107db96bf4bc4eab4187d518aab3c9e5e146915"
+    },
+    {
+      "path": "artifacts/continuation/flow/source_snapshot/src/archimedefan/foam_io.py",
+      "bytes": 17103,
+      "sha256": "1d757d716f056e7d4e10f97d6aeef9691fec714477648c2c908d62e3c5e4d2ca"
+    },
+    {
+      "path": "artifacts/continuation/flow/system/controlDict",
+      "bytes": 588,
+      "sha256": "0314510fb4a47109dcfc19f3906cdc5cb3c5c2bbf097e0c35078679db6f57661"
+    },
+    {
+      "path": "artifacts/continuation/flow/system/fvSchemes",
+      "bytes": 468,
+      "sha256": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845"
+    },
+    {
+      "path": "artifacts/continuation/flow/system/fvSolution",
+      "bytes": 442,
+      "sha256": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed"
+    },
+    {
+      "path": "artifacts/continuation/native_target/log.force_replay",
+      "bytes": 3555,
+      "sha256": "ed03d816c990066199e9631d518a11eeb2db6da00985efd6a8d8bac91c8e6885"
+    },
+    {
+      "path": "artifacts/continuation/native_target/log.writeCellCentres",
+      "bytes": 1824,
+      "sha256": "06c4798e352b32e0846107fb046f4d1def77170cdeab85100b5af1adb144ff4a"
+    },
+    {
+      "path": "artifacts/continuation/native_target/log.writeCellVolumes",
+      "bytes": 1630,
+      "sha256": "d3c6d27842a58589d2bd761e4168225d57baeaa597d75dac042d374c01ae71d0"
+    },
+    {
+      "path": "artifacts/continuation/native_target/native_wall_audit.json",
+      "bytes": 13830,
+      "sha256": "5bc597923d380ca4172671ef99397cac671edbde6adc07b4ecbf090a6c54e0e5"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/0/U",
+      "bytes": 24956,
+      "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/0/p",
+      "bytes": 320,
+      "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/U",
+      "bytes": 5894230,
+      "sha256": "369f91991917930bed3ad3c815aae855ec854df5098693d8c4f44ccf7cb9e7d7"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/p",
+      "bytes": 1923621,
+      "sha256": "eebc8a3efbe45d8661bbaca80eb3bbd2bcf8b0b1363cba69c0e8bb3d7fcfa3a6"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/phi",
+      "bytes": 5795677,
+      "sha256": "0e0612b2d43e602219fd07750d313dfe92dfd3f8cbca40f8b936dee2fa9ac33e"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "f0c747371659ad69a563041807fec51e762379a6fc7e74e37d050d7031f8c9f3"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1452,
+      "sha256": "4ab61db45d07aa706a913910e4a9ddbd86782d54894f483ff1d179493b3770e1"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/2900/uniform/time",
+      "bytes": 972,
+      "sha256": "aa522e97c186aae7741bf480d838e0e2e5e9db6057ff18e646e089c10f4afb7a"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/C",
+      "bytes": 5832356,
+      "sha256": "fc4632166cf3a92cb9b7e14ace8df4dc4e1479035f8acbc6d8c99be97f04b499"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/Cx",
+      "bytes": 1919143,
+      "sha256": "72e0442b38e82cde77375a8ae43fef045ee3dbbe69494a5ddc413f1deba57c18"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/Cy",
+      "bytes": 1911410,
+      "sha256": "16444dcb64e17866a5b0b5e895f0260367d43aa1fb909b8f81acb173beaa2b55"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/Cz",
+      "bytes": 1844072,
+      "sha256": "489f07d13b1022f6c144de4b66eb18a974b9286a375c33a277194d2358e59b9e"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/U",
+      "bytes": 5893824,
+      "sha256": "1c1fdeb9c3bbed60934b19f2a44e35ac451c3149763236eef4a4a1248b32ca52"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/V",
+      "bytes": 1884683,
+      "sha256": "9cf8eda217c588a4ec185be0c7c0c9076934f97ad02e4852e762dac4814f67c7"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/p",
+      "bytes": 1923460,
+      "sha256": "c58a4f38dfb0d1b7a9a8de6dac1a08ded3888664863ed45efe0185fc5b0be62c"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/phi",
+      "bytes": 5795400,
+      "sha256": "b67fa8b5e834e7696eed7136558cac57749e6a84ffa52611de52286745073466"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/uniform/cumulativeContErr",
+      "bytes": 967,
+      "sha256": "ee62a42ef25f97f00f64dd3979c84d84bc742642fe829a215985e4e670dfd33f"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/uniform/functionObjects/functionObjectProperties",
+      "bytes": 1451,
+      "sha256": "c3434d67fea294e21147c4a5a9e64c4c01080d20ebeaa14a80ef8f08c551e121"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/3000/uniform/time",
+      "bytes": 972,
+      "sha256": "eaee378d8cecbe2f89f5b448922f8de26a8c7baf46a7a6f9943be7db695f4525"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/MRFProperties",
+      "bytes": 238,
+      "sha256": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/boundary",
+      "bytes": 40117,
+      "sha256": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/cellZones",
+      "bytes": 174531,
+      "sha256": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/faceZones",
+      "bytes": 116,
+      "sha256": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/faces",
+      "bytes": 6981367,
+      "sha256": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/neighbour",
+      "bytes": 1453420,
+      "sha256": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/owner",
+      "bytes": 1545110,
+      "sha256": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/pointZones",
+      "bytes": 117,
+      "sha256": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/polyMesh/points",
+      "bytes": 5477527,
+      "sha256": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/transportProperties",
+      "bytes": 159,
+      "sha256": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/constant/turbulenceProperties",
+      "bytes": 115,
+      "sha256": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/postProcessing/rotorForces/2000/force.dat",
+      "bytes": 728,
+      "sha256": "0b0443b24dfa17d0ec89fd6aa31ba65ebdcbf73ce80575fc7a4a2ec020dd074c"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/postProcessing/rotorForces/2000/moment.dat",
+      "bytes": 724,
+      "sha256": "1e9de311b7ab10c10d4c76f8c792b77a03d41f123c01fe4e063f03beb76f57bc"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/system/controlDict",
+      "bytes": 586,
+      "sha256": "efda98af636bf82d78001d74ed66864241b19079f4a60e8ba9d369b0d3f0f511"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/system/fvSchemes",
+      "bytes": 468,
+      "sha256": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845"
+    },
+    {
+      "path": "artifacts/continuation/native_target/postprocess_case/system/fvSolution",
+      "bytes": 442,
+      "sha256": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed"
+    },
+    {
+      "path": "artifacts/continuation/orchestration-0.log",
+      "bytes": 101,
+      "sha256": "3a5f91d0e777b223088579deb0ebaee00fbb4b85718a4747b9f64d2573a7c95a"
+    },
+    {
+      "path": "artifacts/continuation/orchestration-1.log",
+      "bytes": 95,
+      "sha256": "4dda21828fc7c42bdaeb98c9db841bb4943f20f096884677baa2ef781fd48de1"
+    },
+    {
+      "path": "artifacts/runtime/download_receipt.json",
+      "bytes": 1718,
+      "sha256": "64ae8f285ee20199c5591034073fe826ba5b5d179dea575b54eebaf0ac8b2394"
+    }
+  ],
+  "observations": {
+    "source_reports": [
+      {
+        "path": "artifacts/continuation/ci_execution.json",
+        "sha256": "f00d12ea59ec5dc41b406cfac5a3529deb55235c0bd7f3e55e1d4e43b5fbc428",
+        "original_values": {
+          "status": "completed_flow_and_native_wall_protocol",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false,
+          "variant": "banded"
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/flow_reduction.json",
+        "sha256": "76bb22432fa055cded85b4b53deea3fb2bd74f6a53515896f95b1297db932fbf",
+        "original_values": {
+          "status": "executed_iterative_criteria_pass",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false,
+          "spatial_solution_qualified": false,
+          "criteria_pass": true
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/predecessor_receipts/ci_execution.json",
+        "sha256": "00ade44701f5a1a162be276f9978455cff55aa89345b8b979fd74277e19b6d08",
+        "original_values": {
+          "status": "incomplete_or_failed",
+          "variant": "banded",
+          "requested_full_housing_flow_m3_s": 0.0001
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/predecessor_receipts/flow_reduction.json",
+        "sha256": "f086989120bac2236cda4626620f83b27f5cf8a9b7c1c912355cf56c974dbf58",
+        "original_values": {
+          "status": "executed_criteria_not_met",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false,
+          "spatial_solution_qualified": false,
+          "criteria_pass": false
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/predecessor_receipts/receipt.simpleFoam.json",
+        "sha256": "dba5229003f0c435516b0389da30e4e93ec037f3f6eec914e3d34cfebb9c2ef1",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1096.995222156
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/predecessor_receipts/rotor_study.json",
+        "sha256": "009b791aacb4728c85c6776c03013763b75fe36a062ecb1dee06fdc28bf17b38",
+        "original_values": {
+          "status": "executed_criteria_not_met",
+          "elapsed_seconds": 1105.688222623,
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false
+        },
+        "solver_execution": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1096.995222156,
+          "log_sha256": "395d0f7d87e1f69cb2c546d1819b9189db4aeb6694d98e3d8600a8abf02bafca"
+        },
+        "check_mesh": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 1.1581044259999942,
+          "log_sha256": "2dfd0326bb1a49943b55dfc786b82ba61652029c0290f6955a6b8f9daffae417"
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/receipt.checkMesh.json",
+        "sha256": "8c534c6c93c1bd83209c19d7c1ef180a7559065d075571ba23f8991b8797e607",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.8559148339999751
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/receipt.simpleFoam.json",
+        "sha256": "78f7350497e03853fe5e7305aa501aef88077f35fb81d6353cd4f7b1f4ce5f44",
+        "original_values": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 281.368564481
+        }
+      },
+      {
+        "path": "artifacts/continuation/flow/rotor_study.json",
+        "sha256": "4d361fa596b801c2703953fd62679993e5ae870755b2243154229067fff0ae5e",
+        "original_values": {
+          "status": "executed_iterative_criteria_pass",
+          "elapsed_seconds": 287.14290792099996,
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false
+        },
+        "solver_execution": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 281.368564481,
+          "log_sha256": "849f818acf84e0c4772e092e8fc2edc93f3b16efb2ce9eff7dbd123b20bd529a"
+        },
+        "check_mesh": {
+          "return_code": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.8559148339999751,
+          "log_sha256": "1a5edad33b5f367c25c5ef681722dd1225a814ac99875aa36aa8345da204fc0f"
+        }
+      },
+      {
+        "path": "artifacts/continuation/native_target/native_wall_audit.json",
+        "sha256": "5bc597923d380ca4172671ef99397cac671edbde6adc07b4ecbf090a6c54e0e5",
+        "original_values": {
+          "status": "executed_native_wall_audit_pass",
+          "physical_fan_validated": false,
+          "physical_rotor_qualified": false
+        }
+      }
+    ],
+    "saved_state_inventory": [
+      {
+        "directory": "artifacts/continuation/flow/0",
+        "time_or_iteration_label": "0",
+        "present_fields": {
+          "U": {
+            "bytes": 24956,
+            "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+          },
+          "p": {
+            "bytes": 320,
+            "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+          }
+        },
+        "U_p_phi_all_present": false,
+        "missing_fields": [
+          "phi"
+        ],
+        "is_zero_directory": true
+      },
+      {
+        "directory": "artifacts/continuation/flow/2000",
+        "time_or_iteration_label": "2000",
+        "present_fields": {
+          "U": {
+            "bytes": 5893696,
+            "sha256": "b46611f34dc1501112aa22f75f026c4ffa900e07465d4d19628a4c78555a3e4b"
+          },
+          "p": {
+            "bytes": 1923339,
+            "sha256": "0805bfcbb6937de1f27677c71a74cc49dfe714f4b4a2451a138c10832296aa66"
+          },
+          "phi": {
+            "bytes": 5795417,
+            "sha256": "69a37f0269b55625393e61e571251ab5f8dd950d72f2952eb6a1a6115a5b703c"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/continuation/flow/2900",
+        "time_or_iteration_label": "2900",
+        "present_fields": {
+          "U": {
+            "bytes": 5894230,
+            "sha256": "369f91991917930bed3ad3c815aae855ec854df5098693d8c4f44ccf7cb9e7d7"
+          },
+          "p": {
+            "bytes": 1923621,
+            "sha256": "eebc8a3efbe45d8661bbaca80eb3bbd2bcf8b0b1363cba69c0e8bb3d7fcfa3a6"
+          },
+          "phi": {
+            "bytes": 5795677,
+            "sha256": "0e0612b2d43e602219fd07750d313dfe92dfd3f8cbca40f8b936dee2fa9ac33e"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/continuation/flow/3000",
+        "time_or_iteration_label": "3000",
+        "present_fields": {
+          "U": {
+            "bytes": 5893824,
+            "sha256": "1c1fdeb9c3bbed60934b19f2a44e35ac451c3149763236eef4a4a1248b32ca52"
+          },
+          "p": {
+            "bytes": 1923460,
+            "sha256": "c58a4f38dfb0d1b7a9a8de6dac1a08ded3888664863ed45efe0185fc5b0be62c"
+          },
+          "phi": {
+            "bytes": 5795400,
+            "sha256": "b67fa8b5e834e7696eed7136558cac57749e6a84ffa52611de52286745073466"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/continuation/flow/predecessor_state/2000",
+        "time_or_iteration_label": "2000",
+        "present_fields": {
+          "U": {
+            "bytes": 5893696,
+            "sha256": "b46611f34dc1501112aa22f75f026c4ffa900e07465d4d19628a4c78555a3e4b"
+          },
+          "p": {
+            "bytes": 1923339,
+            "sha256": "0805bfcbb6937de1f27677c71a74cc49dfe714f4b4a2451a138c10832296aa66"
+          },
+          "phi": {
+            "bytes": 5795417,
+            "sha256": "69a37f0269b55625393e61e571251ab5f8dd950d72f2952eb6a1a6115a5b703c"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/continuation/native_target/postprocess_case/0",
+        "time_or_iteration_label": "0",
+        "present_fields": {
+          "U": {
+            "bytes": 24956,
+            "sha256": "824ca16a1b2357bbdd34c7c2673eab341a911fb5bc65a3eaa5f88ead15a36986"
+          },
+          "p": {
+            "bytes": 320,
+            "sha256": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c"
+          }
+        },
+        "U_p_phi_all_present": false,
+        "missing_fields": [
+          "phi"
+        ],
+        "is_zero_directory": true
+      },
+      {
+        "directory": "artifacts/continuation/native_target/postprocess_case/2900",
+        "time_or_iteration_label": "2900",
+        "present_fields": {
+          "U": {
+            "bytes": 5894230,
+            "sha256": "369f91991917930bed3ad3c815aae855ec854df5098693d8c4f44ccf7cb9e7d7"
+          },
+          "p": {
+            "bytes": 1923621,
+            "sha256": "eebc8a3efbe45d8661bbaca80eb3bbd2bcf8b0b1363cba69c0e8bb3d7fcfa3a6"
+          },
+          "phi": {
+            "bytes": 5795677,
+            "sha256": "0e0612b2d43e602219fd07750d313dfe92dfd3f8cbca40f8b936dee2fa9ac33e"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      },
+      {
+        "directory": "artifacts/continuation/native_target/postprocess_case/3000",
+        "time_or_iteration_label": "3000",
+        "present_fields": {
+          "U": {
+            "bytes": 5893824,
+            "sha256": "1c1fdeb9c3bbed60934b19f2a44e35ac451c3149763236eef4a4a1248b32ca52"
+          },
+          "p": {
+            "bytes": 1923460,
+            "sha256": "c58a4f38dfb0d1b7a9a8de6dac1a08ded3888664863ed45efe0185fc5b0be62c"
+          },
+          "phi": {
+            "bytes": 5795400,
+            "sha256": "b67fa8b5e834e7696eed7136558cac57749e6a84ffa52611de52286745073466"
+          }
+        },
+        "U_p_phi_all_present": true,
+        "missing_fields": [],
+        "is_zero_directory": false
+      }
+    ],
+    "interpretation": "Original report values and byte-level field presence only; archive success does not change any original numerical status or imply state convergence"
+  },
+  "qualification_inferred_by_archiving": false,
+  "checks": {
+    "source_tree_unchanged": true,
+    "all_zip_crcs": true,
+    "all_zip_member_sha256": true
+  },
+  "source_script_sha256": {
+    "archive_numerical_evidence.py": "dc766014222ac87f94f120fb28eff940f6ef027182550686fd124c6562d20931",
+    "archive_rotor_pilot_fields.py": "86d5f5abd86799def3d83530662ce72eabd5be02af723cca0972dd92e47cad41",
+    "reassemble_force_evidence.py": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065"
+  }
+}

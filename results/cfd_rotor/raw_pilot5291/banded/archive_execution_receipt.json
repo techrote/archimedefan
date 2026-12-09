@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "archive": "rotor-pilot5291-banded.zip",
+  "source_files_before_after_identical": true,
+  "member_count": 40,
+  "archive_bytes": 15175098,
+  "archive_sha256": "73db1d4ceb857780ab35ac2edb43b0d7cbdecf55839b8884c2317fa3483b88b2",
+  "manifest_sha256": "c059e1e2fbfb86a01a6dd7458dc8f6d3aa4bf04d5e5c6cf63dffb084cad49546",
+  "segment_count": 3,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/rotor_pilot_archives/banded/verified-reassembly.zip",
+    "bytes": 15175098,
+    "sha256": "73db1d4ceb857780ab35ac2edb43b0d7cbdecf55839b8884c2317fa3483b88b2"
+  },
+  "reassembly_note": "The temporary verified reconstruction was removed after the successful exact comparison; the original complete ZIP and all segments remain.",
+  "reassembler_sha256": "9b4f912cd541c3f92de735a513cef28ef05a821c085f1d51bed1573d97945065"
+}

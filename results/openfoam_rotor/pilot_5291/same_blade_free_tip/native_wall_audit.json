@@ -1,0 +1,211 @@
+{
+  "model": "native_warped_rotor_wall_audit_v1",
+  "status": "executed_native_wall_audit_pass",
+  "started_at_utc": "2026-12-09T02:25:54.744349+00:00",
+  "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/same_blade_free_tip/extracted/artifacts/rotor/flow",
+  "original_final_iteration": 2000.0,
+  "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+  "selected_saved_iterations": [
+    1900.0,
+    2000.0
+  ],
+  "runtime": {
+    "simpleFoam_sha256": "dd027d0eb388fb99c8c6ca390a738e188cfdbb655950e9f53eff350f8fa7710d",
+    "postProcess_sha256": "d7e79a43c40f387dfe12458b915cd4992ef1ee80249387de94a215aebc131623",
+    "libOpenFOAM_sha256": "1fb4fbbd6e9d6adc9060a09a0becf4f4afbb99b7e6dca34b6a638bde9c921ec2",
+    "libforces_sha256": "3b7a9d654d3382e9993988f83bf3df7bfdf8afc6f4113fe52a9f277555ec3202",
+    "libfieldFunctionObjects_sha256": "65bc80d4e8fec3a02b3a3b31fe53f1a438f48ad28216b659b680a8eb20fac299"
+  },
+  "source_sha256": "599115e9c9d7b339892a721fb42c957249703301ff5ca63d0cd08c81e9262463",
+  "original_file_sha256": {
+    "0/U": "4424d0530d0dfe0700102e94af726344bafdf66c18cf91fa626a262194f57661",
+    "0/p": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c",
+    "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+    "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+    "constant/MRFProperties": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33",
+    "system/controlDict": "15371b3c3be1aae9f9e00c6b7c56803bfe0e0e88edda3e5816e126d572779f96",
+    "system/fvSchemes": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845",
+    "system/fvSolution": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed",
+    "case_manifest.json": "4b3023a7932aafa41ad4cf65c490ea852a572b5f5d9c8572af863c9a569a17c5",
+    "mesh_manifest.json": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54",
+    "log.simpleFoam": "631d1d5a517653ac5e1bcc2111c0dea1b10a966ce459100fa1cb8b0eac7fa71e",
+    "constant/polyMesh/boundary": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca",
+    "constant/polyMesh/cellZones": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0",
+    "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+    "constant/polyMesh/faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+    "constant/polyMesh/neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084",
+    "constant/polyMesh/owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+    "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+    "constant/polyMesh/points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436",
+    "1900/U": "1cf7d949bd8f9765708889d7ae653c93f1a121d37d713b7553d3eb787d6329ad",
+    "1900/p": "9331a6c7194a9d9070720076ec4ead367788633162db636ffa5ee1ab661f423e",
+    "1900/phi": "0fb32dd15d9711b39bdb77a5438163fb46ad3dbb3705071bc5d0e4ce8b0d4640",
+    "2000/U": "1d6fc0f87c29266c2f2e14b1b109cf6accd0af5d9a579c0b48c27e800d59fa03",
+    "2000/p": "431adffbb519f3067fa7a33a031e521c906fb74856eb6129c6d39c1ae79f9791",
+    "2000/phi": "016875cca48bf75ac349bcb752136a8f25674d6aa1ed097694f63b3a607f5aa6"
+  },
+  "flow_solver_rerun": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "original_flow_criteria_pass": true,
+  "original_execution_receipt_status": "execution_failed",
+  "separate_flow_reduction_sha256": "1f56896c2d4aa196d78bcb921279afbb8182f2bcc3e4d27e764e3de01b20ccc3",
+  "original_gap_geometry_gate_pass": false,
+  "original_solver_runtime_binary_hash_recorded": false,
+  "runtime_provenance_scope": "C, V and replayed native loads use exact binaries from the passing qualification; original load files are only a separately labeled comparison",
+  "criteria": {
+    "wall_velocity_absolute_floor_m_s": 1e-12,
+    "wall_velocity_relative_max": 1e-10,
+    "impermeable_wall_flux_sum_over_delivered_flow_max": 1e-08,
+    "native_volume_sum_relative_to_independent_mesh_max": 1e-10
+  },
+  "wall_kinematics": {
+    "rotorBlade": {
+      "max_absolute_mismatch_m_s": 5.003707553108401e-17,
+      "max_mismatch_over_wall_speed": 6.127321619911039e-16,
+      "wall_speed_normalization_m_s": 0.08166223128958341,
+      "expected_velocity": "Full absolute Omega cross native boundary face centroid, without projection",
+      "pass": true,
+      "faces": 1696,
+      "relative_wall_flux_l1_over_delivered_flow": 0.0,
+      "native_Cf_vs_independent_warped_polygon_max_difference_m": 3.4737810535209724e-17,
+      "wall_faces_owned_by_rotating_zone": 1696,
+      "geometric_frame_flux_l1_over_delivered_flow": 3.5704252105311185,
+      "impermeability_frame": "Relative flux for a rotor wall moving with the local MRF frame",
+      "impermeable_wall_flux_l1_over_delivered_flow": 0.0
+    },
+    "rotorHub": {
+      "max_absolute_mismatch_m_s": 1.962615573354719e-17,
+      "max_mismatch_over_wall_speed": 9.374412377471494e-16,
+      "wall_speed_normalization_m_s": 0.02093587837112073,
+      "expected_velocity": "Full absolute Omega cross native boundary face centroid, without projection",
+      "pass": true,
+      "faces": 794,
+      "relative_wall_flux_l1_over_delivered_flow": 0.0,
+      "native_Cf_vs_independent_warped_polygon_max_difference_m": 2.0248763655265817e-17,
+      "wall_faces_owned_by_rotating_zone": 794,
+      "geometric_frame_flux_l1_over_delivered_flow": 6.667670273242677e-16,
+      "impermeability_frame": "Relative flux for a rotor wall moving with the local MRF frame",
+      "impermeable_wall_flux_l1_over_delivered_flow": 0.0
+    },
+    "housing": {
+      "max_absolute_mismatch_m_s": 0.0,
+      "max_mismatch_over_wall_speed": 0.0,
+      "wall_speed_normalization_m_s": 1e-12,
+      "expected_velocity": "Full absolute Omega cross native boundary face centroid, without projection",
+      "pass": true,
+      "faces": 2496,
+      "relative_wall_flux_l1_over_delivered_flow": 3.311430521666368e-06,
+      "native_Cf_vs_independent_warped_polygon_max_difference_m": 3.3422138886441676e-16,
+      "wall_faces_owned_by_rotating_zone": 1008,
+      "geometric_frame_flux_l1_over_delivered_flow": 3.3114305216616406e-06,
+      "impermeability_frame": "Absolute inertial flux for stationary housing: phi_relative plus (Omega cross native Cf) dot actual Sf on zone-owned faces",
+      "impermeable_wall_flux_l1_over_delivered_flow": 3.3746036309007925e-16
+    }
+  },
+  "sum_impermeable_wall_flux_l1_over_delivered_flow": 3.3746036309007925e-16,
+  "wall_flux_gate_definition": "Moving rotor walls use relative impermeability; stationary housing uses inertial impermeability. A blanket zero-relative-flux test on faceted stationary housing is invalid and its earlier failed audit is retained.",
+  "geometry": {
+    "cell_count": 91560,
+    "native_volume_m3": 0.0038248069086105826,
+    "independent_warped_face_volume_m3": 0.0038248069086105826,
+    "volume_relative_difference": 0.0,
+    "minimum_native_cell_volume_m3": 7.498418296942684e-10,
+    "geometry_source": "Executed native C and V on exact copied polyMesh; no planar/convex annular reconstruction",
+    "C_sha256": "6ff4ae14facdb861719c599f273829911bd5197b1308979fae65e36f851b8654",
+    "V_sha256": "1ef604e46dddff35d7365828e9d5961c5fbd69095bccf88b9b9de1e655f2b3e7",
+    "wall_C_semantics": "Native volVectorField C has cell centres internally and actual face centres on uncoupled wall patches"
+  },
+  "wall_geometry_method": "Signed polygon triangle-fan area vectors and area-weighted fan centres; no planarity assumption; actual owner/cellZone addressing",
+  "native_loads": {
+    "sector_force_vectors_n": [
+      [
+        -1.4460621137403482e-06,
+        2.372879029464456e-06,
+        1.5691705526033302e-06
+      ],
+      [
+        -5.819359083820588e-07,
+        3.8342036179044084e-07,
+        -1.119067011653566e-07
+      ],
+      [
+        -8.641262053582894e-07,
+        1.989458667674015e-06,
+        1.6810772537686867e-06
+      ]
+    ],
+    "sector_moment_vectors_nm": [
+      [
+        6.714863717808117e-08,
+        -2.372251121778139e-09,
+        1.7811849600982855e-07
+      ],
+      [
+        -8.310989691532377e-10,
+        6.423379842357468e-08,
+        4.5926591075878644e-08
+      ],
+      [
+        6.79797361472344e-08,
+        -6.660604954535282e-08,
+        1.321919049339499e-07
+      ]
+    ],
+    "component_order": [
+      "total",
+      "pressure",
+      "viscous"
+    ],
+    "full_annulus_axial_force_n": 9.41502331561998e-06,
+    "full_annulus_torque_z_nm": 1.0687109760589713e-06,
+    "full_annulus_pressure_torque_z_nm": 2.7555954645527185e-07,
+    "full_annulus_viscous_torque_z_nm": 7.931514296036994e-07,
+    "signed_shaft_input_power_w": 1.1191515170658805e-06,
+    "sign_convention": "Native force/moment acts from fluid on solid; required shaft input is negative signed Omega dot fluid moment",
+    "symmetry_scaling": "Only axial force and axial torque multiply by passage count; lateral Cartesian vectors do not multiply directly",
+    "last_moment_component_z_relative_change": 9.035348017391559e-14,
+    "last_two_load_iterations": [
+      1900.0,
+      2000.0
+    ],
+    "force_file_sha256": "89e0397508863a8bd0ed5a73f27069a92412eb2a6f3f152fb88e1313bd0b620a",
+    "moment_file_sha256": "a47444eebffc42636091628ca10baa24bb12d9aaf34ac1dfe8465275e0e8e3ad",
+    "qualified_runtime_replay": true,
+    "load_change_screen_pass": true,
+    "efficiency_reported": false,
+    "spatial_accuracy_qualified": false,
+    "interpretation": "Native conditional steady-model loads, separate from physical performance or a completed energy balance"
+  },
+  "force_replay": {
+    "command": [
+      "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/simpleFoam",
+      "-case",
+      "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-free-v2/postprocess_case",
+      "-postProcess",
+      "-time",
+      "1900,2000"
+    ],
+    "log_sha256": "b0b84fc748138472d428b6a09366743a7f7a667cd2033bb756c4c1395d098163",
+    "copied_control_dict_sha256": "70953643c521135d859798f8d31ce8e822c07eeed3d3858f93f1b1623bb2ffb1",
+    "original_control_dict_sha256": "15371b3c3be1aae9f9e00c6b7c56803bfe0e0e88edda3e5816e126d572779f96",
+    "dictionary_change": "Force-object output cadence only: writeControl timeStep, writeInterval1, to write each selected saved state; all physical force parameters unchanged",
+    "flow_equations_solved": false,
+    "runtime_matches_exact_qualification": true
+  },
+  "original_native_load_comparison": {
+    "original_file_sha256": "6f93b0b0a7851df134d0284d139fb2a61969cb19dfe7f71d9be53be1441223af",
+    "max_component_difference_over_max_moment_component": 3.7151924413616606e-16,
+    "original_runtime_link": "Not assumed by this comparison; interpreted loads come from new qualified-runtime replay",
+    "agreement_within1e_minus8": true
+  },
+  "original_files_unchanged": true,
+  "copied_flow_fields_unchanged": {
+    "1900/U": true,
+    "1900/p": true,
+    "1900/phi": true,
+    "2000/U": true,
+    "2000/p": true,
+    "2000/phi": true
+  }
+}

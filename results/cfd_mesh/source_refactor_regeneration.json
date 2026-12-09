@@ -1,0 +1,25 @@
+{
+  "current_source_sha256": {
+    "_sector_topology.py": "ab1c4f47fc031c2a405390a0e6df83fbb4bae8be0dd733e91d14c75db9bdade3",
+    "cfd_mesh.py": "1615ab1ae0919fee51fd5b3f962dfff0eb4c5b93783c72c5c3f8903e929c5734",
+    "geometry.py": "663f2f87b0d10812aec5646b98d41280cdc69c98b1a73d2cdb35630529b47a60"
+  },
+  "mesh_files_byte_identical_to_externally_qualified_coarse32": true,
+  "mesh_files_sha256": {
+    "boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+    "cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+    "faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+    "faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+    "neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+    "owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+    "pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+    "points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+  },
+  "performance_available": false,
+  "previous_source_sha256": {
+    "cfd_mesh.py": "4ba888c1a938aec0500b89909c245617c025641413f9c2877ff84565fdf9c366",
+    "geometry.py": "663f2f87b0d10812aec5646b98d41280cdc69c98b1a73d2cdb35630529b47a60"
+  },
+  "schema_version": 1,
+  "source_changes": "Allocation-free planning, strict allocation/domain budgets and revised unmeasured flow-solver memory allowance; no intended geometric change"
+}

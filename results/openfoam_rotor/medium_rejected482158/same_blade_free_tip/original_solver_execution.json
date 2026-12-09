@@ -1,0 +1,11 @@
+{
+  "command": [
+    "simpleFoam"
+  ],
+  "return_code": -9,
+  "timed_out": true,
+  "elapsed_seconds": 2400.039845247,
+  "peak_sampled_rss_kib": 1067320,
+  "rss_sampling_interval_seconds": 0.05,
+  "log_sha256": "0e46d4f00b75e6aaf89fdbe9f7153dc99eaf2d0438a261aa9feb90ffd5cd821d"
+}

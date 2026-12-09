@@ -1,0 +1,171 @@
+{
+  "data_kind": "executed_exact_assumed_partial_pairing_example",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "distribution": "Three independent symmetric Rademacher variables with values -1,+1. Eight equally weighted outcomes. One shared pair has correlation -1 or +1; the other observations are unmatched and independent.",
+  "units": "arbitrary measurement units; variances in their square",
+  "variance_equation": "Var(mean_B-mean_A) = Var(mean_B)+Var(mean_A)-2*Cov(mean_A,mean_B)",
+  "cases": [
+    {
+      "within_shared_pair_correlation": -1,
+      "reference_repeats": 2,
+      "candidate_repeats": 2,
+      "shared_pairs": 1,
+      "mean_a_variance": 0.5,
+      "mean_b_variance": 0.5,
+      "cross_group_mean_covariance": -0.25,
+      "actual_contrast_variance": 1.5,
+      "variance_if_partial_pairing_ignored": 1.0,
+      "outcomes": [
+        {
+          "shared": -1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": -1.0,
+          "mean_a": -1.0,
+          "mean_b": 0.0,
+          "contrast": 1.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": 1.0,
+          "mean_a": -1.0,
+          "mean_b": 1.0,
+          "contrast": 2.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "contrast": 0.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 0.0,
+          "mean_b": 1.0,
+          "contrast": 1.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 0.0,
+          "mean_b": -1.0,
+          "contrast": -1.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "contrast": 0.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 1.0,
+          "mean_b": -1.0,
+          "contrast": -2.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 1.0,
+          "mean_b": 0.0,
+          "contrast": -1.0
+        }
+      ]
+    },
+    {
+      "within_shared_pair_correlation": 1,
+      "reference_repeats": 2,
+      "candidate_repeats": 2,
+      "shared_pairs": 1,
+      "mean_a_variance": 0.5,
+      "mean_b_variance": 0.5,
+      "cross_group_mean_covariance": 0.25,
+      "actual_contrast_variance": 0.5,
+      "variance_if_partial_pairing_ignored": 1.0,
+      "outcomes": [
+        {
+          "shared": -1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": -1.0,
+          "mean_a": -1.0,
+          "mean_b": -1.0,
+          "contrast": 0.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": 1.0,
+          "mean_a": -1.0,
+          "mean_b": 0.0,
+          "contrast": 1.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 0.0,
+          "mean_b": -1.0,
+          "contrast": -1.0
+        },
+        {
+          "shared": -1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "contrast": 0.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "contrast": 0.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": -1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 0.0,
+          "mean_b": 1.0,
+          "contrast": 1.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": -1.0,
+          "mean_a": 1.0,
+          "mean_b": 0.0,
+          "contrast": -1.0
+        },
+        {
+          "shared": 1.0,
+          "unmatched_a": 1.0,
+          "unmatched_b": 1.0,
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "contrast": 0.0
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/archimedefan/measurements.py": "22ff45c431eb77a9ec45375adfb473d9a4a40368ab6a2b431852ae65126c23da",
+    "tests/test_measurements.py": "81d6deb86b4219fe641f5992545f3a8093dc8f8bf9f106e49e6fec41606a235a"
+  },
+  "scope": "Exact enumeration of invented error distributions illustrates a missing covariance term. It supplies no empirical instrument covariance or physical fan-performance estimate."
+}

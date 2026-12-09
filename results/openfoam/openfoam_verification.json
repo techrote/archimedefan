@@ -1,0 +1,348 @@
+{
+  "status": "executed_verification_pass",
+  "solver": "OpenFOAM simpleFoam",
+  "cases": {
+    "narrow": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.006,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.01,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "cells": 16,
+          "mesh_cells": 64,
+          "last_iteration": 484.0,
+          "axial_velocity_relative_l2_error": 0.005350062298747015,
+          "azimuthal_velocity_relative_l2_error": 0.00011543353204513687,
+          "max_radial_velocity_m_s": 2.8048771897623205e-06,
+          "flow_m3_s": 3.911512491194903e-06,
+          "flow_exact_m3_s": 3.881197959797189e-06,
+          "flow_relative_error": 0.007810612009931717,
+          "midpoint_flow_m3_s": 3.911513463409518e-06,
+          "inlet_flow_m3_s": 3.911512491194908e-06,
+          "outlet_flow_m3_s": 3.9115124911949e-06,
+          "axial_mass_balance_relative": 1.9489383051822754e-15,
+          "mesh_volume_relative_error": 7.549516567451064e-15,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 9.95770790300763e-10,
+            "Uy": 3.863180317857556e-10,
+            "Uz": 5.295766647557603e-10,
+            "p": 7.716162269894882e-10
+          }
+        },
+        {
+          "cells": 32,
+          "mesh_cells": 128,
+          "last_iteration": 1606.0,
+          "axial_velocity_relative_l2_error": 0.00134470428718254,
+          "azimuthal_velocity_relative_l2_error": 9.157324826270031e-05,
+          "max_radial_velocity_m_s": 7.109977800976525e-07,
+          "flow_m3_s": 3.888770697103959e-06,
+          "flow_exact_m3_s": 3.881197959797189e-06,
+          "flow_relative_error": 0.0019511340017206447,
+          "midpoint_flow_m3_s": 3.888771517156334e-06,
+          "inlet_flow_m3_s": 3.888770697103957e-06,
+          "outlet_flow_m3_s": 3.8887706971039604e-06,
+          "axial_mass_balance_relative": 8.712603681004915e-16,
+          "mesh_volume_relative_error": 7.549516567451064e-15,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 9.745415931811423e-10,
+            "Uy": 2.449982374493545e-10,
+            "Uz": 3.577382052664934e-10,
+            "p": 2.817223026465511e-10
+          },
+          "axial_velocity_relative_l2_error_observed_order": 1.9922667452821858,
+          "azimuthal_velocity_relative_l2_error_observed_order": 0.33406426684500845,
+          "flow_relative_error_observed_order": 2.0011227328617545
+        },
+        {
+          "cells": 64,
+          "mesh_cells": 256,
+          "last_iteration": 5927.0,
+          "axial_velocity_relative_l2_error": 0.000365978807568319,
+          "azimuthal_velocity_relative_l2_error": 8.563333603847893e-05,
+          "max_radial_velocity_m_s": 1.780480219996775e-07,
+          "flow_m3_s": 3.883085128189025e-06,
+          "flow_exact_m3_s": 3.881197959797189e-06,
+          "flow_relative_error": 0.00048623348032839075,
+          "midpoint_flow_m3_s": 3.883085910468719e-06,
+          "inlet_flow_m3_s": 3.883085128189028e-06,
+          "outlet_flow_m3_s": 3.8830851281890234e-06,
+          "axial_mass_balance_relative": 1.0906700719813153e-15,
+          "mesh_volume_relative_error": 7.327471962526033e-15,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 8.877806952426833e-10,
+            "Uy": 1.398564587635798e-10,
+            "Uz": 2.117641300558897e-10,
+            "p": 1.041306577254294e-10
+          },
+          "axial_velocity_relative_l2_error_observed_order": 1.8774569306835707,
+          "azimuthal_velocity_relative_l2_error_observed_order": 0.09675366839075035,
+          "flow_relative_error_observed_order": 2.0045917232368176
+        }
+      ]
+    },
+    "curved": {
+      "config": {
+        "inner_radius_m": 0.02,
+        "outer_radius_m": 0.03,
+        "length_m": 0.02,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 1,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.001,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "cells": 16,
+          "mesh_cells": 64,
+          "last_iteration": 956.0,
+          "axial_velocity_relative_l2_error": 0.005581186501368071,
+          "azimuthal_velocity_relative_l2_error": 0.0015260701179324369,
+          "max_radial_velocity_m_s": 5.929873131928481e-07,
+          "flow_m3_s": 3.654693998424513e-05,
+          "flow_exact_m3_s": 3.62586378115153e-05,
+          "flow_relative_error": 0.007951268721911875,
+          "midpoint_flow_m3_s": 3.654887745901902e-05,
+          "inlet_flow_m3_s": 3.6546939984245136e-05,
+          "outlet_flow_m3_s": 3.654693998424513e-05,
+          "axial_mass_balance_relative": 1.8541261131453285e-16,
+          "mesh_volume_relative_error": 4.440892098500626e-16,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 9.615006704937699e-10,
+            "Uy": 4.484808928183759e-10,
+            "Uz": 7.8855793780333e-10,
+            "p": 8.32217500996271e-10
+          }
+        },
+        {
+          "cells": 32,
+          "mesh_cells": 128,
+          "last_iteration": 2018.0,
+          "axial_velocity_relative_l2_error": 0.0013948319733109514,
+          "azimuthal_velocity_relative_l2_error": 0.0003818375912887468,
+          "max_radial_velocity_m_s": 1.6908932786634989e-07,
+          "flow_m3_s": 3.633066825391848e-05,
+          "flow_exact_m3_s": 3.62586378115153e-05,
+          "flow_relative_error": 0.0019865733174428968,
+          "midpoint_flow_m3_s": 3.63311550239324e-05,
+          "inlet_flow_m3_s": 3.633066825391848e-05,
+          "outlet_flow_m3_s": 3.6330668253918475e-05,
+          "axial_mass_balance_relative": 1.8651634841050692e-16,
+          "mesh_volume_relative_error": 4.440892098500626e-16,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 9.956261331098076e-10,
+            "Uy": 2.887756038259187e-10,
+            "Uz": 5.801186259514641e-10,
+            "p": 3.597788876741632e-10
+          },
+          "axial_velocity_relative_l2_error_observed_order": 2.0004805163371175,
+          "azimuthal_velocity_relative_l2_error_observed_order": 1.998790204993024,
+          "flow_relative_error_observed_order": 2.0009030391411073
+        },
+        {
+          "cells": 64,
+          "mesh_cells": 256,
+          "last_iteration": 6190.0,
+          "axial_velocity_relative_l2_error": 0.00034785946426931245,
+          "azimuthal_velocity_relative_l2_error": 9.762443659818209e-05,
+          "max_radial_velocity_m_s": 4.398453297756417e-08,
+          "flow_m3_s": 3.627658820604748e-05,
+          "flow_exact_m3_s": 3.62586378115153e-05,
+          "flow_relative_error": 0.0004950653310664688,
+          "midpoint_flow_m3_s": 3.6276715104536204e-05,
+          "inlet_flow_m3_s": 3.627658820604748e-05,
+          "outlet_flow_m3_s": 3.627658820604748e-05,
+          "axial_mass_balance_relative": 0.0,
+          "mesh_volume_relative_error": 4.440892098500626e-16,
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "centroid_cross_check_max_error_m": null,
+          "wedge_angle_deg": 0.125,
+          "scope": "independent OpenFOAM verification of laminar base flow only",
+          "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+          "simple_residual_controls": {
+            "p": 1e-09,
+            "U": 1e-09
+          },
+          "last_initial_residuals": {
+            "Ux": 6.899240502520361e-10,
+            "Uy": 1.651736727110287e-10,
+            "Uz": 3.51027710360931e-10,
+            "p": 1.700151412273799e-10
+          },
+          "axial_velocity_relative_l2_error_observed_order": 2.003514862076337,
+          "azimuthal_velocity_relative_l2_error_observed_order": 1.967644918277139,
+          "flow_relative_error_observed_order": 2.004591211765798
+        }
+      ]
+    }
+  },
+  "physical_rotor_validation": false,
+  "interpretation": "Independent numerical base-flow verification; no blades, actual rotor CFD, turbulence, noise or structural qualification.",
+  "openfoam_version": "v1912",
+  "angle_refinement": {
+    "case": "narrow",
+    "radial_cells": 64,
+    "rows": [
+      {
+        "cells": 64,
+        "mesh_cells": 256,
+        "last_iteration": 5869.0,
+        "axial_velocity_relative_l2_error": 0.0024440352831755835,
+        "azimuthal_velocity_relative_l2_error": 0.0013381459397150833,
+        "max_radial_velocity_m_s": 1.7824782852568305e-07,
+        "flow_m3_s": 3.882969612162202e-06,
+        "flow_exact_m3_s": 3.881197959797189e-06,
+        "flow_relative_error": 0.0004564704978626821,
+        "midpoint_flow_m3_s": 3.882981945424138e-06,
+        "inlet_flow_m3_s": 3.882969612162198e-06,
+        "outlet_flow_m3_s": 3.882969612162205e-06,
+        "axial_mass_balance_relative": 1.963264533776179e-15,
+        "mesh_volume_relative_error": 8.881784197001252e-16,
+        "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+        "centroid_cross_check_max_error_m": null,
+        "wedge_angle_deg": 0.5,
+        "scope": "independent OpenFOAM verification of laminar base flow only",
+        "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+        "simple_residual_controls": {
+          "p": 1e-09,
+          "U": 1e-09
+        },
+        "last_initial_residuals": {
+          "Ux": 9.624103025383235e-10,
+          "Uy": 1.428718521946726e-10,
+          "Uz": 2.166165886986134e-10,
+          "p": 9.71612651703776e-11
+        }
+      },
+      {
+        "cells": 64,
+        "mesh_cells": 256,
+        "last_iteration": 5883.0,
+        "axial_velocity_relative_l2_error": 0.0006898588939748909,
+        "azimuthal_velocity_relative_l2_error": 0.0003363525317490507,
+        "max_radial_velocity_m_s": 1.781833550070682e-07,
+        "flow_m3_s": 3.8830620186188975e-06,
+        "flow_exact_m3_s": 3.881197959797189e-06,
+        "flow_relative_error": 0.00048027924393867494,
+        "midpoint_flow_m3_s": 3.883065111146006e-06,
+        "inlet_flow_m3_s": 3.883062018618902e-06,
+        "outlet_flow_m3_s": 3.883062018618893e-06,
+        "axial_mass_balance_relative": 2.1813531259425177e-15,
+        "mesh_volume_relative_error": 6.217248937900877e-15,
+        "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+        "centroid_cross_check_max_error_m": null,
+        "wedge_angle_deg": 0.25,
+        "scope": "independent OpenFOAM verification of laminar base flow only",
+        "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+        "simple_residual_controls": {
+          "p": 1e-09,
+          "U": 1e-09
+        },
+        "last_initial_residuals": {
+          "Ux": 9.914250499778128e-10,
+          "Uy": 1.439772545586492e-10,
+          "Uz": 2.18196834605937e-10,
+          "p": 9.273117909121626e-11
+        },
+        "axial_velocity_relative_l2_error_angular_observed_order": 1.8248919091386913,
+        "azimuthal_velocity_relative_l2_error_angular_observed_order": 1.9921894439293386,
+        "flow_relative_error_angular_observed_order": -0.07335184104902852
+      },
+      {
+        "cells": 64,
+        "mesh_cells": 256,
+        "last_iteration": 5927.0,
+        "axial_velocity_relative_l2_error": 0.000365978807568319,
+        "azimuthal_velocity_relative_l2_error": 8.563333603847893e-05,
+        "max_radial_velocity_m_s": 1.780480219996775e-07,
+        "flow_m3_s": 3.883085128189025e-06,
+        "flow_exact_m3_s": 3.881197959797189e-06,
+        "flow_relative_error": 0.00048623348032839075,
+        "midpoint_flow_m3_s": 3.883085910468719e-06,
+        "inlet_flow_m3_s": 3.883085128189028e-06,
+        "outlet_flow_m3_s": 3.8830851281890234e-06,
+        "axial_mass_balance_relative": 1.0906700719813153e-15,
+        "mesh_volume_relative_error": 7.327471962526033e-15,
+        "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+        "centroid_cross_check_max_error_m": null,
+        "wedge_angle_deg": 0.125,
+        "scope": "independent OpenFOAM verification of laminar base flow only",
+        "postprocessing_status": "writeCellCentres_SHA1_stream_failure_recorded_polyMesh_centroids_used",
+        "simple_residual_controls": {
+          "p": 1e-09,
+          "U": 1e-09
+        },
+        "last_initial_residuals": {
+          "Ux": 8.877806952426833e-10,
+          "Uy": 1.398564587635798e-10,
+          "Uz": 2.117641300558897e-10,
+          "p": 1.041306577254294e-10
+        },
+        "axial_velocity_relative_l2_error_observed_order": 1.8774569306835707,
+        "azimuthal_velocity_relative_l2_error_observed_order": 0.09675366839075035,
+        "flow_relative_error_observed_order": 2.0045917232368176,
+        "axial_velocity_relative_l2_error_angular_observed_order": 0.9145411884588981,
+        "azimuthal_velocity_relative_l2_error_angular_observed_order": 1.9737296823845794,
+        "flow_relative_error_angular_observed_order": -0.017775774224565513
+      }
+    ],
+    "interpretation": "Wedge geometry and radial discretisation errors are separate; radial refinement alone need not reduce total profile error."
+  },
+  "numerical_relative_error_gate": 0.002,
+  "elapsed_seconds": 66.78838909699698
+}

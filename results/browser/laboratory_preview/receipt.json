@@ -1,0 +1,43 @@
+{
+  "artifact_id": 16244602681,
+  "workflow_run_id": 48219482775,
+  "source_commit": "5edd42e65ad2262ca380f49e8108218f37e2dd79",
+  "output": "artifacts/browser5edd-qualified",
+  "sha256": "bef6f639408e4ad824bab9f34412aae7a879b71026c95df069c8d2e0d84b9c75",
+  "bytes": 10588465,
+  "download_hash_and_crc_verified": true,
+  "images": [
+    {
+      "file": "geometry-desktop.png",
+      "archive_member": "browser/chromium/geometry-desktop.png",
+      "bytes": 418963,
+      "sha256": "ed942dc744d1fbb723af358e21da134da60044302eaad77e4fe92b879472bff2"
+    },
+    {
+      "file": "axial-reference.png",
+      "archive_member": "browser/chromium/axial-reference.png",
+      "bytes": 357286,
+      "sha256": "771725596b06cf39587c6a41748fdb4a3c2ba64dc85f53108685bd9418036604"
+    },
+    {
+      "file": "blade-pilot-desktop.png",
+      "archive_member": "browser/chromium/blade-pilot-desktop.png",
+      "bytes": 85495,
+      "sha256": "1e83d9267876022a24b77e133d98f877bcf749bd786dcbd21819bf4adbe7df31"
+    },
+    {
+      "file": "blade-pilot-mobile.png",
+      "archive_member": "browser/chromium/blade-pilot-mobile.png",
+      "bytes": 311407,
+      "sha256": "bb614b0577ea881c912dc6c86615d1b287f2c68d38439159fc3bcbfa6857be79"
+    },
+    {
+      "file": "dimensionless-coupling.png",
+      "archive_member": "browser/chromium/dimensionless-coupling.png",
+      "bytes": 480369,
+      "sha256": "54bc9db26f057f17fc02f3c8d8a7a94bd3be6579d3b86a1cc5efba90ddfaa22f"
+    }
+  ],
+  "scope": "Unedited screenshots from actual passing browser qualification; geometry views include test edits and are not physical prototype measurements",
+  "physical_rotor_qualification": false
+}

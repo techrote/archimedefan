@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "dataset_id": "pilot_5291",
+  "data_kind": "fixed_executed_blade_sector_pilot",
+  "archived_audit_commit": "1329dfb64a8888c5f4d3a25c0bacba914a193371",
+  "notice": "Fixed coarse laminar blade-sector cases. Native and iterative audits pass; spatial accuracy and physical fan/rotor qualification remain false. No efficiency is reported.",
+  "qualification": {
+    "path": "results/cfd_toolchain/ci_48209636657/force_qualification.json",
+    "bytes": 48022,
+    "sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264"
+  },
+  "cases": [
+    {
+      "id": "banded",
+      "label": "Banded",
+      "files": {
+        "input_manifest": {
+          "path": "results/openfoam_rotor/pilot_5291/banded/case_manifest.json",
+          "bytes": 6032,
+          "sha256": "49a56fa24e8928672db4b4124d2a8f9a14ee20cad1b7fd72de4c05f0e57551b9"
+        },
+        "flow_reduction": {
+          "path": "results/openfoam_rotor/pilot_5291/banded/flow_reduction.json",
+          "bytes": 50172,
+          "sha256": "f34a54f1c707f0463aebd9bd268cab0134b8ef9eb5ad837b6cbddb9ccaedf139"
+        },
+        "reduction_receipt": {
+          "path": "results/openfoam_rotor/pilot_5291/banded/reduction_receipt.json",
+          "bytes": 2309,
+          "sha256": "03b46f23c3010878ae7ff50e46075a02bf80f725cad2ba2ec81b9786eb6c77f8"
+        },
+        "native_audit": {
+          "path": "results/openfoam_rotor/pilot_5291/banded/native_wall_audit.json",
+          "bytes": 13731,
+          "sha256": "94d9d042337532d800036c6fbefb94c743582292a0cd76df3c6f39f2447fbd77"
+        }
+      }
+    },
+    {
+      "id": "same_blade_free_tip",
+      "label": "Same-blade free-tip",
+      "files": {
+        "input_manifest": {
+          "path": "results/openfoam_rotor/pilot_5291/same_blade_free_tip/case_manifest.json",
+          "bytes": 5970,
+          "sha256": "4b3023a7932aafa41ad4cf65c490ea852a572b5f5d9c8572af863c9a569a17c5"
+        },
+        "flow_reduction": {
+          "path": "results/openfoam_rotor/pilot_5291/same_blade_free_tip/flow_reduction.json",
+          "bytes": 49599,
+          "sha256": "1f56896c2d4aa196d78bcb921279afbb8182f2bcc3e4d27e764e3de01b20ccc3"
+        },
+        "reduction_receipt": {
+          "path": "results/openfoam_rotor/pilot_5291/same_blade_free_tip/reduction_receipt.json",
+          "bytes": 2322,
+          "sha256": "bc6672e4ee39501c6890e8375dfa8a0422b06e010f1cda32dbf63b0689080f9c"
+        },
+        "native_audit": {
+          "path": "results/openfoam_rotor/pilot_5291/same_blade_free_tip/native_wall_audit.json",
+          "bytes": 11411,
+          "sha256": "60a2d00e922c61bb64a5cf7fed89c2eecfa11ab883ab3d0134c75dcaa5061065"
+        }
+      }
+    }
+  ]
+}

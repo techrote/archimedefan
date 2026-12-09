@@ -1,0 +1,241 @@
+{
+  "status": "executed_conditional_entry_study",
+  "started_at_utc": "2026-12-09T01:03:18.680904+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openfoam_version": "v1912"
+  },
+  "source_sha256": {
+    "scripts/run_openfoam_entrance.py": "bbc22aae5693ea4b7451e19ed3662301f2c85a9635e0e3cc99d6cede2e56e7c7",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "8bfe425be46693164b1311a4db43176a3acfb386beca9575b761f0f79f80bc70",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "configuration_file_sha256": "a705ed666f8d6255e61487d1476964742783ec8b26e8e8dfeb4b6517abf3a281",
+  "cases": {
+    "L5_G10_rpm10": {
+      "config": {
+        "inner_radius_m": 0.08,
+        "outer_radius_m": 0.081,
+        "length_m": 0.005,
+        "density_kg_m3": 1.2,
+        "dynamic_viscosity_pa_s": 1.81e-05,
+        "rpm": 10,
+        "outer_rpm": 0.0,
+        "delta_pressure_pa": 0.05,
+        "cells": 64
+      },
+      "rows": [
+        {
+          "status": "executed_conditional_finite_entry",
+          "config": {
+            "inner_radius_m": 0.08,
+            "outer_radius_m": 0.081,
+            "length_m": 0.005,
+            "density_kg_m3": 1.2,
+            "dynamic_viscosity_pa_s": 1.81e-05,
+            "rpm": 10,
+            "outer_rpm": 0.0,
+            "delta_pressure_pa": 0.05,
+            "cells": 16
+          },
+          "radial_cells": 16,
+          "entry_geometry": "annular_chamber",
+          "upstream_chamber": {
+            "length_m": 0.010000000000000009,
+            "outer_radius_m": 0.085,
+            "inner_radius_m": 0.08,
+            "gap_width_ratio": 5,
+            "length_over_gap": 10.0
+          },
+          "downstream_chamber": {
+            "length_m": 0.010000000000000009,
+            "outer_radius_m": 0.085,
+            "inner_radius_m": 0.08,
+            "gap_width_ratio": 5,
+            "length_over_gap": 10.0
+          },
+          "mesh_cells": 6656,
+          "last_iteration": 2000.0,
+          "wedge_angle_deg": 0.125,
+          "inlet_flow_m3_s": 1.8601946094474495e-05,
+          "outlet_flow_m3_s": 1.8601946094480364e-05,
+          "flow_m3_s": 1.860194609447743e-05,
+          "fully_developed_flow_m3_s": 2.3287187758783136e-05,
+          "flow_to_fully_developed_ratio": 0.7988060339085559,
+          "axial_reynolds_hydraulic_diameter": 4.876579398755132,
+          "length_over_gap": 4.999999999999996,
+          "imposed_static_pressure_pa": 0.05,
+          "rpm": 10,
+          "pressure_definition": "Difference between prescribed static pressures at the two end planes; not an imposed total-head difference",
+          "inlet_swirl_condition": "Upstream circular Couette profile proportional to imposed wall RPM",
+          "rpm_contrast_caveat": "With chambers, changing RPM changes both wall rotation and imposed incoming angular momentum/kinetic flux. The contrast does not isolate ring windage or entrance relief.",
+          "inlet_static_pressure_radially_uniform": true,
+          "couette_radial_equilibrium_pressure_span_pa": 0.00017011142358994358,
+          "inlet_radial_equilibrium_caveat": "Incoming Couette swirl with prescribed radially uniform static pressure is not a fully developed radial-equilibrium inlet; radial adjustment is part of this chosen boundary-value problem.",
+          "fully_developed_reference_basis": "Apply the entire imposed end-plane static-pressure difference over the throat length alone; chamber resistance and end effects are omitted from that analytic reference",
+          "end_boundary_fluxes": {
+            "sign_convention": "Outward from the computational domain; inlet transport is normally negative",
+            "full_annulus_scaling": "Actual wedge face fluxes multiplied by2pi/wedge_angle",
+            "patches": {
+              "front": {
+                "outward_volume_flux_m3_s": -1.8601946094474495e-05,
+                "outward_pressure_work_w": -9.300973047237249e-07,
+                "outward_convective_kinetic_power_w": -2.5614240241632597e-08,
+                "outward_axial_kinetic_power_w": -8.661834985436812e-10,
+                "outward_swirl_kinetic_power_w": -2.4748056743088908e-08,
+                "outward_radial_kinetic_power_w": -2.2289241362675914e-73,
+                "boundary_U_dot_Sf_minus_phi_l1_over_flux": 0.00023549265334225152,
+                "boundary_U_dot_Sf_minus_phi_net_over_flux": 3.607730645700452e-05,
+                "outward_kinetic_power_with_phi_normal_velocity_w": -2.5614130577135757e-08,
+                "outward_angular_momentum_flux_nm": -7.876361715276087e-08
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 1.8601946094480364e-05,
+                "outward_pressure_work_w": 0.0,
+                "outward_convective_kinetic_power_w": 2.218469880565996e-08,
+                "outward_axial_kinetic_power_w": 9.333599234303823e-10,
+                "outward_swirl_kinetic_power_w": 2.1248809168558795e-08,
+                "outward_radial_kinetic_power_w": 2.529713670787701e-12,
+                "boundary_U_dot_Sf_minus_phi_l1_over_flux": 0.0010323055635766392,
+                "boundary_U_dot_Sf_minus_phi_net_over_flux": 4.263970498958722e-05,
+                "outward_kinetic_power_with_phi_normal_velocity_w": 2.2185156483111564e-08,
+                "outward_angular_momentum_flux_nm": 7.258496033514993e-08
+              }
+            },
+            "net_outward_pressure_work_w": -9.300973047237249e-07,
+            "net_outward_convective_kinetic_power_w": -3.4295414359726366e-09,
+            "energy_balance_complete": false,
+            "advecting_flux": "Actual pressure-corrected solver phi; the written boundary U normal component need not reproduce phi exactly on a collocated mesh",
+            "velocity_basis": "Written boundary U; an alternate normal velocity reconstructed from phi/face_area is supplied only as a postprocessing consistency diagnostic",
+            "not_included": "Rotating-wall work, viscous dissipation and viscous stress work at open end planes; no efficiency or windage is inferred from these flux terms"
+          },
+          "tail_max_axial_profile_relative_l2": 0.0036092037607351976,
+          "tail_pressure_gradient_pa_m": 7.926135003860944,
+          "tail_gradient_to_fully_developed_ratio": 0.9922477632121012,
+          "long_domain_recovery_screen_pass": null,
+          "outlet_reverse_flow_fraction": -0.0,
+          "mass_conservation": {
+            "flux_type": "volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+            "cell_count": 6656,
+            "face_count": 26928,
+            "patches": {
+              "inner": {
+                "outward_volume_flux_m3_s": 4.0126708524781736e-54,
+                "positive_volume_flux_m3_s": 6.976931374836742e-54,
+                "negative_volume_flux_m3_s": -2.9642605223585693e-54
+              },
+              "outer": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "lip": {
+                "outward_volume_flux_m3_s": 0.0,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "wedgeMinus": {
+                "outward_volume_flux_m3_s": -3.897601088825979e-06,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -3.897601088825979e-06
+              },
+              "wedgePlus": {
+                "outward_volume_flux_m3_s": 3.897601088825979e-06,
+                "positive_volume_flux_m3_s": 3.897601088825979e-06,
+                "negative_volume_flux_m3_s": 0.0
+              },
+              "front": {
+                "outward_volume_flux_m3_s": -6.4590090605814215e-09,
+                "positive_volume_flux_m3_s": 0.0,
+                "negative_volume_flux_m3_s": -6.4590090605814215e-09
+              },
+              "back": {
+                "outward_volume_flux_m3_s": 6.45900906058346e-09,
+                "positive_volume_flux_m3_s": 6.45900906058346e-09,
+                "negative_volume_flux_m3_s": 0.0
+              }
+            },
+            "sum_abs_cell_flux_imbalance_over_axial_flux": 2.6790868444263187e-11,
+            "max_abs_cell_flux_imbalance_over_axial_flux": 6.599810509661479e-14,
+            "signed_global_flux_imbalance_over_axial_flux": 2.1971895173899794e-13
+          },
+          "cell_centroid_method": "signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh",
+          "profile_norm": "Unweighted discrete cell-sample L2; developed reference scaled to actual delivered volume flux.",
+          "physical_leakage_prediction_validated": false,
+          "physical_rotor_qualification": false,
+          "wall_torque_reported": false,
+          "corner_caveat": "Continuous prescribed wall velocities at the inlet. The sharp stationary shoulder is a geometric corner requiring mesh refinement; no wall torque is qualified.",
+          "convergence_audit": {
+            "pass": true,
+            "tests": {
+              "velocity_l2_relative_change": true,
+              "velocity_max_relative_change": true,
+              "pressure_change_over_imposed_pressure": true,
+              "axial_flux_relative_change": true,
+              "significant_component_initial_residual": true,
+              "pressure_initial_residual": true,
+              "cellwise_flux_l1_relative": true
+            },
+            "criteria": {
+              "significant_component_initial_residual_max": 1e-08,
+              "pressure_initial_residual_max": 1e-08,
+              "velocity_l2_relative_change_max": 1e-07,
+              "velocity_max_relative_change_max": 1e-07,
+              "pressure_change_over_imposed_pressure_max": 1e-07,
+              "axial_flux_relative_change_max": 1e-07,
+              "minimum_snapshot_iteration_separation": 100,
+              "roundoff_component_relative_speed_threshold": 1e-10,
+              "roundoff_component_absolute_speed_threshold_m_s": 1e-14,
+              "cellwise_flux_l1_relative_max": 1e-06
+            },
+            "snapshot_iterations": [
+              1900.0,
+              2000.0
+            ],
+            "metrics": {
+              "velocity_l2_relative_change": 1.1861334092871098e-08,
+              "velocity_max_relative_change": 3.706804401707991e-08,
+              "pressure_change_over_imposed_pressure": 2.0902233166964626e-10,
+              "axial_flux_relative_change": 2.591918596548182e-11
+            },
+            "maximum_velocity_component_m_s": {
+              "Ux": 0.02369707676891072,
+              "Uy": 0.08324806881236507,
+              "Uz": 0.0549170298623407
+            },
+            "zero_component_exclusion_threshold_m_s": 8.324818376230855e-12,
+            "excluded_roundoff_components": [],
+            "maximum_initial_residual_over_last20_solves": {
+              "Ux": 4.51984656440379e-11,
+              "Uy": 6.904103431949756e-11,
+              "Uz": 1.15062127160152e-11,
+              "p": 5.473082776124504e-11
+            },
+            "solver_blanket_convergence_message_present": false
+          },
+          "input_manifest_sha256": "cb937ba7d43c80426827597a7c524ed748184316c35e849f0bd5eaf757a8a027"
+        }
+      ]
+    }
+  },
+  "run_controls": {
+    "cases": [
+      "L5_G10_rpm10"
+    ],
+    "radial_counts": [
+      16
+    ],
+    "iterations": 2000,
+    "momentum_relaxation": 0.9,
+    "wedge_angle_deg": 0.125,
+    "entry_geometry": "annular_chamber",
+    "upstream_length_over_gap": 10.0,
+    "downstream_length_over_gap": 10.0,
+    "chamber_width_ratio": 5
+  },
+  "physical_leakage_prediction_validated": false,
+  "physical_rotor_qualification": false,
+  "elapsed_seconds": 72.69632038400596
+}

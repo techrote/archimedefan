@@ -1,0 +1,58 @@
+{
+  "model": "MRF_annular_frame_verification_v1",
+  "physical_config": {
+    "inner_radius_m": 0.08,
+    "outer_radius_m": 0.081,
+    "length_m": 0.006,
+    "density_kg_m3": 1.2,
+    "dynamic_viscosity_pa_s": 1.81e-05,
+    "rpm": 10,
+    "outer_rpm": 0.0,
+    "delta_pressure_pa": 0.01,
+    "cells": 8
+  },
+  "frame_rpm": 0.0,
+  "physical_wall_rpm": 10,
+  "sector_angle_deg": 60.0,
+  "radial_cells": 8,
+  "angular_cells": 64,
+  "axial_cells": 4,
+  "all_cells_in_rotating_zone": true,
+  "physical_wall_boundary_overwrite_excluded": [
+    "inner",
+    "outer"
+  ],
+  "velocity_output": "absolute Cartesian velocity",
+  "phi_output": "MRF-relative volume flux; axial normal flux equals inertial volume flux",
+  "pressure_output": "kinematic physical static pressure with arbitrary additive gauge; axial gradient represented by uniform body acceleration",
+  "physical_inputs_identical_across_frame_cases": true,
+  "solver_residual_controls": {
+    "p": 1e-09,
+    "U": 1e-09
+  },
+  "iterations_cap": 2000,
+  "forces_function_object_requested": true,
+  "not_a_blade_or_rotor_simulation": true,
+  "not_a_stability_or_safety_qualification": true,
+  "initialization": "Exact physical reference evaluated at audited executed mesh centroids; final fields come from actual solver execution",
+  "input_sha256": {
+    "0/U": "3153f0e95eb84916628534a58f038d11a2b5039411fdb0614d5417e83110fa2b",
+    "0/p": "cafe2ddccc920bb4f00fd4a69aa91bc730b5c0e1e6e28f9a9b2570c6555c51d3",
+    "constant/MRFProperties": "37696a916f90c5b5ecc78ef2f8b80bb8e9fd6c95e42137bfd76874d05b2fc923",
+    "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+    "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+    "constant/fvOptions": "3fc90f9edb44af8ae9a0de78b48ce9c97d13c4be06a7a9deb4111c770103f3b7",
+    "system/blockMeshDict": "1fc0318af9cb013b8b9aba668ec36b571c81881d3d2bca1be9d1c2b3c3c09163",
+    "system/controlDict": "8813b00a8af520085a05c77044526db2f33038a82257477941d05db0c1796362",
+    "system/fvSolution": "05707cf24d550ae099668065d84a0ab0deed43a601165ca37798d6a6e1ad6d54",
+    "system/fvSchemes": "b0a9c7216596b94860eaf1c581b4ca7808febed0aa3d7007a892fe170a2f6b95"
+  },
+  "mesh_sha256": {
+    "points": "6039e798c90bcc1cb43e7072c008159b6d144247f0bbe8fc808bc2c7e63ea529",
+    "faces": "9be3048c803be31bc46ec8d8ec4e00d83a8e9ff3863c922b041c9a19fa87432b",
+    "owner": "ac1cebb9ea4fa37ce541be19fcb8146393092622b786461332e6eb944a91fe34",
+    "neighbour": "79011590c373841d841b252b08cc00cfe043afb4b43d45ec5c5ae959c4c6f5d1",
+    "boundary": "d23659164d4231f414fe4fb3162af40086117e9b546111102b59d57d289e78f2",
+    "cellZones": "81a8c6ca5794e719a306a0209069b949c14aea918f23ee40ef2ecd4074457e61"
+  }
+}

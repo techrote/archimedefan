@@ -1,0 +1,233 @@
+{
+  "scope": "Actual axial throughflow and reversal on the z=0 vertex-ring mesh plane; no tip-leakage or reingestion identification",
+  "collector_source_sha256": "c8c76e92209ab661b675f1e19a8d556f1188cddf7a498dfcf323b28ba4375707",
+  "radial_bin_definition": "Actual face vertices between rings at 20, 78, 80 and 81 mm, with unmodified polygonal areas; not exact circular clipping",
+  "physical_fan_validated": false,
+  "spatial_solution_qualified": false,
+  "rows": [
+    {
+      "case": "banded_q0006",
+      "delivered_flow_m3_s": 0.0006,
+      "outside_tip_net_m3_s": 5.8094077301543026e-08,
+      "outside_tip_forward_m3_s": 5.8094077301543026e-08,
+      "outside_tip_reverse_m3_s": 0.0,
+      "outside_tip_net_fraction": 9.682346216923839e-05,
+      "total_flow_relative_difference": -7.255096523550719e-11,
+      "frame_flux_l1_over_delivered_flow": 0.0,
+      "receipt_sha256": "2c1c01756373207c75a49fce004739dcc57dc4fac2cc2b507a9984eb916543e7",
+      "actual_plane_faces_sha256": "7c2f3173b7f93423c719030deef21077efbc2ba6204baaeaf5f95bb13868366e",
+      "radial_bins": {
+        "blade_passage": {
+          "vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "face_count": 528,
+          "actual_axial_area_m2": 0.01699590835092593,
+          "net_axial_volume_flux_m3_s": 0.0005999419058791678,
+          "forward_axial_volume_flux_m3_s": 0.0005999419058791678,
+          "reverse_axial_volume_flux_m3_s": 0.0,
+          "net_fraction_of_delivered_flow": 0.9999031764652797,
+          "reverse_fraction_of_absolute_flux": 0.0,
+          "area_mean_phi_normal_speed_m_s": 0.03529919634136431
+        },
+        "tip_to_ring_outer": {
+          "vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "face_count": 0,
+          "actual_axial_area_m2": 0,
+          "net_axial_volume_flux_m3_s": 0.0,
+          "forward_axial_volume_flux_m3_s": 0.0,
+          "reverse_axial_volume_flux_m3_s": 0.0,
+          "net_fraction_of_delivered_flow": 0.0,
+          "reverse_fraction_of_absolute_flux": null,
+          "area_mean_phi_normal_speed_m_s": null
+        },
+        "ring_outer_to_housing": {
+          "vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "face_count": 96,
+          "actual_axial_area_m2": 0.0005056169379299729,
+          "net_axial_volume_flux_m3_s": 5.8094077301543026e-08,
+          "forward_axial_volume_flux_m3_s": 5.8094077301543026e-08,
+          "reverse_axial_volume_flux_m3_s": 0.0,
+          "net_fraction_of_delivered_flow": 9.682346216923839e-05,
+          "reverse_fraction_of_absolute_flux": 0.0,
+          "area_mean_phi_normal_speed_m_s": 0.00011489741134738046
+        }
+      }
+    },
+    {
+      "case": "free_q0006",
+      "delivered_flow_m3_s": 0.0006,
+      "outside_tip_net_m3_s": 1.1103362957969356e-05,
+      "outside_tip_forward_m3_s": 1.111415419439319e-05,
+      "outside_tip_reverse_m3_s": 1.0791236423831619e-08,
+      "outside_tip_net_fraction": 0.01850560492994893,
+      "total_flow_relative_difference": -7.242362265458269e-11,
+      "frame_flux_l1_over_delivered_flow": 0.0,
+      "receipt_sha256": "32a894f9db074a2a4fc0dc9092091a2a36aa641be50fb9f3e82931c47e0a9ea4",
+      "actual_plane_faces_sha256": "dccea9c5e335fcd302cba0ab3f6eac200585aa8325fc2450de4bd9d9ffed8fb9",
+      "radial_bins": {
+        "blade_passage": {
+          "vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "face_count": 528,
+          "actual_axial_area_m2": 0.01699590835092593,
+          "net_axial_volume_flux_m3_s": 0.0005888966369985765,
+          "forward_axial_volume_flux_m3_s": 0.0005888966369985765,
+          "reverse_axial_volume_flux_m3_s": 0.0,
+          "net_fraction_of_delivered_flow": 0.9814943949976276,
+          "reverse_fraction_of_absolute_flux": 0.0,
+          "area_mean_phi_normal_speed_m_s": 0.03464931822643617
+        },
+        "tip_to_ring_outer": {
+          "vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "face_count": 192,
+          "actual_axial_area_m2": 0.0009923914854094277,
+          "net_axial_volume_flux_m3_s": 9.736162521920065e-06,
+          "forward_axial_volume_flux_m3_s": 9.743775303146414e-06,
+          "reverse_axial_volume_flux_m3_s": 7.612781226347463e-09,
+          "net_fraction_of_delivered_flow": 0.016226937536533443,
+          "reverse_fraction_of_absolute_flux": 0.0007806869299507672,
+          "area_mean_phi_normal_speed_m_s": 0.009810808199249359
+        },
+        "ring_outer_to_housing": {
+          "vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "face_count": 96,
+          "actual_axial_area_m2": 0.0005056169379299729,
+          "net_axial_volume_flux_m3_s": 1.367200436049292e-06,
+          "forward_axial_volume_flux_m3_s": 1.3703788912467759e-06,
+          "reverse_axial_volume_flux_m3_s": 3.1784551974841574e-09,
+          "net_fraction_of_delivered_flow": 0.0022786673934154867,
+          "reverse_fraction_of_absolute_flux": 0.002314031667998611,
+          "area_mean_phi_normal_speed_m_s": 0.0027040241999144554
+        }
+      }
+    },
+    {
+      "case": "banded_q0001",
+      "delivered_flow_m3_s": 0.0001,
+      "outside_tip_net_m3_s": -4.728868711366978e-08,
+      "outside_tip_forward_m3_s": 0.0,
+      "outside_tip_reverse_m3_s": 4.728868711366978e-08,
+      "outside_tip_net_fraction": -0.00047288687113669777,
+      "total_flow_relative_difference": -4.447672230512012e-10,
+      "frame_flux_l1_over_delivered_flow": 0.0,
+      "receipt_sha256": "65eddeb9a0fde46c12370cc747af57a3607c770be847a66a8e5623850d7125f1",
+      "actual_plane_faces_sha256": "b87e77e673cb1bc4a5c2b0efdc6667062b3c326a4549f785330e30cc10ca5b53",
+      "radial_bins": {
+        "blade_passage": {
+          "vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "face_count": 528,
+          "actual_axial_area_m2": 0.01699590835092593,
+          "net_axial_volume_flux_m3_s": 0.00010004728864263695,
+          "forward_axial_volume_flux_m3_s": 0.00010729138546764123,
+          "reverse_axial_volume_flux_m3_s": 7.2440968250042915e-06,
+          "net_fraction_of_delivered_flow": 1.0004728864263694,
+          "reverse_fraction_of_absolute_flux": 0.06324762143573254,
+          "area_mean_phi_normal_speed_m_s": 0.005886551432079616
+        },
+        "tip_to_ring_outer": {
+          "vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "face_count": 0,
+          "actual_axial_area_m2": 0,
+          "net_axial_volume_flux_m3_s": 0.0,
+          "forward_axial_volume_flux_m3_s": 0.0,
+          "reverse_axial_volume_flux_m3_s": 0.0,
+          "net_fraction_of_delivered_flow": 0.0,
+          "reverse_fraction_of_absolute_flux": null,
+          "area_mean_phi_normal_speed_m_s": null
+        },
+        "ring_outer_to_housing": {
+          "vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "face_count": 96,
+          "actual_axial_area_m2": 0.0005056169379299729,
+          "net_axial_volume_flux_m3_s": -4.728868711366978e-08,
+          "forward_axial_volume_flux_m3_s": 0.0,
+          "reverse_axial_volume_flux_m3_s": 4.728868711366978e-08,
+          "net_fraction_of_delivered_flow": -0.00047288687113669777,
+          "reverse_fraction_of_absolute_flux": 1.0,
+          "area_mean_phi_normal_speed_m_s": -9.352670681340819e-05
+        }
+      }
+    },
+    {
+      "case": "free_q0001",
+      "delivered_flow_m3_s": 0.0001,
+      "outside_tip_net_m3_s": 1.4992613029750944e-06,
+      "outside_tip_forward_m3_s": 2.7987566878831855e-06,
+      "outside_tip_reverse_m3_s": 1.2994953849080909e-06,
+      "outside_tip_net_fraction": 0.014992613029750943,
+      "total_flow_relative_difference": -4.43627468094121e-10,
+      "frame_flux_l1_over_delivered_flow": 0.0,
+      "receipt_sha256": "5360f72423729e3d936ce1072050de6d2e4a46e59a5eec47e7ff72687f1f2b43",
+      "actual_plane_faces_sha256": "deb74246470b2129eb716cb084c3cc6f2fba811b878c63a594048cf290d332d1",
+      "radial_bins": {
+        "blade_passage": {
+          "vertex_ring_edges_m": [
+            0.02,
+            0.078
+          ],
+          "face_count": 528,
+          "actual_axial_area_m2": 0.01699590835092593,
+          "net_axial_volume_flux_m3_s": 9.850073865266217e-05,
+          "forward_axial_volume_flux_m3_s": 0.00010897769293817881,
+          "reverse_axial_volume_flux_m3_s": 1.0476954285516647e-05,
+          "net_fraction_of_delivered_flow": 0.9850073865266217,
+          "reverse_fraction_of_absolute_flux": 0.08770654410704584,
+          "area_mean_phi_normal_speed_m_s": 0.005795556002000675
+        },
+        "tip_to_ring_outer": {
+          "vertex_ring_edges_m": [
+            0.078,
+            0.08
+          ],
+          "face_count": 192,
+          "actual_axial_area_m2": 0.0009923914854094277,
+          "net_axial_volume_flux_m3_s": 1.4413195339795749e-06,
+          "forward_axial_volume_flux_m3_s": 2.4400145824446725e-06,
+          "reverse_axial_volume_flux_m3_s": 9.986950484650974e-07,
+          "net_fraction_of_delivered_flow": 0.014413195339795747,
+          "reverse_fraction_of_absolute_flux": 0.2904272694292235,
+          "area_mean_phi_normal_speed_m_s": 0.0014523699116432203
+        },
+        "ring_outer_to_housing": {
+          "vertex_ring_edges_m": [
+            0.08,
+            0.081
+          ],
+          "face_count": 96,
+          "actual_axial_area_m2": 0.0005056169379299729,
+          "net_axial_volume_flux_m3_s": 5.7941768995519586e-08,
+          "forward_axial_volume_flux_m3_s": 3.58742105438513e-07,
+          "reverse_axial_volume_flux_m3_s": 3.0080033644299346e-07,
+          "net_fraction_of_delivered_flow": 0.0005794176899551959,
+          "reverse_fraction_of_absolute_flux": 0.45607426807119006,
+          "area_mean_phi_normal_speed_m_s": 0.00011459617874499375
+        }
+      }
+    }
+  ]
+}

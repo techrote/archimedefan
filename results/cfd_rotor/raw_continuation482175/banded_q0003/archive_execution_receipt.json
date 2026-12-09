@@ -1,0 +1,20 @@
+{
+  "status": "archive_integrity_pass",
+  "label": "rotor-continuation482175-banded-Q0.0003",
+  "archive_bytes": 42961607,
+  "archive_sha256": "a4e87ecdec0d16a9b22759cdc72333ff3eaecf63392fa868a84528a5269b2d12",
+  "manifest_sha256": "8e51006d3fc147a6b720e708d9b1b441c77d0902b25e76f74329c52626b27d35",
+  "member_count": 99,
+  "segments": 7,
+  "source_tree_before_after_identical": true,
+  "zip_crcs_and_member_hashes_match": true,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/continuation_archives/banded_q0003/verified-reassembly.zip",
+    "bytes": 42961607,
+    "sha256": "a4e87ecdec0d16a9b22759cdc72333ff3eaecf63392fa868a84528a5269b2d12"
+  },
+  "temporary_reassembly_removed_after_verification": true,
+  "original_numerical_status_modified": false,
+  "flow_solver_executed_by_archiver": false
+}

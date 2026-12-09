@@ -1,0 +1,152 @@
+{
+  "checkpoint": "4bff770dca3f7e29b63024edfdf1938217541a65",
+  "workflow_run": 48204508858,
+  "url": "https://github.com/techrote/archimedefan/actions/runs/48204508858",
+  "all_jobs_success": true,
+  "numerical_tests": 186,
+  "jobs": [
+    {
+      "id": 147964865335,
+      "name": "Browser laboratory (Chromium and Firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48204508858/job/147964865335",
+      "completed_at": "2026-12-09T01:26:07Z"
+    },
+    {
+      "id": 147964865645,
+      "name": "Independent OpenFOAM annular benchmark",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48204508858/job/147964865645",
+      "completed_at": "2026-12-09T01:25:24Z"
+    },
+    {
+      "id": 147964865702,
+      "name": "Numerical methods (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48204508858/job/147964865702",
+      "completed_at": "2026-12-09T01:25:39Z"
+    },
+    {
+      "id": 147964865872,
+      "name": "Numerical methods (windows-2022)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48204508858/job/147964865872",
+      "completed_at": "2026-12-09T01:26:28Z"
+    },
+    {
+      "id": 147964865888,
+      "name": "Fused CAD qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65",
+      "html_url": "https://github.com/techrote/archimedefan/actions/runs/48204508858/job/147964865888",
+      "completed_at": "2026-12-09T01:26:03Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16238165177,
+      "name": "openfoam-evidence-4bff770dca3f7e29b63024edfdf1938217541a65",
+      "size_in_bytes": 4352176,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16238165177",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16238165177/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:25:20Z",
+      "expires_at": "2027-01-08T01:25:18Z",
+      "updated_at": "2026-12-09T01:25:20Z",
+      "digest": "sha256:3e96bbf2cf2430605ed1dbcaf379f9e899aa4e564c42ff766620a92f71f4f43d",
+      "workflow_run": {
+        "id": 48204508858,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65"
+      }
+    },
+    {
+      "id": 16237831036,
+      "name": "browser-evidence-4bff770dca3f7e29b63024edfdf1938217541a65",
+      "size_in_bytes": 8347345,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237831036",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237831036/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:26:05Z",
+      "expires_at": "2027-01-08T01:26:04Z",
+      "updated_at": "2026-12-09T01:26:05Z",
+      "digest": "sha256:9cff1d27c33f5ccd14a3c15a857c1b963ee35d8505491d20cb0ba6535274f714",
+      "workflow_run": {
+        "id": 48204508858,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65"
+      }
+    },
+    {
+      "id": 16237746194,
+      "name": "geometry-evidence-4bff770dca3f7e29b63024edfdf1938217541a65",
+      "size_in_bytes": 38173187,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237746194",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237746194/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:26:01Z",
+      "expires_at": "2027-01-08T01:25:58Z",
+      "updated_at": "2026-12-09T01:26:01Z",
+      "digest": "sha256:3a0e14a000df37e24f4b6d51a9b3c789f457420878accdb9bdc63bd2469798e7",
+      "workflow_run": {
+        "id": 48204508858,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65"
+      }
+    },
+    {
+      "id": 16237439451,
+      "name": "numerical-evidence-ubuntu-24.04-4bff770dca3f7e29b63024edfdf1938217541a65",
+      "size_in_bytes": 13233303,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237439451",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237439451/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:25:36Z",
+      "expires_at": "2027-01-08T01:25:33Z",
+      "updated_at": "2026-12-09T01:25:36Z",
+      "digest": "sha256:810a153432fd7af13ace5c6b8e5b2fcf74e300c898b2dc1163cf300033a5123f",
+      "workflow_run": {
+        "id": 48204508858,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65"
+      }
+    },
+    {
+      "id": 16237424725,
+      "name": "numerical-evidence-windows-2022-4bff770dca3f7e29b63024edfdf1938217541a65",
+      "size_in_bytes": 13055054,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237424725",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16237424725/zip",
+      "expired": false,
+      "created_at": "2026-12-09T01:26:22Z",
+      "expires_at": "2027-01-08T01:26:21Z",
+      "updated_at": "2026-12-09T01:26:22Z",
+      "digest": "sha256:8a03f422c08145dacfd449c77fcfc452e41df0749ce451ce9609365b7f8bd698",
+      "workflow_run": {
+        "id": 48204508858,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "4bff770dca3f7e29b63024edfdf1938217541a65"
+      }
+    }
+  ],
+  "scope": "Exact-checkpoint cross-platform/source/CAD/browser/base-annulus qualification. Does not certify a rotor or establish physical aerodynamic performance."
+}

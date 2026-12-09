@@ -1,0 +1,802 @@
+{
+  "data_kind": "executed_independent_original_low_flow_audit_collection",
+  "recorded_at_utc": "2026-12-09T03:07:43.726300+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "audit_openfoam_rotor_terminals.py": "9d7ff13770eba9111d6d0a9eff42030777eb8f3d5fd8d2fc8c49955e9adf873b",
+    "audit_openfoam_evidence.py": "e908cea8ec21286204c7ef720a7f4c93192cf0640f7e86757daa1fce4cddc3a6",
+    "audit_openfoam_entry_evidence.py": "132c27aa11c6b9752e1329206116fe4e44a6237196e3edd35448c5786ac63047"
+  },
+  "mesh_reduction": "Planar terminal polygons only, using independent shoelace centroids/areas. No helical cell-centroid reconstruction.",
+  "combined_read_only_receipts_sha256": {
+    "rotor_lowq_banded_0001_audit.json": "a1cec535c4d89b39e4ea0f605cff0a58cca0b11a9670052f5637e0b5e727ae86",
+    "rotor_lowq_banded_0003_audit.json": "a58439c97997750a9db6e9221d9db0f70a24a2047c9fe0661536ac94631508ad",
+    "rotor_lowq_free_audit.json": "8a4359da6f753c199a486ef18956f7fc2ff8c0a006b926d0ec7286d79cd6ae56"
+  },
+  "cases": [
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/banded_q0001/extracted/artifacts/rotor/flow",
+      "mesh_cells": 85416,
+      "signed_omega_rad_s": -1.0471975511965976,
+      "all_input_and_mesh_hashes_match": true,
+      "original_execution_receipt_status": "executed_criteria_not_met",
+      "terminal_states": [
+        {
+          "iteration": 1900.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.0006902329329227627,
+              "flux_weighted_static_pressure_pa": -0.0006902452266415389,
+              "outward_volume_flux_m3_s": -0.00010000000000000002,
+              "outward_pressure_work_w": 6.902452266415391e-08,
+              "outward_kinetic_power_w": -2.8228622014256307e-09,
+              "outward_kinetic_components_w": {
+                "axial": -2.8228622014256307e-09,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -2.8228622014256307e-09,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.085707709287426e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 9.999999987428152e-05,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 2.4096625657197942e-09,
+              "outward_kinetic_components_w": {
+                "axial": 2.211155756882026e-09,
+                "swirl": 1.970497268889731e-10,
+                "radial": 1.4570819487954487e-12
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 2.4090560134007068e-09,
+              "outward_angular_momentum_flux_nm": -8.830013320380906e-09,
+              "U_dot_Sf_minus_phi_relative_l1": 0.00044763686629084386,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.0006902329329227627,
+          "flux_weighted_static_to_static_rise_pa": 0.0006902452266415389,
+          "net_outward_pressure_work_w": 6.902452266415391e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 6.902329320550124e-08,
+          "net_outward_kinetic_power_w": -4.1319963570583643e-10,
+          "cell_flux_l1_over_terminal_sector_flow": 1.066549624852772e-09,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 9.761820910262444e-11,
+          "field_sha256": {
+            "U": "760615d6ecaf1af41c61602d1fbce72ebfc71086aaa3a8a49454bc4a34bf51c4",
+            "p": "7ae5ed271ffc2d7d19de398cbbe5d5eab5495e3350092531f4fc8f9ba80a1698",
+            "phi": "750b11f9ffddca76b98e765dad9407f911edb1847c3a12b3ff0a64c1f0b9a84a"
+          }
+        },
+        {
+          "iteration": 2000.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.000690228457850197,
+              "flux_weighted_static_pressure_pa": -0.0006902407515916606,
+              "outward_volume_flux_m3_s": -0.00010000000000000002,
+              "outward_pressure_work_w": 6.902407515916607e-08,
+              "outward_kinetic_power_w": -2.8228622014256307e-09,
+              "outward_kinetic_components_w": {
+                "axial": -2.8228622014256307e-09,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -2.8228622014256307e-09,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.085707709287426e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 9.999999990015076e-05,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 2.409668895791458e-09,
+              "outward_kinetic_components_w": {
+                "axial": 2.210731784782434e-09,
+                "swirl": 1.9746569328458498e-10,
+                "radial": 1.4714177244387205e-12
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 2.409060496505835e-09,
+              "outward_angular_momentum_flux_nm": -8.83977057236334e-09,
+              "U_dot_Sf_minus_phi_relative_l1": 0.0004497571734358242,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.000690228457850197,
+          "flux_weighted_static_to_static_rise_pa": 0.0006902407515916606,
+          "net_outward_pressure_work_w": 6.902407515916607e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 6.902284571610091e-08,
+          "net_outward_kinetic_power_w": -4.1319330563417253e-10,
+          "cell_flux_l1_over_terminal_sector_flow": 1.0542783932339597e-09,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 1.6107350905717637e-10,
+          "field_sha256": {
+            "U": "b46611f34dc1501112aa22f75f026c4ffa900e07465d4d19628a4c78555a3e4b",
+            "p": "0805bfcbb6937de1f27677c71a74cc49dfe714f4b4a2451a138c10832296aa66",
+            "phi": "69a37f0269b55625393e61e571251ab5f8dd950d72f2952eb6a1a6115a5b703c"
+          }
+        }
+      ],
+      "metrics": {
+        "velocity_l2_relative_change": 3.0110735895193115e-05,
+        "velocity_linf_relative_change": 3.912645089891266e-05,
+        "pressure_change_over_dynamic_scale": 9.065712384806134e-06,
+        "terminal_pressure_rise_change_over_dynamic_scale": 1.1178985435132188e-06,
+        "delivered_flow_relative_error": 9.984925108952325e-10,
+        "outlet_reverse_flow_fraction": 0.0,
+        "cellwise_relative_flux_l1": 1.0542783932339597e-09
+      },
+      "criteria_from_original_manifest": {
+        "significant_component_initial_residual_max": 1e-07,
+        "pressure_initial_residual_max": 1e-07,
+        "velocity_l2_relative_change_max": 1e-05,
+        "velocity_linf_relative_change_max": 1e-05,
+        "pressure_change_over_dynamic_scale_max": 0.0001,
+        "terminal_pressure_rise_change_over_dynamic_scale_max": 0.0001,
+        "minimum_snapshot_iteration_separation": 100,
+        "cellwise_relative_flux_l1_max": 1e-06,
+        "delivered_flow_relative_error_max": 1e-06,
+        "outlet_reverse_flow_fraction_max": 0.0001
+      },
+      "independent_iteration_checks": {
+        "velocity_l2_relative_change": false,
+        "velocity_linf_relative_change": false,
+        "pressure_change_over_dynamic_scale": true,
+        "terminal_pressure_rise_change_over_dynamic_scale": true,
+        "delivered_flow_relative_error": true,
+        "outlet_reverse_flow_fraction": true,
+        "cellwise_relative_flux_l1": true,
+        "pressure_residual": false,
+        "significant_velocity_residuals": false
+      },
+      "all_original_iteration_checks_pass": false,
+      "maximum_residual_last20": {
+        "Ux": 1.143285483092795e-07,
+        "Uy": 5.696857449495327e-08,
+        "Uz": 5.24559370194391e-08,
+        "p": 2.298250122287408e-07
+      },
+      "significant_components": [
+        "Ux",
+        "Uy",
+        "Uz"
+      ],
+      "gap_geometry_gate_pass": false,
+      "gap_geometry_relative_bound": 0.04038486675977948,
+      "source_case_evidence_sha256": {
+        "case_manifest.json": "f70827eceaca2eb7e84f731ede0f72c6fa0b83753b554d83b174e1501879a0dc",
+        "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+        "rotor_study.json": "009b791aacb4728c85c6776c03013763b75fe36a062ecb1dee06fdc28bf17b38",
+        "log.simpleFoam": "395d0f7d87e1f69cb2c546d1819b9189db4aeb6694d98e3d8600a8abf02bafca",
+        "constant/polyMesh/boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+        "constant/polyMesh/cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+        "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+        "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+        "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+        "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+        "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+        "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+      },
+      "pressure_scope": "Declared terminal area-mean static-to-static pressure including duct losses; no standardized fan-static measurement or model-station equivalence is established.",
+      "energy_ledger_complete": false,
+      "shaft_power_or_efficiency_inferred": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false,
+      "pressure_boundary_evaluation": "Only the declared zeroGradient inlet pressure condition is evaluated as p_face=p_owner using actual addressing. No generic missing-value fallback is used; original files are unchanged."
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/banded_q0003/extracted/artifacts/rotor/flow",
+      "mesh_cells": 85416,
+      "signed_omega_rad_s": -1.0471975511965976,
+      "all_input_and_mesh_hashes_match": true,
+      "original_execution_receipt_status": "executed_criteria_not_met",
+      "terminal_states": [
+        {
+          "iteration": 1900.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": 0.0003408415259250715,
+              "flux_weighted_static_pressure_pa": 0.00034082369223281287,
+              "outward_volume_flux_m3_s": -0.00030000000000000003,
+              "outward_pressure_work_w": -1.0224710766984389e-07,
+              "outward_kinetic_power_w": -7.621727943849213e-08,
+              "outward_kinetic_components_w": {
+                "axial": -7.621727943849213e-08,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -7.621727943849212e-08,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.0854885064250995e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 0.0002999999999095896,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 6.350966668488473e-08,
+              "outward_kinetic_components_w": {
+                "axial": 5.474585920497995e-08,
+                "swirl": 8.353087701540704e-09,
+                "radial": 4.1071977836404267e-10
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 6.348912016733156e-08,
+              "outward_angular_momentum_flux_nm": -1.055284828278339e-07,
+              "U_dot_Sf_minus_phi_relative_l1": 0.0013768229579321407,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": -0.0003408415259250715,
+          "flux_weighted_static_to_static_rise_pa": -0.00034082369223281287,
+          "net_outward_pressure_work_w": -1.0224710766984389e-07,
+          "outlet_Q_times_area_mean_static_rise_w": -1.0225245774670582e-07,
+          "net_outward_kinetic_power_w": -1.2707612753607403e-08,
+          "cell_flux_l1_over_terminal_sector_flow": 5.335429150140523e-10,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 8.515342907457858e-11,
+          "field_sha256": {
+            "U": "73ad639cf70b64eaf478eb38b4844950d5600c2eba0fb7d73c6e91f8b5aa68c9",
+            "p": "f90edb3d4623318317d399fe2ebbc657ec19afdd5caadb362c0c765defa20f96",
+            "phi": "2e710c3229fbf0799832c31191d8a289f3a801f86149b639db9cf6fe9453ff56"
+          }
+        },
+        {
+          "iteration": 2000.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": 0.00034083472685958227,
+              "flux_weighted_static_pressure_pa": 0.00034081689316689935,
+              "outward_volume_flux_m3_s": -0.00030000000000000003,
+              "outward_pressure_work_w": -1.0224506795006982e-07,
+              "outward_kinetic_power_w": -7.621727943849213e-08,
+              "outward_kinetic_components_w": {
+                "axial": -7.621727943849213e-08,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -7.621727943849212e-08,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.0854885064250995e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 0.00029999999988839654,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 6.351078992181559e-08,
+              "outward_kinetic_components_w": {
+                "axial": 5.4744862085700326e-08,
+                "swirl": 8.354922947849683e-09,
+                "radial": 4.1100488826556934e-10
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 6.34902485029053e-08,
+              "outward_angular_momentum_flux_nm": -1.0554145067065539e-07,
+              "U_dot_Sf_minus_phi_relative_l1": 0.001377291702819956,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": -0.00034083472685958227,
+          "flux_weighted_static_to_static_rise_pa": -0.00034081689316689935,
+          "net_outward_pressure_work_w": -1.0224506795006982e-07,
+          "outlet_Q_times_area_mean_static_rise_w": -1.0225041801983635e-07,
+          "net_outward_kinetic_power_w": -1.270648951667654e-08,
+          "cell_flux_l1_over_terminal_sector_flow": 4.076632797205076e-10,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 1.4510136726683914e-11,
+          "field_sha256": {
+            "U": "88b0ebbefd3a067a386fb46d454db67e1c0e336b7f567d37be2bccc84a9f6ca1",
+            "p": "74a9340afa0fc0c51ec8150e68d3065452ab525bd267931fdd59f2037eda1220",
+            "phi": "56e8e5c662e221e2afa022374f49fb4905c9d820011c847dc805b76d87c29bb9"
+          }
+        }
+      ],
+      "metrics": {
+        "velocity_l2_relative_change": 2.1883411505746152e-05,
+        "velocity_linf_relative_change": 3.766150192453513e-05,
+        "pressure_change_over_dynamic_scale": 2.4953229705733052e-05,
+        "terminal_pressure_rise_change_over_dynamic_scale": 1.6984451751217068e-06,
+        "delivered_flow_relative_error": 3.7201142166765067e-10,
+        "outlet_reverse_flow_fraction": 0.0,
+        "cellwise_relative_flux_l1": 4.076632797205076e-10
+      },
+      "criteria_from_original_manifest": {
+        "significant_component_initial_residual_max": 1e-07,
+        "pressure_initial_residual_max": 1e-07,
+        "velocity_l2_relative_change_max": 1e-05,
+        "velocity_linf_relative_change_max": 1e-05,
+        "pressure_change_over_dynamic_scale_max": 0.0001,
+        "terminal_pressure_rise_change_over_dynamic_scale_max": 0.0001,
+        "minimum_snapshot_iteration_separation": 100,
+        "cellwise_relative_flux_l1_max": 1e-06,
+        "delivered_flow_relative_error_max": 1e-06,
+        "outlet_reverse_flow_fraction_max": 0.0001
+      },
+      "independent_iteration_checks": {
+        "velocity_l2_relative_change": false,
+        "velocity_linf_relative_change": false,
+        "pressure_change_over_dynamic_scale": true,
+        "terminal_pressure_rise_change_over_dynamic_scale": true,
+        "delivered_flow_relative_error": true,
+        "outlet_reverse_flow_fraction": true,
+        "cellwise_relative_flux_l1": true,
+        "pressure_residual": false,
+        "significant_velocity_residuals": false
+      },
+      "all_original_iteration_checks_pass": false,
+      "maximum_residual_last20": {
+        "Ux": 1.531522225651023e-07,
+        "Uy": 8.484848740722653e-08,
+        "Uz": 1.092166195301789e-07,
+        "p": 3.731072420555189e-07
+      },
+      "significant_components": [
+        "Ux",
+        "Uy",
+        "Uz"
+      ],
+      "gap_geometry_gate_pass": false,
+      "gap_geometry_relative_bound": 0.04038486675977948,
+      "source_case_evidence_sha256": {
+        "case_manifest.json": "cb5e66367525013adf1ec4b4d16c49370dc27ec05a2db89c1a36c2d3f9792541",
+        "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+        "rotor_study.json": "80f8a7427255bce4bf7252d7f9abff1d1f6a2a3b60eff45fdcd857c1c0857554",
+        "log.simpleFoam": "ad1209e3da7b4f66c28cf58c3d47fa644a959ef89810adbbfc5db506f8aa90d1",
+        "constant/polyMesh/boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+        "constant/polyMesh/cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+        "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+        "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+        "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+        "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+        "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+        "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+      },
+      "pressure_scope": "Declared terminal area-mean static-to-static pressure including duct losses; no standardized fan-static measurement or model-station equivalence is established.",
+      "energy_ledger_complete": false,
+      "shaft_power_or_efficiency_inferred": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false,
+      "pressure_boundary_evaluation": "Only the declared zeroGradient inlet pressure condition is evaluated as p_face=p_owner using actual addressing. No generic missing-value fallback is used; original files are unchanged."
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/free_q0001/extracted/artifacts/rotor/flow",
+      "mesh_cells": 91560,
+      "signed_omega_rad_s": -1.0471975511965976,
+      "all_input_and_mesh_hashes_match": true,
+      "original_execution_receipt_status": "executed_criteria_not_met",
+      "terminal_states": [
+        {
+          "iteration": 1900.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.000973745040369017,
+              "flux_weighted_static_pressure_pa": -0.0009737552012594865,
+              "outward_volume_flux_m3_s": -0.00010000000000000002,
+              "outward_pressure_work_w": 9.737552012594867e-08,
+              "outward_kinetic_power_w": -2.8228622014256307e-09,
+              "outward_kinetic_components_w": {
+                "axial": -2.8228622014256307e-09,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -2.8228622014256307e-09,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.085707709287426e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 9.999999985643865e-05,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 2.394929831630394e-09,
+              "outward_kinetic_components_w": {
+                "axial": 2.0850281065752835e-09,
+                "swirl": 3.0477955973956923e-10,
+                "radial": 5.1221653155402966e-12
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 2.3944539690851447e-09,
+              "outward_angular_momentum_flux_nm": -1.1366320325752335e-08,
+              "U_dot_Sf_minus_phi_relative_l1": 0.0008570779709074234,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.000973745040369017,
+          "flux_weighted_static_to_static_rise_pa": 0.0009737552012594865,
+          "net_outward_pressure_work_w": 9.737552012594867e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 9.737450389710954e-08,
+          "net_outward_kinetic_power_w": -4.279323697952366e-10,
+          "cell_flux_l1_over_terminal_sector_flow": 1.4005380512436855e-09,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 2.760466575032307e-10,
+          "field_sha256": {
+            "U": "502660348115b603e73cc5bc5bf0f1a95428cb9b2a38e6ddd24216fe5fc2a7a1",
+            "p": "f23bf5620f2741ea5a080a6902784c650859e205e0b9fe72f1b7fbb2a860cff0",
+            "phi": "e5ebb3166d350a9f798b52bae183fcda703954b2beed2e5ca7b12c001d0148e4"
+          }
+        },
+        {
+          "iteration": 2000.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.0009737378098368599,
+              "flux_weighted_static_pressure_pa": -0.0009737479707360208,
+              "outward_volume_flux_m3_s": -0.00010000000000000002,
+              "outward_pressure_work_w": 9.737479707360211e-08,
+              "outward_kinetic_power_w": -2.8228622014256307e-09,
+              "outward_kinetic_components_w": {
+                "axial": -2.8228622014256307e-09,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -2.8228622014256307e-09,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.085707709287426e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 9.99999998683318e-05,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 2.3951172918569527e-09,
+              "outward_kinetic_components_w": {
+                "axial": 2.084725535571789e-09,
+                "swirl": 3.052327341077174e-10,
+                "radial": 5.159022177446414e-12
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 2.394642097104244e-09,
+              "outward_angular_momentum_flux_nm": -1.1376128913574916e-08,
+              "U_dot_Sf_minus_phi_relative_l1": 0.0008601319396549258,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.0009737378098368599,
+          "flux_weighted_static_to_static_rise_pa": 0.0009737479707360208,
+          "net_outward_pressure_work_w": 9.737479707360211e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 9.737378085547569e-08,
+          "net_outward_kinetic_power_w": -4.27744909568678e-10,
+          "cell_flux_l1_over_terminal_sector_flow": 8.463164573865384e-10,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 1.5711633557290173e-10,
+          "field_sha256": {
+            "U": "788884871463e689e80858e8b57c2ff2acbbeeca4360b0573c120b6728bbe818",
+            "p": "0c594983b0432a136c04937a7ef0aa2a8af7765c967f544ab224249c6c99edfc",
+            "phi": "8a0368e4217217097d0db61f593b5bda080bc926a1f15c3fcded2c08e2723dc2"
+          }
+        }
+      ],
+      "metrics": {
+        "velocity_l2_relative_change": 3.324513856396465e-05,
+        "velocity_linf_relative_change": 6.174640276431745e-05,
+        "pressure_change_over_dynamic_scale": 1.1181470257057499e-05,
+        "terminal_pressure_rise_change_over_dynamic_scale": 1.8062279993028458e-06,
+        "delivered_flow_relative_error": 1.316682096685895e-09,
+        "outlet_reverse_flow_fraction": 0.0,
+        "cellwise_relative_flux_l1": 8.463164573865384e-10
+      },
+      "criteria_from_original_manifest": {
+        "significant_component_initial_residual_max": 1e-07,
+        "pressure_initial_residual_max": 1e-07,
+        "velocity_l2_relative_change_max": 1e-05,
+        "velocity_linf_relative_change_max": 1e-05,
+        "pressure_change_over_dynamic_scale_max": 0.0001,
+        "terminal_pressure_rise_change_over_dynamic_scale_max": 0.0001,
+        "minimum_snapshot_iteration_separation": 100,
+        "cellwise_relative_flux_l1_max": 1e-06,
+        "delivered_flow_relative_error_max": 1e-06,
+        "outlet_reverse_flow_fraction_max": 0.0001
+      },
+      "independent_iteration_checks": {
+        "velocity_l2_relative_change": false,
+        "velocity_linf_relative_change": false,
+        "pressure_change_over_dynamic_scale": true,
+        "terminal_pressure_rise_change_over_dynamic_scale": true,
+        "delivered_flow_relative_error": true,
+        "outlet_reverse_flow_fraction": true,
+        "cellwise_relative_flux_l1": true,
+        "pressure_residual": false,
+        "significant_velocity_residuals": false
+      },
+      "all_original_iteration_checks_pass": false,
+      "maximum_residual_last20": {
+        "Ux": 1.193208742598032e-07,
+        "Uy": 6.151761792520077e-08,
+        "Uz": 6.594949050192231e-08,
+        "p": 2.892946372415458e-07
+      },
+      "significant_components": [
+        "Ux",
+        "Uy",
+        "Uz"
+      ],
+      "gap_geometry_gate_pass": false,
+      "gap_geometry_relative_bound": 0.013461622253259864,
+      "source_case_evidence_sha256": {
+        "case_manifest.json": "72029afeec2a767d9f1f7bbdc1e64efeed95609f37e3144b8924e0332a1b3526",
+        "mesh_manifest.json": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54",
+        "rotor_study.json": "6f40098535892575eb489510e0c2cae41c1c664280b52a0b61fbaf98a9944be1",
+        "log.simpleFoam": "3e01c964c36f3a3d9ebb85343d8de4354738c527513d4c9bbd50824c510aa7cc",
+        "constant/polyMesh/boundary": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca",
+        "constant/polyMesh/cellZones": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0",
+        "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+        "constant/polyMesh/faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+        "constant/polyMesh/neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084",
+        "constant/polyMesh/owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+        "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+        "constant/polyMesh/points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+      },
+      "pressure_scope": "Declared terminal area-mean static-to-static pressure including duct losses; no standardized fan-static measurement or model-station equivalence is established.",
+      "energy_ledger_complete": false,
+      "shaft_power_or_efficiency_inferred": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false,
+      "pressure_boundary_evaluation": "Only the declared zeroGradient inlet pressure condition is evaluated as p_face=p_owner using actual addressing. No generic missing-value fallback is used; original files are unchanged."
+    },
+    {
+      "case": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/free_q0003/extracted/artifacts/rotor/flow",
+      "mesh_cells": 91560,
+      "signed_omega_rad_s": -1.0471975511965976,
+      "all_input_and_mesh_hashes_match": true,
+      "original_execution_receipt_status": "executed_criteria_not_met",
+      "terminal_states": [
+        {
+          "iteration": 1900.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.00011953223554262423,
+              "flux_weighted_static_pressure_pa": -0.00011955002653360423,
+              "outward_volume_flux_m3_s": -0.00030000000000000003,
+              "outward_pressure_work_w": 3.5865007960081276e-08,
+              "outward_kinetic_power_w": -7.621727943849213e-08,
+              "outward_kinetic_components_w": {
+                "axial": -7.621727943849213e-08,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -7.621727943849212e-08,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.0854885064250995e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 0.0002999999998381824,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 6.888320863666679e-08,
+              "outward_kinetic_components_w": {
+                "axial": 5.6014213536395485e-08,
+                "swirl": 1.1580104629282265e-08,
+                "radial": 1.2888904709890676e-09
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 6.893182846285645e-08,
+              "outward_angular_momentum_flux_nm": -1.3812257839675214e-07,
+              "U_dot_Sf_minus_phi_relative_l1": 0.002647352397371016,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.00011953223554262423,
+          "flux_weighted_static_to_static_rise_pa": 0.00011955002653360423,
+          "net_outward_pressure_work_w": 3.5865007960081276e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 3.585967064344485e-08,
+          "net_outward_kinetic_power_w": -7.334070801825337e-09,
+          "cell_flux_l1_over_terminal_sector_flow": 1.034113216840631e-09,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 1.528706437356319e-10,
+          "field_sha256": {
+            "U": "14e1bcb56b2c2d1e1b7ca85c149634d05c94017bbfae70af55acd4fe1a97be27",
+            "p": "3b91510d7b5c26cebfc92637e657265e3873b415b2afa48006f86d947c233caf",
+            "phi": "949d1c0ee86eae1ce2406a28fe2ab03677bf327f93ca841b532041a4105eba47"
+          }
+        },
+        {
+          "iteration": 2000.0,
+          "patches": {
+            "inlet": {
+              "face_count": 909,
+              "plane_z_m": -0.3200000000000001,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_zeroGradient_inlet_evaluated_as_actual_owner_pressure",
+              "area_full_annulus_m2": 0.020605449636285807,
+              "area_mean_static_pressure_pa": -0.0001195051163983525,
+              "flux_weighted_static_pressure_pa": -0.0001195229073890605,
+              "outward_volume_flux_m3_s": -0.00030000000000000003,
+              "outward_pressure_work_w": 3.585687221671816e-08,
+              "outward_kinetic_power_w": -7.621727943849213e-08,
+              "outward_kinetic_components_w": {
+                "axial": -7.621727943849213e-08,
+                "swirl": 0.0,
+                "radial": 0.0
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": -7.621727943849212e-08,
+              "outward_angular_momentum_flux_nm": 0.0,
+              "U_dot_Sf_minus_phi_relative_l1": 7.0854885064250995e-15,
+              "reverse_flow_fraction": 0.0
+            },
+            "outlet": {
+              "face_count": 909,
+              "plane_z_m": 0.8,
+              "owners_outside_MRF_zone": true,
+              "pressure_value_source": "explicit_saved_patch_value",
+              "area_full_annulus_m2": 0.020605449636285803,
+              "area_mean_static_pressure_pa": 0.0,
+              "flux_weighted_static_pressure_pa": 0.0,
+              "outward_volume_flux_m3_s": 0.00029999999989000934,
+              "outward_pressure_work_w": 0.0,
+              "outward_kinetic_power_w": 6.888996210622872e-08,
+              "outward_kinetic_components_w": {
+                "axial": 5.602039414302792e-08,
+                "swirl": 1.1580031670320459e-08,
+                "radial": 1.289536292880336e-09
+              },
+              "outward_kinetic_power_with_phi_normal_velocity_w": 6.893863733753887e-08,
+              "outward_angular_momentum_flux_nm": -1.381350929927385e-07,
+              "U_dot_Sf_minus_phi_relative_l1": 0.002648250702481323,
+              "reverse_flow_fraction": 0.0
+            }
+          },
+          "area_mean_static_to_static_rise_pa": 0.0001195051163983525,
+          "flux_weighted_static_to_static_rise_pa": 0.0001195229073890605,
+          "net_outward_pressure_work_w": 3.585687221671816e-08,
+          "outlet_Q_times_area_mean_static_rise_w": 3.5851534906361305e-08,
+          "net_outward_kinetic_power_w": -7.3273173322634124e-09,
+          "cell_flux_l1_over_terminal_sector_flow": 6.218160371233294e-10,
+          "global_boundary_flux_imbalance_over_terminal_sector_flow": 1.9884934557666782e-11,
+          "field_sha256": {
+            "U": "d45a88441fa6e460e6cd374ffd2c2888e38afeb6e7b4271962cfbb79eabcf509",
+            "p": "75647ba1886168bd053273f562ce6dd17ac489a244be63d6b6541c14ad1135a2",
+            "phi": "e4f00e183402eb7e06762e0e6b099f3c426c57583146d7584814ce08a0256895"
+          }
+        }
+      ],
+      "metrics": {
+        "velocity_l2_relative_change": 4.4702377631933644e-05,
+        "velocity_linf_relative_change": 0.00010406242508604995,
+        "pressure_change_over_dynamic_scale": 2.135156780136883e-05,
+        "terminal_pressure_rise_change_over_dynamic_scale": 6.7745162647396595e-06,
+        "delivered_flow_relative_error": 3.6663538871550827e-10,
+        "outlet_reverse_flow_fraction": 0.0,
+        "cellwise_relative_flux_l1": 6.218160371233294e-10
+      },
+      "criteria_from_original_manifest": {
+        "significant_component_initial_residual_max": 1e-07,
+        "pressure_initial_residual_max": 1e-07,
+        "velocity_l2_relative_change_max": 1e-05,
+        "velocity_linf_relative_change_max": 1e-05,
+        "pressure_change_over_dynamic_scale_max": 0.0001,
+        "terminal_pressure_rise_change_over_dynamic_scale_max": 0.0001,
+        "minimum_snapshot_iteration_separation": 100,
+        "cellwise_relative_flux_l1_max": 1e-06,
+        "delivered_flow_relative_error_max": 1e-06,
+        "outlet_reverse_flow_fraction_max": 0.0001
+      },
+      "independent_iteration_checks": {
+        "velocity_l2_relative_change": false,
+        "velocity_linf_relative_change": false,
+        "pressure_change_over_dynamic_scale": true,
+        "terminal_pressure_rise_change_over_dynamic_scale": true,
+        "delivered_flow_relative_error": true,
+        "outlet_reverse_flow_fraction": true,
+        "cellwise_relative_flux_l1": true,
+        "pressure_residual": false,
+        "significant_velocity_residuals": false
+      },
+      "all_original_iteration_checks_pass": false,
+      "maximum_residual_last20": {
+        "Ux": 1.87639519037717e-07,
+        "Uy": 1.184262266013234e-07,
+        "Uz": 1.572386591143992e-07,
+        "p": 5.520286514233178e-07
+      },
+      "significant_components": [
+        "Ux",
+        "Uy",
+        "Uz"
+      ],
+      "gap_geometry_gate_pass": false,
+      "gap_geometry_relative_bound": 0.013461622253259864,
+      "source_case_evidence_sha256": {
+        "case_manifest.json": "944fb66bff7ffbd3a231df3b8f1078e08fa39a665f2dcb9ae03a47dcfedb6b6b",
+        "mesh_manifest.json": "97812316d128d86f3d7071f3fb4ef75e79bd9488cfcb2a51cef15835f7f5cf54",
+        "rotor_study.json": "b34d5741c663e902699ea21597c3006ab5bfa3b2d3b85d0cab65a6f3b732d84e",
+        "log.simpleFoam": "5e3034b2b5e8834448ce9734cc5ad3c872885c6012d773795cb59219ef2c0397",
+        "constant/polyMesh/boundary": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca",
+        "constant/polyMesh/cellZones": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0",
+        "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+        "constant/polyMesh/faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+        "constant/polyMesh/neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084",
+        "constant/polyMesh/owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+        "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+        "constant/polyMesh/points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+      },
+      "pressure_scope": "Declared terminal area-mean static-to-static pressure including duct losses; no standardized fan-static measurement or model-station equivalence is established.",
+      "energy_ledger_complete": false,
+      "shaft_power_or_efficiency_inferred": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false,
+      "pressure_boundary_evaluation": "Only the declared zeroGradient inlet pressure condition is evaluated as p_face=p_owner using actual addressing. No generic missing-value fallback is used; original files are unchanged."
+    }
+  ],
+  "interpretation": "All four original 2000-iteration attempts fail their unchanged velocity-change and residual criteria. Finite terminal values are diagnostic and not accepted performance points. Any continuation is a separate evidence record; original failures remain failed.",
+  "flow_solver_executed_by_reviewer": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "collection_metadata_correction": "The component auditor inherited a historical sentence about the earlier 0.6 L/s pilot reader failure. These four 0.1/0.3 L/s attempts had no such reader failure. The inapplicable sentence is replaced with the actual boundary-evaluation method; numerical records, gates, hashes and failed statuses are unchanged. Component receipt digests remain recorded."
+}

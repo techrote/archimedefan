@@ -1,0 +1,36 @@
+[1796783073.968092] [d1ee1b338933:283  :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1912                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _389a4693-20260127 OPENFOAM=1912 patch=260127
+Arch   : "LSB;label=32;scalar=64"
+Exec   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/openfoam-maintenance/prefix/usr/lib/openfoam/openfoam1912/platforms/linux64GccDPInt32Opt/bin/postProcess -case /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2/postprocess_case -func writeCellVolumes -latestTime
+Date   : Dec 09 2026
+Time   : 02:24:34
+Host   : d1ee1b338933
+PID    : 283
+I/O    : uncollated
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/rotor5291-native-banded-v2/postprocess_case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 2000
+
+Time = 2000
+
+Reading fields:
+
+Executing functionObjects
+    Writing cell-volumes field V to 2000
+
+End
+

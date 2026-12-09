@@ -1,0 +1,321 @@
+[1796778408.071681] [d1ee1b338933:28   :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -case /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/cfd-sector/same-blade/strip_coarse -allGeometry -allTopology
+Date   : Dec 09 2026
+Time   : 01:06:48
+Host   : d1ee1b338933
+PID    : 28
+I/O    : uncollated
+Case   : /workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/cfd-sector/same-blade/strip_coarse
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From function static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 258
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+
+Enabling all (cell, face, edge, point) topology checks.
+
+Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats
+    points:           98231
+    faces:            281250
+    internal faces:   266382
+    cells:            91560
+    faces per cell:   5.98112712975
+    boundary patches: 213
+    point zones:      0
+    face zones:       0
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     89832
+    prisms:        1728
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points   Surface topology                   Bounding box
+    inlet               909      950      ok (non-closed singly connected)   (0 -0.0405 -0.32) (0.081 0.0405 -0.32)
+    outlet              909      950      ok (non-closed singly connected)   (-0.014065502391 0 0.8) (0.0620495998926 0.081 0.8)
+    housing             2496     2625     ok (non-closed singly connected)   (-0.0417598624313 -0.0405 -0.32) (0.081 0.081 0.8)
+    rotorHub            794      844      ok (non-closed singly connected)   (-0.00347296355334 -0.01 -0.03) (0.02 0.0199982512098 0.03)
+    rotorBlade          1696     1731     ok (non-closed singly connected)   (-0.00159988779548 -0.00159829387938 -0.03) (0.0738277982183 0.078 0.03)
+    cyclicMinus_000     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.32) (0.0701480577065 0 -0.318125)
+    cyclicPlus_000      40       82       ok (non-closed singly connected)   (0 0 -0.32) (0.0701480577065 0.0405 -0.318125)
+    cyclicMinus_001     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.318125) (0.0701480577065 0 -0.315225414413)
+    cyclicPlus_001      40       82       ok (non-closed singly connected)   (0 0 -0.318125) (0.0701480577065 0.0405 -0.315225414413)
+    cyclicMinus_002     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.315225414413) (0.0701480577065 0 -0.310741362905)
+    cyclicPlus_002      40       82       ok (non-closed singly connected)   (0 0 -0.315225414413) (0.0701480577065 0.0405 -0.310741362905)
+    cyclicMinus_003     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.310741362905) (0.0701480577065 0 -0.303807020972)
+    cyclicPlus_003      40       82       ok (non-closed singly connected)   (0 0 -0.310741362905) (0.0701480577065 0.0405 -0.303807020972)
+    cyclicMinus_004     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.303807020972) (0.0701480577065 0 -0.293083438079)
+    cyclicPlus_004      40       82       ok (non-closed singly connected)   (0 0 -0.303807020972) (0.0701480577065 0.0405 -0.293083438079)
+    cyclicMinus_005     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.293083438079) (0.0701480577065 0 -0.2765)
+    cyclicPlus_005      40       82       ok (non-closed singly connected)   (0 0 -0.293083438079) (0.0701480577065 0.0405 -0.2765)
+    cyclicMinus_006     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.2765) (0.0701480577065 0 -0.259583333333)
+    cyclicPlus_006      40       82       ok (non-closed singly connected)   (0 0 -0.2765) (0.0701480577065 0.0405 -0.259583333333)
+    cyclicMinus_007     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.259583333333) (0.0701480577065 0 -0.242666666667)
+    cyclicPlus_007      40       82       ok (non-closed singly connected)   (0 0 -0.259583333333) (0.0701480577065 0.0405 -0.242666666667)
+    cyclicMinus_008     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.242666666667) (0.0701480577065 0 -0.22575)
+    cyclicPlus_008      40       82       ok (non-closed singly connected)   (0 0 -0.242666666667) (0.0701480577065 0.0405 -0.22575)
+    cyclicMinus_009     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.22575) (0.0701480577065 0 -0.208833333333)
+    cyclicPlus_009      40       82       ok (non-closed singly connected)   (0 0 -0.22575) (0.0701480577065 0.0405 -0.208833333333)
+    cyclicMinus_010     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.208833333333) (0.0701480577065 0 -0.191916666667)
+    cyclicPlus_010      40       82       ok (non-closed singly connected)   (0 0 -0.208833333333) (0.0701480577065 0.0405 -0.191916666667)
+    cyclicMinus_011     40       82       ok (non-closed singly connected)   (0 -0.0405 -0.191916666667) (0.0705126996847 0 -0.175)
+    cyclicPlus_011      40       82       ok (non-closed singly connected)   (0 0 -0.191916666667) (0.0701480577065 0.0411349137766 -0.175)
+    cyclicMinus_012     40       82       ok (non-closed singly connected)   (0 -0.0398617508795 -0.175) (0.0716359407196 0 -0.158083333333)
+    cyclicPlus_012      40       82       ok (non-closed singly connected)   (0 0 -0.175) (0.0697776387433 0.043135555324 -0.158083333333)
+    cyclicMinus_013     40       82       ok (non-closed singly connected)   (0 -0.0378059783264 -0.158083333333) (0.0732199082374 0 -0.141166666667)
+    cyclicPlus_013      40       82       ok (non-closed singly connected)   (0 0 -0.158083333333) (0.0685589080054 0.0460909109009 -0.141166666667)
+    cyclicMinus_014     40       82       ok (non-closed singly connected)   (0 -0.034638779391 -0.141166666667) (0.0749617588 0 -0.12425)
+    cyclicPlus_014      40       82       ok (non-closed singly connected)   (0 0 -0.141166666667) (0.0666080170274 0.049574939174 -0.12425)
+    cyclicMinus_015     40       82       ok (non-closed singly connected)   (0 -0.0306876965184 -0.12425) (0.0766067323447 0 -0.107333333333)
+    cyclicPlus_015      40       82       ok (non-closed singly connected)   (0 0 -0.12425) (0.0640572041686 0.0531865476713 -0.107333333333)
+    cyclicMinus_016     40       82       ok (non-closed singly connected)   (0 -0.0263136572803 -0.107333333333) (0.0779787598461 0 -0.0904166666666)
+    cyclicPlus_016      40       82       ok (non-closed singly connected)   (0 0 -0.107333333333) (0.0610916618436 0.05657356466 -0.0904166666666)
+    cyclicMinus_017     40       82       ok (non-closed singly connected)   (0 -0.0219160446446 -0.0904166666666) (0.0789919625649 0 -0.0735)
+    cyclicPlus_017      40       82       ok (non-closed singly connected)   (0 0 -0.0904166666666) (0.0579692313358 0.0594470452418 -0.0735)
+    cyclicMinus_018     40       82       ok (non-closed singly connected)   (0 -0.0186122397717 -0.0735) (0.0796304492396 0 -0.0569165619206)
+    cyclicPlus_018      40       82       ok (non-closed singly connected)   (0 0 -0.0735) (0.0550186224111 0.0615459358297 -0.0569165619206)
+    cyclicMinus_019     40       82       ok (non-closed singly connected)   (0 -0.0175446147558 -0.0569165619206) (0.0798731508364 0 -0.0461929790276)
+    cyclicPlus_019      40       82       ok (non-closed singly connected)   (0 0 -0.0569165619206) (0.0526602106229 0.0624401688019 -0.0461929790276)
+    cyclicMinus_020     40       82       ok (non-closed singly connected)   (0 -0.0171545442589 -0.0461929790276) (0.0799651070664 0 -0.0392586370949)
+    cyclicPlus_020      40       82       ok (non-closed singly connected)   (0 0 -0.0461929790276) (0.0515967568747 0.0627984884067 -0.0392586370949)
+    cyclicMinus_021     40       82       ok (non-closed singly connected)   (0 -0.0170025557145 -0.0392586370949) (0.0799981962805 0 -0.0347745855871)
+    cyclicPlus_021      40       82       ok (non-closed singly connected)   (0 0 -0.0392586370949) (0.0511600415738 0.0629304979551 -0.0347745855871)
+    cyclicMinus_022     40       82       ok (non-closed singly connected)   (0 -0.0169518940154 -0.0347745855871) (0.0800084718897 0 -0.031875)
+    cyclicPlus_022      40       82       ok (non-closed singly connected)   (0 0 -0.0347745855871) (0.0509975727571 0.0629718454137 -0.031875)
+    cyclicMinus_023     40       82       ok (non-closed singly connected)   (0 -0.0169359456159 -0.031875) (0.0800103670994 0 -0.03)
+    cyclicPlus_023      40       82       ok (non-closed singly connected)   (0 0 -0.031875) (0.0509465080766 0.0629794901222 -0.03)
+    cyclicMinus_024     36       74       ok (non-closed singly connected)   (0.0173205080757 -0.0169329927062 -0.03) (0.0804338799234 -0.00933159229741 -0.028125)
+    cyclicPlus_024      36       74       ok (non-closed singly connected)   (0.0169261880312 0.01 -0.03) (0.0509370574725 0.0648778523643 -0.028125)
+    cyclicMinus_025     36       74       ok (non-closed singly connected)   (0.0176895840877 -0.0150148987736 -0.028125) (0.0807401631906 -0.0064827500297 -0.02625)
+    cyclicPlus_025      36       74       ok (non-closed singly connected)   (0.0165071986617 0.0106538330536 -0.028125) (0.0484960232658 0.066681657414 -0.02625)
+    cyclicMinus_026     36       74       ok (non-closed singly connected)   (0.0180328781518 -0.0131978966599 -0.02625) (0.0809287705042 -0.00339618973028 -0.024375)
+    cyclicPlus_026      36       74       ok (non-closed singly connected)   (0.0160641506296 0.0112921385195 -0.02625) (0.0459843078074 0.0683882762885 -0.024375)
+    cyclicMinus_027     36       74       ok (non-closed singly connected)   (0.0183498899289 -0.0115087167605 -0.024375) (0.0809994269754 -0.000304679603533 -0.0225)
+    cyclicPlus_027      36       74       ok (non-closed singly connected)   (0.0155976896619 0.0119139860898 -0.024375) (0.0434055718346 0.0699952216509 -0.0225)
+    cyclicMinus_028     36       74       ok (non-closed singly connected)   (0.0186401573857 -0.00992338600462 -0.0225) (0.0809994269754 0.00278727458304 -0.020625)
+    cyclicPlus_028      36       74       ok (non-closed singly connected)   (0.0151084956089 0.0125184694437 -0.0225) (0.0407635737644 0.0715001514346 -0.020625)
+    cyclicMinus_029     36       74       ok (non-closed singly connected)   (0.0189032574673 -0.00844824793133 -0.020625) (0.0809520296249 0.00587516641475 -0.01875)
+    cyclicPlus_029      36       74       ok (non-closed singly connected)   (0.014597281454 0.0131047075677 -0.020625) (0.0380621642162 0.0729008722574 -0.01875)
+    cyclicMinus_030     36       74       ok (non-closed singly connected)   (0.0191388067146 -0.00709931376888 -0.01875) (0.0807866475329 0.00895449539763 -0.016875)
+    cyclicPlus_030      36       74       ok (non-closed singly connected)   (0.0140647922737 0.0136718460405 -0.01875) (0.0353056212955 0.0741953426178 -0.016875)
+    cyclicMinus_031     36       74       ok (non-closed singly connected)   (0.019346461823 -0.0058581932066 -0.016875) (0.0805035217377 0.0120207735178 -0.015)
+    cyclicPlus_031      36       74       ok (non-closed singly connected)   (0.0135118041523 0.0142190582775 -0.016875) (0.0325781709334 0.0753816758706 -0.015)
+    cyclicMinus_032     36       74       ok (non-closed singly connected)   (0.0195259201424 -0.00473191284142 -0.015) (0.0801030648854 0.0150695317825 -0.013125)
+    cyclicPlus_032      36       74       ok (non-closed singly connected)   (0.0129391230507 0.0147455467362 -0.015) (0.0299538710128 0.0764581429769 -0.013125)
+    cyclicMinus_033     36       74       ok (non-closed singly connected)   (0.0196769201185 -0.00373310172201 -0.013125) (0.0795858606277 0.0180963267336 -0.01125)
+    cyclicPlus_033      36       74       ok (non-closed singly connected)   (0.0123475836314 0.0152505440781 -0.013125) (0.0274309562823 0.0774231750236 -0.01125)
+    cyclicMinus_034     36       74       ok (non-closed singly connected)   (0.0197992416743 -0.00284513100116 -0.01125) (0.0789526627718 0.0210967469236 -0.009375)
+    cyclicPlus_034      36       74       ok (non-closed singly connected)   (0.0117380480424 0.0157333142874 -0.01125) (0.0250036147559 0.0782753655103 -0.009375)
+    cyclicMinus_035     36       74       ok (non-closed singly connected)   (0.0198927065303 -0.00206887092391 -0.009375) (0.0782043941811 0.0240664193456 -0.0075)
+    cyclicPlus_035      36       74       ok (non-closed singly connected)   (0.0111114046604 0.0161931537433 -0.009375) (0.02269168425 0.0790134723993 -0.0075)
+    cyclicMinus_036     36       74       ok (non-closed singly connected)   (0.0199571784648 -0.0013080625846 -0.0075) (0.0773421454311 0.0270010158061 -0.005625)
+    cyclicPlus_036      36       74       ok (non-closed singly connected)   (0.0104685667961 0.0166293922461 -0.0075) (0.0204737603118 0.0796364199258 -0.005625)
+    cyclicMinus_037     36       74       ok (non-closed singly connected)   (0.0199925635122 -0.00054534778999 -0.005625) (0.0763671732189 0.0298962592338 -0.00375)
+    cyclicPlus_037      36       74       ok (non-closed singly connected)   (0.00981047136319 0.0170413939933 -0.005625) (0.0183712140743 0.0801433001656 -0.00375)
+    cyclicMinus_038     36       74       ok (non-closed singly connected)   (0.0199759091241 0.000218161829884 -0.00375) (0.0752808985322 0.0327479299132 -0.001875)
+    cyclicPlus_038      36       74       ok (non-closed singly connected)   (0.00868191306309 0.017428558507 -0.00375) (0.0163745720326 0.0805333743585 -0.001875)
+    cyclicMinus_039     36       74       ok (non-closed singly connected)   (0.0199238939618 0.000981353486548 -0.001875) (0.0740849045785 0.0355518716341 0)
+    cyclicPlus_039      36       74       ok (non-closed singly connected)   (0.00560164325115 0.0177903215084 -0.001875) (0.0144794820464 0.0808060739851 0)
+    cyclicMinus_040     36       74       ok (non-closed singly connected)   (0.0198428404235 0.00174311485495 0) (0.0727809344768 0.0383039977501 0.001875)
+    cyclicPlus_040      36       74       ok (non-closed singly connected)   (0.0025132092408 0.0181261557407 0) (0.0127097965114 0.0809610015953 0.001875)
+    cyclicMinus_041     36       74       ok (non-closed singly connected)   (0.0197328666417 0.00250233569464 0.001875) (0.0713708887178 0.0410002971338 0.00375)
+    cyclicPlus_041      36       74       ok (non-closed singly connected)   (-0.000578887683804 0.0184355717373 0.001875) (0.0110429015267 0.0809979313875 0.00375)
+    cyclicMinus_042     36       74       ok (non-closed singly connected)   (0.0195941328994 0.00325790946789 0.00375) (0.0698568223936 0.0436368400237 0.005625)
+    cyclicPlus_042      36       74       ok (non-closed singly connected)   (-0.00367014089993 0.0187181185351 0.00375) (0.00948783770061 0.0809979313875 0.005625)
+    cyclicMinus_043     36       74       ok (non-closed singly connected)   (0.0194268413963 0.00400873495245 0.005625) (0.0682409422029 0.0462097837509 0.0075)
+    cyclicPlus_043      36       74       ok (non-closed singly connected)   (-0.00675604501452 0.0189733843323 0.005625) (0.00805574130748 0.0809168095378 0.0075)
+    cyclicMinus_044     36       74       ok (non-closed singly connected)   (0.0192312359537 0.00475371784652 0.0075) (0.0665256032343 0.0487153783404 0.009375)
+    cyclicPlus_044      36       74       ok (non-closed singly connected)   (-0.00983210243064 0.0192009970877 0.0075) (0.00673061610956 0.0807177542785 0.009375)
+    cyclicMinus_045     36       74       ok (non-closed singly connected)   (0.0190076016597 0.0054917723637 0.009375) (0.0647133055341 0.0511499719758 0.01125)
+    cyclicPlus_045      36       74       ok (non-closed singly connected)   (-0.0128938299026 0.0194006250639 0.009375) (0.00552294824101 0.0804010557256 0.01125)
+    cyclicMinus_046     36       74       ok (non-closed singly connected)   (0.0187562644535 0.00622182281542 0.01125) (0.0628066904627 0.0535100163226 0.013125)
+    cyclicPlus_046      36       74       ok (non-closed singly connected)   (-0.0159367650701 0.01957197731 0.01125) (0.00443890165 0.0799671754562 0.013125)
+    cyclicMinus_047     36       74       ok (non-closed singly connected)   (0.0184775906502 0.00694280517879 0.013125) (0.0608085368444 0.0557920716988 0.015)
+    cyclicPlus_047      36       74       ok (non-closed singly connected)   (-0.0189564729618 0.0197148040862 0.013125) (0.00346507355734 0.0794167458355 0.015)
+    cyclicMinus_048     36       74       ok (non-closed singly connected)   (0.0181719864072 0.0076536686473 0.015) (0.0587217569182 0.0579928120889 0.016875)
+    cyclicPlus_048      36       74       ok (non-closed singly connected)   (-0.0219485524596 0.0198288972275 0.015) (0.0026105238444 0.0787505690954 0.016875)
+    cyclicMinus_049     36       74       ok (non-closed singly connected)   (0.0178398971318 0.00835337716242 0.016875) (0.0565493920924 0.060109029991 0.01875)
+    cyclicPlus_049      36       74       ok (non-closed singly connected)   (-0.0249086427127 0.019914090447 0.016875) (0.00185175637354 0.0779696161651 0.01875)
+    cyclicMinus_050     36       74       ok (non-closed singly connected)   (0.0174818068325 0.00904091092353 0.01875) (0.0542946085127 0.0621376410918 0.020625)
+    cyclicPlus_050      36       74       ok (non-closed singly connected)   (-0.0278324294933 0.0199702595788 0.01875) (0.00109029003276 0.077075025256 0.020625)
+    cyclicMinus_051     36       74       ok (non-closed singly connected)   (0.0170982374135 0.00971526787433 0.020625) (0.0519606924468 0.0640756887618 0.0225)
+    cyclicPlus_051      36       74       ok (non-closed singly connected)   (-0.0307156514849 0.0199952405416 0.020625) (0.00032723463253 0.076068100203 0.0225)
+    cyclicMinus_052     36       74       ok (non-closed singly connected)   (0.0166897479135 0.0103754651632 0.0225) (0.0495510454956 0.0659203483645 0.024375)
+    cyclicPlus_052      36       74       ok (non-closed singly connected)   (-0.0335541064926 0.0199640159638 0.0225) (-0.000436297700691 0.0749503085641 0.024375)
+    cyclicMinus_053     36       74       ok (non-closed singly connected)   (0.0162569336918 0.0110205405758 0.024375) (0.0470691796349 0.0676689313734 0.02625)
+    cyclicPlus_053      36       74       ok (non-closed singly connected)   (-0.0363436575678 0.0199036945334 0.024375) (-0.00119919414533 0.0737232794814 0.02625)
+    cyclicMinus_054     36       74       ok (non-closed singly connected)   (0.0158004255599 0.0116495539374 0.02625) (0.044518712097 0.0693188892901 0.028125)
+    cyclicPlus_054      36       74       ok (non-closed singly connected)   (-0.0390802390379 0.019814364167 0.02625) (-0.00196034280659 0.0723888013065 0.028125)
+    cyclicMinus_055     36       74       ok (non-closed singly connected)   (0.0153208888624 0.012261588483 0.028125) (0.041903360099 0.0708678173589 0.03)
+    cyclicPlus_055      36       74       ok (non-closed singly connected)   (-0.0417598624313 0.0196961550602 0.028125) (-0.00271863433702 0.0709488189947 0.03)
+    cyclicMinus_056     40       82       ok (non-closed singly connected)   (0 0 0.03) (0.0392375699423 0.0708678173589 0.031875)
+    cyclicPlus_056      40       82       ok (non-closed singly connected)   (-0.0417598624313 0 0.03) (0 0.0694116972882 0.031875)
+    cyclicMinus_057     40       82       ok (non-closed singly connected)   (0 0 0.031875) (0.0392815203039 0.0708619298709 0.0342698317852)
+    cyclicPlus_057      40       82       ok (non-closed singly connected)   (-0.0417494464582 0 0.031875) (0 0.0694375824438 0.0342698317852)
+    cyclicMinus_058     40       82       ok (non-closed singly connected)   (0 0 0.0342698317852) (0.039385587387 0.0708375759228 0.0373286154009)
+    cyclicPlus_058      40       82       ok (non-closed singly connected)   (-0.0417063801397 0 0.0342698317852) (0 0.0694988030366 0.0373286154009)
+    cyclicMinus_059     40       82       ok (non-closed singly connected)   (0 0 0.0373286154009) (0.0395932647328 0.070779767633 0.0412354272552)
+    cyclicPlus_059      40       82       ok (non-closed singly connected)   (-0.0416042831506 0 0.0373286154009) (0 0.0696206757568 0.0412354272552)
+    cyclicMinus_060     40       82       ok (non-closed singly connected)   (0 0 0.0412354272552) (0.0399731255864 0.0706638053589 0.046225377766)
+    cyclicPlus_060      40       82       ok (non-closed singly connected)   (-0.0414000182025 0 0.0412354272552) (0 0.0698425531942 0.046225377766)
+    cyclicMinus_061     40       82       ok (non-closed singly connected)   (0 0 0.046225377766) (0.0406295294196 0.0704496219355 0.0525987602138)
+    cyclicPlus_061      40       82       ok (non-closed singly connected)   (-0.04102459949 0 0.046225377766) (0 0.0702227617407 0.0525987602138)
+    cyclicMinus_062     40       82       ok (non-closed singly connected)   (0 0 0.0525987602138) (0.0417136535321 0.0700731142389 0.0607391222753)
+    cyclicPlus_062      40       82       ok (non-closed singly connected)   (-0.0403703323434 0 0.0525987602138) (0 0.0708416902929 0.0607391222753)
+    cyclicMinus_063     40       82       ok (non-closed singly connected)   (0 0 0.0607391222753) (0.0434279837975 0.0694332132989 0.0711363477728)
+    cyclicPlus_063      40       82       ok (non-closed singly connected)   (-0.0392740998171 0 0.0607391222753) (0 0.0717967604117 0.0711363477728)
+    cyclicMinus_064     40       82       ok (non-closed singly connected)   (0 0 0.0711363477728) (0.0460065767645 0.0683740464159 0.0844161376925)
+    cyclicPlus_064      40       82       ok (non-closed singly connected)   (-0.0374996692569 0 0.0711363477728) (0 0.0731760117394 0.0844161376925)
+    cyclicMinus_065     40       82       ok (non-closed singly connected)   (0 0 0.0844161376925) (0.0496332194124 0.0666662950404 0.101377664626)
+    cyclicPlus_065      40       82       ok (non-closed singly connected)   (-0.0347314166989 0 0.0844161376925) (0 0.0749896577318 0.101377664626)
+    cyclicMinus_066     40       82       ok (non-closed singly connected)   (0 0 0.101377664626) (0.0542329485522 0.0640120576983 0.123041666667)
+    cyclicPlus_066      40       82       ok (non-closed singly connected)   (-0.030619458409 0 0.101377664626) (0 0.0770494452339 0.123041666667)
+    cyclicMinus_067     40       82       ok (non-closed singly connected)   (0 0 0.123041666667) (0.058289887571 0.0601646681312 0.1455)
+    cyclicPlus_067      40       82       ok (non-closed singly connected)   (-0.0249876567358 0 0.123041666667) (0 0.0786020854633 0.1455)
+    cyclicMinus_068     40       82       ok (non-closed singly connected)   (0 0 0.1455) (0.0610501687681 0.056243124086 0.167958333333)
+    cyclicPlus_068      40       82       ok (non-closed singly connected)   (-0.0195630304612 0 0.1455) (0 0.079488082236 0.167958333333)
+    cyclicMinus_069     40       82       ok (non-closed singly connected)   (0 0 0.167958333333) (0.0620495998926 0.053234170355 0.190416666667)
+    cyclicPlus_069      40       82       ok (non-closed singly connected)   (-0.0155770594928 0 0.167958333333) (0 0.079769427994 0.190416666667)
+    cyclicMinus_070     40       82       ok (non-closed singly connected)   (0 0 0.190416666667) (0.0620495998926 0.0520657963846 0.212875)
+    cyclicPlus_070      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.190416666667) (0 0.079769427994 0.212875)
+    cyclicMinus_071     40       82       ok (non-closed singly connected)   (0 0 0.212875) (0.0620495998926 0.0520657963846 0.235333333333)
+    cyclicPlus_071      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.212875) (0 0.079769427994 0.235333333333)
+    cyclicMinus_072     40       82       ok (non-closed singly connected)   (0 0 0.235333333333) (0.0620495998926 0.0520657963846 0.257791666667)
+    cyclicPlus_072      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.235333333333) (0 0.079769427994 0.257791666667)
+    cyclicMinus_073     40       82       ok (non-closed singly connected)   (0 0 0.257791666667) (0.0620495998926 0.0520657963846 0.28025)
+    cyclicPlus_073      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.257791666667) (0 0.079769427994 0.28025)
+    cyclicMinus_074     40       82       ok (non-closed singly connected)   (0 0 0.28025) (0.0620495998926 0.0520657963846 0.302708333333)
+    cyclicPlus_074      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.28025) (0 0.079769427994 0.302708333333)
+    cyclicMinus_075     40       82       ok (non-closed singly connected)   (0 0 0.302708333333) (0.0620495998926 0.0520657963846 0.325166666667)
+    cyclicPlus_075      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.302708333333) (0 0.079769427994 0.325166666667)
+    cyclicMinus_076     40       82       ok (non-closed singly connected)   (0 0 0.325166666667) (0.0620495998926 0.0520657963846 0.347625)
+    cyclicPlus_076      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.325166666667) (0 0.079769427994 0.347625)
+    cyclicMinus_077     40       82       ok (non-closed singly connected)   (0 0 0.347625) (0.0620495998926 0.0520657963846 0.370083333333)
+    cyclicPlus_077      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.347625) (0 0.079769427994 0.370083333333)
+    cyclicMinus_078     40       82       ok (non-closed singly connected)   (0 0 0.370083333333) (0.0620495998926 0.0520657963846 0.392541666667)
+    cyclicPlus_078      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.370083333333) (0 0.079769427994 0.392541666667)
+    cyclicMinus_079     40       82       ok (non-closed singly connected)   (0 0 0.392541666667) (0.0620495998926 0.0520657963846 0.415)
+    cyclicPlus_079      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.392541666667) (0 0.079769427994 0.415)
+    cyclicMinus_080     40       82       ok (non-closed singly connected)   (0 0 0.415) (0.0620495998926 0.0520657963846 0.437458333333)
+    cyclicPlus_080      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.415) (0 0.079769427994 0.437458333333)
+    cyclicMinus_081     40       82       ok (non-closed singly connected)   (0 0 0.437458333333) (0.0620495998926 0.0520657963846 0.459916666667)
+    cyclicPlus_081      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.437458333333) (0 0.079769427994 0.459916666667)
+    cyclicMinus_082     40       82       ok (non-closed singly connected)   (0 0 0.459916666667) (0.0620495998926 0.0520657963846 0.482375)
+    cyclicPlus_082      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.459916666667) (0 0.079769427994 0.482375)
+    cyclicMinus_083     40       82       ok (non-closed singly connected)   (0 0 0.482375) (0.0620495998926 0.0520657963846 0.504833333333)
+    cyclicPlus_083      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.482375) (0 0.079769427994 0.504833333333)
+    cyclicMinus_084     40       82       ok (non-closed singly connected)   (0 0 0.504833333333) (0.0620495998926 0.0520657963846 0.527291666667)
+    cyclicPlus_084      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.504833333333) (0 0.079769427994 0.527291666667)
+    cyclicMinus_085     40       82       ok (non-closed singly connected)   (0 0 0.527291666667) (0.0620495998926 0.0520657963846 0.54975)
+    cyclicPlus_085      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.527291666667) (0 0.079769427994 0.54975)
+    cyclicMinus_086     40       82       ok (non-closed singly connected)   (0 0 0.54975) (0.0620495998926 0.0520657963846 0.572208333333)
+    cyclicPlus_086      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.54975) (0 0.079769427994 0.572208333333)
+    cyclicMinus_087     40       82       ok (non-closed singly connected)   (0 0 0.572208333333) (0.0620495998926 0.0520657963846 0.594666666667)
+    cyclicPlus_087      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.572208333333) (0 0.079769427994 0.594666666667)
+    cyclicMinus_088     40       82       ok (non-closed singly connected)   (0 0 0.594666666667) (0.0620495998926 0.0520657963846 0.617125)
+    cyclicPlus_088      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.594666666667) (0 0.079769427994 0.617125)
+    cyclicMinus_089     40       82       ok (non-closed singly connected)   (0 0 0.617125) (0.0620495998926 0.0520657963846 0.639583333333)
+    cyclicPlus_089      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.617125) (0 0.079769427994 0.639583333333)
+    cyclicMinus_090     40       82       ok (non-closed singly connected)   (0 0 0.639583333333) (0.0620495998926 0.0520657963846 0.662041666667)
+    cyclicPlus_090      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.639583333333) (0 0.079769427994 0.662041666667)
+    cyclicMinus_091     40       82       ok (non-closed singly connected)   (0 0 0.662041666667) (0.0620495998926 0.0520657963846 0.6845)
+    cyclicPlus_091      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.662041666667) (0 0.079769427994 0.6845)
+    cyclicMinus_092     40       82       ok (non-closed singly connected)   (0 0 0.6845) (0.0620495998926 0.0520657963846 0.706958333333)
+    cyclicPlus_092      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.6845) (0 0.079769427994 0.706958333333)
+    cyclicMinus_093     40       82       ok (non-closed singly connected)   (0 0 0.706958333333) (0.0620495998926 0.0520657963846 0.728622335374)
+    cyclicPlus_093      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.706958333333) (0 0.079769427994 0.728622335374)
+    cyclicMinus_094     40       82       ok (non-closed singly connected)   (0 0 0.728622335374) (0.0620495998926 0.0520657963846 0.745583862308)
+    cyclicPlus_094      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.728622335374) (0 0.079769427994 0.745583862308)
+    cyclicMinus_095     40       82       ok (non-closed singly connected)   (0 0 0.745583862308) (0.0620495998926 0.0520657963846 0.758863652227)
+    cyclicPlus_095      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.745583862308) (0 0.079769427994 0.758863652227)
+    cyclicMinus_096     40       82       ok (non-closed singly connected)   (0 0 0.758863652227) (0.0620495998926 0.0520657963846 0.769260877725)
+    cyclicPlus_096      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.758863652227) (0 0.079769427994 0.769260877725)
+    cyclicMinus_097     40       82       ok (non-closed singly connected)   (0 0 0.769260877725) (0.0620495998926 0.0520657963846 0.777401239786)
+    cyclicPlus_097      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.769260877725) (0 0.079769427994 0.777401239786)
+    cyclicMinus_098     40       82       ok (non-closed singly connected)   (0 0 0.777401239786) (0.0620495998926 0.0520657963846 0.783774622234)
+    cyclicPlus_098      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.777401239786) (0 0.079769427994 0.783774622234)
+    cyclicMinus_099     40       82       ok (non-closed singly connected)   (0 0 0.783774622234) (0.0620495998926 0.0520657963846 0.788764572745)
+    cyclicPlus_099      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.783774622234) (0 0.079769427994 0.788764572745)
+    cyclicMinus_100     40       82       ok (non-closed singly connected)   (0 0 0.788764572745) (0.0620495998926 0.0520657963846 0.792671384599)
+    cyclicPlus_100      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.788764572745) (0 0.079769427994 0.792671384599)
+    cyclicMinus_101     40       82       ok (non-closed singly connected)   (0 0 0.792671384599) (0.0620495998926 0.0520657963846 0.795730168215)
+    cyclicPlus_101      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.792671384599) (0 0.079769427994 0.795730168215)
+    cyclicMinus_102     40       82       ok (non-closed singly connected)   (0 0 0.795730168215) (0.0620495998926 0.0520657963846 0.798125)
+    cyclicPlus_102      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.795730168215) (0 0.079769427994 0.798125)
+    cyclicMinus_103     40       82       ok (non-closed singly connected)   (0 0 0.798125) (0.0620495998926 0.0520657963846 0.8)
+    cyclicPlus_103      40       82       ok (non-closed singly connected)   (-0.014065502391 0 0.798125) (0 0.079769427994 0.8)
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    rotorZone           35202        39331        0.000318111009572 (-0.0417598624313 -0.0171545442589 -0.0461929790276) (0.0809994269754 0.0809999944297 0.0525987602138)
+
+Checking geometry...
+    Overall domain bounding box (-0.0417598624313 -0.0405 -0.32) (0.081 0.081 0.8)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-3.08435494716e-16 4.62383122927e-16 2.6732364524e-17) OK.
+    Max cell openness = 4.5233810782e-16 OK.
+    Max aspect ratio = 53.7716092257 OK.
+    Minimum face area = 4.00012809942e-07. Maximum face area = 0.000224583333333.  Face area magnitudes OK.
+    Min volume = 7.49841829694e-10. Max volume = 3.99851960394e-07.  Total volume = 0.00382480690861.  Cell volumes OK.
+    Mesh non-orthogonality Max: 60.0896752541 average: 23.3214041864
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.898143294525 OK.
+    Coupled point location match (average 1.26065922241e-17) OK.
+    Face tets OK.
+    Min/max edge length = 0.000274116147913 0.0232484103573 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 0.998214380168  average = 0.999926699636
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.00219999593756 average: 0.215182469136
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.0939807901733 average: 0.484765645526
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.104952152981 average: 0.938249892834
+    Face volume ratio check OK.
+
+Mesh OK.
+
+End
+
