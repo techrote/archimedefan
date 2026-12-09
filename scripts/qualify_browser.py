@@ -53,13 +53,36 @@ def qualify(name, browser_type, base_url, output, headful=False):
         downloaded.save_as(path / "edited-geometry.json")
         assert json.loads((path / "edited-geometry.json").read_text())["outer_diameter_mm"] == 180
         steps.append("Edited geometry and exact parameter download")
+        page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(path / "geometry-desktop.png"), full_page=True)
+
+        page.locator("#geometry-preset").select_option("axial_swept")
+        ready("geometry")
+        page.locator("#input-conventional_geometry-chord_tip_mm").fill("30")
+        page.get_by_role("button", name="Update geometry", exact=True).click()
+        ready("geometry")
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Parameters JSON", exact=True).click()
+        event.value.save_as(path / "edited-axial-geometry.json")
+        axial = json.loads((path / "edited-axial-geometry.json").read_text())
+        assert axial["geometry_family"] == "conventional_axial_unmatched"
+        assert axial["config"]["chord_tip_mm"] == 30
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=str(path / "axial-reference.png"), full_page=True)
+        page.locator("#tab-aerodynamics").click()
+        page.wait_for_selector("#aerodynamics-status.bad", timeout=30000)
+        assert "unavailable" in page.locator("#aerodynamics-status").inner_text()
+        page.locator("#tab-geometry").click()
+        page.locator("#geometry-preset").select_option("banded")
+        ready("geometry")
+        steps.append("Independent axial edit/export and explicit aerodynamic-model refusal")
 
         for kind in ("aerodynamics", "gap", "structure"):
             page.locator("#tab-"+kind).click()
             ready(kind)
             count = page.locator("#panel-"+kind+" svg[role=img]").count()
             assert count == 2, f"{kind}: expected two numerical plots, got {count}"
+            page.evaluate("window.scrollTo(0,0)")
             page.screenshot(path=str(path / (kind+".png")), full_page=True)
             with page.expect_download() as event:
                 page.locator("#panel-"+kind).get_by_role("button", name="Save SVG", exact=True).first.click()
@@ -77,15 +100,35 @@ def qualify(name, browser_type, base_url, output, headful=False):
             assert len(document.findall("s:text", ns)) >= 3, "Export lacks title, legend or scope"
             steps.append(kind+": live calculation, plotted data, self-contained SVG")
 
+        page.locator("#tab-aerodynamics").click()
+        page.locator("#scenario-samples").fill("8")
+        page.get_by_role("button", name="Run paired closure scenarios", exact=True).click()
+        page.wait_for_function("document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
+        assert "Selected-scenario quantiles" in page.locator("#scenario-output").inner_text()
+        assert page.locator("#scenario-output svg[role=img]").count() == 1
+        page.get_by_role("button", name="Match shaft power", exact=True).click()
+        page.wait_for_function("document.querySelector('#scenario-status').textContent.includes('Scenario calculation complete')", timeout=90000)
+        assert "conditional_match" in page.locator("#scenario-output").inner_text()
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Download scenario JSON", exact=True).click()
+        event.value.save_as(path / "matched-power.json")
+        matched = json.loads((path / "matched-power.json").read_text())
+        assert matched["speed_is_matched"] is False
+        assert max(abs(r["shaft_power_residual_w"]) for r in matched["rows"] if r["matched_point"]) < 1e-6
+        steps.append("Interactive paired sensitivity and equal-shaft-power numerical matching")
+
         page.locator("#tab-measurements").click()
         page.get_by_role("button", name="Load synthetic example", exact=True).click()
         ready("measurements")
         assert "Synthetic" in page.locator("#panel-measurements .section-heading .badge").inner_text()
+        assert page.get_by_role("combobox", name="Candidate group", exact=True).input_value() == "3"
+        assert "Calibration evidence" in page.locator("#panel-measurements").inner_text()
         page.get_by_role("combobox", name="Reference group", exact=True).select_option("0")
         page.get_by_role("combobox", name="Candidate group", exact=True).select_option("3")
         page.get_by_role("button", name="Compare groups", exact=True).click()
         ready("measurements")
         assert "matched_within_declared_tolerances" in page.locator(".dataset-label").inner_text()
+        page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(path / "measurements.png"), full_page=True)
         steps.append("Synthetic provenance, CSV reduction and covariance-aware group comparison")
 

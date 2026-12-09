@@ -5,7 +5,8 @@ import unittest
 from dataclasses import replace
 from archimedefan.aerodynamics import (
     AeroConfig, evaluate_point, fan_curve, default_designs, matching_contract,
-    uncertainty_comparison, match_shaft_power, matched_power_comparison, aero_from_geometry)
+    uncertainty_comparison, match_shaft_power, matched_power_comparison, aero_from_geometry,
+    mechanism_tradeoff_map, DEFAULT_CLOSURE_RANGES)
 
 
 class AerodynamicsTests(unittest.TestCase):
@@ -106,6 +107,43 @@ class AerodynamicsTests(unittest.TestCase):
             self.assertLessEqual(abs(r["diagnostics"]["bypass_balance_residual_m3_s"]),max(1e-10,1e-7*r["gross_flow_m3_s"]))
         else:
             self.assertIsNone(r["pressure_pa"])
+
+    def test_custom_closure_ranges_are_recorded_and_sampled(self):
+        chosen={"ring_windage_multiplier":(2.,4.),"tip_loss_coefficient":(.1,.2)}
+        result=uncertainty_comparison({"banded":AeroConfig()},samples=8,seed=41,closure_ranges=chosen)
+        self.assertEqual(result["ranges"]["ring_windage_multiplier"],chosen["ring_windage_multiplier"])
+        self.assertEqual(result["ranges"]["profile_cd0"],DEFAULT_CLOSURE_RANGES["profile_cd0"])
+        self.assertTrue(result["sampling"]["independent_between_parameters"])
+        for row in result["draws"]:
+            for key,(lo,hi) in chosen.items():
+                self.assertLessEqual(lo,row[key])
+                self.assertLess(row[key],hi)
+        json.dumps(result,allow_nan=False)
+
+    def test_closure_ranges_reject_invalid_bounds_and_nonclosure_keys(self):
+        for ranges in ({"rpm":(100,200)},{"profile_cd0":(-.1,.1)},
+                       {"profile_cd0":(.1,.1)},{"profile_cd0":(0,math.inf)},
+                       {"splitter_lift_effectiveness":(0,1.1)},
+                       {"lift_slope_per_rad":(0.,4.)},{"tip_loss_coefficient":(False,3.)}):
+            with self.subTest(ranges=ranges),self.assertRaises(ValueError):
+                uncertainty_comparison({"banded":AeroConfig()},samples=8,closure_ranges=ranges)
+
+    def test_mechanism_map_preserves_both_tradeoff_signs(self):
+        result=mechanism_tradeoff_map(tip_loss_coefficients=(0.,3.,8.),windage_multipliers=(1.,3.,20.))
+        self.assertEqual(result["supported_rows"],9)
+        self.assertLess(min(r["efficiency_delta"] for r in result["rows"]),0)
+        self.assertGreater(max(r["efficiency_delta"] for r in result["rows"]),0)
+        self.assertIsNone(result["scenario_weights"])
+        for point in result["zero_delta_contour"]:
+            if point["status"]=="conditional_equal_efficiency":
+                self.assertLess(abs(point["efficiency_delta_residual"]),1e-10)
+        json.dumps(result,allow_nan=False)
+
+    def test_mechanism_map_keeps_unsupported_points_null(self):
+        result=mechanism_tradeoff_map(flow_m3_s=0.,tip_loss_coefficients=(0.,8.),windage_multipliers=(1.,20.))
+        self.assertEqual(result["supported_rows"],0)
+        self.assertTrue(all(row["efficiency_delta"] is None for row in result["rows"]))
+        self.assertTrue(all(row["ring_windage_multiplier"] is None for row in result["zero_delta_contour"]))
 
     def test_equal_shaft_power_reproduces_known_supported_point(self):
         c=AeroConfig()

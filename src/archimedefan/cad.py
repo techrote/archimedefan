@@ -64,7 +64,10 @@ def openscad_text(config:GeometryConfig|dict[str,Any]|None=None,*,radial_segment
     values="\n".join(f"{name} = {json.dumps(value)};" for name,value in c.to_dict().items())
     return """// ARCHIMEDEFAN — editable geometric research proxy, dimensions mm.
 // No original prototype CAD, print qualification or operating limit is supplied.
-// F6/CLI rendering produces a Boolean-union section followed by common twist.
+// Direct F6/CLI rendering has its own twist tessellation; it is NOT the audited export.
+// For the symmetric audited mesh: python -m archimedefan.cad config.json --output rotor.fused.stl
+// The audited path requires volume and polar moment within 0.5% of the continuous proxy.
+// This is numerical geometry verification, not manufacturing or operating qualification.
 // Tangential blade thickness is arc width; root collars are NOT true fillets.
 // export_part: \"rotor\", \"housing\", or \"assembly\".
 """+values+f"""
@@ -153,7 +156,8 @@ def _twist_prismatic_mesh(vertices:np.ndarray,faces:np.ndarray,twist_deg:float,s
     lookup={int(old):i for i,old in enumerate(selected)}
     cap=np.array([[lookup[int(i)] for i in tri] for tri in bottom],int)
     xy=vertices[selected,:2]
-    area=-float(np.sum(np.cross(xy[cap[:,1]]-xy[cap[:,0]],xy[cap[:,2]]-xy[cap[:,0]])))/2
+    d1=xy[cap[:,1]]-xy[cap[:,0]];d2=xy[cap[:,2]]-xy[cap[:,0]]
+    area=-float(np.sum(d1[:,0]*d2[:,1]-d1[:,1]*d2[:,0]))/2
     if area<=0:raise ValueError("Bottom cap is not consistently outward-oriented")
     edges=np.vstack([cap[:,[0,1]],cap[:,[1,2]],cap[:,[2,0]]])
     _,inverse,counts=np.unique(np.sort(edges,axis=1),axis=0,return_inverse=True,return_counts=True)
@@ -340,3 +344,94 @@ def audit_stl(path:str|Path)->dict[str,Any]:
                   filename=Path(path).name,interpretation='Mesh validity only; no manufacturing or rotor qualification')
     result['valid_single_solid_surface']=bool(result['valid'] and components==1)
     return result
+
+
+def qualified_stl_export(config:dict[str,Any]|GeometryConfig,destination:str|Path,*,family:str|None=None,
+                         radial_segments:int|None=None,axial_segments:int=64,chord_segments:int=24,
+                         circumferential_segments:int=128)->dict[str,Any]:
+    """Export and audit a fused research mesh from an edited configuration.
+
+    The 0.5% gate concerns geometric discretization of volume and polar moment.
+    It does not establish a manufacturing tolerance or a safe physical rotor.
+    """
+    import hashlib
+    if isinstance(config,dict) and "geometry_family" in config:
+        if config["geometry_family"]!="conventional_axial_unmatched" or not isinstance(config.get("config"),dict):
+            raise ValueError("Unsupported geometry-family wrapper")
+        if family not in (None,"conventional"):
+            raise ValueError("Explicit family conflicts with the conventional geometry wrapper")
+        config=config["config"];family="conventional"
+    family=family or "helical"
+    if radial_segments is None:radial_segments=12 if family=="conventional" else 24
+    target=Path(destination)
+    if target.suffix.lower()!=".stl":raise ValueError("Destination must have an .stl extension")
+    target.parent.mkdir(parents=True,exist_ok=True)
+    if family=="helical":
+        c=require_valid(config);metrics=geometry_metrics(c)
+        source=openscad_text(c,radial_segments=radial_segments,axial_segments=axial_segments,
+                             circumferential_segments=circumferential_segments)
+    elif family=="conventional":
+        from .conventional_geometry import ConventionalConfig,conventional_metrics,conventional_openscad_text
+        c=config if isinstance(config,ConventionalConfig) else ConventionalConfig.from_mapping(config)
+        metrics=conventional_metrics(c)
+        source=conventional_openscad_text(c,radial_segments=radial_segments,chord_segments=chord_segments,
+                                         circumferential_segments=circumferential_segments)
+    else:raise ValueError("family must be helical or conventional")
+    scad=target.with_suffix(".scad");parameters=target.with_suffix(".parameters.json")
+    scad.write_text(source,encoding="utf-8")
+    parameter_document=({"geometry_family":"conventional_axial_unmatched","config":c.to_dict()}
+                        if family=="conventional" else c.to_dict())
+    parameters.write_text(json.dumps(parameter_document,indent=2,sort_keys=True,allow_nan=False)+"\n",encoding="utf-8")
+    result=render_openscad(scad,target,timeout_seconds=300)
+    result["render_status"]=result["status"]
+    result["scope"]="geometric_discretization_only"
+    result["physical_rotor_qualified"]=False
+    result["relative_volume_and_inertia_tolerance"]=.005
+    result["config"]=c.to_dict()
+    result["family"]=family
+    result["tessellation"]={"radial_segments":radial_segments,"axial_segments":axial_segments,"chord_segments":chord_segments,"circumferential_segments":circumferential_segments}
+    result["metrics"]=metrics
+    result["source_sha256"]=hashlib.sha256(source.encode("utf-8")).hexdigest()
+    result["geometry_status"]="fail"
+    if result["render_status"]=="exported":
+        audit=audit_stl(target)
+        result["audit"]=audit
+        result["relative_volume_error"]=audit["signed_volume_mm3"]/(metrics["rotor_volume_m3"]*1e9)-1
+        result["relative_polar_volume_moment_error"]=audit["polar_volume_moment_mm5"]/(metrics["polar_volume_moment_m5"]*1e15)-1
+        valid=(audit["valid_single_solid_surface"] and abs(result["relative_volume_error"])<=.005
+               and abs(result["relative_polar_volume_moment_error"])<=.005)
+        result["geometry_status"]="pass" if valid else "fail"
+        result["stl_sha256"]=hashlib.sha256(target.read_bytes()).hexdigest()
+    report=target.with_suffix(".audit.json")
+    result["files"]={"stl":str(target),"editable_scad":str(scad),"parameters":str(parameters),"audit":str(report)}
+    report.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+"\n",encoding="utf-8")
+    return result
+
+
+def _main()->int:
+    import argparse
+    parser=argparse.ArgumentParser(description="Export an independently audited fused research mesh; no physical qualification.")
+    parser.add_argument("config",help="Edited parameter JSON")
+    parser.add_argument("--output",required=True,help="Destination .stl; also writes SCAD, parameters and audit JSON")
+    parser.add_argument("--family",choices=["helical","conventional"],default=None,help="Bare JSON defaults to helical; exported conventional wrapper is detected automatically")
+    parser.add_argument("--radial-segments",type=int,default=None,help="Default24 for helical,12 for conventional")
+    parser.add_argument("--axial-segments",type=int,default=64)
+    parser.add_argument("--chord-segments",type=int,default=24)
+    parser.add_argument("--circumferential-segments",type=int,default=128)
+    args=parser.parse_args()
+    try:
+        config=json.loads(Path(args.config).read_text(encoding="utf-8"))
+        result=qualified_stl_export(config,args.output,family=args.family,radial_segments=args.radial_segments,
+                                    axial_segments=args.axial_segments,chord_segments=args.chord_segments,
+                                    circumferential_segments=args.circumferential_segments)
+        print(json.dumps({"geometry_status":result["geometry_status"],"scope":result["scope"],
+                          "volume_error":result.get("relative_volume_error"),
+                          "polar_moment_error":result.get("relative_polar_volume_moment_error"),
+                          "files":result["files"]},allow_nan=False))
+        return 0 if result["geometry_status"]=="pass" else 1
+    except (ValueError,OSError,subprocess.TimeoutExpired) as exc:
+        print(json.dumps({"geometry_status":"fail","error":str(exc)}))
+        return 1
+
+if __name__=="__main__":
+    raise SystemExit(_main())

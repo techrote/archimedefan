@@ -145,6 +145,12 @@ at collar boundaries so the cubic thickness ramps are integrated consistently.
 The exposed interval starts at the hub surface and ends at the ring bore or
 free tip; the hidden CAD overlap is excluded.
 
+STL checks are independent of those formulas: each outward triangle and the
+origin define a signed tetrahedron. Summing tetrahedral volume, first moment,
+and quadratic moments gives the exported volume, centroid and polar volume
+moment. Tests check exact polygonal annuli, translation by the parallel-axis
+theorem, mirrored handedness and refinement convergence.
+
 The conventional section family integrates its cross-sectional area over radius.
 The cylindrical coordinate mapping has unit volume Jacobian in the unwrapped
 circumferential coordinate, so the same area integral applies. Its r²-weighted
@@ -190,8 +196,27 @@ mesh.
 
 The editable OpenSCAD export carries parameters and constructs a Boolean-union
 rotor when rendered. Set export_part to rotor, housing or assembly to separate
-moving and stationary geometry. For the conventional references, edit the
-accompanying JSON and regenerate the supplied tessellated OpenSCAD model.
+moving and stationary geometry. Direct OpenSCAD F6/CLI twist tessellation is an
+independent approximation; it is not the audited STL produced by the Python
+export command. The source header states this distinction and the audited
+command. For the conventional references, edit the accompanying JSON and
+regenerate the supplied tessellated OpenSCAD model.
+
+The audited helical path first uses OpenSCAD to compute the actual planar union
+of hub, ring, blade and splitter sections. It then rotates that section through
+axial layers and divides each side quad symmetrically through its midpoint.
+This removes a directional diagonal bias observed in thin twisted blades.
+The triangulated caps come from the actual Boolean section, so the shaft bore
+and connected blade-to-hub/ring joins are retained. The resulting surface must
+be a closed, outward-oriented single connected component. Independently
+integrated STL volume and polar volume moment must both agree with the
+continuous proxy within 0.5%. This gate concerns numerical geometry only.
+
+The conventional axial path uses an actual OpenSCAD three-dimensional Boolean
+union of its component meshes. Symmetric side quads and chordwise cylindrical
+end-cap strips preserve the section curvature under refinement. It passes the
+same independent volume and polar-moment gate. Its blade geometry remains an
+unmatched comparison family with no current aerodynamic adapter.
 
 OpenSCAD uses clockwise face ordering viewed from outside, whereas the Python
 mesh audit uses right-handed outward normals. The exporter reverses triangle
@@ -207,45 +232,85 @@ extrusions can involve complex calculations in its
 
 ## Executed evidence and repeatable campaign
 
-Before an execution-host outage, the initial implementation passed 22 geometry
-tests. The default preview had 7,884 vertices and 15,744 triangles including the
-separate housing. An actual coarse OpenSCAD Boolean render used 8 radial,
-16 axial and 48 circumferential subdivisions. Independent STL audit reported
-one connected closed surface, no boundary, nonmanifold, degenerate or
-inconsistently oriented edges, and bounds of 160 × 160 × 60 mm. Its volume was
-183,328.884 mm³ versus 183,210.891 mm³ for the continuous proxy, a +0.0644%
-difference. The raw local STL was not recovered through the offline executor at
-that checkpoint; repeatable campaign artifacts supersede that witness.
+The current geometry suite contains 43 executed tests. Tests cover strict
+configuration validation, topology, signed-volume and polar-moment integration,
+comparison contracts, conventional cylindrical section construction, symmetric
+twist convergence, export gate failures and browser JSON round trips. The
+integrated GitHub Actions run for a particular commit is authoritative for that
+commit; a local result is not silently promoted to a different revision.
 
-After the host recovered, 32 geometry tests passed, including both conventional
-families and campaign failure handling. A subsequent CAD diagnostic exposed a
-first-order volume bias in OpenSCAD's default twisted extrusion of thin blades:
-a two-blade test differed by +1.1748% at 32 axial slices and +0.2549% at 128 slices.
-An independent handedness check recovered +70.000009 degrees for +70 degrees.
+Actual OpenSCAD runs exposed a discretization failure that topology alone would
+have missed. In a two-blade 70-degree diagnostic with no sweep or collars,
+ordinary twisted extrusion produced relative volume errors of approximately
++4.56%, +1.17% and +0.255% for 8, 32 and 128 axial layers. The symmetric twist
+construction instead converges quadratically on its prism regression case;
+8, 16 and 32 layers give about -0.194%, -0.0486% and -0.0121%. Opposite twist
+handedness produces the same volume. These are geometric discretization tests,
+not fluid simulations.
 
-The audited export helper now obtains a planar Boolean section from OpenSCAD,
-then twists that section with four side triangles around each rotated half-step
-midpoint. This symmetric construction is intended to remove the directional
-triangle-diagonal bias. Its exact reference volume is section area times axial
-length. Dedicated untwisted, handedness-symmetry, annular-topology and convergence
-tests accompany it. This helper was added immediately before another execution
-host outage, so the current CI/campaign artifacts, rather than the earlier
-32-test witness, determine its execution status.
+Executed medium-resolution helical family exports give the following errors
+against continuous analytic geometry. Every listed surface is a single closed,
+outward-oriented component with no nonmanifold edges.
 
-Direct F6/CLI twisted extrusion of the editable SCAD source retains OpenSCAD's
-own tessellation. Use the Python render_openscad helper for the symmetric,
-independently audited research mesh. No output is a structural qualification.
+| Family | Volume error | Polar volume moment error |
+|---|---:|---:|
+| Banded | -0.1146% | -0.2078% |
+| Small splitters | -0.1233% | -0.2218% |
+| Large splitters | -0.1201% | -0.2177% |
+| Equal blades | +0.0092% | +0.3642% |
+| Equal clearance | +0.0092% | +0.3642% |
+| Equal envelope | +0.0469% | +0.4538% |
+
+The fine banded export gives -0.0333% volume and -0.0810% polar-moment error.
+Conventional axial surfaces use a different discretization; after correcting
+cylindrical end caps, the executed swept reference at 12 radial, 24 chordwise
+and 128 circular subdivisions gives -0.0871% volume and -0.2395% polar-moment
+error. Resource-killed exports are recorded as failures, even when an earlier
+or later export of the same parameters succeeds. See the result records for
+exact resolutions, hashes and individual outcomes.
 
 Reproduce lightweight checks and all editable models:
 
-    PYTHONPATH=src python -m archimedefan.geometry_experiments --output artifacts/geometry
+```sh
+PYTHONPATH=src python -m archimedefan.geometry_experiments --output artifacts/geometry
+```
 
 Require actual fused OpenSCAD runs, independent STL audits and a baseline
 resolution comparison:
 
-    PYTHONPATH=src python -m archimedefan.geometry_experiments --output artifacts/geometry --fused --previews
+```sh
+PYTHONPATH=src python -m archimedefan.geometry_experiments --output artifacts/geometry --fused --previews
+```
 
 The campaign writes JSON inputs, editable/tessellated SCAD models, optional OBJ
 previews, a family CSV, explicit matching contracts, mesh convergence records,
-fused CAD logs when requested, and SHA-256 hashes. Missing or failed CAD exports
-do not count as passes. Results describe mesh and CAD verification only.
+fused CAD logs when requested, and SHA-256 hashes. Its summary is checkpointed
+as each family completes. Missing, killed or inaccurate CAD exports do not count
+as passes; exported geometry status remains independent of physical qualification.
+
+### Audit an edited geometry
+
+Export the browser's geometry JSON, edit the dimensional parameters, then run:
+
+```sh
+PYTHONPATH=src python -m archimedefan.cad edited.json --output artifacts/edited.fused.stl
+```
+
+The command writes the source SCAD, a round-trippable parameters JSON, the fused
+STL and an audit JSON. A bare JSON object selects the helical family. The browser
+conventional wrapper, with geometry_family set to conventional_axial_unmatched
+and parameters inside config, selects the separate axial family automatically.
+For an older bare conventional config, pass --family conventional explicitly.
+The exporter returns a nonzero exit status if rendering, closed-surface
+qualification or the volume/polar-moment gate fails. Resolution flags permit a
+controlled convergence study; a finer mesh is not automatically accepted.
+
+An edited helical example with 85-degree twist, 2.8 mm blade arc thickness,
+2.5 mm band and a 25%-span outer splitter was actually exported and passed with
+-0.0384% volume and -0.0885% polar-moment error. That example checks the custom
+configuration workflow; it is not a recommended rotor design.
+
+No successful STEP export has yet been demonstrated. Editable JSON/OpenSCAD,
+OBJ component previews and audited fused STL form the executed interchange
+workflow. A STEP deliverable must be separately executed and checked before it
+can be reported as available.

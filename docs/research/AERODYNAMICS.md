@@ -216,6 +216,15 @@ intervals, credible intervals or exhaustive bounds. The 5th/50th/95th percentile
 summarise only the selected ensemble. The fraction of scenarios in which a
 design performs better is not a probability that it will outperform physically.
 
+The public DEFAULT_CLOSURE_RANGES mapping supplies the reproducible defaults.
+uncertainty_comparison accepts a closure_ranges mapping with complete or partial
+overrides. Only the seven named closures may be varied; bounds must be finite,
+strictly increasing and within the documented model's admissible interval.
+The output records all resulting ranges, the independent uniform sampling
+assumption, shared paired draws, seed and complete configurations. Editing the
+ranges changes the scenario weighting. It does not estimate an empirical
+distribution.
+
 Every summary reports the number of supported samples. Excluding unsupported
 cases conditions the result; a design with many excluded samples must not be
 treated as broadly qualified.
@@ -224,6 +233,15 @@ Same-RPM, same-delivered-flow curves are the main comparison. The
 match_shaft_power function also offers same-flow/same-shaft-power comparisons
 only when a unique increasing supported numerical branch is found. Search
 bounds are not operating limits. No voltage-matching shortcut is used.
+
+mechanism_tradeoff_map separately varies the conventional tip-loss coefficient
+and rotating-ring windage multiplier on a deterministic grid at the same flow
+and RPM. Other assumptions stay fixed and are included in its provenance. The
+default 17 by 20 grid covers k_tip=0..8 and windage multiplier=1..20. A bounded
+root solve traces conditional equal efficiency where a supported zero lies
+inside those ranges. The map has no scenario weights and no probability
+interpretation. It shows which assumed loss combinations reverse a comparison;
+it does not measure a physical break-even threshold.
 
 ## Reproduction and outputs
 

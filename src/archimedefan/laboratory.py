@@ -16,7 +16,8 @@ AERO_EDITABLE = (
 
 def bootstrap() -> dict:
     from .geometry import GeometryConfig, comparison_family, matching_contract
-    from .aerodynamics import AeroConfig
+    from .conventional_geometry import ConventionalConfig, conventional_reference_family
+    from .aerodynamics import AeroConfig, DEFAULT_CLOSURE_RANGES
     from .annular_gap import AnnularGapConfig
     from .structure import AnnulusConfig
     from .measurements import MeasurementConfig, measurement_schema, synthetic_csv_text
@@ -26,8 +27,11 @@ def bootstrap() -> dict:
         "version": "0.1.0", "evidence": evidence(),
         "geometry": asdict(base),
         "geometry_presets": {name: asdict(config) for name, config in comparison_family(base).items()},
+        "conventional_geometry": asdict(ConventionalConfig()),
+        "conventional_presets": {name: asdict(config) for name, config in conventional_reference_family().items()},
         "matching": matching_contract(base),
         "aerodynamics": {k: defaults[k] for k in AERO_EDITABLE},
+        "closure_ranges": DEFAULT_CLOSURE_RANGES,
         "gap": asdict(AnnularGapConfig()),
         "structure": {**asdict(AnnulusConfig()), "elements": 64},
         "measurements": asdict(MeasurementConfig()),
@@ -37,6 +41,20 @@ def bootstrap() -> dict:
 
 
 def geometry_operation(payload: dict) -> dict:
+    family = payload.get("geometry_family", "helical")
+    if family == "conventional_axial_unmatched":
+        from .conventional_geometry import ConventionalConfig, build_conventional_mesh, conventional_metrics, validate_conventional
+        config = configure(ConventionalConfig, payload.get("config"))
+        validation = validate_conventional(config)
+        return {
+            "data_kind": "unmeasured_parametric_proxy", "geometry_family": family,
+            "config": asdict(config), "validation": validation,
+            "mesh": build_conventional_mesh(config) if validation["valid"] else None,
+            "metrics": conventional_metrics(config) if validation["valid"] else None,
+            "aerodynamic_results": "unavailable_for_this_geometry_family",
+        }
+    if family != "helical":
+        raise ValueError("Unknown geometry family")
     from .geometry import GeometryConfig, build_mesh, geometry_metrics, validate_geometry, matching_contract
     config = configure(GeometryConfig, payload.get("config"))
     validation = validate_geometry(config)
@@ -44,15 +62,18 @@ def geometry_operation(payload: dict) -> dict:
         return {"config": asdict(config), "validation": validation, "mesh": None, "metrics": None}
     return {
         "data_kind": "unmeasured_parametric_proxy",
+        "geometry_family": "helical",
         "config": asdict(config), "validation": validation,
         "mesh": build_mesh(config), "metrics": geometry_metrics(config),
         "matching": matching_contract(config),
     }
 
 
-def aerodynamics_operation(payload: dict) -> dict:
+def _aerodynamic_family(payload: dict):
     from .geometry import GeometryConfig, comparison_family, require_valid, matching_contract
-    from .aerodynamics import aero_from_geometry, compare_designs
+    from .aerodynamics import aero_from_geometry
+    if payload.get("geometry_family", "helical") != "helical":
+        raise ValueError("Aerodynamic results are unavailable for the independent conventional axial family. Select a matched helical control to use this model.")
     geometry = require_valid(configure(GeometryConfig, payload.get("geometry")))
     settings = payload.get("config", {})
     if not isinstance(settings, dict):
@@ -67,9 +88,46 @@ def aerodynamics_operation(payload: dict) -> dict:
     # Preserve readable family labels while ensuring all geometry-derived values
     # originate in the actual CAD family, not a duplicate default parameter set.
     configs = {name: replace(config, name=name) for name, config in configs.items()}
+    return geometry, settings, configs
+
+
+def aerodynamics_operation(payload: dict) -> dict:
+    from .geometry import matching_contract
+    from .aerodynamics import compare_designs
+    geometry, settings, configs = _aerodynamic_family(payload)
     result = compare_designs(configs=configs, n_points=49)
     result["geometry"] = asdict(geometry)
     result["geometry_matching"] = matching_contract(geometry)
+    result["input_closures"] = settings
+    return result
+
+
+def sensitivity_operation(payload: dict) -> dict:
+    from .aerodynamics import uncertainty_comparison
+    geometry, settings, configs = _aerodynamic_family(payload)
+    samples = payload.get("samples", 32)
+    seed = payload.get("seed", 50401)
+    if isinstance(samples, bool) or not isinstance(samples, int) or not 8 <= samples <= 256:
+        raise ValueError("Interactive samples must be an integer from 8 to 256; these are assigned scenarios, not physical trials")
+    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**32-1:
+        raise ValueError("seed must be an integer from 0 to 2^32-1")
+    result = uncertainty_comparison(configs, flow_m3_s=payload.get("flow_m3_s", .075), samples=samples, seed=seed,
+                                    closure_ranges=payload.get("closure_ranges"))
+    result["geometry"] = asdict(geometry)
+    result["input_closures"] = settings
+    return result
+
+
+def matched_power_operation(payload: dict) -> dict:
+    from .aerodynamics import matched_power_comparison
+    geometry, settings, configs = _aerodynamic_family(payload)
+    result = matched_power_comparison(
+        configs, flows_m3_s=[payload.get("flow_m3_s", .075)],
+        power_factors=[payload.get("power_factor", 1.)],
+        reference_name=payload.get("reference_name", "conventional_equal_blades"),
+        rpm_bounds=tuple(payload.get("rpm_bounds", [600., 2400.])),
+    )
+    result["geometry"] = asdict(geometry)
     result["input_closures"] = settings
     return result
 
@@ -117,6 +175,7 @@ def dispatch(operation: str, payload: dict) -> dict:
         "geometry": geometry_operation, "aerodynamics": aerodynamics_operation,
         "gap": gap_operation, "structure": structure_operation,
         "measurements": measurements_operation,
+        "sensitivity": sensitivity_operation, "matched_power": matched_power_operation,
     }
     if operation not in operations:
         raise ValueError("Unknown laboratory operation")
@@ -130,6 +189,25 @@ def dispatch(operation: str, payload: dict) -> dict:
 def export_download(payload: dict) -> tuple[bytes, str, str]:
     from .geometry import GeometryConfig, build_mesh, require_valid
     from .cad import obj_text, stl_bytes, openscad_text
+    family = payload.get("geometry_family", "helical")
+    if family == "conventional_axial_unmatched":
+        from .conventional_geometry import ConventionalConfig, build_conventional_mesh, conventional_openscad_text, validate_conventional
+        config = configure(ConventionalConfig, payload.get("config"))
+        validation = validate_conventional(config)
+        if not validation["valid"]:
+            raise ValueError("Invalid conventional geometry: " + "; ".join(validation["errors"]))
+        kind = payload.get("format")
+        if kind == "json":
+            return dumps({"geometry_family": family, "config": asdict(config)}).encode(), "application/json", "archimedefan-axial-parameters.json"
+        if kind == "scad":
+            return conventional_openscad_text(config).encode(), "text/plain; charset=utf-8", "archimedefan-axial-preview.scad"
+        if kind == "obj":
+            return obj_text(build_conventional_mesh(config)).encode(), "text/plain; charset=utf-8", "archimedefan-axial-preview.obj"
+        if kind == "stl":
+            return stl_bytes(build_conventional_mesh(config)), "model/stl", "archimedefan-axial-preview-components.stl"
+        raise ValueError("Export format must be json, scad, obj or stl")
+    if family != "helical":
+        raise ValueError("Unknown geometry family")
     config = require_valid(configure(GeometryConfig, payload.get("config")))
     kind = payload.get("format")
     if kind == "json":

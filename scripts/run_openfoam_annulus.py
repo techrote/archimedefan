@@ -182,6 +182,20 @@ def openfoam_environment_ready(env: dict) -> bool:
     return any(path.is_file() for path in locations)
 
 
+def source_openfoam_environment(candidate: Path) -> dict:
+    # OpenFOAM treats non-assignment positional arguments as extra files to
+    # source. Clear our filename argument first, or bashrc can source itself
+    # recursively. Never interpolate the path into shell source text.
+    setup = ('archimedefan_foam_rc=$1; shift; '
+             'source "$archimedefan_foam_rc" >/dev/null 2>&1 || exit $?; env -0')
+    result = subprocess.run(["bash", "-c", setup, "bash", str(candidate)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, timeout=30)
+    if result.returncode != 0:
+        return {}
+    # Captured environment is used internally and never printed/logged.
+    return dict(item.split("=",1) for item in result.stdout.decode(errors="replace").split("\0") if "=" in item)
+
+
 def openfoam_environment() -> dict:
     """Use a configured environment, otherwise source an installed bashrc quietly."""
     env = dict(os.environ)
@@ -192,11 +206,8 @@ def openfoam_environment() -> dict:
         candidates.extend(Path(root).glob(pattern))
     for candidate in candidates:
         if candidate.is_file():
-            result = subprocess.run(["bash", "-c", 'source "$1" >/dev/null 2>&1; env -0', "bash", str(candidate)],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, timeout=30)
-            # Captured environment is used internally and never printed/logged.
-            parsed = dict(item.split("=",1) for item in result.stdout.decode(errors="replace").split("\0") if "=" in item)
-            if result.returncode == 0 and openfoam_environment_ready(parsed):
+            parsed = source_openfoam_environment(candidate)
+            if openfoam_environment_ready(parsed):
                 return parsed
     raise RuntimeError("OpenFOAM environment unavailable; install/source an OpenCFD package with simpleFoam, blockMesh, checkMesh, postProcess and its etc/controlDict configuration")
 

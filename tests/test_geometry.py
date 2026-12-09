@@ -113,4 +113,24 @@ class MeshAndExportTests(unittest.TestCase):
             for p in result['paths'].values():self.assertTrue(Path(p).is_file())
             with self.assertRaises(ValueError):export_geometry(GeometryConfig(),d,name='../bad')
 
+
+class MeshMomentTests(unittest.TestCase):
+    def test_annulus_polar_moment_matches_polygon_integral(self):
+        from archimedefan.geometry import _tube
+        v,f=_tube(4,20,60,48)
+        m=mesh_audit(v,f)
+        angle=2*math.pi/48
+        expected=60*48*(20**4-4**4)*math.sin(angle)*(2+math.cos(angle))/12
+        self.assertAlmostEqual(m["polar_volume_moment_mm5"]/expected,1,places=12)
+        np.testing.assert_allclose(m["centroid_mm"],[0,0,0],atol=1e-12)
+
+    def test_parallel_axis_shift(self):
+        from archimedefan.geometry import _tube
+        v,f=_tube(4,20,60,24)
+        a=mesh_audit(v,f);b=mesh_audit(v+np.array([10,-5,3]),f)
+        np.testing.assert_allclose(b["centroid_mm"],[10,-5,3],atol=1e-12)
+        expected=a["polar_volume_moment_mm5"]+125*a["signed_volume_mm3"]
+        self.assertAlmostEqual(b["polar_volume_moment_mm5"]/expected,1,places=12)
+
+
 if __name__=='__main__':unittest.main()

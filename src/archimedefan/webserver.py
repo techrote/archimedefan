@@ -110,7 +110,7 @@ class LaboratoryHandler(BaseHTTPRequestHandler):
             self._json({"error": str(exc)}, 400)
             return
         path = urlsplit(self.path).path
-        if path not in {"/api/geometry", "/api/aerodynamics", "/api/gap", "/api/structure", "/api/measurements", "/api/export"}:
+        if path not in {"/api/geometry", "/api/aerodynamics", "/api/gap", "/api/structure", "/api/measurements", "/api/export", "/api/sensitivity", "/api/matched_power"}:
             self._json({"error": "Not found"}, 404)
             return
         if not self.server.compute_lock.acquire(timeout=1):

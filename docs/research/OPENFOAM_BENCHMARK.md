@@ -48,8 +48,9 @@ template alone does not qualify compatibility with a particular release.
 
 On an Ubuntu/Debian system where the distribution provides an OpenFOAM package,
 install that package using the system's normal package manager, then source its
-etc/bashrc if required. The script first uses existing PATH executables and
-then searches the standard installed-package bashrc locations. It does not
+etc/bashrc if required. The script requires both executable commands and the
+installed etc/controlDict configuration; PATH executables alone are insufficient.
+It then searches the standard installed-package bashrc locations. It does not
 download, install or execute a remotely fetched setup script.
 
 From a configured checkout:
@@ -89,3 +90,24 @@ Its status is prepared_not_executed. Do not describe this as a CFD result.
 
 The archived case manifest and executed logs take precedence over assumptions
 about solver version, successful installation or completed computation.
+
+## Recorded setup failures
+
+The first CI attempt, run 48188908158, installed Ubuntu's OpenFOAM package
+1912.200626-2build3 but failed in blockMesh before creating a mesh: its required
+etc/controlDict could not be found. The helper had accepted binaries on PATH
+without a configured OpenFOAM environment; it now checks the configuration.
+
+The second attempt, run 48190342720, stopped while sourcing the package bashrc.
+The wrapper unintentionally left its filename as a shell positional argument.
+OpenFOAM's documented configuration mechanism treats non-assignment arguments
+as files to source, permitting recursive self-sourcing in this call. The helper
+now saves the path, shifts that argument, then sources the installed file with
+no accidental arguments. A real-shell regression with a path containing spaces
+checks that contract. The environment is captured privately, never logged.
+
+This correction uses the package's normal startup script. It changes no solver
+settings, results or acceptance criteria. Both failed attempts remain failures;
+neither produced a fluid solution. See the distribution's upstream
+[configuration documentation](https://sources.debian.org/src/openfoam/1912.200626-3/doc/Config.md/)
+for positional-argument handling.

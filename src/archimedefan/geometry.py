@@ -224,7 +224,12 @@ def mesh_audit(vertices:Any,faces:Any)->dict[str,Any]:
         return {"valid":False,"error":"Expected finite Nx3 vertices and Mx3 triangle indices"}
     if len(f)==0 or f.min()<0 or f.max()>=len(v):return {"valid":False,"error":"Invalid face indices"}
     t=v[f]; area=np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)/2
-    volume=float(np.einsum("ij,ij->i",t[:,0],np.cross(t[:,1],t[:,2])).sum()/6)
+    tetra=np.einsum("ij,ij->i",t[:,0],np.cross(t[:,1],t[:,2]))/6
+    volume=float(tetra.sum())
+    first=(tetra[:,None]*np.sum(t,axis=1)/4).sum(axis=0)
+    centroid=(first/volume).tolist() if abs(volume)>1e-20 else None
+    second=tetra[:,None]*(np.sum(t*t,axis=1)+t[:,0]*t[:,1]+t[:,0]*t[:,2]+t[:,1]*t[:,2])/10
+    polar=float(second[:,:2].sum())
     edges=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]); ordered=np.sort(edges,axis=1)
     _,inverse,counts=np.unique(ordered,axis=0,return_inverse=True,return_counts=True)
     sums=np.bincount(inverse,weights=np.where(edges[:,0]<edges[:,1],1,-1))
@@ -233,6 +238,7 @@ def mesh_audit(vertices:Any,faces:Any)->dict[str,Any]:
     return {"valid":bool(b==0 and n==0 and d==0 and wrong==0 and volume>0),"vertices":len(v),"triangles":len(f),
             "boundary_edges":b,"nonmanifold_edges":n,"degenerate_triangles":d,"inconsistent_edges":wrong,
             "signed_volume_mm3":volume,"surface_area_mm2":float(area.sum()),
+            "centroid_mm":centroid,"polar_volume_moment_mm5":polar,
             "euler_characteristic":int(len(v)-len(counts)+len(f))}
 
 

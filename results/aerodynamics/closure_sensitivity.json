@@ -8655,6 +8655,12 @@
       "reason": "Solution within chosen incidence domain; empirical validity is not established."
     }
   ],
+  "sampling": {
+    "distribution": "uniform",
+    "independent_between_parameters": true,
+    "shared_draws_across_designs": true,
+    "range_basis": "analyst_selected_not_measured"
+  },
   "physical_ranking_established": false,
   "interpretation": "Independent uniform draws over analyst-selected closure ranges. Quantiles/fractions describe this set only, not physical benefit probability or experimental uncertainty. Unsupported scenarios are counted and excluded, conditioning every summary."
 }

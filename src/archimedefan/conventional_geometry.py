@@ -128,14 +128,27 @@ def _blade(c,phase,nr,nc):
     for i in range(nr):
         for j in range(n):
             k=(j+1)%n;a=i*n+j;b=(i+1)*n+j;d=(i+1)*n+k;e=i*n+k
-            faces.extend([[a,b,d],[a,d,e]])
+            # Symmetric four-triangle fan avoids a directional diagonal bias
+            # when section pitch and chord change along the blade span.
+            center=len(points)
+            points.append(np.mean(np.asarray([points[a],points[b],points[d],points[e]]),axis=0).tolist())
+            faces.extend([[a,b,center],[b,d,center],[d,e,center],[e,a,center]])
     for i,tip in ((0,False),(nr,True)):
-        r=radii[i]; s=section(c,float(r)); beta=radians(s["pitch_from_tangent_deg"]); x=.25*s["chord_mm"]
-        theta=phase+radians(c.sweep_deg)*(r-rh)/(rt-rh)+x*cos(beta)/r
-        center=len(points); points.append([r*cos(theta),r*sin(theta),x*sin(beta)])
-        for j in range(n):
-            k=(j+1)%n
-            faces.append([center,i*n+k,i*n+j] if tip else [center,i*n+j,i*n+k])
+        r=radii[i]; s=section(c,float(r)); beta=radians(s["pitch_from_tangent_deg"])
+        offset=i*n
+        def cap_triangle(a,b,d):
+            faces.append([d,b,a] if tip else [a,b,d])
+        # Chordwise strips follow the cylindrical end surface. A single large
+        # fan through the middle of a curved cap would flatten it and bias
+        # both material volume and polar inertia even as the outer edge refines.
+        cap_triangle(offset,offset+1,offset+2*nc)
+        for j in range(1,nc):
+            a=offset+j;b=offset+j+1;d=offset+2*nc-j;e=offset+2*nc+1-j
+            x=((u[j]+u[j+1])/2-.25)*s["chord_mm"]
+            theta=phase+radians(c.sweep_deg)*(r-rh)/(rt-rh)+x*cos(beta)/r
+            center=len(points);points.append([r*cos(theta),r*sin(theta),x*sin(beta)])
+            for q0,q1 in ((a,b),(b,d),(d,e),(e,a)):
+                cap_triangle(q0,q1,center)
     v=np.asarray(points,float);f=np.asarray(faces,int)
     return v,_orient(v,f)
 
@@ -181,6 +194,7 @@ def conventional_metrics(config:ConventionalConfig|Mapping[str,Any]|None=None,de
             "density_kg_m3":density_kg_m3,"rotor_mass_kg":None if density_kg_m3 is None else density_kg_m3*volume,
             "polar_inertia_kg_m2":None if density_kg_m3 is None else density_kg_m3*polar,
             "hub_volume_m3":hv*1e-9,"main_blade_volume_m3":bv*1e-9,
+            "hub_polar_volume_moment_m5":hj*1e-15,"main_blade_polar_volume_moment_m5":bj*1e-15,
             "swept_area_m2":pi*(rt*rt-rh*rh)*1e-6,"blade_tip_radius_m":rt*.001,"hub_radius_m":rh*.001,
             "free_tip_clearance_m":c.housing_clearance_mm*.001,"axial_envelope_m":c.axial_envelope_mm*.001,
             "blade_profiles":[section(c,float(r)) for r in np.linspace(rh,rt,9)],
@@ -193,10 +207,10 @@ def conventional_reference_family(config:ConventionalConfig|Mapping[str,Any]|Non
     c=_valid(config)
     return {"axial_straight":replace(c,sweep_deg=0.),"axial_swept":replace(c,sweep_deg=15.)}
 
-def conventional_openscad_text(config:ConventionalConfig|Mapping[str,Any]|None=None,radial_segments:int=16,chord_segments:int=32)->str:
+def conventional_openscad_text(config:ConventionalConfig|Mapping[str,Any]|None=None,radial_segments:int=16,chord_segments:int=32,circumferential_segments:int=128)->str:
     """Union of generated component polyhedra; edit source JSON and regenerate."""
     import json
-    mesh=build_conventional_mesh(config,radial_segments=radial_segments,chord_segments=chord_segments,include_housing=False)
+    mesh=build_conventional_mesh(config,radial_segments=radial_segments,chord_segments=chord_segments,circumferential_segments=circumferential_segments,include_housing=False)
     lines=["// Conventional axial research proxy, mm; unmatched geometry, no operating qualification.",
            "// Edit the accompanying JSON and regenerate; supplied coordinates are tessellated.",
            "// Original NACA-type thickness is modified by cylinder wrapping and blunt trailing edge.",

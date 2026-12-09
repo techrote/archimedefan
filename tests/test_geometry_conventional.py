@@ -64,6 +64,20 @@ class ConventionalReferenceTests(unittest.TestCase):
         self.assertIn("union()",text)
         json.dumps(conventional_metrics(c),allow_nan=False)
 
+
+    def test_blade_polar_moment_converges_without_curved_cap_flattening(self):
+        c=replace(ConventionalConfig(),root_overlap_mm=1e-6)
+        expected=conventional_metrics(c)["main_blade_polar_volume_moment_m5"]*1e15
+        errors=[]
+        for nr,nc in ((6,12),(12,24),(24,48)):
+            mesh=build_conventional_mesh(c,radial_segments=nr,chord_segments=nc,
+                                         circumferential_segments=32,include_housing=False)
+            polar=sum(p["audit"]["polar_volume_moment_mm5"] for p in mesh["parts"] if p["name"].startswith("axial_blade"))
+            errors.append(abs(polar/expected-1))
+        self.assertGreater(errors[0]/errors[1],3.8)
+        self.assertGreater(errors[1]/errors[2],3.8)
+
+
 class GeometryCampaignTests(unittest.TestCase):
     def test_lightweight_campaign_is_complete_without_claiming_fused_execution(self):
         with tempfile.TemporaryDirectory() as d:
@@ -83,5 +97,18 @@ class GeometryCampaignTests(unittest.TestCase):
                 report=run_geometry_campaign(d,fused=True)
             self.assertEqual(report["status"],"fail")
             self.assertEqual(report["fused_status"],"unavailable")
+
+
+    def test_closed_but_inaccurate_cad_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            with patch("archimedefan.geometry_experiments.render_openscad",
+                       return_value={"executed":True,"status":"exported"}):
+                with patch("archimedefan.geometry_experiments.audit_stl",
+                           return_value={"valid_single_solid_surface":True,"signed_volume_mm3":1.,
+                                         "polar_volume_moment_mm5":1.}):
+                    report=run_geometry_campaign(d,fused=True)
+            self.assertEqual(report["status"],"fail")
+            self.assertEqual(report["fused_status"],"fail")
+
 
 if __name__=="__main__":unittest.main()

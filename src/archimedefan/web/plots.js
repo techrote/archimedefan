@@ -41,8 +41,8 @@ export function plot(container,{title,xLabel,yLabel,series,logX=false,logY=false
  series.forEach((s,i)=>{
   const color=s.color||COLORS[i%COLORS.length];let d="",open=false;
   for(const p of s.points){if(!valid(p)){open=false;continue;}d+=(open?" L":" M")+sx(p[0]).toFixed(2)+" "+sy(p[1]).toFixed(2);open=true;}
-  const path=el("path",{d,fill:"none",stroke:color,"stroke-width":s.dashed?1.8:2.5});if(s.dashed)path.setAttribute("stroke-dasharray","7 5");svg.append(path);
-  const filtered=s.points.filter(valid),stride=Math.max(1,Math.ceil(filtered.length/55));
+  const path=el("path",{d,fill:"none",stroke:color,"stroke-width":s.dashed?1.8:2.5});if(s.dashed)path.setAttribute("stroke-dasharray","7 5");if(!s.scatter)svg.append(path);
+  const filtered=s.points.filter(valid),stride=s.scatter?1:Math.max(1,Math.ceil(filtered.length/55));
   filtered.forEach((p,j)=>{if(j%stride)return;const dot=el("circle",{cx:sx(p[0]),cy:sy(p[1]),r:2.4,fill:color});dot.append(el("title",{},s.name+": "+number(p[0],7)+", "+number(p[1],7)));svg.append(dot);});
   const item=document.createElement("span"),swatch=el("svg",{viewBox:"0 0 22 12"});swatch.append(el("line",{x1:1,x2:21,y1:6,y2:6,stroke:color,"stroke-width":3}));item.append(swatch,document.createTextNode(s.name));legend.append(item);
  });

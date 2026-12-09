@@ -40,6 +40,32 @@ class LaboratoryIntegration(unittest.TestCase):
         self.assertEqual(json.loads(payload)["outer_diameter_mm"], 180)
         self.assertEqual(mime, "application/json")
 
+    def test_independent_axial_geometry_cannot_inherit_helical_aerodynamics(self):
+        payload = {"geometry_family": "conventional_axial_unmatched", "config": {"chord_tip_mm": 30.}}
+        report = dispatch("geometry", payload)
+        self.assertTrue(report["validation"]["valid"])
+        self.assertEqual(report["metrics"]["blade_profiles"][-1]["chord_mm"], 30.)
+        self.assertEqual(report["aerodynamic_results"], "unavailable_for_this_geometry_family")
+        exported, _, _ = export_download({**payload, "format": "json"})
+        data = json.loads(exported)
+        self.assertEqual(data["geometry_family"], "conventional_axial_unmatched")
+        self.assertEqual(data["config"]["chord_tip_mm"], 30.)
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            dispatch("aerodynamics", {"geometry_family": "conventional_axial_unmatched"})
+
+    def test_equal_power_and_paired_sensitivity_have_distinct_matching(self):
+        result = dispatch("matched_power", {"flow_m3_s": .075, "power_factor": 1.})
+        matched = {row["name"]: row for row in result["rows"]}
+        a, b = matched["banded"], matched["conventional_equal_blades"]
+        self.assertFalse(result["speed_is_matched"])
+        self.assertNotAlmostEqual(a["matched_rpm"], b["matched_rpm"], places=1)
+        self.assertAlmostEqual(a["shaft_power_w"], b["shaft_power_w"], places=6)
+        paired = dispatch("sensitivity", {"samples": 8, "seed": 50401})
+        self.assertEqual(len(paired["draws"]), 8)
+        self.assertFalse(paired["physical_ranking_established"])
+        with self.assertRaises(ValueError):
+            dispatch("sensitivity", {"samples": 1000000})
+
     def test_interactive_resource_bounds_do_not_define_operating_bounds(self):
         with self.assertRaises(ValueError):
             dispatch("structure", {"config": {"elements": 100000000}})
