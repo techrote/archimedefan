@@ -1,0 +1,72 @@
+{
+  "model": "native_warped_rotor_wall_audit_v1",
+  "status": "executed_native_wall_audit_failed",
+  "started_at_utc": "2026-12-09T02:20:20.284424+00:00",
+  "original_case": "/workspace/library-files/archimedefan-b9db/archimedefan-lab/artifacts/pilot5291/banded/extracted/artifacts/rotor/flow",
+  "original_final_iteration": 2000.0,
+  "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+  "selected_saved_iterations": [
+    1900.0,
+    2000.0
+  ],
+  "runtime": {
+    "simpleFoam_sha256": "dd027d0eb388fb99c8c6ca390a738e188cfdbb655950e9f53eff350f8fa7710d",
+    "postProcess_sha256": "d7e79a43c40f387dfe12458b915cd4992ef1ee80249387de94a215aebc131623",
+    "libOpenFOAM_sha256": "1fb4fbbd6e9d6adc9060a09a0becf4f4afbb99b7e6dca34b6a638bde9c921ec2",
+    "libforces_sha256": "3b7a9d654d3382e9993988f83bf3df7bfdf8afc6f4113fe52a9f277555ec3202",
+    "libfieldFunctionObjects_sha256": "65bc80d4e8fec3a02b3a3b31fe53f1a438f48ad28216b659b680a8eb20fac299"
+  },
+  "source_sha256": "fa382b19d6b8f52604c71fba180890194d31a021d6f639e252b307c0afbddf24",
+  "original_file_sha256": {
+    "0/U": "4424d0530d0dfe0700102e94af726344bafdf66c18cf91fa626a262194f57661",
+    "0/p": "90a83f3080e5a68558eb60178718fc85024614a41904ebaa1c0199b56279617c",
+    "constant/transportProperties": "279e19cf52b650caeae6cf9e871fb6b51a7307caa3e633cb9a73d5c84596bf80",
+    "constant/turbulenceProperties": "0ec08e6dfa7a27a866912c0c7b7cee964a1b4aeb6c1dcf30d3093fbe9e6cbbb9",
+    "constant/MRFProperties": "409d2ac4a5a641eabefe5728d2212ad8cba42ab9f41c7030e65a4e1ebae98d33",
+    "system/controlDict": "15371b3c3be1aae9f9e00c6b7c56803bfe0e0e88edda3e5816e126d572779f96",
+    "system/fvSchemes": "e9223bbffcf4091f304ac1f8020a43369ce59f84b7f3edda85409f5a5c5f5845",
+    "system/fvSolution": "d356b7fe2579b905e846ffdb9132b90408f8cb81d828808758fd82e0113c99ed",
+    "case_manifest.json": "49a56fa24e8928672db4b4124d2a8f9a14ee20cad1b7fd72de4c05f0e57551b9",
+    "mesh_manifest.json": "154cff270a9f4d261869b84a92e596952477c39fc919e7736c6e5f95c3db9f1a",
+    "log.simpleFoam": "4691b8a0ddedfc56b726041de954156686b85194c015c302d5c4bdfcd1d52ded",
+    "constant/polyMesh/boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+    "constant/polyMesh/cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+    "constant/polyMesh/faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+    "constant/polyMesh/faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+    "constant/polyMesh/neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+    "constant/polyMesh/owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+    "constant/polyMesh/pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+    "constant/polyMesh/points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0",
+    "1900/U": "a0fdd03d8e78ecdd268b63f4ab8f1edec10006fde0252b35c5ec498f5d474be7",
+    "1900/p": "2f704d60ea85724f8bc32d5032d0b0e6c5c2c9a4b3894d94720881baf4c83c90",
+    "1900/phi": "8811677570af23312b67e42c378a85580b0efe9a7ba5f1fdde5ba8101f817caf",
+    "2000/U": "8df8d9bac2d30727fb650df224413b5b428edd959683cf6e105df9e893ee7d44",
+    "2000/p": "e19cfd4977509266400c0aa6eb8b2f04874e53576b03bc0504ba8d31e6f76ce3",
+    "2000/phi": "fb1d7528b0c722c8effa8324e0fbcd2bccc39ecd759629b8e448d04bff455104"
+  },
+  "flow_solver_rerun": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false,
+  "original_flow_criteria_pass": true,
+  "original_execution_receipt_status": "execution_failed",
+  "separate_flow_reduction_sha256": "f34a54f1c707f0463aebd9bd268cab0134b8ef9eb5ad837b6cbddb9ccaedf139",
+  "original_gap_geometry_gate_pass": false,
+  "original_solver_runtime_binary_hash_recorded": false,
+  "runtime_provenance_scope": "C, V and replayed native loads use exact binaries from the passing qualification; original load files are only a separately labeled comparison",
+  "criteria": {
+    "wall_velocity_absolute_floor_m_s": 1e-12,
+    "wall_velocity_relative_max": 1e-10,
+    "relative_wall_flux_sum_over_delivered_flow_max": 1e-08,
+    "native_volume_sum_relative_to_independent_mesh_max": 1e-10
+  },
+  "error": "Native full-wall-velocity or relative-wall-flux criterion failed",
+  "original_files_unchanged": true,
+  "copied_flow_fields_unchanged": {
+    "1900/U": true,
+    "1900/p": true,
+    "1900/phi": true,
+    "2000/U": true,
+    "2000/p": true,
+    "2000/phi": true
+  }
+}

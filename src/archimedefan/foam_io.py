@@ -192,9 +192,8 @@ def _dictionary_block(text: str,key: str) -> str:
     raise ValueError(f"Unclosed dictionary block: {key}")
 
 
-def read_patch_scalars(path: Path,patch: str,*,size: int|None=None) -> np.ndarray:
-    text=_strip_comments(Path(path).read_text(encoding="utf-8"))
-    block=_dictionary_block(_dictionary_block(text,"boundaryField"),patch)
+def _explicit_patch_scalars(block: str,size: int|None) -> np.ndarray|None:
+    """Parse one already isolated patch without re-reading the complete field."""
     match=re.search(r"\bvalue\s+nonuniform\s+List<scalar>\s+(\d+)\s*\((.*?)\)\s*;",block,re.S)
     if match:
         result=np.asarray([float(x) for x in match.group(2).split()])
@@ -202,12 +201,41 @@ def read_patch_scalars(path: Path,patch: str,*,size: int|None=None) -> np.ndarra
             raise ValueError("Patch scalar count mismatch")
     else:
         match=re.search(r"\bvalue\s+uniform\s+([^\s;]+)\s*;",block)
-        if not match or size is None:
-            raise ValueError("Expected scalar patch values (uniform values need explicit size)")
-        result=np.full(size,float(match.group(1)))
+        if match and size is not None:
+            result=np.full(size,float(match.group(1)))
+        else:
+            return None
     if not np.all(np.isfinite(result)):
         raise ValueError("Nonfinite patch scalar data")
     return result
+
+
+def read_patch_scalars(path: Path,patch: str,*,size: int|None=None,zero_gradient_case: Path|None=None) -> np.ndarray:
+    text=_strip_comments(Path(path).read_text(encoding="utf-8"))
+    block=_dictionary_block(_dictionary_block(text,"boundaryField"),patch)
+    result=_explicit_patch_scalars(block,size)
+    if result is not None:
+        return result
+    if zero_gradient_case is None or not re.search(r'\btype\s+zeroGradient\s*;',block):
+        raise ValueError("Expected scalar patch values; uniform needs explicit size and omitted zeroGradient needs matching case addressing")
+    # zeroGradient::write omits a value entry. Its evaluated value is exactly
+    # patchInternalField(), not an invented face interpolation.
+    case=Path(zero_gradient_case).resolve()
+    if Path(path).resolve().parent.parent!=case:
+        raise ValueError('Zero-gradient reconstruction requires the matching single-region case')
+    mesh=case/'constant/polyMesh'
+    _,boundary=_foam_list(mesh/'boundary')
+    addressing=_dictionary_block(boundary,patch)
+    count=int(re.search(r'\bnFaces\s+(\d+)\s*;',addressing).group(1))
+    start=int(re.search(r'\bstartFace\s+(\d+)\s*;',addressing).group(1))
+    if size is not None and size!=count:
+        raise ValueError('Zero-gradient patch count mismatch')
+    owner,neighbour=_labels(mesh/'owner'),_labels(mesh/'neighbour')
+    if start<len(neighbour) or start+count>len(owner):
+        raise ValueError('Zero-gradient patch addressing is outside boundary faces')
+    cells=int(max(np.max(owner),np.max(neighbour) if len(neighbour) else 0))+1
+    internal=read_internal_scalars(path,size=cells)
+    return internal[owner[start:start+count]]
 
 
 def read_internal_scalars(path: Path,*,size: int|None=None) -> np.ndarray:
@@ -268,11 +296,14 @@ def mesh_flux_balance(case: Path,time_directory: Path,*,axial_patches: tuple[str
     if len(names)!=boundary_count:
         raise ValueError("Boundary patch count mismatch")
     patches={}
+    phi_boundary=_dictionary_block(text,'boundaryField')
     for name in names:
         block=_dictionary_block(body,name)
         n=int(re.search(r"\bnFaces\s+(\d+)\s*;",block).group(1))
         start=int(re.search(r"\bstartFace\s+(\d+)\s*;",block).group(1))
-        values=read_patch_scalars(phi_path,name,size=n)
+        values=_explicit_patch_scalars(_dictionary_block(phi_boundary,name),n)
+        if values is None:
+            raise ValueError('Actual face phi must contain explicit scalar patch values')
         if start<len(neighbour) or start+n>len(owner) or np.any(np.isfinite(flux[start:start+n])):
             raise ValueError("Boundary face addressing overlaps or exceeds mesh")
         flux[start:start+n]=values

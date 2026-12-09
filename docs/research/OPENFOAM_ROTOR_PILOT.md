@@ -137,3 +137,68 @@ Use `--allow-coarse-geometry` only for the explicitly unqualified coarse
 pilot. Use `--generate-only` to prepare a reviewable case without executing
 the solver. `rotor_study.json` and `flow_reduction.json` distinguish actual
 execution, failed criteria, geometry fidelity and absent physical validation.
+
+## Executed coarse pair and read-only corrections
+
+The first actual pair completed 2,000 SIMPLE iterations per geometry in CI
+(source `5291abdf24a87719910a66ba10d18c89c1fe47ed`). Both original jobs
+failed in the reducer because an explicitly `zeroGradient` inlet-pressure
+patch omitted a redundant `value` list. The corrected reader reconstructs
+only this declared boundary condition from the actual owner-cell addressing;
+it does not invent unspecified boundary values. Fresh read-only reductions
+verify the original input, mesh and final-field hashes. Both cases pass every
+original iteration, terminal-flow and cellwise-conservation criterion.
+The original failed receipts remain in the raw evidence.
+
+At the selected 10 RPM and 0.0006 m³/s input, the terminal static-pressure
+changes are −0.002249570686 Pa (banded) and −0.001392560266 Pa (same blades
+without the band). These are negative-head diagnostic cases, including the
+chosen duct losses. Neither is evidence of positive useful fan duty. The
+coarse gap representation remains spatially unqualified.
+
+The maintained official OpenCFD 1912.260127 runtime passed the separate exact
+annular velocity, force, frame and reversed-rotation qualification. On fresh
+copies of these rotor fields, native `writeCellCentres` and `writeCellVolumes`
+provide actual warped-mesh geometry. Native wall C values agree with an
+independent polygon-face centroid calculation, and native V agrees with the
+mesh writer's independent signed-pyramid volume. Every moving wall has full
+absolute velocity Omega cross its actual face centroid.
+
+Impermeability is checked in the appropriate frame. Rotor-wall relative
+flux is zero. For stationary housing faces whose owners lie in the MRF zone,
+the inertial flux is the saved relative flux plus
+`(Omega cross Cf) dot Sf`; outside the zone it is the saved flux. A first
+audit incorrectly applied zero relative flux to every stationary housing
+face. Its failed receipt is retained. The corrected observable resolves the
+faceted-housing frame contribution without changing the flow, boundaries or
+threshold. For the banded case, housing relative-flux L1/Q is 3.31143e−6,
+while inertial impermeability L1/Q is 3.37e−16. The actual operator is
+documented in the official [MRF source](https://api.openfoam.com/2312/MRFZoneTemplates_8C_source.html);
+that newer source explains the operation, while executed binary checks
+establish the behavior of the selected 1912 runtime.
+
+Native loads are replayed with the exact qualification-matched executable,
+libforces and libOpenFOAM hashes on the copied 1,900 and 2,000 iteration states.
+`simpleFoam -postProcess -time 1900,2000` performs no flow iterations; hashes
+confirm that U, p and phi are unchanged. Only the copied force object's
+output cadence changes. Original force files are a separately labeled
+comparison, not the provenance source of the qualified replayed loads.
+The two replayed axial-moment samples pass the declared load-change screen.
+Fluid-on-solid axial torque is multiplied by six; signed shaft input is
+`-Omega * Mz`. Lateral Cartesian force/moment vectors are not simply
+multiplied by six.
+
+The conditional full-annulus torques are 4.394310898e−6 N·m (banded) and
+1.068710976e−6 N·m (free tip), giving signed shaft inputs 4.601711612e−6 W
+and 1.119151517e−6 W. These are coarse steady-model loads. No efficiency is
+reported: pressure is negative at this input, spatial/domain sensitivity
+is unresolved, and a complete mechanical-energy balance has not been
+qualified. The complete small receipts are under
+`results/openfoam_rotor/pilot_5291/`.
+
+Re-reduce a preserved case with `scripts/reduce_openfoam_rotor.py --case
+CASE --output FRESH_DIRECTORY`. Run the independent native audit with
+`scripts/audit_openfoam_rotor_native.py --case CASE --output FRESH_DIRECTORY
+--project-directory QUALIFIED_PROJECT --qualification-json PASS_RECEIPT
+--flow-reduction-json CORRECTED_REDUCTION`. Neither command overwrites the
+original case or reruns its flow solution.
