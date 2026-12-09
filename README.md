@@ -195,3 +195,5 @@ not calibrated aerodynamic or structural evidence. Only the research branch is
 changed; this work does not publish a qualified rotor design.
 
 The **Executed CFD** tab displays the committed OpenFOAM fields and their independent audit. See [the archive viewer method](docs/research/ARCHIVED_SOLVER_VIEWER.md). The separate [finite-end annular study](docs/research/OPENFOAM_ENTRANCE.md) and [independent finite-entry review](docs/research/FINITE_ENTRY_AUDIT.md) retain boundary-placement and refinement limitations.
+
+The independent conventional reference now also has an [isolated-section XFOIL workflow](docs/research/XFOIL_SECTIONS.md), with exact potential-flow verification before the viscous sensitivity grid. This does not supply a rotor performance curve or calibrate the helical-blade model. The [blade-sector mesh specification](docs/research/CFD_MESH_SPEC.md) links the executed matched refinement audits and their remaining flow-solver requirements.

@@ -111,5 +111,19 @@ class SectorMeshTests(unittest.TestCase):
             self.assertTrue((Path(directory)/"system/fvSchemes").exists())
             self.assertFalse(report["physical_rotor_qualified"])
 
+    def test_large_plan_is_allocation_free_and_budget_precedes_mesh_creation(self):
+        huge=SectorResolution(**{key:1024 for key in asdict(SMALL)})
+        plan=sector_mesh_plan(resolution=huge)
+        self.assertGreater(plan["logical_cells_before_solid_removal"],10**9)
+        with self.assertRaisesRegex(ValueError,"budget"):
+            build_sector_mesh(resolution=huge,max_logical_cells=100000)
+        for budget in (True,0,float("nan"),1.5):
+            with self.assertRaisesRegex(ValueError,"positive integer"):
+                build_sector_mesh(resolution=SMALL,max_logical_cells=budget)
+
+    def test_domain_endpoints_must_enclose_the_source_rotor(self):
+        with self.assertRaisesRegex(ValueError,"outside the rotor"):
+            sector_mesh_plan(GeometryConfig(axial_length_mm=400),upstream_diameters=1)
+
 
 if __name__=="__main__":unittest.main()

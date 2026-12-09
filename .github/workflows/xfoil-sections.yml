@@ -1,0 +1,44 @@
+name: Isolated section solver study
+on:
+  push:
+    branches: ["renaissance/computational-aerodynamics-001"]
+    paths:
+      - ".github/workflows/xfoil-sections.yml"
+      - "scripts/run_xfoil_sections.py"
+      - "src/archimedefan/airfoil_sections.py"
+      - "src/archimedefan/conventional_geometry.py"
+      - "configs/xfoil_sections.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+jobs:
+  sections:
+    name: XFOIL verification and planar generating-section sensitivity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq
+      - run: sudo apt-get install -y --no-install-recommends xfoil xvfb xauth
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps -e .
+      - name: Record solver package and executable provenance
+        run: |
+          mkdir -p artifacts/xfoil
+          dpkg-query -W xfoil xvfb > artifacts/xfoil/package-versions.txt
+          sha256sum /usr/bin/xfoil > artifacts/xfoil/executable-sha256.txt
+      - name: Execute exact potential-flow checks before all viscous cases
+        run: xvfb-run -a python scripts/run_xfoil_sections.py --graphics --output artifacts/xfoil/campaign
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: xfoil-section-evidence-${{ github.sha }}
+          path: artifacts/xfoil/
+          if-no-files-found: warn
+          retention-days: 30

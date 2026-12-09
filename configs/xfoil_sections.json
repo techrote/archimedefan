@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profiles": ["naca0012", "cad_root", "cad_mid", "cad_tip"],
+  "reynolds": [10000, 20000, 50000, 100000],
+  "ncrit": [1, 9],
+  "viscous_panels": [80, 160, 320],
+  "branches": {"positive": [0, 2, 4], "negative": [0, -2, -4]},
+  "iteration_limit": 200,
+  "per_case_timeout_s": 30,
+  "inviscid_verification_panels": [80, 160, 320],
+  "inviscid_verification_angles_deg": [-4, -2, 0, 2, 4],
+  "joukowski_epsilon": 0.1,
+  "interpretation": "Declared isolated planar-section sensitivity grid. Reynolds numbers and transition parameters are computational assumptions. No section is assigned to the broad helical rotor, and no physical operating point or rotor curve is inferred."
+}
