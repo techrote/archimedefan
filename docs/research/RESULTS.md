@@ -4,7 +4,7 @@
 
 This laboratory turns the supplied co-rotating ring fan concept into editable comparative geometry, verified elementary flow and elasticity calculations, executed external-solver experiments, explicit assumption sensitivity, and a measurement workflow. Its main scientific conclusion is that **a net aerodynamic advantage of the band remains unresolved**. The band removes the ordinary free blade-tip boundary in the proxy, but its outer housing gap, additional moving surface, mass, inertia and altered flow area introduce competing effects.
 
-This is an interim integrated research record. Completed experiments are identified below; the matched blade-sector flow and its field/force audit are still being collected. Their outcome must be read from the individual execution receipts. A prepared case or an interrupted process is not a completed calculation.
+This integrated record distinguishes completed, accepted calculations from rejected or interrupted work. The first matched blade-sector cases have passed independent field, wall and force audits; their terminal pressure rises are negative and their spatial accuracy remains unqualified. Additional flow and spatial-sensitivity experiments have separate execution receipts. A prepared case or an interrupted process is not a completed calculation.
 
 ## Contents
 
@@ -50,6 +50,8 @@ A declared sweep executes 5,040 parameter combinations. Under the selected 0.8 m
 
 Eight main fused comparative families passed the documented topology, bounds, volume and inertia checks individually, as did six selected sweep cases. The interrupted full local campaign remains recorded. The axial loft cap construction was corrected and independently checked: at the specified refined tessellation, straight/swept reference volume differences from continuous geometry are approximately −0.0861%/−0.0871%, and polar-moment differences approximately −0.235%/−0.239%. These are tessellation differences, not physical measurement uncertainties.
 
+The [audited CAD archive](../../results/geometry/audited_cad_models.zip) contains all eight individually audited fused model families, matching editable SCAD/configuration files, per-model checks and the archive manifest. It documents the qualified loft construction separately from direct SCAD rendering.
+
 The optional STEP path did not complete: its CadQuery process was killed with exit status 137. No qualified STEP deliverable is claimed. Editable parameters and audited fused mesh exports remain available. See [geometry methods](GEOMETRY.md), [the sweep](GEOMETRY_SWEEP.md) and each export receipt for the exact configuration and acceptance conditions.
 
 ## Aerodynamic scenario results
@@ -66,6 +68,8 @@ At the illustrative common 1,200 RPM and useful flow 0.075 m³/s, the nominal cl
 | Same blades and housing | 9.068 | 1.4874 | 45.72 |
 | Same rotor envelope | 12.189 | 1.7334 | 52.74 |
 | Same blades and clearance | 10.056 | 1.4874 | 50.71 |
+
+The reduced 1,200 RPM / 75 L/s useful-flow scenarios, the blade diagnostic at 10 RPM / 0.6 L/s total housing flow, and the annular boundary-value tests are separate experiments. No Reynolds-number or measurement-station mapping between them has been established; matching a flow coefficient alone would not bridge those differences.
 
 The table illustrates the dependence on the matching contract and closures. It is not a predicted prototype curve or a design selection. Larger splitters perform worse in this particular assumed model; that does not establish their physical effect.
 
@@ -107,6 +111,8 @@ The declared 12-case intermediate grid has eight cases passing the iterative/con
 
 For the short-throat low-forcing pair, the rotation-associated flow contrasts are approximately−0.0171635%,−0.0102801% and−0.0103440% on the three grids. The last contrast changes by about 0.6185% of its finest magnitude, but the sequence is non-monotonic, so no observed order or asymptotic error bound is assigned to it. Absolute flow still changes by about 1.084% from the intermediate to fine grid; that absolute shift is not the paired contrast’s error bar. The fine rotating run was interrupted at a retained complete state, then completed its original 6000-iteration budget in a fresh restart directory. An independent audit verifies the predecessor and copied restart hashes as well as the final mesh, flux and state gates. No physical rotation effect is established.
 
+The completed collection contains 22 executed final-study cases: 18 accepted and four original reverse-outlet rejections. Four additional followups passed the unchanged independent gates. The long low-pressure final-grid absolute-flow shift is 0.637255%, with descriptive order 1.91968. Halving the short low-pressure wedge changes absolute flow by −0.000411573%, but the corresponding zero-RPM pair was not executed, so that result does not qualify angular sensitivity of the much smaller rotation-associated contrast. Extending the short high-pressure downstream chamber changes flow by −0.941561%. That alteration changes physical resistance, boundary position and chamber cell spacing together; it is not an isolated boundary-error estimate. An accepted extended long high-pressure case does not erase the rejected original domain.
+
 Incoming chamber swirl also changes with the rotation condition. The comparison is not an isolated ring-windage or end-loss measurement. A ratio to a throat-only fully developed flow includes both chambers, both area changes and the boundary conditions. It is not an entrance-loss coefficient. See [the finite-end method](OPENFOAM_ENTRANCE.md) and [independent audit](FINITE_ENTRY_AUDIT.md).
 
 ### Body-fitted blade-sector meshes and current pilot
@@ -115,11 +121,24 @@ Matched banded and same-blade free-tip meshes preserve the real outer bypass. No
 
 All four medium/fine meshes passed complete OpenFOAM topology and geometry checks. Cell counts are 686,400/738,624 for the two medium meshes and 2,302,344/2,478,600 for the fine meshes. The finest banded clearance-geometry deviation bound is 0.4269% of the gap; the free-tip bound is 0.1423%. These are geometric bounds. They are not flow-solution error estimates.
 
-A coarse laminar MRF pilot now executes both geometries at the same declared housing flow and speed magnitude. The 2000-iteration protocol requires two separated final states, small pressure and significant velocity residuals, small field changes, cellwise flux balance, delivered-flow agreement and negligible outlet reverse flow. Its coarse banded gap bound remains about 4.04%; the exception is explicitly recorded, and spatial qualification stays false.
+The first matched coarse laminar MRF cases completed 2,000 iterations at full-housing flow 0.0006 m³/s and rotation magnitude 10 RPM, with signed Ω=−1.04719755 rad/s. The banded/free-tip cases contain 85,416/91,560 cells and took approximately 503/525 seconds of recorded solver wall time. Both passed the unchanged iterative, field-change, cellwise-conservation, delivered-flow and outlet-reversal gates after an independently checked read-only reduction. The original reducer failure is preserved: zeroGradient inlet pressure legitimately omits an explicit patch value, so the corrected reader uses the actual owner-cell pressure only for that recognized boundary condition. Neither solver was rerun to fix the reader.
 
-The output observable is terminal area-mean static-to-static pressure, including duct losses, with signed actual pressure-work and kinetic-energy fluxes. It is not standardized fan-static pressure. A single 60° passage excludes modes breaking sixfold symmetry. Even a converged pilot would not establish turbulence behaviour, rotating instability, sound or a physical efficiency advantage.
+The banded/free-tip coarse clearance-geometry bounds remain 4.0385%/1.3462%. The coarse exception is explicit, and spatial qualification stays false. At this diagnostic condition the bulk and rotation Reynolds numbers are about 312.64 and 422.40 under the stated definitions. These values do not qualify a higher-speed regime.
 
-The old Debian OpenFOAM package failed before iteration when native force function objects initialized. An unmodified official maintained v1912.260127 runtime resolves that execution defect. Its force/torque channel passed all eight analytic annular cases, including both coordinate frames and reversed physical/frame rotation. Finest relative torque and axial shear-force errors are approximately 2.99e-6 and 6.91e-6. Native rotor force files are retained, but shaft efficiency is not inferred before those checks and the relevant energy accounting are complete. See [mesh specification](CFD_MESH_SPEC.md) and [pilot protocol](OPENFOAM_ROTOR_PILOT.md).
+| Accepted coarse diagnostic at Q=0.6 L/s | Banded | Same-blade free-tip |
+|---|---:|---:|
+| Terminal area-mean static rise [Pa] | −0.002249571 | −0.001392560 |
+| Outward terminal pressure work [µW] | −1.349715 | −0.835508 |
+| Full-annulus fluid-on-solid axial torque [µN m] | +4.394311 | +1.068711 |
+| Signed shaft input, −ΩMz [µW] | +4.601712 | +1.119152 |
+
+Native rotor-wall velocity matches Ω×Cf, rotor-relative wall flux is zero, and stationary-housing absolute flux satisfies impermeability. For housing faces inside the rotating zone, absolute flux includes the geometric frame correction; demanding zero relative flux there was an incorrect observable. That superseded audit remains retained. The primary and independent face reconstructions both satisfy the same physical impermeability threshold. Native moments were replayed on fresh copies of the actual saved fields using the independently qualified runtime, with all six copied U/p/phi files byte-unchanged. Only axial force and moment receive the six-passage multiplier. Shaft input keeps the signed −ΩMz convention.
+
+These numbers establish consistency of these coarse numerical states. Area-mean pressure times total flow differs slightly from the actual pressure-work flux because their weightings differ. Both terminal pressure rises are negative, and the complete energy ledger and spatial convergence are unresolved, so no fan efficiency is reported. The factor-two study retains this first accepted matched condition to examine spatial sensitivity without selecting by favorable pressure.
+
+The output observable is terminal area-mean static-to-static pressure, including duct losses, with signed actual pressure-work and kinetic-energy fluxes. It is not standardized fan-static pressure. A single 60° passage excludes modes breaking sixfold symmetry. A converged periodic pilot does not establish turbulence behaviour, rotating instability, sound or a physical efficiency advantage.
+
+The old Debian OpenFOAM package failed before iteration when native force function objects initialized. An unmodified official maintained v1912.260127 runtime resolves that execution defect. Its force/torque channel passed all eight analytic annular cases, including both coordinate frames and reversed physical/frame rotation. Finest relative torque and axial shear-force errors are approximately 2.99e-6 and 6.91e-6. The replayed native rotor loads pass the same-runtime checks; shaft efficiency remains withheld because the relevant spatial and energy accounting are incomplete. See [mesh specification](CFD_MESH_SPEC.md) and [pilot protocol](OPENFOAM_ROTOR_PILOT.md).
 
 ## Conventional generating-section study
 
@@ -143,7 +162,7 @@ See [the section study method](XFOIL_SECTIONS.md), its exact verification equati
 
 The structural FE model is an ideal homogeneous isotropic rotating annulus, independently checked against its closed solution in plane stress and plane strain. The study includes 30 convergence cases,30 explicit boundary/material/dimension scenarios and 4096 assigned uncertainty draws. The two elastic idealizations expose different constraints; neither is asserted to bound the full printed rotor.
 
-For the illustrative 78–80 mm radius,60 mm long annulus with assumed density 1270 kg/m³, Young modulus 2 GPa, Poisson ratio 0.38 and a purely numerical 1000 RPM input, the ring mass is about 75.647 g, polar moment 0.000472189 kg m² and rotational energy 2.589 J. Ideal peak hoop stress is about 88.45 kPa and radial expansion 3.45 micrometres. These low ideal values cannot establish a strength margin: actual blade-root and ring-joint loads, retention, anisotropy, flaws, fatigue, creep, fracture and containment are absent. No allowable strength or safe RPM exists in the software.
+For the illustrative 78–80 mm radius,60 mm long annulus with assumed density 1270 kg/m³, Young modulus 2 GPa, Poisson ratio 0.38 and a purely numerical 1000 RPM input, the ring mass is about 75.647 g, polar moment 0.000472189 kg m² and rotational energy 2.589 J. Ideal peak hoop stress is about 88.45 kPa and radial expansion 3.45 micrometres. The default stress/displacement values use plane stress with free radial faces and centrifugal self-loading. The 60 mm axial extent scales mass and force; no three-dimensional joint mesh or CFD load transfer is included. These low ideal values cannot establish a strength margin: actual blade-root and ring-joint loads, retention, anisotropy, flaws, fatigue, creep, fracture and containment are absent. No allowable strength or safe RPM exists in the software.
 
 A separate dimensionless tip-coupling model addresses the claim that a band must improve vibration behaviour. Its free coupling matrix preserves collective translation and two tilt patterns; it does not replace the band with a fixed support. With assigned coupling ratio 4 and added effective-mass ratio 1, three frequency ratios are 0.7071 and three are 1.5811 relative to the uncoupled reference. Differential compliance falls to 0.2, while the single loaded-tip displacement ratio is 0.6.
 
@@ -163,7 +182,7 @@ Shared errors require careful treatment. A common pressure offset cancels from a
 
 The prospective design tool separates a target effect, repeat variation and nonaveraging uncertainty floor. Under the supplied assumptions, a 1 percentage point effect, roughly 1.621 percentage point paired-repeat standard deviation and 0.2005 percentage point nonaveraging floor require 31 independent paired blocks for the declared 0.8 detection-assurance target, one primary contrast and two-sided α=0.05. Increasing the additional differential floor to 0.6 percentage points makes that target unreachable even with indefinitely many repeats; the resulting total floor is 0.600174 percentage points and limiting assurance about 0.3846.
 
-These are assigned planning distributions, not measured apparatus precision or unconditional frequentist power for a fixed unknown calibration bias. The study executes 27 design scenarios, eight 65536-draw Monte Carlo checks and three pilot-variance examples.
+These are assigned-distribution marginal detection assurances, averaging over the stipulated zero-mean Type B calibration distribution. They are not frequentist power conditional on one unknown fixed calibration bias, and a zero-mean assumption is not a demonstrated bias bound. The supplied distributions are planning assumptions, not measured apparatus precision. The study executes 27 design scenarios, eight 65536-draw Monte Carlo checks and three pilot-variance examples.
 
 Instrumentation planning calls for defined pressure stations, calibrated useful-flow measurement, independent RPM and torque channels, simultaneous electrical input, environmental conditions, time synchronization and restriction/temperature records. Acoustic, clearance and vibration measurements answer separate questions. Randomized paired ordering and declared primary contrasts help distinguish specimen differences from drift. Physical setpoints remain unspecified.
 

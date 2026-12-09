@@ -220,3 +220,151 @@ these receipts before interpreting a graph.
 - Sparrow and Lin, 1964, [The Developing Laminar Flow and Pressure Drop in the Entrance Region of Annular Ducts](https://doi.org/10.1115/1.3655963). The retrieved abstract establishes the relevance of annular entry development; this laboratory has not reproduced or validated against the paper's full numerical tables.
 - NASA/NPARC [spatial convergence guidance](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html): distinguish observed discretisation convergence from physical validation.
 
+
+## Executed result set
+
+The final collector contains **22 actually executed chamber cases**: 18 pass
+the declared iterative-state and cellwise-flux criteria, and four original
+higher-pressure cases fail the outlet-reversal criterion. These counts refer
+to iteration/flux acceptance. The separate long-throat recovery screen and
+spatial sensitivity remain visible in each row. In particular, the coarse
+N8 long-throat case passes iteration/flux checks but fails the 1% interior
+recovery screen; its flow ratio above one is a discretisation warning, not
+a physical gain.
+
+The twelve-case N16 baseline varies L/g = 5, 20 and 60; G = 10 and 100 Pa/m;
+and RPM magnitude = 0 and 10. All use 10g upstream/downstream chambers. The
+selected refinements, inlet/outlet extent changes and angular halving were
+executed after that baseline. Raw final fields, meshes, inputs, full logs,
+source snapshots and original failed receipts are archived per case under
+`results/openfoam_entry/raw_cases/`. No failed case is silently replaced by
+a later accepted domain variant.
+
+At G = 10 Pa/m, the following accepted results illustrate the finite-end
+effect within this specified boundary-value problem:
+
+| Throat L/g | Grid N | RPM magnitude | Actual outlet flow [m³/s] | Q / throat-only fully developed Q |
+|---:|---:|---:|---:|---:|
+| 5 | 16 | 0 | 1.860385858e−5 | 0.79888816 |
+| 5 | 16 | 10 | 1.860194609e−5 | 0.79880603 |
+| 5 | 32 | 0 | 1.840439237e−5 | 0.79032267 |
+| 5 | 32 | 10 | 1.840248861e−5 | 0.79024092 |
+| 20 | 16 | 10 | 2.202426946e−5 | 0.94576768 |
+| 60 | 16 | 10 | 2.296640600e−5 | 0.98622497 |
+| 60 | 32 | 10 | 2.282097825e−5 | 0.97998000 |
+
+For the selected short and long refined cases, the throat-only calculation
+therefore overstates computed flow: the actual/reference ratios are about
+0.790 and 0.980. The difference includes the declared chambers, inlet state,
+contraction and expansion. It does not measure the real fan's ring-housing
+bypass, whose rotating end faces and interaction with blade passages are
+absent.
+
+![Executed finite-end conditional results](../../results/openfoam_entry/finite_end_comparison.svg)
+
+### Spatial and angular sensitivity
+
+| Selected family | N16-to-N32 absolute-flow change, relative to N32 | Descriptive three-level order | Conditional fine-grid GCI, factor 1.25 |
+|---|---:|---:|---:|
+| L/g 5, 0 RPM | 1.08380% | 1.47861 | 0.75820% |
+| L/g 5, 10 RPM | 1.08386% | 1.47509 | 0.76113% |
+| L/g 60, 10 RPM | 0.63725% | 1.91968 | 0.28619% |
+
+These estimates come from the actual N8/N16/N32 sequence with radial and
+axial counts refined together. The Richardson/GCI calculation assumes that
+these three grids follow one asymptotic error law; that assumption has not
+been independently established. The estimates are neither measurement
+confidence intervals nor guaranteed bounds. The data support reporting the
+observed grid changes; they do not justify a blanket claim of grid independence.
+
+The N32 long-throat case recovers the actual-Q-scaled Poiseuille profile
+with maximum discrete section L2 difference 0.0923%; its interior pressure
+gradient is 0.9980526 times the developed reference, a 0.1947% difference.
+Both pass the predeclared 1% recovery screen. The selected N16 short rotating
+case changes flow by −0.0004116% when the wedge angle is halved from 0.125°
+to 0.0625°, with physical dimensions and radial/axial counts fixed. That is
+a selected angular-faceting diagnostic, not a bound for all geometries.
+There is no half-angle zero-RPM companion, so this single absolute-flow
+check does not quantify the paired RPM contrast's angular uncertainty.
+
+### Paired rotation contrast
+
+For the short G = 10 Pa/m case, the 10-versus-0 RPM relative flow contrasts
+are −0.0171635%, −0.0102801% and −0.0103440% on N8, N16 and N32 respectively.
+The paired sequence is nonmonotone. Its final change is about 0.619% of the
+small N32 contrast magnitude, but no monotonic Richardson order is inferred
+from this contrast. Using absolute differences would produce a misleading
+high apparent order. The absolute-flow uncertainty cannot simply be
+substituted for the uncertainty of a correlated paired difference.
+
+This tiny contrast is not an isolated rotational advantage or penalty.
+Changing RPM changes both the rotating wall and prescribed incoming swirl.
+The uniform-static-pressure inlet also omits the Couette radial-equilibrium
+pressure profile. The result is conditional on those choices, and the 60°
+rotor study is a separate physical/numerical problem.
+
+### Boundary/domain variants and retained failures
+
+At L/g = 5, G = 100 Pa/m and 10 RPM, doubling only the upstream chamber
+length from 10g to 20g changes flow by −0.44494%; doubling only the downstream
+chamber changes it by −0.94156%. Both variants pass the same iteration and
+flux checks. The chamber cell counts remain fixed, so the variants change
+physical viscous resistance, boundary placement and chamber cell spacing
+together. They are conditional domain sensitivities, not isolated estimates
+of artificial-boundary error or demonstrations of domain independence.
+
+The original L/g = 20 and 60, G = 100 Pa/m cases at both 0 and 10 RPM have
+nonzero outlet reverse-flow fractions above the declared 1e−4 threshold.
+Their fractions range from 0.000723 to 0.003471 and they remain rejected.
+The separate L/g = 60, G = 100 Pa/m, 10 RPM case with a 20g downstream chamber
+passes the original gate, with Q = 2.253182767e−4 m³/s and Q/Q_developed =
+0.96756328. The changed domain does not retrospectively qualify the original
+case. The longer-domain result also passes the interior recovery screen.
+
+The receipts include an algebraic excess-static-pressure diagnostic,
+Delta-p minus the throat-only developed resistance times actual Q. Its
+dimensionless coefficient uses actual mean throat speed. It contains chamber
+viscous loss and the selected inlet state, and varies strongly with Reynolds
+number and discretisation. For example, the N16 short 10 RPM values are
+approximately 12.40 at G = 10 Pa/m and 2.13 at G = 100 Pa/m. This is not a
+constant entrance-loss coefficient, and none of these values calibrates the
+fan model. The coarse long case even produces a negative numerical excess,
+which is another reason to retain the refinement evidence before interpreting
+small resistance differences.
+
+### Interrupted-run and development provenance
+
+The short N32 zero-RPM solve completed its 6,000-iteration budget uninterrupted.
+The rotating original was interrupted after a complete state at iteration
+3,100. A fresh directory explicitly forked that state, retained source/log/
+input hashes and continued to 6,000. Its 5,900/6,000 states independently pass
+the same final criteria. The original 3,100 directory, restart receipt and
+completed successor are separately preserved; the original is not labelled
+a completed 6,000-iteration solve.
+
+`development_history.json` additionally indexes complete raw witnesses for
+the original blanket-residual failure, two unresolved sharp-inlet grid
+levels and the failed upstream-only 30 RPM pilot. The original exploratory
+reports are preserved verbatim in `development_reports/`; their provisional
+labels do not override the final scope or independent review. This history
+explains method changes without treating a solver failure as a physical
+performance result.
+
+### Reproduce the evidence reduction
+
+The solver commands above create fresh experiments. To reproduce the saved
+evidence reduction from the original case directory structure, run:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  python scripts/collect_openfoam_entry_evidence.py --archive
+PYTHONPATH=src python scripts/collect_openfoam_entry_history.py
+python scripts/plot_openfoam_entry_evidence.py
+```
+
+Each per-case ZIP contains an `archive_content_sha256.json` for its individual
+files; the top-level JSON records the ZIP hash and byte count. The compact
+cell-profile CSV is omitted as a duplicate: it can be regenerated from the
+archived actual fields and mesh. The independent auditor uses its own
+closed-prism formulae, face orientations and full phi assembly, rather than
+calling the collector's profile calculations.
