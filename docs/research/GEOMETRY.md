@@ -113,6 +113,17 @@ cannot be treated as identical installation geometry.
 These free-tip controls remain broad helical blades. They are controlled
 references for the mechanism, not optimized conventional products.
 
+Three separate area metrics make the remaining flow-domain distinction explicit.
+`open_section_area_m2` is the geometric open blade-passage annulus after subtracting
+blade and splitter sectors. `outer_gap_area_m2` is the annulus outside the rotating
+band, or outside the free blade tips. `total_housing_open_section_area_m2` adds
+those two areas. All three exclude the entire hub footprint, including its bore;
+they do not model flow through an unoccupied shaft bore. At the default equal-blade
+comparison, removing the band increases total open housing section by exactly
+the removed ring cross-sectional area, while open blade-passage area remains
+identical. These geometric areas neither allocate flow between the passages and
+outer gap nor establish effective aerodynamic area.
+
 ## Independent conventional axial references
 
 The separate ConventionalConfig family uses six cylindrical airfoil sections

@@ -326,6 +326,8 @@ def geometry_metrics(config:GeometryConfig|Mapping[str,Any]|None=None,density_kg
     plate=c.blade_count*(pv+c.splitter_count_per_passage*sv)
     volume=hv+bv+plate; polar=hj+bj+c.blade_count*(pj+c.splitter_count_per_passage*sj)
     area=pi*(rr["blade_tip"]**2-rr["hub"]**2); blocked=plate/L
+    gap_inner=rr["band_outer"] if c.banded else rr["blade_tip"]
+    outer_gap=pi*(rr["housing_inner"]**2-gap_inner**2)
     mass=lambda v:None if density_kg_m3 is None else v*density_kg_m3
     return {"geometry_provenance":"unmeasured_parametric_proxy","rotor_volume_m3":volume*1e-9,
             "polar_volume_moment_m5":polar*1e-15,"density_kg_m3":density_kg_m3,
@@ -335,6 +337,9 @@ def geometry_metrics(config:GeometryConfig|Mapping[str,Any]|None=None,density_kg
             "splitter_volume_m3":c.blade_count*c.splitter_count_per_passage*sv*1e-9,
             "swept_area_m2":area*1e-6,"blade_section_blockage_m2":blocked*1e-6,
             "open_section_area_m2":(area-blocked)*1e-6,"section_blockage_fraction":blocked/area,
+            "outer_gap_area_m2":outer_gap*1e-6,
+            "total_housing_open_section_area_m2":(area-blocked+outer_gap)*1e-6,
+            "section_area_definition":"Geometric axial section through rotor. Blade-passage open area excludes its blade/splitter sectors; outer gap is outside band or free tips; total adds both and excludes the entire hub footprint including bore. These are not effective aerodynamic areas or a flow-allocation model.",
             "hub_radius_m":rr["hub"]*.001,"blade_tip_radius_m":rr["blade_tip"]*.001,
             "band_inner_radius_m":rr["band_inner"]*.001,"band_outer_radius_m":rr["band_outer"]*.001,
             "housing_inner_radius_m":rr["housing_inner"]*.001,"axial_length_m":L*.001,

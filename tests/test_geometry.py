@@ -114,6 +114,23 @@ class MeshAndExportTests(unittest.TestCase):
             with self.assertRaises(ValueError):export_geometry(GeometryConfig(),d,name='../bad')
 
 
+class SectionAreaTests(unittest.TestCase):
+    def test_open_blade_passage_and_outer_gap_are_distinct(self):
+        family=comparison_family()
+        a=geometry_metrics(family["banded"]);b=geometry_metrics(family["conventional_equal_blades"])
+        self.assertAlmostEqual(a["open_section_area_m2"],b["open_section_area_m2"])
+        for m in (a,b):
+            self.assertAlmostEqual(m["total_housing_open_section_area_m2"],m["open_section_area_m2"]+m["outer_gap_area_m2"])
+        removed_ring_area=math.pi*(.080**2-.078**2)
+        self.assertAlmostEqual(b["total_housing_open_section_area_m2"]-a["total_housing_open_section_area_m2"],removed_ring_area)
+
+    def test_section_area_excludes_bore_in_both_hub_assumptions(self):
+        a=geometry_metrics(GeometryConfig());b=geometry_metrics(GeometryConfig(bore_diameter_mm=0))
+        for k in ("open_section_area_m2","outer_gap_area_m2","total_housing_open_section_area_m2"):
+            self.assertEqual(a[k],b[k])
+        self.assertIn("including bore",a["section_area_definition"])
+
+
 class MeshMomentTests(unittest.TestCase):
     def test_annulus_polar_moment_matches_polygon_integral(self):
         from archimedefan.geometry import _tube
