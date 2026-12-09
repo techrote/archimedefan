@@ -1,0 +1,13 @@
+{
+  "command": [
+    "checkMesh",
+    "-allGeometry",
+    "-allTopology"
+  ],
+  "return_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 6.6460783590000005,
+  "peak_sampled_rss_kib": 1050404,
+  "rss_sampling_interval_seconds": 0.05,
+  "log_sha256": "7db6deaab0f283d1a02dd390112053081dc128c7f520befd235a08951641dc86"
+}
