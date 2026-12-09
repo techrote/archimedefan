@@ -174,6 +174,28 @@ At all three sampled conditions, the accepted coarse banded solution has lower t
 
 Markers identify executed accepted states; dotted lines only guide the eye. No shutoff point, continuous fan characteristic or spatial error band is fitted.
 
+### Declared higher-resolution attempt: rejected
+
+The selected 0.6 L/s condition was also executed on meshes with 686,400 banded
+and 738,624 free-tip cells. Both meshes passed full `checkMesh` topology and
+geometry checks. The fixed protocol allowed 600 SIMPLE iterations and 2,400
+seconds of solver time after a recorded coarse-field initial guess. Both actual
+solver runs hit that timeout, returning −9 with `timed_out: true`; neither
+reached the target iteration budget or the flow-acceptance stage, and neither
+produced a qualified native-load audit. The observed elapsed times were
+2,400.073 seconds and 2,400.040 seconds. They are retained as incomplete/rejected
+executions, not additional pressure-flow points.
+
+The nominal radial/angular factor of two also changes the rotor's axial cell
+count from 32 in the immutable coarse cases to 68 in these targets. This is a
+coupled mesh change, not an exact uniform refinement ratio. The failed targets
+supply no accepted coarse-to-medium difference, convergence order, GCI or
+spatial uncertainty interval. The six coarse results above therefore retain
+unresolved spatial accuracy. The [blade-sector report](OPENFOAM_ROTOR_RESULTS.md)
+and durable raw archives preserve the exact protocol, fields and failure
+receipts. The factor-three meshes were checked geometrically; no factor-three
+flow solution was executed.
+
 ### Axial throughflow at the rotor midplane
 
 A separate read-only reduction sums actual internal face flux on the aligned z=0 plane. Each face is oriented toward +z. The rotating-frame normal correction is zero on this plane, and the complete plane flux closes delivered flow within 4.45e-10 relative across the four inspected states. An independent reducer reproduces every selected face, its orientation, radial-bin assignment and flux.
@@ -278,9 +300,22 @@ A campaign requires a new or empty directory, writes provenance before execution
 
 OpenSCAD, OpenFOAM and XFOIL have separate executable/version/source records and explicit workflows. The generic Python campaign does not silently run a full rotor solver. Dedicated CI jobs retain raw results even when a numerical or infrastructure gate fails. Source-controlled archives provide durable selected records; ordinary CI artifacts expire.
 
-Failed or limited paths are part of the research record: unqualified STEP, coarse annular/angular errors, finite-end reverse-flow cases, interrupted local refinements, the old OpenFOAM force-object failure, unsupported reduced-model points, the 6.996 polar-header discrepancy and early XFOIL display/font/artifact-upload failures. None is removed by changing a numerical gate. The maintained runtime is a distinct declared execution environment.
+Failed or limited paths are part of the research record: unqualified STEP, coarse annular/angular errors, finite-end reverse-flow cases, interrupted local refinements, the old OpenFOAM force-object failure, the two timed-out higher-resolution blade-sector attempts, unsupported reduced-model points, the 6.996 polar-header discrepancy and early XFOIL display/font/artifact-upload failures. None is removed by changing a numerical gate. The maintained runtime is a distinct declared execution environment.
 
-The current integrated software has passed Linux/Windows numerical campaigns, fused CAD checks, the independent annular solver workflow and real Chromium/Firefox interactions. Separate blade-sector and native-force workflows have their own conclusions. Passing the software or mesh checks does not imply a passing flow solution, and none establishes physical rotor safety.
+The frozen numerical-source checkpoint `fb1016119dad9e6456e353187b603269ffe9165d`
+passed all 231 local tests. Its final local campaign completed all eight stages
+with 128 assigned closure scenarios, seed 50401, 80 recorded artifacts and
+unchanged numerical-source hashes. All five jobs in research-qualification run
+`48221707043` passed: Linux and Windows numerical workflows, fused CAD, the
+independent annular solver benchmark and Chromium/Firefox interaction checks.
+The exact [local receipt](../../results/qualification/fb101611_local/receipt.json)
+and [CI receipt](../../results/qualification/fb101611_ci.json) retain the
+source revision, commands, logs or step outcomes, artifact identities and hashes.
+Later delivery edits add documentation and immutable results; the bundle checks
+that the 115 numerical-source hashes still match the completed campaign.
+Separate blade-sector and native-force workflows have their own conclusions.
+Passing the software or mesh checks does not imply a passing flow solution, and
+none establishes physical rotor safety.
 
 For exact commands, output paths, seeds and external-solver dependencies, use [the workflow guide](WORKFLOW.md) and each method document. Physical rotor qualification remains a separate controlled engineering evaluation.
 

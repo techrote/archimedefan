@@ -1,0 +1,122 @@
+{
+  "data_kind": "independent_read_only_medium_rejection_receipt",
+  "reviewed_at_utc": "2026-12-09T03:49:33.131112+00:00",
+  "python": "3.12.16",
+  "source_workflow_run_id": 48215836498,
+  "source_commit": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+  "method": "Read actual immutable JSON receipts, case manifests and solver/checkMesh/orchestration logs; verify recorded log SHA-256; count completed iteration blocks only when ExecutionTime is present; inspect and hash saved U/p/phi; check absent target-native audit. No solver, field reduction, tests or numerical source changes.",
+  "archive_scope": "Download-receipt hashes retained; archive decompression/CRC work already performed by geometry specialist is not repeated.",
+  "numerical_source_changed": false,
+  "solver_executed_by_review": false,
+  "cases": [
+    {
+      "variant": "banded",
+      "case_root": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/banded/extracted/artifacts/refinement/flow",
+      "classification": "rejected_incomplete_solver_timeout",
+      "checkMesh": {
+        "return_code": 0,
+        "timed_out": false,
+        "mesh_OK_in_actual_log": true,
+        "log_digest_matches_receipt": true
+      },
+      "solver": {
+        "return_code": -9,
+        "timed_out": true,
+        "elapsed_seconds": 2400.073248435,
+        "declared_timeout_seconds": 2400,
+        "log_digest_matches_receipt": true
+      },
+      "target_iteration": 600,
+      "last_completed_iteration_with_ExecutionTime": 440,
+      "last_started_incomplete_iteration": 441,
+      "saved_complete_U_p_phi_iterations": [
+        300,
+        400
+      ],
+      "target_native_audit_present": false,
+      "orchestration_log_hashes_match": true,
+      "manifest_gap_geometry_gate_pass": true,
+      "max_pressure_initial_residual_last20_logged_pressure_solves": 1.864049274018606e-05,
+      "max_pressure_initial_residual_last20_completed_iterations": 1.989276676045344e-05,
+      "original_pressure_initial_residual_threshold": 1e-07,
+      "last20_logged_pressure_solves_exceed_original_threshold": true,
+      "residual_window_note": "Multiple pressure corrections occur per iteration. Twenty logged pressure-solve entries are not twenty iterations; both diagnostics are explicitly separated here.",
+      "saved_field_sha256": {
+        "300/U": "8e485882416a77b53686e5bb2e2f03c54f81157ee4c09504755ffeddb202868f",
+        "300/p": "663e831a8655e749e103cf0ec27a3cded46e78aebfd6e96beb396961a7f4e64b",
+        "300/phi": "23c9308fb030f5ac14fad5a6a692cba7330db47ac9a4518e268fc393ce683d0b",
+        "400/U": "3afe41d0066cd5ff44efa4522355e66333dc294bacb2bc430e8280c8c638b419",
+        "400/p": "8aa76c179b1df67c6a1235760d8628c22d31b89b6b525c4cb59f897ce1fcff7a",
+        "400/phi": "940180acdcd66f9f223c0e8963a8cc5a2c76d52a78435ec61f543aa8621e9427"
+      },
+      "evidence_sha256": {
+        "flow/case_manifest.json": "efca3e76ae1c97e1ef51f7c8c3b33726b3d8e17a816ae465941a69026fba9108",
+        "flow/receipt.checkMesh.json": "9c5b70d8b2ba97620ccede453cdf6414576891ff50f480db7f0d154fd40bbb68",
+        "flow/receipt.simpleFoam.json": "6b3784ea6d10fa49c73c29587c5678ae6a40d086d79a0429097cc53ade77bfb3",
+        "flow/log.checkMesh": "f7969fbcdb992f66d408cd496449d5045e9ed16b2e030dc00b0e56a3543f90b0",
+        "flow/log.simpleFoam": "c8bc0645bf71ddfc58ba624568a5bfc6cd7aa0f1da7e6247a43cea7d560b4a59",
+        "ci_execution.json": "1a1da7042f125ac30c2b1c7de6ef81a753cf47bf0f45ba520c984af08b8b4a67",
+        "download_receipt.json": "6b3a1438fd644de38fd2a5510e27372f40a1d6c4d98608826ae80b050cdf7155"
+      },
+      "performance_or_mesh_convergence_comparison_supported": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    },
+    {
+      "variant": "same_blade_free_tip",
+      "case_root": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/same_blade_free_tip/extracted/artifacts/refinement/flow",
+      "classification": "rejected_incomplete_solver_timeout",
+      "checkMesh": {
+        "return_code": 0,
+        "timed_out": false,
+        "mesh_OK_in_actual_log": true,
+        "log_digest_matches_receipt": true
+      },
+      "solver": {
+        "return_code": -9,
+        "timed_out": true,
+        "elapsed_seconds": 2400.039845247,
+        "declared_timeout_seconds": 2400,
+        "log_digest_matches_receipt": true
+      },
+      "target_iteration": 600,
+      "last_completed_iteration_with_ExecutionTime": 454,
+      "last_started_incomplete_iteration": 455,
+      "saved_complete_U_p_phi_iterations": [
+        300,
+        400
+      ],
+      "target_native_audit_present": false,
+      "orchestration_log_hashes_match": true,
+      "manifest_gap_geometry_gate_pass": true,
+      "max_pressure_initial_residual_last20_logged_pressure_solves": 8.776911468042917e-05,
+      "max_pressure_initial_residual_last20_completed_iterations": 9.234166019865574e-05,
+      "original_pressure_initial_residual_threshold": 1e-07,
+      "last20_logged_pressure_solves_exceed_original_threshold": true,
+      "residual_window_note": "Multiple pressure corrections occur per iteration. Twenty logged pressure-solve entries are not twenty iterations; both diagnostics are explicitly separated here.",
+      "saved_field_sha256": {
+        "300/U": "ef98fded9d7aed8d79a36575483671e46e2897e459c293371d7b5c8dc7fcb24e",
+        "300/p": "b780706db021218407909518544a1e968fccebe6811326b3ea675e27e50739fa",
+        "300/phi": "18467c41960f49b8b5092c6c4bd79f99628809b599270753c7e10d2d4d1aae60",
+        "400/U": "68927a95f1f45a496258a948874a3913ef2b90bbd77529ca069a608fce94197e",
+        "400/p": "02472e2f70f0701049bac49425b5234c453a949f79c1df7a4ff59b6b81b36160",
+        "400/phi": "a77e01fcd8d9bcef25ec7eac003b157305a56d51fd4055465f5cc6eb083ea507"
+      },
+      "evidence_sha256": {
+        "flow/case_manifest.json": "a9bd57a0372e18df2c8a9b52f011852cfbc94c01b7537f79036f667a3f330248",
+        "flow/receipt.checkMesh.json": "3ce31c4e8c4bd1a8ecd41b48387d95e790b69d1d507e8c6705794dd6d9ffe323",
+        "flow/receipt.simpleFoam.json": "70891fe09e29007fb663ee57d73df2a4dda2c8fc7ccdd65efdc2349ba0cb103f",
+        "flow/log.checkMesh": "7db6deaab0f283d1a02dd390112053081dc128c7f520befd235a08951641dc86",
+        "flow/log.simpleFoam": "0e46d4f00b75e6aaf89fdbe9f7153dc99eaf2d0438a261aa9feb90ffd5cd821d",
+        "ci_execution.json": "3e7f20119cdd6f4102b930025040a99849afd07e969661bed28c37153bdfb349",
+        "download_receipt.json": "19b3659649689f17087deb9d33aa1ad6fcefee43ab1bede2e6158f218686c6b1"
+      },
+      "performance_or_mesh_convergence_comparison_supported": false,
+      "spatial_solution_qualified": false,
+      "physical_fan_validated": false,
+      "physical_rotor_qualified": false
+    }
+  ],
+  "interpretation": "The medium mesh passed checkMesh and its declared geometric gap screen, but neither flow solve reached the fixed endpoint or original residual criterion. These attempts provide no accepted pressure/torque point, refinement ratio, error bar, convergence order, physical validation or operating limit. Their failure does not prove the physical flow is unstable or impossible to converge."
+}

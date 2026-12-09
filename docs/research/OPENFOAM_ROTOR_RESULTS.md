@@ -103,13 +103,78 @@ all four rejected predecessors and explicit links from each accepted
 continuation to its original attempt.
 
 Original evidence is retained under `results/cfd_rotor/raw_pilot5291` and
-`results/cfd_rotor/raw_lowq482142`. The continuation campaign is Actions run
+`results/cfd_rotor/raw_lowq482142`. Accepted continuation artifacts are
+retained under `results/cfd_rotor/raw_continuation482175`. The continuation campaign is Actions run
 48217576009, source commit `7d0aae1ae83c61343208bba232264fddb6b8876c`.
 Its complete downloaded artifact trees and reassembly manifests are
-preserved under `results/cfd_rotor/raw_continuation482175`, separately from
-the original attempts. Native force replay uses
+preserved separately from the original attempts. Native force replay uses
 the exact qualified maintained OpenCFD 1912.260127 executable and libraries,
 on unchanged saved fields; it does not re-solve the flow.
+
+## Executed medium attempts: rejected at the declared time budget
+
+Actions run 48215836498, source
+`f39a5f34d7105f18ad0383cb82274f31e7e407a2`, executed both finer matched
+geometries at the original 0.6 L/s, 10 RPM diagnostic condition. The target
+meshes contain 686,400 banded and 738,624 free-tip cells, compared with
+85,416 and 91,560 in the accepted coarse pair. Both actual complete
+`checkMesh` checks and narrow-gap geometry screens passed.
+
+Initialization used actual native cell centres and a periodic nearest-cell
+mapping of the accepted coarse absolute velocity and pressure fields.
+Target boundary values remained unchanged, and no flux field was mapped.
+This was a nonconservative startup guess, whose adequacy must be established
+by the target solve's own convergence and conservation checks.
+
+Both solves reached the declared 2,400-second wall-time limit before their
+600-iteration target. The wrapper recorded `timed_out: true` and terminated
+each process with return code −9. This was an explicit budget enforcement,
+not an unreported successful solve or a postprocessing parser failure.
+
+| Diagnostic | Banded target | Same-blade free-tip target |
+|---|---:|---:|
+| Measured solver elapsed time (s) | 2400.073248 | 2400.039845 |
+| Peak sampled solver RSS (KiB) | 987112 | 1067320 |
+| Last completed iteration with execution-time record | 440 | 454 |
+| Next iteration begun before termination | 441 | 455 |
+| Last complete saved states | 300, 400 | 300, 400 |
+| Maximum initial pressure residual among last 20 logged pressure solves | 1.8640493e−5 | 8.7769115e−5 |
+| Declared pressure-residual limit | 1e−7 | 1e−7 |
+
+The frozen existing reader was applied read-only with the original manifest
+and refused both cases because the declared endpoint and two separated
+final states were unavailable. The finite logged residuals are also well
+above the pressure criterion. They are interrupted-process diagnostics,
+not a complete accepted endpoint audit. Neither target proceeded to the
+qualified native wall/load replay gate. No target pressure, shaft power or
+efficiency has been promoted to the accepted comparison.
+
+The nominal factor-two target also has 68 rotor-axial cells versus 32 in
+the historical coarse source, because the later base mesh uses 34. Thus
+axial spacing changes by 68/32=2.125 while radial/angular refinement is
+nominally two. This is a selected coupled refinement, not a uniform-ratio
+sequence from which an order should be asserted. The incomplete targets
+provide **no accepted spatial sensitivity, grid-independence claim or
+spatial error bound** for the six coarse states.
+
+Exact original mesh/solver/execution receipts, checkpoint file hashes,
+residual diagnostics and the frozen reader's refusal are retained in
+[medium_rejected482158](../../results/openfoam_rotor/medium_rejected482158).
+Complete source inputs, mesh, initial guess, actual 300/400 fields, native
+force histories and logs remain in the
+[raw medium archives](../../results/cfd_rotor/raw_medium482158/README.md).
+No solver was restarted and no acceptance criterion was changed after
+these failures. Further spatial qualification is unfinished engineering
+work requiring a separately declared computational study.
+
+An [independent read-only review](../../results/independent_review/medium_rejected482158.json)
+confirmed both timeout and mesh-check receipts, complete iteration blocks,
+saved-state hashes and absent target native audit. Its pressure diagnostics
+explicitly distinguish the last 20 pressure-solve entries from the last 20
+completed iterations; multiple pressure corrections occur per iteration.
+Neither window meets the original residual limit. A timeout establishes neither
+physical instability nor an inability to converge under a different declared
+computational budget. It leaves this attempted refinement unaccepted.
 
 ## Actual axial flow inside and outside the blade tips
 

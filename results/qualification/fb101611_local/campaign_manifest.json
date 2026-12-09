@@ -1,0 +1,318 @@
+{
+  "aerodynamics/aerodynamics_summary.json": {
+    "bytes": 2610,
+    "sha256": "fae90c77e4f52ad5ef54c3512b214c082681b4a5efb6eaf335f71bac49358ef8"
+  },
+  "aerodynamics/closure_draws.csv": {
+    "bytes": 17724,
+    "sha256": "1c0e19fe08de43d5947f49e9d41f1e66b0c9c5e82648efc083846e6c03959563"
+  },
+  "aerodynamics/closure_sensitivity.csv": {
+    "bytes": 128102,
+    "sha256": "3508d65031eb025069b4b26fa57bcb1fd3d08a426a913c1a8f0f9c41e4dd2ced"
+  },
+  "aerodynamics/closure_sensitivity.json": {
+    "bytes": 325687,
+    "sha256": "73c3d69f178cd076324fe4654aea8634f2519987ede6904f479d92d15df7654a"
+  },
+  "aerodynamics/fan_scenarios.csv": {
+    "bytes": 35257,
+    "sha256": "6dd5cc42aec3b9678cc744f5565a3351ff31b58bb08766a87ad252cde6b2ae85"
+  },
+  "aerodynamics/fan_scenarios.json": {
+    "bytes": 1287906,
+    "sha256": "3ab4aa906b529597638ef27069174f3b1ac2b92db70e38ed7a8426f8bf0064a5"
+  },
+  "aerodynamics/gap_convergence.csv": {
+    "bytes": 1981,
+    "sha256": "68017ba624b18213a64e958797f54cd4a796603beaf07fd423e4574f3d51aaf8"
+  },
+  "aerodynamics/gap_convergence.json": {
+    "bytes": 4889,
+    "sha256": "8b83ff09fdcb3f93b0d9debd4190678edd5e40542d1e206a64616555589b183d"
+  },
+  "aerodynamics/gap_sweep.csv": {
+    "bytes": 5843,
+    "sha256": "84261792179da96921b91b479c8745862f8012ab29d16b2c1a6ea50ad667ad4f"
+  },
+  "aerodynamics/gap_sweep.json": {
+    "bytes": 13819,
+    "sha256": "71c1596205df8e19563704f62d8bdde7262c36b2c7053077d902e7ef50fe0ff0"
+  },
+  "aerodynamics/matched_power_scenarios.csv": {
+    "bytes": 15297,
+    "sha256": "e40f5250250521e93526da22264a924468bb532b7395b090f52d314eec951c56"
+  },
+  "aerodynamics/matched_power_scenarios.json": {
+    "bytes": 294328,
+    "sha256": "506b3292a143710c847cceb07b90c34e51b12805615bfe60d62b40f651ccd020"
+  },
+  "aerodynamics/mechanism_tradeoff.csv": {
+    "bytes": 81473,
+    "sha256": "efeeb85a610716fc06084dde513e1701613b47feff9091f47f1bdd7f7a810890"
+  },
+  "aerodynamics/mechanism_tradeoff.json": {
+    "bytes": 194661,
+    "sha256": "515ad1b59c7616fad0593e813791d9589a35c354dbdbd925bd7318f86cd6172e"
+  },
+  "aerodynamics/mechanism_zero_contour.csv": {
+    "bytes": 1168,
+    "sha256": "5c500c4b8ec5e0ba006980f639735e9b4b25aa8c8aba6dc0a96252c3d366f204"
+  },
+  "aerodynamics/run_manifest.json": {
+    "bytes": 2122,
+    "sha256": "d0348aeaebfcbc21badd94e53f98e3297d58fc5961e8ab83e68265e86e227087"
+  },
+  "duty_matching/matched_duty.csv": {
+    "bytes": 12266,
+    "sha256": "fc11cf0e472c67311c14dfd42c4b4a539c05443e25fe0e70695cd5307a955b1e"
+  },
+  "duty_matching/matched_duty.json": {
+    "bytes": 1279790,
+    "sha256": "d34f7201d80d0a8b28d4b6fb2a0f337e3831a67f1ff91351a397a440c8fb186d"
+  },
+  "evidence_scope.json": {
+    "bytes": 6684,
+    "sha256": "10098ef3b50d79048c60594cf0822c620af78ca8566a65440073b667ac266f17"
+  },
+  "experimental_design/conditional_design_study.svg": {
+    "bytes": 96250,
+    "sha256": "443919ac28d77486bb9fb796753ed51ef757ce687a16b6cea8b5867e3c513dc7"
+  },
+  "experimental_design/default_design_config.json": {
+    "bytes": 2767,
+    "sha256": "14d55994a5df5531d5275818158c07be373fa1f17ec7723cd59e8b8f610f90dc"
+  },
+  "experimental_design/design_scenarios.csv": {
+    "bytes": 3064,
+    "sha256": "7baaf326250ca49e807bb4aed2915504ae1ce52e10cb11cb53ce587a9f49cc63"
+  },
+  "experimental_design/design_study.json": {
+    "bytes": 397607,
+    "sha256": "c8449c97b39d4dbbaf3c91f9de0d3ffddb3c0eebd2c390726fbb5a075ce28509"
+  },
+  "experimental_design/power_frontiers.csv": {
+    "bytes": 57516,
+    "sha256": "e3f04c48990e25e131d64cfe045ce542b5dc8c884884dd57e3d531bd27dbc040"
+  },
+  "experimental_design/preregistration_template.json": {
+    "bytes": 3418,
+    "sha256": "b54d09608e5355fca1ecdabe3ef36d60c72f094033ccbfb9e881652a94fe72fe"
+  },
+  "figures/annular-convergence.png": {
+    "bytes": 164248,
+    "sha256": "8f563d57e13c2c68248772f34a52e5d45c2500fcd6799107aa4e52cabc6d9b2f"
+  },
+  "figures/annular-convergence.svg": {
+    "bytes": 76716,
+    "sha256": "d224288837bb4619b1f5a9a70a095ca270b8bb54f97d41dd98a47c499b9ac254"
+  },
+  "figures/annular-elasticity.png": {
+    "bytes": 166246,
+    "sha256": "ebcc4fb03575cc32f641a074982859559cf7973946795fd2b24fa68543761942"
+  },
+  "figures/annular-elasticity.svg": {
+    "bytes": 59947,
+    "sha256": "13b718783670acdc19b34961780a8d88cd4eecd3f17216d5018499338d3f20b8"
+  },
+  "figures/closure-sensitivity.png": {
+    "bytes": 135958,
+    "sha256": "b685a2004941077280ddc5b7f079c99a58aeabf3a359670ef17a676de53a121d"
+  },
+  "figures/closure-sensitivity.svg": {
+    "bytes": 44634,
+    "sha256": "4b2fea418d84422f0a0f97ef6ba56a45bd45a85a6998b1c7277c1a7bf9f4ba69"
+  },
+  "figures/fan-scenarios.png": {
+    "bytes": 278834,
+    "sha256": "5c12867d6624e86e6fd0cce7a814d3716f3160e52f45a371de07981973e75ffb"
+  },
+  "figures/fan-scenarios.svg": {
+    "bytes": 61827,
+    "sha256": "f7572237ed1e4652ae281effca2e2bca4ec5cba864667c53a3bd15ae61da1235"
+  },
+  "figures/figure-index.json": {
+    "bytes": 30402,
+    "sha256": "0ffa924eee7c07da75d9c41f2e657512cefc0c36ba3128ce97caaecb8876fc2d"
+  },
+  "figures/matched-duty.png": {
+    "bytes": 281145,
+    "sha256": "55bd5867b35a993c81d1a35c50b169536c166dcb47f97f43b8050d20850a99fc"
+  },
+  "figures/matched-duty.svg": {
+    "bytes": 68195,
+    "sha256": "85725fd88f191aa6429bb9325849515b8ea4007a057e9e779891f9914abdfb3e"
+  },
+  "figures/matched-power.png": {
+    "bytes": 204102,
+    "sha256": "62ab83023e34bee21a2c509510e8bf3548ca690d0bac378daeb1ea2eba055928"
+  },
+  "figures/matched-power.svg": {
+    "bytes": 48961,
+    "sha256": "f6d94f8d39270d283d4b56e8f35bed8b345b4249db8ad0cdc946ca7dd174986c"
+  },
+  "figures/mechanism-tradeoff.png": {
+    "bytes": 155071,
+    "sha256": "93be2c4f40d637a378a1dac3f3a883033148e0f0e2e75b2b87b888f851e9ff3e"
+  },
+  "figures/mechanism-tradeoff.svg": {
+    "bytes": 106564,
+    "sha256": "ef85a2a559c0a4cb56a8c797cc0158ac2ae1e9b6d6162133deed0c93f689d33a"
+  },
+  "figures/shared-calibration.png": {
+    "bytes": 124167,
+    "sha256": "d3464ace4cca5cc324b00678d8047f56d3fbee36f547e4f3c5d815bd778a04fd"
+  },
+  "figures/shared-calibration.svg": {
+    "bytes": 37921,
+    "sha256": "94a691a7ae78f15773362e307879f4c7bf54ffd22fabff03aee6cab2fb15094b"
+  },
+  "geometry/geometry_family.csv": {
+    "bytes": 913,
+    "sha256": "f9225a5eab049607b28534d89d9028ebf93f587a2789e9764a7f8d37fef37d1f"
+  },
+  "geometry/manifest.json": {
+    "bytes": 2702,
+    "sha256": "32d552f10d0a392b6ff45adf304b392b605a8d5f56a665ce0d3b962ea2961218"
+  },
+  "geometry/matching_contract.json": {
+    "bytes": 8413,
+    "sha256": "fd4ccb2c90d3edc7b96255453be5f1c3d0e7e3c84574c46b84645fc6e637e5bc"
+  },
+  "geometry/models/axial_straight.json": {
+    "bytes": 461,
+    "sha256": "fcd501b084295c9ab00d84f3df53386aeb8da635bf4703e1272eac4763d26797"
+  },
+  "geometry/models/axial_straight.scad": {
+    "bytes": 698262,
+    "sha256": "07507ee3378cdf6bb845ee0b82f60b1a22a380173aa5838a212860eb73da3d14"
+  },
+  "geometry/models/axial_swept.json": {
+    "bytes": 462,
+    "sha256": "73231df7291666dc4992c24c9d165767b6a89bc0ab1746e045426e7bfbe02747"
+  },
+  "geometry/models/axial_swept.scad": {
+    "bytes": 698023,
+    "sha256": "71bd76ad7001e29af2897c08ac78431a1180d4ed41d4954008b2f3a08d6c8533"
+  },
+  "geometry/models/banded.json": {
+    "bytes": 549,
+    "sha256": "90cb3d470bda91e4d8f236c593a076e2b7c0a18f08e8721ca613aff19059cc63"
+  },
+  "geometry/models/banded.scad": {
+    "bytes": 4112,
+    "sha256": "6047a2808a431b5ddd1fbd5123e576c748ed093c17917c19a344640706543191"
+  },
+  "geometry/models/banded_large_splitters.json": {
+    "bytes": 549,
+    "sha256": "6213f154f6ba239e1953988abfc3ad8875fe6310dee790404bd7ba8e2e96d620"
+  },
+  "geometry/models/banded_large_splitters.scad": {
+    "bytes": 4112,
+    "sha256": "4344f212d120ec9ccb56488f8fae9ff69efcf6801ac2d802d6be5747752ad556"
+  },
+  "geometry/models/banded_small_splitters.json": {
+    "bytes": 549,
+    "sha256": "b7a8f7391bf5bf356997983eea7f942e6e149b270ba04ca40f8da3f68e5337a6"
+  },
+  "geometry/models/banded_small_splitters.scad": {
+    "bytes": 4112,
+    "sha256": "ecb629c1322d1ba31389859cce8ed2662f3b216a0225ee6fe490d600d55f03f6"
+  },
+  "geometry/models/conventional_equal_blades.json": {
+    "bytes": 550,
+    "sha256": "bbedc45a16390ecaa6243da95d9def8084d97e8ab02b64b74b1d388e8c117a9c"
+  },
+  "geometry/models/conventional_equal_blades.scad": {
+    "bytes": 4113,
+    "sha256": "6acc5746ec22ed06167c1e123f6e6f1bc81f14acc596e20478ddfd901950ca31"
+  },
+  "geometry/models/conventional_equal_clearance.json": {
+    "bytes": 553,
+    "sha256": "28b1c1992f03f96ca5f66477e71f9da51f305221db4ce4925e0c4a8669bf4e8a"
+  },
+  "geometry/models/conventional_equal_clearance.scad": {
+    "bytes": 4116,
+    "sha256": "9cef14805b5bb9915dfe69b51b41c346ae3b7d8c80abe48e7533a772badd2af6"
+  },
+  "geometry/models/conventional_equal_envelope.json": {
+    "bytes": 552,
+    "sha256": "9f8b7684a5e6497ecf5c721474053873cf0ecf3a7a969667452e261c03087601"
+  },
+  "geometry/models/conventional_equal_envelope.scad": {
+    "bytes": 4115,
+    "sha256": "f5cf82531892ecfaff65a24b06f4816652825e6626c4628cfc27ebe466345f38"
+  },
+  "geometry/summary.json": {
+    "bytes": 107305,
+    "sha256": "25176d6ec437939d46412e40a380adde66aa765db1577bf54ef676020062e56c"
+  },
+  "geometry_sweep/cases.csv": {
+    "bytes": 977607,
+    "sha256": "0946579138ab9de11757f98c990bfd2d1b4ec4592c1d8bc84b5c90d5d080473d"
+  },
+  "geometry_sweep/geometry_validity.svg": {
+    "bytes": 9537,
+    "sha256": "f5d1ae0ff4ef2253f80516d70d5ed70aa1295b6ca1ddd079daca35638b4d739c"
+  },
+  "geometry_sweep/manifest.json": {
+    "bytes": 387,
+    "sha256": "8b3dbad53d7fd09716534d71b6cf317864937706c3b38fa4a30e0d5cbbd29add"
+  },
+  "geometry_sweep/summary.json": {
+    "bytes": 14973,
+    "sha256": "9a3b13da44f1cab06278081963f278f8279772d96e654542523761e07e78f985"
+  },
+  "measurements/measurement_config.json": {
+    "bytes": 2186,
+    "sha256": "aa863da3c2fba133848eb404c7ac58df9db8ba06d0c2070e0888c02d442c8264"
+  },
+  "measurements/measurement_reduction.json": {
+    "bytes": 199241,
+    "sha256": "7e1c7e76be62309bb2273f250eee21312d0746b78e3f7cb8a586306a29451b1d"
+  },
+  "measurements/synthetic_measurements.csv": {
+    "bytes": 13093,
+    "sha256": "cc541c46f7b83d701444d26a7f8d68bf215013f9cae7ec99f34680f2a377f042"
+  },
+  "measurements/synthetic_signal.csv": {
+    "bytes": 364973,
+    "sha256": "28169a8d8ad51de3343e80dc54d303fbd58b7eb743203e3be3b19b2cea0c59dd"
+  },
+  "measurements/uncertainty_linearization_study.json": {
+    "bytes": 22601,
+    "sha256": "a3edca1ac63ffd67256ee12b8c93d2eb0f74b7fbe470c33c1f97dc6fb61e69af"
+  },
+  "provenance.json": {
+    "bytes": 12865,
+    "sha256": "d5504ce6642dd744274d6a54abea462174a8a325c40f216860191b50075d726d"
+  },
+  "structure/structural_convergence.csv": {
+    "bytes": 7519,
+    "sha256": "d018f442a5e4f660edfbc3021fdc71d0a9d434ec3f38d14a4255c419c3e1648e"
+  },
+  "structure/structural_scenarios.csv": {
+    "bytes": 4237,
+    "sha256": "ad8926adb7ee22830ae277c7cb1d0e00319eb8a5344dc0407102d9d87d433dad"
+  },
+  "structure/structural_screening.json": {
+    "bytes": 105449,
+    "sha256": "10be549ee4a7b98b3d96b932a1aa5224a4279c10a324bf455f324c5df2cb5f39"
+  },
+  "summary.json": {
+    "bytes": 14739,
+    "sha256": "33d90ccd65cf8f4a25ab8f17ab66bd7d00cbddc2d4f92ce81f75dbf899e07987"
+  },
+  "tip_coupling/coupling_scenarios.csv": {
+    "bytes": 1411,
+    "sha256": "8967c0a0c456b3bf0a5d1421b96447a27cf3c64dbd940bd072f4e7c4d2390056"
+  },
+  "tip_coupling/coupling_study.json": {
+    "bytes": 247805,
+    "sha256": "dde759475381f8d0a642615ee2b5189d466bb13909d85ab2e37d03d4cd477874"
+  },
+  "tip_coupling/free_coupling_counterexample.svg": {
+    "bytes": 92162,
+    "sha256": "17fc3a7a21b208645a0f2498eca5275a16ea065bd6d04c42ff0f60392b5a571e"
+  }
+}

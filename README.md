@@ -32,10 +32,14 @@ An [independent audit](docs/research/OPENFOAM_AUDIT.md) reconstructs cell geomet
 and every face flux using a separate calculation. These are verified simple-flow
 solutions. Additional records retain six rotating-frame cases, eight qualified
 native-force cases, and a 22-case finite-end annular collection with 18 accepted
-and four rejected final-study cases. The first two actual matched blade-sector
-solutions pass independent flow, wall and saved-field force audits; both have
-negative terminal pressure rise at their imposed low-Reynolds-number condition.
-Spatial and physical fan validation remain unresolved.
+and four rejected final-study cases. Six accepted coarse blade-sector states
+compare the banded and same-blade free-tip proxies at three imposed flows. In
+this steady laminar, 10 RPM numerical study, the banded proxy has lower terminal
+static-to-static pressure rise and higher signed shaft input at all three
+sampled conditions. The two higher-resolution attempts reached their declared
+40-minute solver timeouts and remain rejected. No spatial error interval or
+physical fan-performance ranking is established. See the
+[actual blade-sector results](docs/research/OPENFOAM_ROTOR_RESULTS.md).
 
 The [audited CAD models](results/geometry/audited_cad_models.zip) include eight
 individually checked fused models, editable configurations/SCAD and the exact

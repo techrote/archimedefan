@@ -1,0 +1,152 @@
+{
+  "variant": "same_blade_free_tip",
+  "status": "executed_rejected_declared_wall_time_exceeded",
+  "physical_parameters": {
+    "rpm_magnitude": 10.0,
+    "signed_omega_rad_s": -1.0471975511965976,
+    "full_housing_delivered_flow_m3_s": 0.0006,
+    "density_kg_m3": 1.2,
+    "dynamic_viscosity_pa_s": 1.81e-05
+  },
+  "source_accepted_coarse_case_manifest_sha256": "4b3023a7932aafa41ad4cf65c490ea852a572b5f5d9c8572af863c9a569a17c5",
+  "source_coarse_mesh_cells": 91560,
+  "target_mesh_cells": 738624,
+  "target_gap_geometry_gate_pass": true,
+  "same_effective_physical_geometry": true,
+  "rotor_axial_cells_source": 32,
+  "rotor_axial_cells_target": 68,
+  "refinement_scope": "Selected coupled spatial refinement: nominal factor2 radial/angular, axial68/32=2.125; no uniform-ratio convergence order claimed",
+  "iteration_target": 600,
+  "last_iteration_started": 455.0,
+  "last_iteration_completed_with_execution_time_record": 454.0,
+  "saved_states": [
+    {
+      "iteration": 300.0,
+      "files": {
+        "U": {
+          "bytes": 48696065,
+          "sha256": "ef98fded9d7aed8d79a36575483671e46e2897e459c293371d7b5c8dc7fcb24e"
+        },
+        "p": {
+          "bytes": 16015990,
+          "sha256": "b780706db021218407909518544a1e968fccebe6811326b3ea675e27e50739fa"
+        },
+        "phi": {
+          "bytes": 49669185,
+          "sha256": "18467c41960f49b8b5092c6c4bd79f99628809b599270753c7e10d2d4d1aae60"
+        }
+      }
+    },
+    {
+      "iteration": 400.0,
+      "files": {
+        "U": {
+          "bytes": 48695461,
+          "sha256": "68927a95f1f45a496258a948874a3913ef2b90bbd77529ca069a608fce94197e"
+        },
+        "p": {
+          "bytes": 16012296,
+          "sha256": "02472e2f70f0701049bac49425b5234c453a949f79c1df7a4ff59b6b81b36160"
+        },
+        "phi": {
+          "bytes": 49668172,
+          "sha256": "a77e01fcd8d9bcef25ec7eac003b157305a56d51fd4055465f5cc6eb083ea507"
+        }
+      }
+    }
+  ],
+  "solver_execution": {
+    "command": [
+      "simpleFoam"
+    ],
+    "return_code": -9,
+    "timed_out": true,
+    "elapsed_seconds": 2400.039845247,
+    "peak_sampled_rss_kib": 1067320,
+    "rss_sampling_interval_seconds": 0.05,
+    "log_sha256": "0e46d4f00b75e6aaf89fdbe9f7153dc99eaf2d0438a261aa9feb90ffd5cd821d"
+  },
+  "check_mesh": {
+    "command": [
+      "checkMesh",
+      "-allGeometry",
+      "-allTopology"
+    ],
+    "return_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 6.6460783590000005,
+    "peak_sampled_rss_kib": 1050404,
+    "rss_sampling_interval_seconds": 0.05,
+    "log_sha256": "7db6deaab0f283d1a02dd390112053081dc128c7f520befd235a08951641dc86"
+  },
+  "unchanged_acceptance_criteria": {
+    "significant_component_initial_residual_max": 1e-07,
+    "pressure_initial_residual_max": 1e-07,
+    "velocity_l2_relative_change_max": 1e-05,
+    "velocity_linf_relative_change_max": 1e-05,
+    "pressure_change_over_dynamic_scale_max": 0.0001,
+    "terminal_pressure_rise_change_over_dynamic_scale_max": 0.0001,
+    "minimum_snapshot_iteration_separation": 100,
+    "cellwise_relative_flux_l1_max": 1e-06,
+    "delivered_flow_relative_error_max": 1e-06,
+    "outlet_reverse_flow_fraction_max": 0.0001
+  },
+  "existing_reader_refusal": "The declared budget and two complete separated final states are required",
+  "existing_reader_source_sha256": "27a5739d39ba2a3ddd3ec1d90107db96bf4bc4eab4187d518aab3c9e5e146915",
+  "source_snapshot_reader_matches_frozen_reader": true,
+  "read_only_last_log_residual_diagnostics": {
+    "Ux": {
+      "max_of_last20_logged_component_solves": 7.551758707434698e-05,
+      "last_logged_initial_residual": 7.291390504015374e-05,
+      "logged_solve_count": 454
+    },
+    "Uy": {
+      "max_of_last20_logged_component_solves": 5.83362715939597e-05,
+      "last_logged_initial_residual": 5.630730789840898e-05,
+      "logged_solve_count": 454
+    },
+    "Uz": {
+      "max_of_last20_logged_component_solves": 5.762742741766598e-05,
+      "last_logged_initial_residual": 5.518723016580629e-05,
+      "logged_solve_count": 454
+    },
+    "p": {
+      "max_of_last20_logged_component_solves": 8.776911468042917e-05,
+      "last_logged_initial_residual": 4.737915459940562e-07,
+      "logged_solve_count": 1362
+    }
+  },
+  "pressure_tail_max_exceeds_declared_limit": true,
+  "residual_scope": "Finite logged diagnostic values from the interrupted process; not an accepted endpoint/state-convergence audit",
+  "original_input_hashes_verified": true,
+  "case_manifest_sha256": "a9bd57a0372e18df2c8a9b52f011852cfbc94c01b7537f79036f667a3f330248",
+  "rotor_study_sha256": "b77cb7123f65fe0e484b2007f24bede3a773ce52a0405d3350e2a6a5167c1f27",
+  "ci_execution_sha256": "3e7f20119cdd6f4102b930025040a99849afd07e969661bed28c37153bdfb349",
+  "original_error": "simpleFoam failed or exceeded its declared wall-time budget; retained log.simpleFoam",
+  "runtime": {
+    "simpleFoam_sha256": "dd027d0eb388fb99c8c6ca390a738e188cfdbb655950e9f53eff350f8fa7710d",
+    "postProcess_sha256": "d7e79a43c40f387dfe12458b915cd4992ef1ee80249387de94a215aebc131623",
+    "libOpenFOAM_sha256": "1fb4fbbd6e9d6adc9060a09a0becf4f4afbb99b7e6dca34b6a638bde9c921ec2",
+    "libforces_sha256": "3b7a9d654d3382e9993988f83bf3df7bfdf8afc6f4113fe52a9f277555ec3202"
+  },
+  "qualification_sha256": "fe9d1bad053841d61f4c341aecf131c9250577b6f6ff75e0f5e83132c7111264",
+  "download_receipt": {
+    "output": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium482158/same_blade_free_tip",
+    "artifact_id": 16245212573,
+    "bytes": 171277876,
+    "sha256": "f57fe41e66bda9740ed068e453e3cfde8aa917cd15fcbbed8702f4d2c435f827",
+    "nested": "rotor-refinement-evidence.zip",
+    "source_run_id": 48215836498,
+    "source_head_sha": "f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+    "inner_sha256": "46a7d1ae13d1aac520f10b019e7c3aebcacdb661111008a2cdf6fc654b4e997c",
+    "inner_bytes": 196014030,
+    "download_hash_and_crc_verified": true
+  },
+  "native_target_audit_exists": false,
+  "flow_solver_rerun": false,
+  "accepted_refined_flow": false,
+  "spatial_convergence_established": false,
+  "pressure_or_shaft_power_comparison_reported": false,
+  "physical_fan_validated": false,
+  "physical_rotor_qualified": false
+}

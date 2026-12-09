@@ -1,0 +1,45 @@
+{
+  "source": "GitHub Actions artifact metadata API",
+  "repository": "techrote/archimedefan",
+  "run_id": 48215836498,
+  "artifacts": [
+    {
+      "id": 16245212573,
+      "name": "rotor-refinement-same_blade_free_tip-f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+      "size_in_bytes": 171277876,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16245212573",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16245212573/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:29:40Z",
+      "expires_at": "2027-01-08T03:29:35Z",
+      "updated_at": "2026-12-09T03:29:40Z",
+      "digest": "sha256:f57fe41e66bda9740ed068e453e3cfde8aa917cd15fcbbed8702f4d2c435f827",
+      "workflow_run": {
+        "id": 48215836498,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "f39a5f34d7105f18ad0383cb82274f31e7e407a2"
+      }
+    },
+    {
+      "id": 16244564236,
+      "name": "rotor-refinement-banded-f39a5f34d7105f18ad0383cb82274f31e7e407a2",
+      "size_in_bytes": 158316830,
+      "url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16244564236",
+      "archive_download_url": "https://api.github.com/repos/techrote/archimedefan/actions/artifacts/16244564236/zip",
+      "expired": false,
+      "created_at": "2026-12-09T03:29:44Z",
+      "expires_at": "2027-01-08T03:29:38Z",
+      "updated_at": "2026-12-09T03:29:44Z",
+      "digest": "sha256:2ec81bea0ab574e7399cbd180b817dbb7ac86bee699e31c15eb7b41a6ac73c2c",
+      "workflow_run": {
+        "id": 48215836498,
+        "repository_id": 1403117931,
+        "head_repository_id": 1403117931,
+        "head_branch": "renaissance/computational-aerodynamics-001",
+        "head_sha": "f39a5f34d7105f18ad0383cb82274f31e7e407a2"
+      }
+    }
+  ]
+}

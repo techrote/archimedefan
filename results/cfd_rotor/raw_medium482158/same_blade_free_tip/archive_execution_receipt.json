@@ -1,0 +1,20 @@
+{
+  "status": "archive_integrity_pass",
+  "label": "rotor-medium482158-same_blade_free_tip",
+  "archive_bytes": 194957384,
+  "archive_sha256": "0fe907122d1f6ecefc00fcec0a23571318a31f1bb96a772807e5a81a6a9f3289",
+  "manifest_sha256": "594993fbf5dd0d2e078c71d2bc0638e5fd2df99ff39fb48beb6263adef74ee5c",
+  "member_count": 62,
+  "segments": 28,
+  "source_tree_before_after_identical": true,
+  "zip_crcs_and_member_hashes_match": true,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/medium_archives/same_blade_free_tip/verified-reassembly.zip",
+    "bytes": 194957384,
+    "sha256": "0fe907122d1f6ecefc00fcec0a23571318a31f1bb96a772807e5a81a6a9f3289"
+  },
+  "temporary_reassembly_removed_after_verification": true,
+  "original_numerical_status_modified": false,
+  "flow_solver_executed_by_archiver": false
+}
