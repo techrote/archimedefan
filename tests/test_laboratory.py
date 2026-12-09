@@ -129,6 +129,15 @@ class LocalHTTPBoundary(unittest.TestCase):
                 urlopen(request)
             self.assertIn(error.exception.code, (403, 404))
 
+    def test_dimensionless_coupling_route_returns_separate_units_and_scope(self):
+        request = Request(self.url+"/api/tip_coupling", data=b'{"config":{"coupling_ratio":0.25,"added_mass_ratio":1.0}}',
+                          headers={"Content-Type":"application/json"})
+        with urlopen(request) as response:
+            value = json.load(response)
+        self.assertEqual(value["data_kind"],"dimensionless_mechanism_counterexample")
+        self.assertLess(max(value["normalized_omega"]),1)
+        self.assertIn("not Hz",value["normalization"]["omega_reference"])
+
     def test_nonfinite_json_rejected_over_http(self):
         request = Request(self.url+"/api/geometry", data=b'{"config":{"outer_diameter_mm":1e999}}',
                           headers={"Content-Type": "application/json"})
