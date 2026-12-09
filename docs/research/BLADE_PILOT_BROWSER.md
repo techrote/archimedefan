@@ -28,17 +28,19 @@ geometry, RPM and filesystem overrides are rejected. JSON export includes
 the complete fixed inputs, reductions, native audits, qualification receipt,
 file hashes and current display/API source provenance.
 
-## Verification status at this source checkpoint
+## Executed API and integrity checks
 
-The original API reader was executed before a workspace transport outage and
-reproduced both archived signed outcomes and 10 RPM / 0.0006 m3/s inputs.
-The final strengthened schema checks and focused test suite are prepared but
-not yet executed at this checkpoint. The JavaScript was independently parsed
-in V8. No new solver was run.
+All nine focused tests passed in the recorded local run, including the actual
+HTTP request boundary. The reader reproduces both archived signed outcomes
+and the fixed 10 RPM / 0.0006 m³/s inputs. Python compilation and independent
+V8 parsing of the JavaScript also pass. The [preflight receipt](../../results/browser/blade_pilot_preflight.json)
+records the exact source and index hashes. No new flow solver was run.
 
-The fixed index and byte-identical case-manifest copies have been saved in the
-persistent workspace but their remote publication is pending reconnection.
-The final delivery must include these three files before the card can load.
+The fixed index and byte-identical original case manifests are committed with
+the reader. Their prepared-manifest status is retained as historical input
+metadata; execution status comes from the linked actual reduction and native
+replay receipts. Real-browser interaction checks are prepared for CI; their
+execution status must be read from the corresponding browser receipt.
 
 The focused unit suite covers source-pinned index changes, same-length
 evidence tampering, a missing indexed file, numeric/schema rejection after a
