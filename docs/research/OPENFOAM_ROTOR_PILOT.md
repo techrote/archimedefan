@@ -7,6 +7,9 @@ frame verification. Preparation alone is not execution, mesh validity is not
 solution convergence, and a converged periodic branch is not physical fan
 validation. The current script reports each status separately.
 
+The completed six-point coarse comparison, accepted continuations and actual
+axial-flow partitions are documented in [OPENFOAM_ROTOR_RESULTS.md](OPENFOAM_ROTOR_RESULTS.md).
+
 ## Geometry and matching
 
 The input is an actual `cfd_mesh.py` case and its mesh manifest. The two
