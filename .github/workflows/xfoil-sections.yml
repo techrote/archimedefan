@@ -35,10 +35,13 @@ jobs:
           sha256sum /usr/bin/xfoil > artifacts/xfoil/executable-sha256.txt
       - name: Execute exact potential-flow checks before all viscous cases
         run: xvfb-run -a python scripts/run_xfoil_sections.py --graphics --output artifacts/xfoil/campaign
+      - name: Preserve raw solver filenames inside an archive
+        if: always()
+        run: python -m zipfile -c artifacts/xfoil-evidence.zip artifacts/xfoil
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: xfoil-section-evidence-${{ github.sha }}
-          path: artifacts/xfoil/
+          path: artifacts/xfoil-evidence.zip
           if-no-files-found: warn
           retention-days: 30
