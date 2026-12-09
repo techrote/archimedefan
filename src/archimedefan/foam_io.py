@@ -35,12 +35,13 @@ def _labels(path: Path) -> np.ndarray:
 
 
 def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.ndarray]:
-    """Return cell centroids/volumes from outward owner-oriented planar faces.
+    """Exact signed-tetrahedron integrals with bounded cell-local topology work.
 
-    Internal faces occur first, with neighbour labels aligned to those faces,
-    as specified by OpenFOAM polyMesh. Negative tetrahedron volumes, non-planar
-    faces, missing cells and nonfinite geometry are rejected rather than hidden
-    by taking absolute volumes.
+    Internal faces occur first. Owner orientation is outward and neighbour
+    orientation is reversed. Every cell is checked for closed edges, face-area
+    closure, planarity, convexity and positive tetrahedra. Topology checks are
+    performed one cell at a time to avoid a global Python edge dictionary whose
+    peak allocation grows much faster than the raw finite-volume arrays.
     """
     points=np.asarray(points,dtype=float)
     owner=np.asarray(owner,dtype=np.int64)
@@ -52,16 +53,12 @@ def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.nd
     if np.any(owner<0) or np.any(neighbour<0) or np.any(neighbour==owner[:len(neighbour)]):
         raise ValueError("Invalid owner/neighbour cell labels")
     count=int(max(np.max(owner),np.max(neighbour) if len(neighbour) else 0))+1
-    references=np.zeros((count,3))
-    face_counts=np.zeros(count,dtype=int)
-    area_closure=np.zeros((count,3))
-    area_total=np.zeros(count)
-    cell_vertices=[set() for _ in range(count)]
-    edge_counts={}
     checked=[]
+    face_centres=np.empty((len(faces),3))
+    area_vectors=np.empty((len(faces),3))
     for fi,face in enumerate(faces):
         index=np.asarray(face,dtype=np.int64)
-        if len(index)<3 or np.any(index<0) or np.any(index>=len(points)) or len(set(index.tolist()))!=len(index):
+        if len(index)<3 or np.any(index<0) or np.any(index>=len(points)) or len(np.unique(index))!=len(index):
             raise ValueError("Invalid polygon vertex indices")
         p=points[index]
         normal=np.cross(p[1]-p[0],p[2]-p[0])
@@ -70,46 +67,51 @@ def polyhedron_centroids(points,faces,owner,neighbour) -> tuple[np.ndarray,np.nd
         if norm<=1e-16*scale*scale or np.max(np.abs((p-p[0])@normal))/norm>1e-9*scale:
             raise ValueError("Degenerate/non-planar face outside centroid reconstruction domain")
         checked.append(index)
-        centre=p.mean(axis=0)
-        area_vector=.5*sum((np.cross(p[j]-p[0],p[j+1]-p[0]) for j in range(1,len(p)-1)),np.zeros(3))
-        sides=[(int(owner[fi]),1.)]
-        if fi<len(neighbour):
-            sides.append((int(neighbour[fi]),-1.))
-        for cell,orientation in sides:
-            references[cell]+=centre
-            face_counts[cell]+=1
-            area_closure[cell]+=orientation*area_vector
-            area_total[cell]+=np.linalg.norm(area_vector)
-            cell_vertices[cell].update(index.tolist())
-            for left,right in zip(index,np.roll(index,-1)):
-                edge=(cell,min(int(left),int(right)),max(int(left),int(right)))
-                edge_counts[edge]=edge_counts.get(edge,0)+1
-    if np.any(face_counts<4):
-        raise ValueError("Missing or non-polyhedral cell")
-    if any(count!=2 for count in edge_counts.values()) or np.any(np.linalg.norm(area_closure,axis=1)>1e-10*area_total):
-        raise ValueError("Cell surface is not closed: edge multiplicity or face-area vector balance failed")
-    references/=face_counts[:,None]
-    volumes=np.zeros(count)
-    moments=np.zeros((count,3))
-    for fi,face in enumerate(checked):
-        p=points[face]
-        sides=[(int(owner[fi]),1.)]
-        if fi<len(neighbour):
-            sides.append((int(neighbour[fi]),-1.))
-        for cell,orientation in sides:
-            ref=references[cell]
-            normal=orientation*np.cross(p[1]-p[0],p[2]-p[0])
-            vertices=points[list(cell_vertices[cell])]
-            scale=max(float(np.max(np.linalg.norm(vertices-ref,axis=1))),1e-30)
+        face_centres[fi]=p.mean(axis=0)
+        area_vectors[fi]=.5*np.sum(np.cross(p[1:-1]-p[0],p[2:]-p[0]),axis=0)
+    # Compact face adjacency replaces global per-edge/per-vertex Python sets.
+    cell_labels=np.r_[owner,neighbour]
+    face_ids=np.r_[np.arange(len(owner)),np.arange(len(neighbour))]
+    orientations=np.r_[np.ones(len(owner),dtype=np.int8),-np.ones(len(neighbour),dtype=np.int8)]
+    order=np.argsort(cell_labels,kind='stable')
+    offsets=np.r_[0,np.cumsum(np.bincount(cell_labels,minlength=count))]
+    adjacency=face_ids[order]
+    signs=orientations[order]
+    del cell_labels,face_ids,orientations,order
+    centres=np.empty((count,3))
+    volumes=np.empty(count)
+    for cell in range(count):
+        ids=adjacency[offsets[cell]:offsets[cell+1]]
+        orientation=signs[offsets[cell]:offsets[cell+1]]
+        if len(ids)<4:
+            raise ValueError("Missing or non-polyhedral cell")
+        local_order=np.argsort(ids)
+        ids,orientation=ids[local_order],orientation[local_order]
+        polygons=[checked[int(fi)] for fi in ids]
+        edges=np.concatenate([np.column_stack((face,np.roll(face,-1))) for face in polygons])
+        edges.sort(axis=1)
+        _,multiplicity=np.unique(edges,axis=0,return_counts=True)
+        total_area=float(np.sum(np.linalg.norm(area_vectors[ids],axis=1)))
+        closure=np.sum(orientation[:,None]*area_vectors[ids],axis=0)
+        if np.any(multiplicity!=2) or np.linalg.norm(closure)>1e-10*total_area:
+            raise ValueError("Cell surface is not closed: edge multiplicity or face-area vector balance failed")
+        vertices=points[np.unique(np.concatenate(polygons))]
+        ref=np.mean(face_centres[ids],axis=0)
+        scale=max(float(np.max(np.linalg.norm(vertices-ref,axis=1))),1e-30)
+        volume=0.
+        moment=np.zeros(3)
+        for fi,side,face in zip(ids,orientation,polygons):
+            p=points[face]
+            normal=float(side)*area_vectors[int(fi)]
             if np.max((vertices-p[0])@normal)>1e-9*scale*np.linalg.norm(normal):
                 raise ValueError("Nonconvex cell: vertices cross an outward face plane")
-            for j in range(1,len(p)-1):
-                volume=orientation*np.dot(p[0]-ref,np.cross(p[j]-ref,p[j+1]-ref))/6
-                if volume<=0:
-                    raise ValueError("Nonpositive tetrahedron: cell is not convex and consistently oriented")
-                volumes[cell]+=volume
-                moments[cell]+=volume*(ref+p[0]+p[j]+p[j+1])/4
-    centres=moments/volumes[:,None]
+            tetra=float(side)*(np.cross(p[1:-1]-ref,p[2:]-ref)@(p[0]-ref))/6
+            if np.any(tetra<=0):
+                raise ValueError("Nonpositive tetrahedron: cell is not convex and consistently oriented")
+            volume+=float(np.sum(tetra))
+            moment+=np.sum(tetra[:,None]*(ref+p[0]+p[1:-1]+p[2:])/4,axis=0)
+        volumes[cell]=volume
+        centres[cell]=moment/volume
     if not np.all(np.isfinite(centres)) or not np.all(np.isfinite(volumes)) or np.any(volumes<=0):
         raise ValueError("Invalid reconstructed cell volume or centroid")
     return centres,volumes
@@ -125,12 +127,13 @@ def read_polymesh_geometry(case: Path) -> dict:
     entries=re.findall(r"(\d+)\s*\(([^()]*)\)",body)
     faces=[]
     for n,row in entries:
-        face=[int(x) for x in row.split()]
+        face=np.asarray([int(x) for x in row.split()],dtype=np.int64)
         if len(face)!=int(n):
             raise ValueError("Face size differs from OpenFOAM header")
         faces.append(face)
     if len(faces)!=count:
         raise ValueError("Face count differs from OpenFOAM header")
+    del body,entries
     owner,neighbour=_labels(mesh/"owner"),_labels(mesh/"neighbour")
     centres,volumes=polyhedron_centroids(points,faces,owner,neighbour)
     return {"centres":centres,"volumes":volumes,"cells":len(volumes),"faces":len(faces),
@@ -246,7 +249,7 @@ def read_patch_vectors(path: Path,patch: str,*,size: int|None=None) -> np.ndarra
     return result
 
 
-def mesh_flux_balance(case: Path,time_directory: Path) -> dict:
+def mesh_flux_balance(case: Path,time_directory: Path,*,axial_patches: tuple[str,str]=("front","back")) -> dict:
     """Assemble all face volume fluxes using owner/neighbour orientation."""
     mesh=Path(case)/"constant/polyMesh"
     phi_path=Path(time_directory)/"phi"
@@ -281,10 +284,12 @@ def mesh_flux_balance(case: Path,time_directory: Path) -> dict:
     residual=np.zeros(count)
     np.add.at(residual,owner,flux)
     np.add.at(residual,neighbour,-flux[:len(neighbour)])
-    axial=max(abs(patches["front"]["outward_volume_flux_m3_s"]),
-              abs(patches["back"]["outward_volume_flux_m3_s"]),1e-30)
+    if len(axial_patches)!=2 or any(name not in patches for name in axial_patches):
+        raise ValueError("Two existing axial-flux reference patches are required")
+    axial=max(*(abs(patches[name]["outward_volume_flux_m3_s"]) for name in axial_patches),1e-30)
     return {"flux_type":"volume_flux_m3_s_mass_equivalent_only_at_constant_density",
         "cell_count":count,"face_count":len(owner),"patches":patches,
+        "normalizing_axial_patches":list(axial_patches),
         "sum_abs_cell_flux_imbalance_over_axial_flux":float(np.sum(np.abs(residual))/axial),
         "max_abs_cell_flux_imbalance_over_axial_flux":float(np.max(np.abs(residual))/axial),
         "signed_global_flux_imbalance_over_axial_flux":float(np.sum(residual)/axial)}

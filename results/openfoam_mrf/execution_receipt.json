@@ -1,0 +1,19 @@
+{
+  "status": "executed_verification_pass",
+  "source_study": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/mrf-frame-qualified",
+  "archive": "annular_mrf_evidence.zip",
+  "archive_sha256": "055851eeb093d85b474297ae53aff2d334bdb55caba4817bfe6871de53ea71af",
+  "archive_bytes": 15076518,
+  "archived_file_count": 197,
+  "omitted_derived_duplicate": "verification_profiles.csv can be regenerated from archived actual mesh, fields and source",
+  "all_actual_final_fields_and_mesh_retained": true,
+  "summary_sha256": "4603240b3d763ae10721684a99b8009629d5eafb647eb6e21b05ba58fb40a9db",
+  "source_sha256": {
+    "scripts/run_openfoam_mrf_annulus.py": "77b3243eb29c83bbdc53ea9b876c6b5642955805a24b43a34628ca179e1bcc85",
+    "scripts/run_openfoam_annulus.py": "7dbd82a7360de3fcb101cb1cfa53fd1f77bae7d594b77c5ada91ecb0aaf39f73",
+    "src/archimedefan/foam_io.py": "e95811e6d9a50f698c2399c395f4f7e577ed3117bf5dfd904bbe65bad7a2ffec",
+    "src/archimedefan/annular_gap.py": "43dd9411f863fe1855b64ec3484a585f923f16cb0ef2d2a6163e2f50e3710de5"
+  },
+  "not_a_fan_prediction": true,
+  "physical_rotor_qualified": false
+}
