@@ -150,7 +150,9 @@ def main():
         'runtime_provenance_scope':'C, V and replayed native loads use exact binaries from the passing qualification; original load files are only a separately labeled comparison',
         'criteria':{'wall_velocity_absolute_floor_m_s':1e-12,'wall_velocity_relative_max':1e-10,
             'impermeable_wall_flux_sum_over_delivered_flow_max':1e-8,
-            'native_volume_sum_relative_to_independent_mesh_max':1e-10}}
+            'native_volume_sum_relative_to_independent_mesh_max':1e-10,
+            'native_axial_moment_component_change_max':1e-5},
+        'status_scope':'Wall kinematics, geometry, runtime and replay provenance; native load-change screen is reported separately and must also pass before treating a load as iteratively settled'}
     failed=False
     try:
         for function in ('writeCellCentres','writeCellVolumes'):
@@ -264,7 +266,7 @@ def main():
                 'last_two_load_iterations':[moment_rows[-2][0],stamp] if len(moment_rows)>1 else [stamp],
                 'force_file_sha256':sha(force_file),'moment_file_sha256':sha(files[0]),
                 'qualified_runtime_replay':True,
-                'load_change_screen_pass':bool(change<=1e-5) if change is not None else None,
+                'load_change_screen_pass':bool(change<=receipt['criteria']['native_axial_moment_component_change_max']) if change is not None else None,
                 'efficiency_reported':False,'spatial_accuracy_qualified':False,
                 'interpretation':'Native conditional steady-model loads, separate from physical performance or a completed energy balance'}
             original_files=list((original/'postProcessing/rotorForces').glob('*/moment.dat'))

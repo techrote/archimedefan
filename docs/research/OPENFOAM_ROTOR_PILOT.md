@@ -202,3 +202,49 @@ CASE --output FRESH_DIRECTORY`. Run the independent native audit with
 --project-directory QUALIFIED_PROJECT --qualification-json PASS_RECEIPT
 --flow-reduction-json CORRECTED_REDUCTION`. Neither command overwrites the
 original case or reruns its flow solution.
+
+## Declared refinement initialisation
+
+`scripts/run_openfoam_rotor_refinement.py` transfers only an initial guess
+from a passing original flow/native audit. Coordinates come from native
+OpenFOAM C on both actual meshes. A nearest-cell search includes −60°, 0°
+and +60° periodic images, rotating absolute velocity with the coordinates;
+pressure is a scalar. The mapping is deliberately nonconservative. Phi is
+not mapped, and the target's full boundary-field text is retained. The
+target pressure correction and the unchanged final criteria determine
+whether the new calculation is acceptable. Mapping is not convergence.
+
+The source and target must have identical effective physical geometry,
+flow, RPM, material properties, terminal planes, MRF and numerical scheme
+dictionaries. Target gap-geometry qualification is required for a flow
+solve. Source actual-field/native-centre hashes and native runtime hashes
+must match their passing audits. Mapping-distance quantiles and periodic
+image counts are retained. The default budget is 600 iterations, with the
+same residual, two-state, pressure, flux and outlet-reversal gates used for
+the 2,000-iteration original. Failure is retained without weakening gates.
+
+The actual geometry/postprocessing and file-preparation path was executed
+on the original 85,416-cell mesh as an identity check: every nearest
+distance was exactly zero, and the transferred fields reproduced the
+saved state to serialization precision. This preparation check executed
+no flow solve and establishes no spatial convergence. The explicit
+`--allow-coarse-preparation-check` is accepted only with `--generate-only`.
+Manufactured image tests verify the vector rotation and preservation of
+target boundary values. Results are in
+`results/openfoam_rotor/initializer_verification/`.
+
+For a genuinely refined target with its own passing mesh manifest:
+
+```bash
+PYTHONPATH=src python scripts/run_openfoam_rotor_refinement.py \
+  --mesh-case TARGET_MESH --source-case ACCEPTED_COARSE_CASE \
+  --source-native-audit ACCEPTED_COARSE_NATIVE_AUDIT_DIRECTORY \
+  --project-directory QUALIFIED_OPENFOAM_PROJECT \
+  --qualification-json EXACT_FORCE_QUALIFICATION_JSON \
+  --output FRESH_REFINEMENT_CASE --iterations 600 --timeout 2400
+```
+
+An accepted refined field still needs its own native wall/force audit.
+A two-grid change is reported as spatial sensitivity, not a verified
+error bound; a single periodic branch cannot establish instability, noise
+or physical prototype performance.
