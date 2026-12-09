@@ -191,6 +191,13 @@ def planning_operation(payload: dict) -> dict:
     return plan_paired_efficiency_experiment(configure(ExperimentDesignConfig, payload.get("config")))
 
 
+def solver_evidence_operation(payload: dict) -> dict:
+    from .solver_evidence import archived_annular_evidence
+    if payload:
+        raise ValueError("Archived solver cases have fixed inputs; this operation accepts no geometry or solver overrides")
+    return archived_annular_evidence()
+
+
 def dispatch(operation: str, payload: dict) -> dict:
     operations = {
         "geometry": geometry_operation, "aerodynamics": aerodynamics_operation,
@@ -198,6 +205,7 @@ def dispatch(operation: str, payload: dict) -> dict:
         "measurements": measurements_operation,
         "sensitivity": sensitivity_operation, "matched_power": matched_power_operation,
         "planning": planning_operation, "matched_duty": matched_duty_operation,
+        "solver_evidence": solver_evidence_operation,
     }
     if operation not in operations:
         raise ValueError("Unknown laboratory operation")

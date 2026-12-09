@@ -139,6 +139,8 @@ class ExperimentalDesignTests(unittest.TestCase):
             self.assertEqual(a, b)
             self.assertEqual(len(a['scenarios']), 27)
             self.assertEqual(len(a['monte_carlo_verification']['rows']), 8)
+            self.assertEqual(a['mechanism_identifiability']['affinity_like_speed_sweep']['rank'], 1)
+            self.assertEqual(a['mechanism_identifiability']['laminar_couette_poiseuille_speed_sweep']['rank'], 2)
             self.assertTrue(all(abs(r['discrepancy_in_monte_carlo_standard_errors']) < 6
                                 for r in a['monte_carlo_verification']['rows']))
             pre = a['preregistration_template']

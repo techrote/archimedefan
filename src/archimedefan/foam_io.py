@@ -137,6 +137,46 @@ def read_polymesh_geometry(case: Path) -> dict:
         "method":"signed_tetrahedral_volume_integrals_from_executed_convex_planar_polyMesh"}
 
 
+def read_patch_geometry(case: Path,patch: str) -> dict:
+    """Area centroids and oriented area vectors of actual planar patch faces."""
+    mesh=Path(case)/'constant/polyMesh'
+    count,body=_foam_list(mesh/'points')
+    points=np.asarray([[float(x) for x in row.split()] for row in re.findall(r'\(([^()]+)\)',body)])
+    if points.shape!=(count,3) or not np.all(np.isfinite(points)):
+        raise ValueError('Invalid mesh points')
+    count,body=_foam_list(mesh/'faces')
+    faces=[]
+    for n,row in re.findall(r'(\d+)\s*\(([^()]*)\)',body):
+        face=[int(x) for x in row.split()]
+        if len(face)!=int(n):
+            raise ValueError('Face size differs from header')
+        faces.append(face)
+    if len(faces)!=count:
+        raise ValueError('Face count differs from header')
+    _,body=_foam_list(mesh/'boundary')
+    block=_dictionary_block(body,patch)
+    start=int(re.search(r'\bstartFace\s+(\d+)\s*;',block).group(1))
+    size=int(re.search(r'\bnFaces\s+(\d+)\s*;',block).group(1))
+    if start+size>len(faces):
+        raise ValueError('Patch addressing outside faces')
+    centres,areas=[],[]
+    for face in faces[start:start+size]:
+        p=points[face]
+        triangles=np.asarray([np.cross(p[j]-p[0],p[j+1]-p[0])/2 for j in range(1,len(p)-1)])
+        area=np.sum(triangles,axis=0)
+        norm=np.linalg.norm(area)
+        scale=max(float(np.max(np.linalg.norm(p-p[0],axis=1))),1e-30)
+        if norm<=0 or np.max(np.abs((p-p[0])@area))/norm>1e-9*scale:
+            raise ValueError('Patch face is degenerate or nonplanar')
+        weights=triangles@area/norm
+        if np.any(weights<=0):
+            raise ValueError('Patch face is not a consistently oriented convex polygon')
+        centroid=sum((w*(p[0]+p[j]+p[j+1])/3 for j,w in enumerate(weights,1)),np.zeros(3))/norm
+        centres.append(centroid)
+        areas.append(area)
+    return {'centres':np.asarray(centres),'area_vectors':np.asarray(areas),'face_count':size}
+
+
 def _dictionary_block(text: str,key: str) -> str:
     match=re.search(r"(?<![\w])"+re.escape(key)+r"\s*\{",text)
     if not match:
@@ -165,3 +205,86 @@ def read_patch_scalars(path: Path,patch: str,*,size: int|None=None) -> np.ndarra
     if not np.all(np.isfinite(result)):
         raise ValueError("Nonfinite patch scalar data")
     return result
+
+
+def read_internal_scalars(path: Path,*,size: int|None=None) -> np.ndarray:
+    text=_strip_comments(Path(path).read_text(encoding="utf-8"))
+    match=re.search(r"\binternalField\s+nonuniform\s+List<scalar>\s+(\d+)\s*\((.*?)\)\s*;",text,re.S)
+    if match:
+        result=np.asarray([float(x) for x in match.group(2).split()])
+        if len(result)!=int(match.group(1)) or (size is not None and len(result)!=size):
+            raise ValueError("Internal scalar count mismatch")
+    else:
+        match=re.search(r"\binternalField\s+uniform\s+([^\s;]+)\s*;",text)
+        if not match or size is None:
+            raise ValueError("Expected internal scalar values (uniform values need explicit size)")
+        result=np.full(size,float(match.group(1)))
+    if not np.all(np.isfinite(result)):
+        raise ValueError("Nonfinite internal scalar data")
+    return result
+
+
+def read_patch_vectors(path: Path,patch: str,*,size: int|None=None) -> np.ndarray:
+    text=_strip_comments(Path(path).read_text(encoding='utf-8'))
+    block=_dictionary_block(_dictionary_block(text,'boundaryField'),patch)
+    match=re.search(r'\bvalue\s+nonuniform\s+List<vector>\s+(\d+)\s*\((.*?)\)\s*;',block,re.S)
+    if match:
+        rows=re.findall(r'\(([^()]+)\)',match.group(2))
+        result=np.asarray([[float(x) for x in row.split()] for row in rows])
+        if result.shape!=(int(match.group(1)),3) or (size is not None and len(result)!=size):
+            raise ValueError('Patch vector count mismatch')
+    else:
+        match=re.search(r'\bvalue\s+uniform\s*\(([^()]+)\)\s*;',block)
+        if not match or size is None:
+            raise ValueError('Expected patch vector values; uniform requires explicit size')
+        vector=[float(x) for x in match.group(1).split()]
+        if len(vector)!=3:
+            raise ValueError('Vector requires three components')
+        result=np.tile(vector,(size,1))
+    if not np.all(np.isfinite(result)):
+        raise ValueError('Nonfinite patch vector data')
+    return result
+
+
+def mesh_flux_balance(case: Path,time_directory: Path) -> dict:
+    """Assemble all face volume fluxes using owner/neighbour orientation."""
+    mesh=Path(case)/"constant/polyMesh"
+    phi_path=Path(time_directory)/"phi"
+    text=_strip_comments(phi_path.read_text(encoding="utf-8"))
+    dimensions=re.search(r"\bdimensions\s*\[([^\]]+)\]",text)
+    if not dimensions or [float(x) for x in dimensions.group(1).split()]!=[0,3,-1,0,0,0,0]:
+        raise ValueError("Expected incompressible volumetric phi in cubic metres per second")
+    owner,neighbour=_labels(mesh/"owner"),_labels(mesh/"neighbour")
+    if len(owner)==0 or len(neighbour)>len(owner) or np.any(owner<0) or np.any(neighbour<0):
+        raise ValueError("Invalid mesh owner/neighbour addressing")
+    count=int(max(np.max(owner),np.max(neighbour) if len(neighbour) else 0))+1
+    flux=np.full(len(owner),np.nan)
+    flux[:len(neighbour)]=read_internal_scalars(phi_path,size=len(neighbour))
+    boundary_count,body=_foam_list(mesh/"boundary")
+    names=re.findall(r"(?m)^\s*([A-Za-z0-9_]+)\s*\{",body)
+    if len(names)!=boundary_count:
+        raise ValueError("Boundary patch count mismatch")
+    patches={}
+    for name in names:
+        block=_dictionary_block(body,name)
+        n=int(re.search(r"\bnFaces\s+(\d+)\s*;",block).group(1))
+        start=int(re.search(r"\bstartFace\s+(\d+)\s*;",block).group(1))
+        values=read_patch_scalars(phi_path,name,size=n)
+        if start<len(neighbour) or start+n>len(owner) or np.any(np.isfinite(flux[start:start+n])):
+            raise ValueError("Boundary face addressing overlaps or exceeds mesh")
+        flux[start:start+n]=values
+        patches[name]={"outward_volume_flux_m3_s":float(np.sum(values)),
+            "positive_volume_flux_m3_s":float(np.sum(np.maximum(values,0))),
+            "negative_volume_flux_m3_s":float(np.sum(np.minimum(values,0)))}
+    if not np.all(np.isfinite(flux)):
+        raise ValueError("Some mesh-face fluxes were not reconstructed")
+    residual=np.zeros(count)
+    np.add.at(residual,owner,flux)
+    np.add.at(residual,neighbour,-flux[:len(neighbour)])
+    axial=max(abs(patches["front"]["outward_volume_flux_m3_s"]),
+              abs(patches["back"]["outward_volume_flux_m3_s"]),1e-30)
+    return {"flux_type":"volume_flux_m3_s_mass_equivalent_only_at_constant_density",
+        "cell_count":count,"face_count":len(owner),"patches":patches,
+        "sum_abs_cell_flux_imbalance_over_axial_flux":float(np.sum(np.abs(residual))/axial),
+        "max_abs_cell_flux_imbalance_over_axial_flux":float(np.max(np.abs(residual))/axial),
+        "signed_global_flux_imbalance_over_axial_flux":float(np.sum(residual)/axial)}

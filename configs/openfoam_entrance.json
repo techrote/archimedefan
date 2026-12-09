@@ -1,0 +1,21 @@
+{
+  "model": "finite_annular_entry_conditional_study_v1",
+  "inner_radius_m": 0.08,
+  "gap_m": 0.001,
+  "density_kg_m3": 1.2,
+  "dynamic_viscosity_pa_s": 1.81e-05,
+  "length_over_gap": [
+    5,
+    20,
+    60
+  ],
+  "pressure_gradient_scale_pa_m": [
+    10,
+    100
+  ],
+  "rpm": [
+    0,
+    10
+  ],
+  "interpretation": "Diagnostic low-Re finite annular entry cases with explicit annular chambers and pressure-driven natural inflow. These speeds are numerical test inputs, not operating recommendations. Earlier 30 rpm sharp-inlet and chamber pilots are retained separately."
+}

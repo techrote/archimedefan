@@ -577,9 +577,29 @@ def compare_measurement_groups(
     coverage = report["config"]["coverage_factor"]
     map_a = {row["pair_id"]: row for row in a["repeat_values"] if row["pair_id"]}
     map_b = {row["pair_id"]: row for row in b["repeat_values"] if row["pair_id"]}
-    paired = (len(map_a) == a["repeat_count"] and len(map_b) == b["repeat_count"]
-              and set(map_a) == set(map_b) and len(map_a) >= 2)
-    result["repeat_comparison"] = "paired_independent_blocks" if paired else "unpaired_independent_group_means"
+    complete_pairing = (len(map_a) == a["repeat_count"] and len(map_b) == b["repeat_count"]
+                        and set(map_a) == set(map_b))
+    shared_pairs = set(map_a) & set(map_b)
+    paired = complete_pairing and len(map_a) >= 2
+    partial_pairing = bool(shared_pairs) and not complete_pairing
+    result["pairing_evidence"] = {
+        "reference_repeat_count": a["repeat_count"], "candidate_repeat_count": b["repeat_count"],
+        "reference_identified_pairs": len(map_a), "candidate_identified_pairs": len(map_b),
+        "shared_pair_count": len(shared_pairs), "complete_pairing": complete_pairing,
+        "partial_pairing": partial_pairing,
+    }
+    if partial_pairing:
+        result["repeat_comparison"] = "partially_paired_covariance_not_modelled"
+        result["uncertainty_status"] = "partial_pairing_type_a_and_combined_unavailable"
+        result["warnings"] = [
+            "Pair IDs overlap incompletely. Cross-group repeat covariance is not modelled; Type A and combined uncertainty are unavailable. The observed group-mean contrast and shared calibration contribution are retained.",
+            "Do not erase known pairing to obtain an independent-groups interval. Use a preregistered complete-pair analysis or an appropriate partially paired covariance model, retaining excluded observations and reasons.",
+        ]
+    elif complete_pairing:
+        result["repeat_comparison"] = ("paired_independent_blocks" if paired
+                                       else "paired_single_block_type_a_unavailable")
+    else:
+        result["repeat_comparison"] = "unpaired_independent_group_means"
     for name in METRIC_UNITS:
         ma, mb = a["metrics"][name], b["metrics"][name]
         if ma["estimate"] is None or mb["estimate"] is None:
@@ -588,7 +608,9 @@ def compare_measurement_groups(
         delta = mb["estimate"] - ma["estimate"]
         ja, jb = np.asarray(ma["shared_calibration_sensitivity"]), np.asarray(mb["shared_calibration_sensitivity"])
         ub = standard_uncertainty(jb-ja, covariance)
-        if paired:
+        if partial_pairing:
+            ua = None
+        elif paired:
             differences = np.array([map_b[p][name]-map_a[p][name] for p in sorted(map_a)])
             ua = float(differences.std(ddof=1)/math.sqrt(len(differences)))
         else:
@@ -606,6 +628,8 @@ def compare_measurement_groups(
         if ma.get("linearization_status") == "requires_nonlinear_assessment" or mb.get("linearization_status") == "requires_nonlinear_assessment":
             result["metrics"][name]["linearization_status"] = "requires_nonlinear_assessment"
     result["interpretation"] = "Conditional difference estimate. Shared calibration may cancel partially; model/installation bias and coverage probability are not established. A synthetic comparison supports no physical ranking."
+    if partial_pairing:
+        result["interpretation"] += " Partial pairing leaves the Type A covariance model unresolved; no combined interval is supplied."
     return result
 
 

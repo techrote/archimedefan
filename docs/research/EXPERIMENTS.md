@@ -185,8 +185,11 @@ random and systematic effects; see [NIST
 terminology](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology).
 
 For B-A, the common-calibration contribution uses
-\((J_B-J_A)\Sigma(J_B-J_A)^T\). A genuinely common additive offset cancels;
-a common scale uncertainty generally does not. This is not permission to
+\((J_B-J_A)\Sigma(J_B-J_A)^T\). A common additive offset cancels in the
+difference of that same directly measured quantity. It need not cancel in an
+efficiency ratio or other derived metric: cancellation requires equal A/B
+sensitivities to that parameter. A common scale uncertainty generally does not
+cancel either. This is not permission to
 declare unrelated instruments or changing zero drift fully correlated.
 One report requires a single explicitly identified calibration session.
 
@@ -197,10 +200,28 @@ standard uncertainty with an absent calibration reference does not establish
 exact physical measurement. Comparison outputs retain specimen/point identities,
 the calibration session and evidence status.
 
-Matched pair_ids use the variation of paired differences. Otherwise independent
-group-mean Type A variances are added. Partial pairing is not silently promoted
-to a fully paired experiment. The alternative Type B uncertainty obtained by
-treating calibrations as independent is also reported for comparison.
+Complete matched pair_ids use the variation of paired differences. Disjoint
+groups use added group-mean Type A variances under their explicitly stated
+independence assumption. When pair IDs overlap only partially, the reducer
+retains the observed group-mean contrast and shared Type B contribution but
+leaves Type A, combined and expanded uncertainty unavailable. The output records
+pair counts and partially_paired_covariance_not_modelled. Neither complete
+pairing nor independence describes that input. Use a preregistered complete-pair
+analysis or an appropriate partially paired covariance model; do not erase known
+pair IDs to make the warning disappear.
+
+The reason is numerical, not just a labelling preference:
+\(\operatorname{var}(\bar B-\bar A)=\operatorname{var}(\bar B)+
+\operatorname{var}(\bar A)-2\operatorname{cov}(\bar A,\bar B)\).
+An exact eight-outcome example with two repeats per group, one negatively
+correlated shared pair and two independent unmatched observations has true
+contrast variance 1.5; the independent-groups calculation gives 1. With a
+positively correlated shared pair the corresponding contrast variance is 0.5.
+Thus the fallback is not even consistently conservative. These are invented
+unit-variance examples, not measured instrument statistics. The focused
+regression and results/independent_review/partial_pairing_example.json preserve
+the finite enumeration. The alternative Type B uncertainty obtained by treating
+calibrations as independent remains a separate reported comparison.
 
 Expanded intervals use a stated coverage factor, default k=2, without claiming
 a 95% confidence level. [NIST's reporting

@@ -141,6 +141,23 @@ def qualify(name, browser_type, base_url, output, headful=False):
         assert page.locator("#scenario-output").inner_text().strip() == ""
         steps.append("Recalculating the main model clears earlier duty/sensitivity results")
 
+        page.locator("#tab-solver_evidence").click()
+        page.wait_for_function("()=>document.querySelector('#solver_evidence-status').textContent.includes('Archived evidence loaded')", timeout=90000)
+        assert page.locator("#solver-case option").count() == 8
+        page.locator("#solver-case").select_option("curved_n16")
+        assert page.locator("#panel-solver_evidence svg[role=img]").count() == 2
+        with page.expect_download() as event:
+            page.locator("#panel-solver_evidence").get_by_role("button", name="Save SVG", exact=True).first.click()
+        event.value.save_as(path / "archived-cfd.svg")
+        doc = ET.parse(path / "archived-cfd.svg")
+        embedded = json.loads(doc.find("s:metadata", {"s":"http://www.w3.org/2000/svg"}).text)
+        assert embedded["calculation"]["displayed_case"] == "curved_n16"
+        assert embedded["calculation"]["status"] == "archived_executed_verification"
+        assert len(embedded["calculation"]["cases"]) == 8
+        assert "not run a new CFD" in embedded["calculation"]["notice"]
+        page.screenshot(path=str(path / "archived-cfd.png"), full_page=True)
+        steps.append("Archived actual CFD profiles, fixed-case selection and traceable SVG export")
+
         page.locator("#tab-measurements").click()
         page.get_by_role("button", name="Load synthetic example", exact=True).click()
         ready("measurements")

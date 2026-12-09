@@ -48,6 +48,7 @@ The browser interface runs locally and includes its own assets.
 | Geometry | Ring, hub, housing gap, blade count/thickness/twist/sweep, root collar and splitter dimensions; eight reference presets; orbitable 3D mesh; JSON, OpenSCAD, OBJ and preview STL |
 | Fan comparisons | Matched helical controls, explicit assumed section/loss parameters, pressure-flow and shaft-power curves, unsupported-domain gaps, paired closure sensitivity equal-shaft-power and equal-flow/pressure matching |
 | Ring–housing flow | Conservative radial finite volumes, independent exact annular Poiseuille/Couette solutions, grid refinement, flow, torque, dissipation and model-validity flags |
+| Executed CFD | Inspect the eight archived OpenFOAM cases, actual radial profiles, analytic overlays, refinement errors, flux balance and source hashes; no live solver run is implied |
 | Structural screening | Sparse ideal-annulus elasticity, independent closed solution, plane-stress/plane-strain assumptions, displacement, stress, mass and rotational energy |
 | Measurements | Labelled CSV import, calibration and covariance, settled repeats, paired comparisons, distinct electrical/shaft efficiencies and downloadable uncertainty records |
 | Study design | Target effect, paired covariance, shared-error floor, modelled detection assurance and the distinction between net performance and mechanism identification |
@@ -192,3 +193,5 @@ The original [concept README](docs/original-concept-README.md) and
 prototype anecdotes and electrical-input observations are historical reports,
 not calibrated aerodynamic or structural evidence. Only the research branch is
 changed; this work does not publish a qualified rotor design.
+
+The **Executed CFD** tab displays the committed OpenFOAM fields and their independent audit. See [the archive viewer method](docs/research/ARCHIVED_SOLVER_VIEWER.md). The separate [finite-end annular study](docs/research/OPENFOAM_ENTRANCE.md) and [independent finite-entry review](docs/research/FINITE_ENTRY_AUDIT.md) retain boundary-placement and refinement limitations.
