@@ -23,6 +23,10 @@ its expected columns, finite values, radial count and increasing radius.
 Hashes establish consistency with the supplied receipt; they are not an
 authenticated signature.
 
+The repository declares LF text line endings on every platform, including
+Windows. This preserves the actual source bytes used by the archive's hash
+check; the reader does not silently normalize a changed equation file.
+
 The analytic overlay is evaluated at the saved mesh-derived radial locations.
 No archived OpenFOAM velocity is replaced by an analytic value. If evidence is
 missing or inconsistent, the viewer reports that state and does not synthesize

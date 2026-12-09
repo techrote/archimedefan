@@ -1,0 +1,6 @@
+# Preserve byte-identical equation sources and receipts across checkouts.
+* text=auto eol=lf
+*.zip -text
+*.png -text
+*.pdf -text
+*.stl -text

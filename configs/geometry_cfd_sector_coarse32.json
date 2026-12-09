@@ -1,0 +1,11 @@
+{
+  "band_radial": 8,
+  "blade_azimuth": 2,
+  "blade_radial": 24,
+  "core_radial": 4,
+  "downstream_axial": 48,
+  "gap_radial": 4,
+  "passage_each_side": 11,
+  "rotor_axial": 32,
+  "upstream_axial": 24
+}
