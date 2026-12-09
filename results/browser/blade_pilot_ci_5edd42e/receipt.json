@@ -1,0 +1,48 @@
+{
+  "data_kind": "executed_real_browser_blade_pilot_qualification_receipt",
+  "workflow_run_id": 48219482775,
+  "browser_job_id": 148015680287,
+  "source_commit": "5edd42e65ad2262ca380f49e8108218f37e2dd79",
+  "workflow_url": "https://github.com/techrote/archimedefan/actions/runs/48219482775",
+  "artifact_id": 16244602681,
+  "artifact_bytes": 10588465,
+  "downloaded_archive_sha256": "bef6f639408e4ad824bab9f34412aae7a879b71026c95df069c8d2e0d84b9c75",
+  "archive_digest_matches_GitHub": true,
+  "archive_member_crc_checks_pass": true,
+  "artifact_member_count": 53,
+  "previous_failed_mobile_run_id": 48218461581,
+  "fix": "Allow content grid item to shrink with min-width:0 and use minmax(0,1fr) in the mobile single-column track; existing table wrappers scroll locally. The mobile test and its viewport bound are unchanged.",
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mobile_document_scroll_width_bound_px": 392,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "status": "passed",
+      "page_errors": [],
+      "completed_workflows": 18,
+      "raw_artifact_files_sha256": {
+        "browser-qualification.json": "6a49e999a0d86095dfe71b2d4dbb2aab390b16a8930f328cbe4fc1b832622679",
+        "blade-pilot-desktop.png": "1e83d9267876022a24b77e133d98f877bcf749bd786dcbd21819bf4adbe7df31",
+        "blade-pilot-mobile.png": "bb614b0577ea881c912dc6c86615d1b287f2c68d38439159fc3bcbfa6857be79",
+        "blade-pilot-evidence.json": "f0c2e51dddc293efff89bc4668ef2c81b324ee47632279879ac2052eee4b65cd"
+      }
+    },
+    {
+      "browser": "firefox",
+      "status": "passed",
+      "page_errors": [],
+      "completed_workflows": 18,
+      "raw_artifact_files_sha256": {
+        "browser-qualification.json": "ed5de9ca57224df54b5b00ebbae931a0e9a874226c5345954abf51e51bcd7df0",
+        "blade-pilot-desktop.png": "aa9eb9b8588b2a0018c0a02ac7917feabd25a58876e1b9c7e6555d431175df48",
+        "blade-pilot-mobile.png": "163b786606c4a2ea3bd6d946946679a9744795f7cf0eb43232b009a2b12368ab",
+        "blade-pilot-evidence.json": "19596b38f4802664a6321895fbdfc0374d96a8735ce63b399aadb3995d93d8b2"
+      }
+    }
+  ],
+  "visual_review": "Chromium mobile screenshot inspected: card fits viewport, tables remain in horizontal scroll containers, numerical qualification labels and export control remain readable.",
+  "simulation_or_physical_qualification_inferred": false
+}
