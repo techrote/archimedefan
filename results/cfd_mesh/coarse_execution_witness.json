@@ -1,0 +1,2861 @@
+{
+  "cases": {
+    "banded": {
+      "check_mesh_log_sha256": "ab8fc57b415bcd41a3445277e260561566be111669f81b195d9fd66a3ddbfc00",
+      "check_mesh_receipt": {
+        "ami_source_weight_sum_range": [
+          null,
+          null
+        ],
+        "ami_target_weight_sum_range": [
+          null,
+          null
+        ],
+        "cells": 85416.0,
+        "command": [
+          "checkMesh",
+          "-case",
+          "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/cfd-sector/banded/strip_coarse",
+          "-allGeometry",
+          "-allTopology"
+        ],
+        "elapsed_seconds": 1.7161080590012716,
+        "executed": true,
+        "failed_checks": null,
+        "interpretation": "Executed mesh audit only; no fluid solution or rotor performance result",
+        "maximum_aspect_ratio": null,
+        "maximum_nonorthogonality_deg": 60.0896752541,
+        "maximum_skewness": 0.898143294525,
+        "minimum_determinant": 0.00219999593756,
+        "minimum_volume_m3": 7.49841829694e-10,
+        "openfoam_version": "v1912",
+        "peak_sampled_rss_kib": 177840,
+        "performance_available": false,
+        "physical_rotor_qualified": false,
+        "returncode": 0,
+        "rss_sampling_interval_s": 0.02,
+        "schema_version": 1,
+        "source_mesh_sha256": {
+          "boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+          "cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+          "faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+          "faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+          "neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+          "owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+          "pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+          "points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+        },
+        "status": "pass",
+        "timed_out": false,
+        "total_volume_m3": 0.00381488540438
+      },
+      "manifest": {
+        "audit": {
+          "all_rotor_wall_owners_in_rotor_zone": true,
+          "band_radial_cells_removed_only_where_solid": true,
+          "cells_below_determinant_0p001": 0,
+          "checkMesh_status": "not_executed",
+          "clearance_geometry_status": "refinement_required",
+          "clearance_geometry_tolerance": 0.01,
+          "connected_fluid_components_without_periodic_wrap": 1,
+          "continuous_fluid_volume_m3": 0.003816533551304789,
+          "face_volume_method": "shared_face_centroid_fan_and_signed_cell_reference_pyramids",
+          "facet_radial_clearance_bounds_m": [
+            0.0009596151332402214,
+            0.0010398638046044822
+          ],
+          "fluid_volume_m3": 0.0038148854043827483,
+          "maximum_cell_area_closure_m2": 6.063241464410424e-20,
+          "maximum_cell_volume_m3": 3.9985196039445804e-07,
+          "maximum_clearance_relative_geometry_deviation_bound": 0.04038486675977948,
+          "mesh_geometry_status": "pass",
+          "minimum_cell_volume_m3": 7.498418296942672e-10,
+          "minimum_internal_coupled_area_tensor_determinant": 0.0021999959375606395,
+          "minimum_signed_subpyramid_volume_m3": -8.823259867232295e-24,
+          "nominal_radial_clearance_m": 0.0010000000000000009,
+          "performance_available": false,
+          "positive_cell_volumes": true,
+          "primary_and_outer_gap_connected_through_end_regions": true,
+          "relative_fluid_volume_error": -0.0004318439494597204,
+          "retained_outer_gap_cells_in_rotor_span": 3072,
+          "rotational_cyclic_faces_per_side": 3776,
+          "rotational_cyclic_max_point_error_m": 3.925231146709438e-17,
+          "source_surface": "analytic_parameter_surfaces_no_preview_STL_import"
+        },
+        "counts": {
+          "cells": 85416,
+          "faces": 263458,
+          "internal_faces": 247310,
+          "points": 92775
+        },
+        "mesh_files_sha256": {
+          "boundary": "7787a327114f097d7435a04825623ca0b4e68e4bd1f34651537663655ffbd6bd",
+          "cellZones": "2c24f7dc5b61afd5645675b708a872d2987974e52c7ba1018740dde171fc4184",
+          "faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+          "faces": "187dedcd9263b8c4a1a37c5579f833656e4e57ac5a96218a8b04bd6e83df4f2b",
+          "neighbour": "4bc86f7bf0859119f4cfee1aefee2b42b551b272e4f79565a8b26cda95619762",
+          "owner": "ef98a621e269e9917c112bfd3670c51d210b42c713b66e8f49470851970f67ef",
+          "pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+          "points": "505019cc747f83b4153e153a1d1e9077ddf648da75cd66a103d835743fe977e0"
+        },
+        "patches": {
+          "cyclicMinus_000": {
+            "face_count": 40,
+            "start_face": 255906,
+            "type": "cyclic"
+          },
+          "cyclicMinus_001": {
+            "face_count": 40,
+            "start_face": 255986,
+            "type": "cyclic"
+          },
+          "cyclicMinus_002": {
+            "face_count": 40,
+            "start_face": 256066,
+            "type": "cyclic"
+          },
+          "cyclicMinus_003": {
+            "face_count": 40,
+            "start_face": 256146,
+            "type": "cyclic"
+          },
+          "cyclicMinus_004": {
+            "face_count": 40,
+            "start_face": 256226,
+            "type": "cyclic"
+          },
+          "cyclicMinus_005": {
+            "face_count": 40,
+            "start_face": 256306,
+            "type": "cyclic"
+          },
+          "cyclicMinus_006": {
+            "face_count": 40,
+            "start_face": 256386,
+            "type": "cyclic"
+          },
+          "cyclicMinus_007": {
+            "face_count": 40,
+            "start_face": 256466,
+            "type": "cyclic"
+          },
+          "cyclicMinus_008": {
+            "face_count": 40,
+            "start_face": 256546,
+            "type": "cyclic"
+          },
+          "cyclicMinus_009": {
+            "face_count": 40,
+            "start_face": 256626,
+            "type": "cyclic"
+          },
+          "cyclicMinus_010": {
+            "face_count": 40,
+            "start_face": 256706,
+            "type": "cyclic"
+          },
+          "cyclicMinus_011": {
+            "face_count": 40,
+            "start_face": 256786,
+            "type": "cyclic"
+          },
+          "cyclicMinus_012": {
+            "face_count": 40,
+            "start_face": 256866,
+            "type": "cyclic"
+          },
+          "cyclicMinus_013": {
+            "face_count": 40,
+            "start_face": 256946,
+            "type": "cyclic"
+          },
+          "cyclicMinus_014": {
+            "face_count": 40,
+            "start_face": 257026,
+            "type": "cyclic"
+          },
+          "cyclicMinus_015": {
+            "face_count": 40,
+            "start_face": 257106,
+            "type": "cyclic"
+          },
+          "cyclicMinus_016": {
+            "face_count": 40,
+            "start_face": 257186,
+            "type": "cyclic"
+          },
+          "cyclicMinus_017": {
+            "face_count": 40,
+            "start_face": 257266,
+            "type": "cyclic"
+          },
+          "cyclicMinus_018": {
+            "face_count": 40,
+            "start_face": 257346,
+            "type": "cyclic"
+          },
+          "cyclicMinus_019": {
+            "face_count": 40,
+            "start_face": 257426,
+            "type": "cyclic"
+          },
+          "cyclicMinus_020": {
+            "face_count": 40,
+            "start_face": 257506,
+            "type": "cyclic"
+          },
+          "cyclicMinus_021": {
+            "face_count": 40,
+            "start_face": 257586,
+            "type": "cyclic"
+          },
+          "cyclicMinus_022": {
+            "face_count": 40,
+            "start_face": 257666,
+            "type": "cyclic"
+          },
+          "cyclicMinus_023": {
+            "face_count": 40,
+            "start_face": 257746,
+            "type": "cyclic"
+          },
+          "cyclicMinus_024": {
+            "face_count": 28,
+            "start_face": 257826,
+            "type": "cyclic"
+          },
+          "cyclicMinus_025": {
+            "face_count": 28,
+            "start_face": 257882,
+            "type": "cyclic"
+          },
+          "cyclicMinus_026": {
+            "face_count": 28,
+            "start_face": 257938,
+            "type": "cyclic"
+          },
+          "cyclicMinus_027": {
+            "face_count": 28,
+            "start_face": 257994,
+            "type": "cyclic"
+          },
+          "cyclicMinus_028": {
+            "face_count": 28,
+            "start_face": 258050,
+            "type": "cyclic"
+          },
+          "cyclicMinus_029": {
+            "face_count": 28,
+            "start_face": 258106,
+            "type": "cyclic"
+          },
+          "cyclicMinus_030": {
+            "face_count": 28,
+            "start_face": 258162,
+            "type": "cyclic"
+          },
+          "cyclicMinus_031": {
+            "face_count": 28,
+            "start_face": 258218,
+            "type": "cyclic"
+          },
+          "cyclicMinus_032": {
+            "face_count": 28,
+            "start_face": 258274,
+            "type": "cyclic"
+          },
+          "cyclicMinus_033": {
+            "face_count": 28,
+            "start_face": 258330,
+            "type": "cyclic"
+          },
+          "cyclicMinus_034": {
+            "face_count": 28,
+            "start_face": 258386,
+            "type": "cyclic"
+          },
+          "cyclicMinus_035": {
+            "face_count": 28,
+            "start_face": 258442,
+            "type": "cyclic"
+          },
+          "cyclicMinus_036": {
+            "face_count": 28,
+            "start_face": 258498,
+            "type": "cyclic"
+          },
+          "cyclicMinus_037": {
+            "face_count": 28,
+            "start_face": 258554,
+            "type": "cyclic"
+          },
+          "cyclicMinus_038": {
+            "face_count": 28,
+            "start_face": 258610,
+            "type": "cyclic"
+          },
+          "cyclicMinus_039": {
+            "face_count": 28,
+            "start_face": 258666,
+            "type": "cyclic"
+          },
+          "cyclicMinus_040": {
+            "face_count": 28,
+            "start_face": 258722,
+            "type": "cyclic"
+          },
+          "cyclicMinus_041": {
+            "face_count": 28,
+            "start_face": 258778,
+            "type": "cyclic"
+          },
+          "cyclicMinus_042": {
+            "face_count": 28,
+            "start_face": 258834,
+            "type": "cyclic"
+          },
+          "cyclicMinus_043": {
+            "face_count": 28,
+            "start_face": 258890,
+            "type": "cyclic"
+          },
+          "cyclicMinus_044": {
+            "face_count": 28,
+            "start_face": 258946,
+            "type": "cyclic"
+          },
+          "cyclicMinus_045": {
+            "face_count": 28,
+            "start_face": 259002,
+            "type": "cyclic"
+          },
+          "cyclicMinus_046": {
+            "face_count": 28,
+            "start_face": 259058,
+            "type": "cyclic"
+          },
+          "cyclicMinus_047": {
+            "face_count": 28,
+            "start_face": 259114,
+            "type": "cyclic"
+          },
+          "cyclicMinus_048": {
+            "face_count": 28,
+            "start_face": 259170,
+            "type": "cyclic"
+          },
+          "cyclicMinus_049": {
+            "face_count": 28,
+            "start_face": 259226,
+            "type": "cyclic"
+          },
+          "cyclicMinus_050": {
+            "face_count": 28,
+            "start_face": 259282,
+            "type": "cyclic"
+          },
+          "cyclicMinus_051": {
+            "face_count": 28,
+            "start_face": 259338,
+            "type": "cyclic"
+          },
+          "cyclicMinus_052": {
+            "face_count": 28,
+            "start_face": 259394,
+            "type": "cyclic"
+          },
+          "cyclicMinus_053": {
+            "face_count": 28,
+            "start_face": 259450,
+            "type": "cyclic"
+          },
+          "cyclicMinus_054": {
+            "face_count": 28,
+            "start_face": 259506,
+            "type": "cyclic"
+          },
+          "cyclicMinus_055": {
+            "face_count": 28,
+            "start_face": 259562,
+            "type": "cyclic"
+          },
+          "cyclicMinus_056": {
+            "face_count": 40,
+            "start_face": 259618,
+            "type": "cyclic"
+          },
+          "cyclicMinus_057": {
+            "face_count": 40,
+            "start_face": 259698,
+            "type": "cyclic"
+          },
+          "cyclicMinus_058": {
+            "face_count": 40,
+            "start_face": 259778,
+            "type": "cyclic"
+          },
+          "cyclicMinus_059": {
+            "face_count": 40,
+            "start_face": 259858,
+            "type": "cyclic"
+          },
+          "cyclicMinus_060": {
+            "face_count": 40,
+            "start_face": 259938,
+            "type": "cyclic"
+          },
+          "cyclicMinus_061": {
+            "face_count": 40,
+            "start_face": 260018,
+            "type": "cyclic"
+          },
+          "cyclicMinus_062": {
+            "face_count": 40,
+            "start_face": 260098,
+            "type": "cyclic"
+          },
+          "cyclicMinus_063": {
+            "face_count": 40,
+            "start_face": 260178,
+            "type": "cyclic"
+          },
+          "cyclicMinus_064": {
+            "face_count": 40,
+            "start_face": 260258,
+            "type": "cyclic"
+          },
+          "cyclicMinus_065": {
+            "face_count": 40,
+            "start_face": 260338,
+            "type": "cyclic"
+          },
+          "cyclicMinus_066": {
+            "face_count": 40,
+            "start_face": 260418,
+            "type": "cyclic"
+          },
+          "cyclicMinus_067": {
+            "face_count": 40,
+            "start_face": 260498,
+            "type": "cyclic"
+          },
+          "cyclicMinus_068": {
+            "face_count": 40,
+            "start_face": 260578,
+            "type": "cyclic"
+          },
+          "cyclicMinus_069": {
+            "face_count": 40,
+            "start_face": 260658,
+            "type": "cyclic"
+          },
+          "cyclicMinus_070": {
+            "face_count": 40,
+            "start_face": 260738,
+            "type": "cyclic"
+          },
+          "cyclicMinus_071": {
+            "face_count": 40,
+            "start_face": 260818,
+            "type": "cyclic"
+          },
+          "cyclicMinus_072": {
+            "face_count": 40,
+            "start_face": 260898,
+            "type": "cyclic"
+          },
+          "cyclicMinus_073": {
+            "face_count": 40,
+            "start_face": 260978,
+            "type": "cyclic"
+          },
+          "cyclicMinus_074": {
+            "face_count": 40,
+            "start_face": 261058,
+            "type": "cyclic"
+          },
+          "cyclicMinus_075": {
+            "face_count": 40,
+            "start_face": 261138,
+            "type": "cyclic"
+          },
+          "cyclicMinus_076": {
+            "face_count": 40,
+            "start_face": 261218,
+            "type": "cyclic"
+          },
+          "cyclicMinus_077": {
+            "face_count": 40,
+            "start_face": 261298,
+            "type": "cyclic"
+          },
+          "cyclicMinus_078": {
+            "face_count": 40,
+            "start_face": 261378,
+            "type": "cyclic"
+          },
+          "cyclicMinus_079": {
+            "face_count": 40,
+            "start_face": 261458,
+            "type": "cyclic"
+          },
+          "cyclicMinus_080": {
+            "face_count": 40,
+            "start_face": 261538,
+            "type": "cyclic"
+          },
+          "cyclicMinus_081": {
+            "face_count": 40,
+            "start_face": 261618,
+            "type": "cyclic"
+          },
+          "cyclicMinus_082": {
+            "face_count": 40,
+            "start_face": 261698,
+            "type": "cyclic"
+          },
+          "cyclicMinus_083": {
+            "face_count": 40,
+            "start_face": 261778,
+            "type": "cyclic"
+          },
+          "cyclicMinus_084": {
+            "face_count": 40,
+            "start_face": 261858,
+            "type": "cyclic"
+          },
+          "cyclicMinus_085": {
+            "face_count": 40,
+            "start_face": 261938,
+            "type": "cyclic"
+          },
+          "cyclicMinus_086": {
+            "face_count": 40,
+            "start_face": 262018,
+            "type": "cyclic"
+          },
+          "cyclicMinus_087": {
+            "face_count": 40,
+            "start_face": 262098,
+            "type": "cyclic"
+          },
+          "cyclicMinus_088": {
+            "face_count": 40,
+            "start_face": 262178,
+            "type": "cyclic"
+          },
+          "cyclicMinus_089": {
+            "face_count": 40,
+            "start_face": 262258,
+            "type": "cyclic"
+          },
+          "cyclicMinus_090": {
+            "face_count": 40,
+            "start_face": 262338,
+            "type": "cyclic"
+          },
+          "cyclicMinus_091": {
+            "face_count": 40,
+            "start_face": 262418,
+            "type": "cyclic"
+          },
+          "cyclicMinus_092": {
+            "face_count": 40,
+            "start_face": 262498,
+            "type": "cyclic"
+          },
+          "cyclicMinus_093": {
+            "face_count": 40,
+            "start_face": 262578,
+            "type": "cyclic"
+          },
+          "cyclicMinus_094": {
+            "face_count": 40,
+            "start_face": 262658,
+            "type": "cyclic"
+          },
+          "cyclicMinus_095": {
+            "face_count": 40,
+            "start_face": 262738,
+            "type": "cyclic"
+          },
+          "cyclicMinus_096": {
+            "face_count": 40,
+            "start_face": 262818,
+            "type": "cyclic"
+          },
+          "cyclicMinus_097": {
+            "face_count": 40,
+            "start_face": 262898,
+            "type": "cyclic"
+          },
+          "cyclicMinus_098": {
+            "face_count": 40,
+            "start_face": 262978,
+            "type": "cyclic"
+          },
+          "cyclicMinus_099": {
+            "face_count": 40,
+            "start_face": 263058,
+            "type": "cyclic"
+          },
+          "cyclicMinus_100": {
+            "face_count": 40,
+            "start_face": 263138,
+            "type": "cyclic"
+          },
+          "cyclicMinus_101": {
+            "face_count": 40,
+            "start_face": 263218,
+            "type": "cyclic"
+          },
+          "cyclicMinus_102": {
+            "face_count": 40,
+            "start_face": 263298,
+            "type": "cyclic"
+          },
+          "cyclicMinus_103": {
+            "face_count": 40,
+            "start_face": 263378,
+            "type": "cyclic"
+          },
+          "cyclicPlus_000": {
+            "face_count": 40,
+            "start_face": 255946,
+            "type": "cyclic"
+          },
+          "cyclicPlus_001": {
+            "face_count": 40,
+            "start_face": 256026,
+            "type": "cyclic"
+          },
+          "cyclicPlus_002": {
+            "face_count": 40,
+            "start_face": 256106,
+            "type": "cyclic"
+          },
+          "cyclicPlus_003": {
+            "face_count": 40,
+            "start_face": 256186,
+            "type": "cyclic"
+          },
+          "cyclicPlus_004": {
+            "face_count": 40,
+            "start_face": 256266,
+            "type": "cyclic"
+          },
+          "cyclicPlus_005": {
+            "face_count": 40,
+            "start_face": 256346,
+            "type": "cyclic"
+          },
+          "cyclicPlus_006": {
+            "face_count": 40,
+            "start_face": 256426,
+            "type": "cyclic"
+          },
+          "cyclicPlus_007": {
+            "face_count": 40,
+            "start_face": 256506,
+            "type": "cyclic"
+          },
+          "cyclicPlus_008": {
+            "face_count": 40,
+            "start_face": 256586,
+            "type": "cyclic"
+          },
+          "cyclicPlus_009": {
+            "face_count": 40,
+            "start_face": 256666,
+            "type": "cyclic"
+          },
+          "cyclicPlus_010": {
+            "face_count": 40,
+            "start_face": 256746,
+            "type": "cyclic"
+          },
+          "cyclicPlus_011": {
+            "face_count": 40,
+            "start_face": 256826,
+            "type": "cyclic"
+          },
+          "cyclicPlus_012": {
+            "face_count": 40,
+            "start_face": 256906,
+            "type": "cyclic"
+          },
+          "cyclicPlus_013": {
+            "face_count": 40,
+            "start_face": 256986,
+            "type": "cyclic"
+          },
+          "cyclicPlus_014": {
+            "face_count": 40,
+            "start_face": 257066,
+            "type": "cyclic"
+          },
+          "cyclicPlus_015": {
+            "face_count": 40,
+            "start_face": 257146,
+            "type": "cyclic"
+          },
+          "cyclicPlus_016": {
+            "face_count": 40,
+            "start_face": 257226,
+            "type": "cyclic"
+          },
+          "cyclicPlus_017": {
+            "face_count": 40,
+            "start_face": 257306,
+            "type": "cyclic"
+          },
+          "cyclicPlus_018": {
+            "face_count": 40,
+            "start_face": 257386,
+            "type": "cyclic"
+          },
+          "cyclicPlus_019": {
+            "face_count": 40,
+            "start_face": 257466,
+            "type": "cyclic"
+          },
+          "cyclicPlus_020": {
+            "face_count": 40,
+            "start_face": 257546,
+            "type": "cyclic"
+          },
+          "cyclicPlus_021": {
+            "face_count": 40,
+            "start_face": 257626,
+            "type": "cyclic"
+          },
+          "cyclicPlus_022": {
+            "face_count": 40,
+            "start_face": 257706,
+            "type": "cyclic"
+          },
+          "cyclicPlus_023": {
+            "face_count": 40,
+            "start_face": 257786,
+            "type": "cyclic"
+          },
+          "cyclicPlus_024": {
+            "face_count": 28,
+            "start_face": 257854,
+            "type": "cyclic"
+          },
+          "cyclicPlus_025": {
+            "face_count": 28,
+            "start_face": 257910,
+            "type": "cyclic"
+          },
+          "cyclicPlus_026": {
+            "face_count": 28,
+            "start_face": 257966,
+            "type": "cyclic"
+          },
+          "cyclicPlus_027": {
+            "face_count": 28,
+            "start_face": 258022,
+            "type": "cyclic"
+          },
+          "cyclicPlus_028": {
+            "face_count": 28,
+            "start_face": 258078,
+            "type": "cyclic"
+          },
+          "cyclicPlus_029": {
+            "face_count": 28,
+            "start_face": 258134,
+            "type": "cyclic"
+          },
+          "cyclicPlus_030": {
+            "face_count": 28,
+            "start_face": 258190,
+            "type": "cyclic"
+          },
+          "cyclicPlus_031": {
+            "face_count": 28,
+            "start_face": 258246,
+            "type": "cyclic"
+          },
+          "cyclicPlus_032": {
+            "face_count": 28,
+            "start_face": 258302,
+            "type": "cyclic"
+          },
+          "cyclicPlus_033": {
+            "face_count": 28,
+            "start_face": 258358,
+            "type": "cyclic"
+          },
+          "cyclicPlus_034": {
+            "face_count": 28,
+            "start_face": 258414,
+            "type": "cyclic"
+          },
+          "cyclicPlus_035": {
+            "face_count": 28,
+            "start_face": 258470,
+            "type": "cyclic"
+          },
+          "cyclicPlus_036": {
+            "face_count": 28,
+            "start_face": 258526,
+            "type": "cyclic"
+          },
+          "cyclicPlus_037": {
+            "face_count": 28,
+            "start_face": 258582,
+            "type": "cyclic"
+          },
+          "cyclicPlus_038": {
+            "face_count": 28,
+            "start_face": 258638,
+            "type": "cyclic"
+          },
+          "cyclicPlus_039": {
+            "face_count": 28,
+            "start_face": 258694,
+            "type": "cyclic"
+          },
+          "cyclicPlus_040": {
+            "face_count": 28,
+            "start_face": 258750,
+            "type": "cyclic"
+          },
+          "cyclicPlus_041": {
+            "face_count": 28,
+            "start_face": 258806,
+            "type": "cyclic"
+          },
+          "cyclicPlus_042": {
+            "face_count": 28,
+            "start_face": 258862,
+            "type": "cyclic"
+          },
+          "cyclicPlus_043": {
+            "face_count": 28,
+            "start_face": 258918,
+            "type": "cyclic"
+          },
+          "cyclicPlus_044": {
+            "face_count": 28,
+            "start_face": 258974,
+            "type": "cyclic"
+          },
+          "cyclicPlus_045": {
+            "face_count": 28,
+            "start_face": 259030,
+            "type": "cyclic"
+          },
+          "cyclicPlus_046": {
+            "face_count": 28,
+            "start_face": 259086,
+            "type": "cyclic"
+          },
+          "cyclicPlus_047": {
+            "face_count": 28,
+            "start_face": 259142,
+            "type": "cyclic"
+          },
+          "cyclicPlus_048": {
+            "face_count": 28,
+            "start_face": 259198,
+            "type": "cyclic"
+          },
+          "cyclicPlus_049": {
+            "face_count": 28,
+            "start_face": 259254,
+            "type": "cyclic"
+          },
+          "cyclicPlus_050": {
+            "face_count": 28,
+            "start_face": 259310,
+            "type": "cyclic"
+          },
+          "cyclicPlus_051": {
+            "face_count": 28,
+            "start_face": 259366,
+            "type": "cyclic"
+          },
+          "cyclicPlus_052": {
+            "face_count": 28,
+            "start_face": 259422,
+            "type": "cyclic"
+          },
+          "cyclicPlus_053": {
+            "face_count": 28,
+            "start_face": 259478,
+            "type": "cyclic"
+          },
+          "cyclicPlus_054": {
+            "face_count": 28,
+            "start_face": 259534,
+            "type": "cyclic"
+          },
+          "cyclicPlus_055": {
+            "face_count": 28,
+            "start_face": 259590,
+            "type": "cyclic"
+          },
+          "cyclicPlus_056": {
+            "face_count": 40,
+            "start_face": 259658,
+            "type": "cyclic"
+          },
+          "cyclicPlus_057": {
+            "face_count": 40,
+            "start_face": 259738,
+            "type": "cyclic"
+          },
+          "cyclicPlus_058": {
+            "face_count": 40,
+            "start_face": 259818,
+            "type": "cyclic"
+          },
+          "cyclicPlus_059": {
+            "face_count": 40,
+            "start_face": 259898,
+            "type": "cyclic"
+          },
+          "cyclicPlus_060": {
+            "face_count": 40,
+            "start_face": 259978,
+            "type": "cyclic"
+          },
+          "cyclicPlus_061": {
+            "face_count": 40,
+            "start_face": 260058,
+            "type": "cyclic"
+          },
+          "cyclicPlus_062": {
+            "face_count": 40,
+            "start_face": 260138,
+            "type": "cyclic"
+          },
+          "cyclicPlus_063": {
+            "face_count": 40,
+            "start_face": 260218,
+            "type": "cyclic"
+          },
+          "cyclicPlus_064": {
+            "face_count": 40,
+            "start_face": 260298,
+            "type": "cyclic"
+          },
+          "cyclicPlus_065": {
+            "face_count": 40,
+            "start_face": 260378,
+            "type": "cyclic"
+          },
+          "cyclicPlus_066": {
+            "face_count": 40,
+            "start_face": 260458,
+            "type": "cyclic"
+          },
+          "cyclicPlus_067": {
+            "face_count": 40,
+            "start_face": 260538,
+            "type": "cyclic"
+          },
+          "cyclicPlus_068": {
+            "face_count": 40,
+            "start_face": 260618,
+            "type": "cyclic"
+          },
+          "cyclicPlus_069": {
+            "face_count": 40,
+            "start_face": 260698,
+            "type": "cyclic"
+          },
+          "cyclicPlus_070": {
+            "face_count": 40,
+            "start_face": 260778,
+            "type": "cyclic"
+          },
+          "cyclicPlus_071": {
+            "face_count": 40,
+            "start_face": 260858,
+            "type": "cyclic"
+          },
+          "cyclicPlus_072": {
+            "face_count": 40,
+            "start_face": 260938,
+            "type": "cyclic"
+          },
+          "cyclicPlus_073": {
+            "face_count": 40,
+            "start_face": 261018,
+            "type": "cyclic"
+          },
+          "cyclicPlus_074": {
+            "face_count": 40,
+            "start_face": 261098,
+            "type": "cyclic"
+          },
+          "cyclicPlus_075": {
+            "face_count": 40,
+            "start_face": 261178,
+            "type": "cyclic"
+          },
+          "cyclicPlus_076": {
+            "face_count": 40,
+            "start_face": 261258,
+            "type": "cyclic"
+          },
+          "cyclicPlus_077": {
+            "face_count": 40,
+            "start_face": 261338,
+            "type": "cyclic"
+          },
+          "cyclicPlus_078": {
+            "face_count": 40,
+            "start_face": 261418,
+            "type": "cyclic"
+          },
+          "cyclicPlus_079": {
+            "face_count": 40,
+            "start_face": 261498,
+            "type": "cyclic"
+          },
+          "cyclicPlus_080": {
+            "face_count": 40,
+            "start_face": 261578,
+            "type": "cyclic"
+          },
+          "cyclicPlus_081": {
+            "face_count": 40,
+            "start_face": 261658,
+            "type": "cyclic"
+          },
+          "cyclicPlus_082": {
+            "face_count": 40,
+            "start_face": 261738,
+            "type": "cyclic"
+          },
+          "cyclicPlus_083": {
+            "face_count": 40,
+            "start_face": 261818,
+            "type": "cyclic"
+          },
+          "cyclicPlus_084": {
+            "face_count": 40,
+            "start_face": 261898,
+            "type": "cyclic"
+          },
+          "cyclicPlus_085": {
+            "face_count": 40,
+            "start_face": 261978,
+            "type": "cyclic"
+          },
+          "cyclicPlus_086": {
+            "face_count": 40,
+            "start_face": 262058,
+            "type": "cyclic"
+          },
+          "cyclicPlus_087": {
+            "face_count": 40,
+            "start_face": 262138,
+            "type": "cyclic"
+          },
+          "cyclicPlus_088": {
+            "face_count": 40,
+            "start_face": 262218,
+            "type": "cyclic"
+          },
+          "cyclicPlus_089": {
+            "face_count": 40,
+            "start_face": 262298,
+            "type": "cyclic"
+          },
+          "cyclicPlus_090": {
+            "face_count": 40,
+            "start_face": 262378,
+            "type": "cyclic"
+          },
+          "cyclicPlus_091": {
+            "face_count": 40,
+            "start_face": 262458,
+            "type": "cyclic"
+          },
+          "cyclicPlus_092": {
+            "face_count": 40,
+            "start_face": 262538,
+            "type": "cyclic"
+          },
+          "cyclicPlus_093": {
+            "face_count": 40,
+            "start_face": 262618,
+            "type": "cyclic"
+          },
+          "cyclicPlus_094": {
+            "face_count": 40,
+            "start_face": 262698,
+            "type": "cyclic"
+          },
+          "cyclicPlus_095": {
+            "face_count": 40,
+            "start_face": 262778,
+            "type": "cyclic"
+          },
+          "cyclicPlus_096": {
+            "face_count": 40,
+            "start_face": 262858,
+            "type": "cyclic"
+          },
+          "cyclicPlus_097": {
+            "face_count": 40,
+            "start_face": 262938,
+            "type": "cyclic"
+          },
+          "cyclicPlus_098": {
+            "face_count": 40,
+            "start_face": 263018,
+            "type": "cyclic"
+          },
+          "cyclicPlus_099": {
+            "face_count": 40,
+            "start_face": 263098,
+            "type": "cyclic"
+          },
+          "cyclicPlus_100": {
+            "face_count": 40,
+            "start_face": 263178,
+            "type": "cyclic"
+          },
+          "cyclicPlus_101": {
+            "face_count": 40,
+            "start_face": 263258,
+            "type": "cyclic"
+          },
+          "cyclicPlus_102": {
+            "face_count": 40,
+            "start_face": 263338,
+            "type": "cyclic"
+          },
+          "cyclicPlus_103": {
+            "face_count": 40,
+            "start_face": 263418,
+            "type": "cyclic"
+          },
+          "housing": {
+            "face_count": 2496,
+            "start_face": 249128,
+            "type": "wall"
+          },
+          "inlet": {
+            "face_count": 909,
+            "start_face": 247310,
+            "type": "patch"
+          },
+          "outlet": {
+            "face_count": 909,
+            "start_face": 248219,
+            "type": "patch"
+          },
+          "rotorBandEnds": {
+            "face_count": 384,
+            "start_face": 255522,
+            "type": "wall"
+          },
+          "rotorBandInner": {
+            "face_count": 704,
+            "start_face": 254050,
+            "type": "wall"
+          },
+          "rotorBandOuter": {
+            "face_count": 768,
+            "start_face": 254754,
+            "type": "wall"
+          },
+          "rotorBlade": {
+            "face_count": 1632,
+            "start_face": 252418,
+            "type": "wall"
+          },
+          "rotorHub": {
+            "face_count": 794,
+            "start_face": 251624,
+            "type": "wall"
+          }
+        },
+        "performance_available": false,
+        "physical_rotor_qualified": false,
+        "plan": {
+          "anisotropic_cells_in_sector_outer_gap": 3072,
+          "axial_nodes_m": [
+            -0.32000000000000006,
+            -0.3181249999999578,
+            -0.3152254144128317,
+            -0.3107413629050616,
+            -0.3038070209723357,
+            -0.29308343807935666,
+            -0.2764999999999789,
+            -0.2595833333333122,
+            -0.24266666666664555,
+            -0.22574999999997888,
+            -0.20883333333331222,
+            -0.19191666666664556,
+            -0.1749999999999789,
+            -0.15808333333331223,
+            -0.14116666666664557,
+            -0.1242499999999789,
+            -0.10733333333331224,
+            -0.09041666666664558,
+            -0.07349999999997892,
+            -0.05691656192060113,
+            -0.04619297902762208,
+            -0.03925863709489617,
+            -0.03477458558712603,
+            -0.031875,
+            -0.03,
+            -0.028124999999999997,
+            -0.02625,
+            -0.024375,
+            -0.0225,
+            -0.020624999999999998,
+            -0.01875,
+            -0.016875,
+            -0.015,
+            -0.013124999999999998,
+            -0.01125,
+            -0.009375000000000001,
+            -0.0075,
+            -0.005624999999999998,
+            -0.00375,
+            -0.0018750000000000017,
+            0.0,
+            0.0018750000000000017,
+            0.0037500000000000033,
+            0.005624999999999998,
+            0.0075,
+            0.009375000000000001,
+            0.011249999999999996,
+            0.013124999999999998,
+            0.015,
+            0.016875,
+            0.018750000000000003,
+            0.020624999999999998,
+            0.0225,
+            0.024375,
+            0.026249999999999996,
+            0.028124999999999997,
+            0.03,
+            0.031875,
+            0.034269831785202015,
+            0.03732861540088942,
+            0.04123542725523787,
+            0.04622537776595664,
+            0.0525987602137723,
+            0.060739122275253674,
+            0.07113634777279405,
+            0.08441613769248608,
+            0.10137766462607745,
+            0.12304166666667729,
+            0.14550000000001062,
+            0.16795833333334395,
+            0.19041666666667728,
+            0.2128750000000106,
+            0.23533333333334394,
+            0.2577916666666773,
+            0.28025000000001066,
+            0.302708333333344,
+            0.3251666666666774,
+            0.34762500000001073,
+            0.3700833333333441,
+            0.39254166666667745,
+            0.4150000000000108,
+            0.43745833333334416,
+            0.4599166666666775,
+            0.4823750000000109,
+            0.5048333333333442,
+            0.5272916666666776,
+            0.549750000000011,
+            0.5722083333333443,
+            0.5946666666666777,
+            0.617125000000011,
+            0.6395833333333444,
+            0.6620416666666777,
+            0.6845000000000111,
+            0.7069583333333445,
+            0.7286223353739443,
+            0.7455838623075356,
+            0.7588636522272276,
+            0.769260877724768,
+            0.7774012397862494,
+            0.7837746222340651,
+            0.788764572744784,
+            0.7926713845991324,
+            0.7957301682148199,
+            0.798125000000022,
+            0.8
+          ],
+          "azimuth_cells_per_sector": 24,
+          "bore_treatment": "Sleeve bore sealed with common idealized solid core only within original hub axial span; exterior hub surface unchanged",
+          "core_angular_cells_by_radial_ring": [
+            0,
+            3,
+            6,
+            12,
+            24
+          ],
+          "core_cross_section_cells": 45,
+          "cross_section_cells": 909,
+          "effective_config": {
+            "axial_length_mm": 60.0,
+            "band_thickness_mm": 2.0,
+            "banded": true,
+            "blade_count": 6,
+            "blade_thickness_mm": 2.4,
+            "bore_diameter_mm": 0,
+            "housing_clearance_mm": 1.0,
+            "housing_wall_mm": 3.0,
+            "hub_diameter_mm": 40.0,
+            "join_overlap_mm": 0.6,
+            "minimum_clearance_mm": 0.25,
+            "minimum_wall_mm": 0.8,
+            "outer_diameter_mm": 160.0,
+            "reference_mode": "equal_blades",
+            "root_flare_mm": 0.8,
+            "root_flare_span_mm": 4.0,
+            "splitter_count_per_passage": 0,
+            "splitter_span_fraction": 0.0,
+            "sweep_deg": 20.0,
+            "twist_deg": 70.0
+          },
+          "equivalent_full_annulus_fluid_cells": 512496,
+          "farfield_grid": "Radial and angular distributions relax to uniform spacing outside rotor over one diameter; physical housing radius and open axis unchanged",
+          "fluid_cells": 85416,
+          "gap_radial_cell_size_m": 0.0002500000000000002,
+          "gap_radial_cells": 4,
+          "isotropic_cells_in_full_outer_gap_alone": 1942258.2421553447,
+          "logical_cells_before_solid_removal": 94536,
+          "memory_assumption_kib_per_fluid_cell": [
+            0.8,
+            2.5
+          ],
+          "memory_estimate_note": "Planning assumption, not measured solver RSS; excludes process baseline and meshing peak",
+          "nominal_clearance_m": 0.0010000000000000009,
+          "performance_available": false,
+          "periodic_boundary": "One rotational cyclic pair per axial layer, unique maximum-radius face per strip, exact one-to-one congruence and OpenFOAM coupled-point audit required",
+          "radial_nodes_m": [
+            0.0,
+            0.01,
+            0.014142135623730952,
+            0.017320508075688773,
+            0.02,
+            0.022416666666666668,
+            0.024833333333333332,
+            0.02725,
+            0.029666666666666668,
+            0.03208333333333333,
+            0.0345,
+            0.03691666666666667,
+            0.03933333333333333,
+            0.041749999999999995,
+            0.04416666666666666,
+            0.04658333333333333,
+            0.049,
+            0.051416666666666666,
+            0.05383333333333333,
+            0.056249999999999994,
+            0.05866666666666666,
+            0.06108333333333332,
+            0.0635,
+            0.06591666666666667,
+            0.06833333333333333,
+            0.07075,
+            0.07316666666666666,
+            0.07558333333333332,
+            0.078,
+            0.07825,
+            0.0785,
+            0.07875,
+            0.079,
+            0.07925,
+            0.0795,
+            0.07975,
+            0.08,
+            0.08025,
+            0.0805,
+            0.08075,
+            0.081
+          ],
+          "resolution": {
+            "band_radial": 8,
+            "blade_azimuth": 2,
+            "blade_radial": 24,
+            "core_radial": 4,
+            "downstream_axial": 48,
+            "gap_radial": 4,
+            "passage_each_side": 11,
+            "rotor_axial": 32,
+            "upstream_axial": 24
+          },
+          "rotation_convention": "Positive helix uses negative Omega about +z for positive-z throughflow; solver must set signed Omega explicitly",
+          "scope": "three_dimensional_geometry_preparation_only",
+          "sector_degrees": 60.0,
+          "solver_memory_estimate_gib": [
+            0.065167236328125,
+            0.20364761352539062
+          ],
+          "source_config": {
+            "axial_length_mm": 60.0,
+            "band_thickness_mm": 2.0,
+            "banded": true,
+            "blade_count": 6,
+            "blade_thickness_mm": 2.4,
+            "bore_diameter_mm": 8.0,
+            "housing_clearance_mm": 1.0,
+            "housing_wall_mm": 3.0,
+            "hub_diameter_mm": 40.0,
+            "join_overlap_mm": 0.6,
+            "minimum_clearance_mm": 0.25,
+            "minimum_wall_mm": 0.8,
+            "outer_diameter_mm": 160.0,
+            "reference_mode": "equal_blades",
+            "root_flare_mm": 0.8,
+            "root_flare_span_mm": 4.0,
+            "splitter_count_per_passage": 0,
+            "splitter_span_fraction": 0.0,
+            "sweep_deg": 20.0,
+            "twist_deg": 70.0
+          },
+          "units": "m"
+        },
+        "schema_version": 1,
+        "source_sha256": {
+          "cfd_mesh.py": "4ba888c1a938aec0500b89909c245617c025641413f9c2877ff84565fdf9c366",
+          "geometry.py": "663f2f87b0d10812aec5646b98d41280cdc69c98b1a73d2cdb35630529b47a60"
+        },
+        "status": "pass"
+      }
+    },
+    "same-blade": {
+      "check_mesh_log_sha256": "43ef11255b2a6e70c18532cd5c183decadb3ea33e0384ef9f2f50cb4c006f0e4",
+      "check_mesh_receipt": {
+        "ami_source_weight_sum_range": [
+          null,
+          null
+        ],
+        "ami_target_weight_sum_range": [
+          null,
+          null
+        ],
+        "cells": 91560.0,
+        "command": [
+          "checkMesh",
+          "-case",
+          "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/cfd-sector/same-blade/strip_coarse",
+          "-allGeometry",
+          "-allTopology"
+        ],
+        "coupled_point_mean_mismatch_m": 1.26065922241e-17,
+        "elapsed_seconds": 3.3538363680054317,
+        "executed": true,
+        "failed_checks": 0,
+        "interpretation": "Executed mesh audit only; no fluid solution or rotor performance result",
+        "maximum_aspect_ratio": 53.7716092257,
+        "maximum_nonorthogonality_deg": 60.0896752541,
+        "maximum_skewness": 0.898143294525,
+        "minimum_determinant": 0.00219999593756,
+        "minimum_volume_m3": 7.49841829694e-10,
+        "openfoam_version": "v1912",
+        "peak_sampled_rss_kib": 185056,
+        "performance_available": false,
+        "physical_rotor_qualified": false,
+        "returncode": 0,
+        "rss_sampling_interval_s": 0.02,
+        "schema_version": 1,
+        "source_mesh_sha256": {
+          "boundary": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca",
+          "cellZones": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0",
+          "faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+          "faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+          "neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084",
+          "owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+          "pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+          "points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+        },
+        "status": "pass",
+        "timed_out": false,
+        "total_volume_m3": 0.00382480690861
+      },
+      "manifest": {
+        "audit": {
+          "all_rotor_wall_owners_in_rotor_zone": true,
+          "band_radial_cells_removed_only_where_solid": true,
+          "cells_below_determinant_0p001": 0,
+          "checkMesh_status": "not_executed",
+          "clearance_geometry_status": "refinement_required",
+          "clearance_geometry_tolerance": 0.01,
+          "connected_fluid_components_without_periodic_wrap": 1,
+          "continuous_fluid_volume_m3": 0.0038264609840901326,
+          "face_volume_method": "shared_face_centroid_fan_and_signed_cell_reference_pyramids",
+          "facet_radial_clearance_bounds_m": [
+            0.002959615133240223,
+            0.0030200491199436075
+          ],
+          "fluid_volume_m3": 0.0038248069086105826,
+          "maximum_cell_area_closure_m2": 6.063241464410424e-20,
+          "maximum_cell_volume_m3": 3.9985196039445804e-07,
+          "maximum_clearance_relative_geometry_deviation_bound": 0.013461622253259864,
+          "mesh_geometry_status": "pass",
+          "minimum_cell_volume_m3": 7.498418296942672e-10,
+          "minimum_internal_coupled_area_tensor_determinant": 0.0021999959375606395,
+          "minimum_signed_subpyramid_volume_m3": -8.823259867232295e-24,
+          "nominal_radial_clearance_m": 0.0030000000000000027,
+          "performance_available": false,
+          "positive_cell_volumes": true,
+          "primary_and_outer_gap_connected_through_end_regions": true,
+          "relative_fluid_volume_error": -0.0004322729243620982,
+          "retained_outer_gap_cells_in_rotor_span": 9216,
+          "rotational_cyclic_faces_per_side": 4032,
+          "rotational_cyclic_max_point_error_m": 3.925231146709438e-17,
+          "source_surface": "analytic_parameter_surfaces_no_preview_STL_import"
+        },
+        "counts": {
+          "cells": 91560,
+          "faces": 281250,
+          "internal_faces": 266382,
+          "points": 98231
+        },
+        "mesh_files_sha256": {
+          "boundary": "2a2ab35975f54db0e925a8fe2161fda285a8f20d83b0e2ed36748fa5ad47beca",
+          "cellZones": "eb28fa7469895c45e237d8e0de56a78e8e6fb4463d4bdf8cae0be126bd0b76a0",
+          "faceZones": "e1c15d0f302149ae09e55fad204ad2267ab0e11b75b09a23d1625d984eeb6691",
+          "faces": "ea5b51ea27193101bfcc7eccf7def2bb0fd432c9b38947cdaf731b2f383581d8",
+          "neighbour": "817eb80f1a16bf9ebd7acdd358431b5a33af514f5956c16138fc721913eb8084",
+          "owner": "9a48f0bdcbc8f8687c030d914e0b3b850c63e976f7540dacb54e93beec37e092",
+          "pointZones": "d60a00c4a1650ff5aa8131e630e820fe5df99aa99c49f3fbd4ce0d7c029cf4aa",
+          "points": "c3b1d36f15bc632114c9ad0d91a97c8ca87c2fb82b670a878ae66b5ba2eff436"
+        },
+        "patches": {
+          "cyclicMinus_000": {
+            "face_count": 40,
+            "start_face": 273186,
+            "type": "cyclic"
+          },
+          "cyclicMinus_001": {
+            "face_count": 40,
+            "start_face": 273266,
+            "type": "cyclic"
+          },
+          "cyclicMinus_002": {
+            "face_count": 40,
+            "start_face": 273346,
+            "type": "cyclic"
+          },
+          "cyclicMinus_003": {
+            "face_count": 40,
+            "start_face": 273426,
+            "type": "cyclic"
+          },
+          "cyclicMinus_004": {
+            "face_count": 40,
+            "start_face": 273506,
+            "type": "cyclic"
+          },
+          "cyclicMinus_005": {
+            "face_count": 40,
+            "start_face": 273586,
+            "type": "cyclic"
+          },
+          "cyclicMinus_006": {
+            "face_count": 40,
+            "start_face": 273666,
+            "type": "cyclic"
+          },
+          "cyclicMinus_007": {
+            "face_count": 40,
+            "start_face": 273746,
+            "type": "cyclic"
+          },
+          "cyclicMinus_008": {
+            "face_count": 40,
+            "start_face": 273826,
+            "type": "cyclic"
+          },
+          "cyclicMinus_009": {
+            "face_count": 40,
+            "start_face": 273906,
+            "type": "cyclic"
+          },
+          "cyclicMinus_010": {
+            "face_count": 40,
+            "start_face": 273986,
+            "type": "cyclic"
+          },
+          "cyclicMinus_011": {
+            "face_count": 40,
+            "start_face": 274066,
+            "type": "cyclic"
+          },
+          "cyclicMinus_012": {
+            "face_count": 40,
+            "start_face": 274146,
+            "type": "cyclic"
+          },
+          "cyclicMinus_013": {
+            "face_count": 40,
+            "start_face": 274226,
+            "type": "cyclic"
+          },
+          "cyclicMinus_014": {
+            "face_count": 40,
+            "start_face": 274306,
+            "type": "cyclic"
+          },
+          "cyclicMinus_015": {
+            "face_count": 40,
+            "start_face": 274386,
+            "type": "cyclic"
+          },
+          "cyclicMinus_016": {
+            "face_count": 40,
+            "start_face": 274466,
+            "type": "cyclic"
+          },
+          "cyclicMinus_017": {
+            "face_count": 40,
+            "start_face": 274546,
+            "type": "cyclic"
+          },
+          "cyclicMinus_018": {
+            "face_count": 40,
+            "start_face": 274626,
+            "type": "cyclic"
+          },
+          "cyclicMinus_019": {
+            "face_count": 40,
+            "start_face": 274706,
+            "type": "cyclic"
+          },
+          "cyclicMinus_020": {
+            "face_count": 40,
+            "start_face": 274786,
+            "type": "cyclic"
+          },
+          "cyclicMinus_021": {
+            "face_count": 40,
+            "start_face": 274866,
+            "type": "cyclic"
+          },
+          "cyclicMinus_022": {
+            "face_count": 40,
+            "start_face": 274946,
+            "type": "cyclic"
+          },
+          "cyclicMinus_023": {
+            "face_count": 40,
+            "start_face": 275026,
+            "type": "cyclic"
+          },
+          "cyclicMinus_024": {
+            "face_count": 36,
+            "start_face": 275106,
+            "type": "cyclic"
+          },
+          "cyclicMinus_025": {
+            "face_count": 36,
+            "start_face": 275178,
+            "type": "cyclic"
+          },
+          "cyclicMinus_026": {
+            "face_count": 36,
+            "start_face": 275250,
+            "type": "cyclic"
+          },
+          "cyclicMinus_027": {
+            "face_count": 36,
+            "start_face": 275322,
+            "type": "cyclic"
+          },
+          "cyclicMinus_028": {
+            "face_count": 36,
+            "start_face": 275394,
+            "type": "cyclic"
+          },
+          "cyclicMinus_029": {
+            "face_count": 36,
+            "start_face": 275466,
+            "type": "cyclic"
+          },
+          "cyclicMinus_030": {
+            "face_count": 36,
+            "start_face": 275538,
+            "type": "cyclic"
+          },
+          "cyclicMinus_031": {
+            "face_count": 36,
+            "start_face": 275610,
+            "type": "cyclic"
+          },
+          "cyclicMinus_032": {
+            "face_count": 36,
+            "start_face": 275682,
+            "type": "cyclic"
+          },
+          "cyclicMinus_033": {
+            "face_count": 36,
+            "start_face": 275754,
+            "type": "cyclic"
+          },
+          "cyclicMinus_034": {
+            "face_count": 36,
+            "start_face": 275826,
+            "type": "cyclic"
+          },
+          "cyclicMinus_035": {
+            "face_count": 36,
+            "start_face": 275898,
+            "type": "cyclic"
+          },
+          "cyclicMinus_036": {
+            "face_count": 36,
+            "start_face": 275970,
+            "type": "cyclic"
+          },
+          "cyclicMinus_037": {
+            "face_count": 36,
+            "start_face": 276042,
+            "type": "cyclic"
+          },
+          "cyclicMinus_038": {
+            "face_count": 36,
+            "start_face": 276114,
+            "type": "cyclic"
+          },
+          "cyclicMinus_039": {
+            "face_count": 36,
+            "start_face": 276186,
+            "type": "cyclic"
+          },
+          "cyclicMinus_040": {
+            "face_count": 36,
+            "start_face": 276258,
+            "type": "cyclic"
+          },
+          "cyclicMinus_041": {
+            "face_count": 36,
+            "start_face": 276330,
+            "type": "cyclic"
+          },
+          "cyclicMinus_042": {
+            "face_count": 36,
+            "start_face": 276402,
+            "type": "cyclic"
+          },
+          "cyclicMinus_043": {
+            "face_count": 36,
+            "start_face": 276474,
+            "type": "cyclic"
+          },
+          "cyclicMinus_044": {
+            "face_count": 36,
+            "start_face": 276546,
+            "type": "cyclic"
+          },
+          "cyclicMinus_045": {
+            "face_count": 36,
+            "start_face": 276618,
+            "type": "cyclic"
+          },
+          "cyclicMinus_046": {
+            "face_count": 36,
+            "start_face": 276690,
+            "type": "cyclic"
+          },
+          "cyclicMinus_047": {
+            "face_count": 36,
+            "start_face": 276762,
+            "type": "cyclic"
+          },
+          "cyclicMinus_048": {
+            "face_count": 36,
+            "start_face": 276834,
+            "type": "cyclic"
+          },
+          "cyclicMinus_049": {
+            "face_count": 36,
+            "start_face": 276906,
+            "type": "cyclic"
+          },
+          "cyclicMinus_050": {
+            "face_count": 36,
+            "start_face": 276978,
+            "type": "cyclic"
+          },
+          "cyclicMinus_051": {
+            "face_count": 36,
+            "start_face": 277050,
+            "type": "cyclic"
+          },
+          "cyclicMinus_052": {
+            "face_count": 36,
+            "start_face": 277122,
+            "type": "cyclic"
+          },
+          "cyclicMinus_053": {
+            "face_count": 36,
+            "start_face": 277194,
+            "type": "cyclic"
+          },
+          "cyclicMinus_054": {
+            "face_count": 36,
+            "start_face": 277266,
+            "type": "cyclic"
+          },
+          "cyclicMinus_055": {
+            "face_count": 36,
+            "start_face": 277338,
+            "type": "cyclic"
+          },
+          "cyclicMinus_056": {
+            "face_count": 40,
+            "start_face": 277410,
+            "type": "cyclic"
+          },
+          "cyclicMinus_057": {
+            "face_count": 40,
+            "start_face": 277490,
+            "type": "cyclic"
+          },
+          "cyclicMinus_058": {
+            "face_count": 40,
+            "start_face": 277570,
+            "type": "cyclic"
+          },
+          "cyclicMinus_059": {
+            "face_count": 40,
+            "start_face": 277650,
+            "type": "cyclic"
+          },
+          "cyclicMinus_060": {
+            "face_count": 40,
+            "start_face": 277730,
+            "type": "cyclic"
+          },
+          "cyclicMinus_061": {
+            "face_count": 40,
+            "start_face": 277810,
+            "type": "cyclic"
+          },
+          "cyclicMinus_062": {
+            "face_count": 40,
+            "start_face": 277890,
+            "type": "cyclic"
+          },
+          "cyclicMinus_063": {
+            "face_count": 40,
+            "start_face": 277970,
+            "type": "cyclic"
+          },
+          "cyclicMinus_064": {
+            "face_count": 40,
+            "start_face": 278050,
+            "type": "cyclic"
+          },
+          "cyclicMinus_065": {
+            "face_count": 40,
+            "start_face": 278130,
+            "type": "cyclic"
+          },
+          "cyclicMinus_066": {
+            "face_count": 40,
+            "start_face": 278210,
+            "type": "cyclic"
+          },
+          "cyclicMinus_067": {
+            "face_count": 40,
+            "start_face": 278290,
+            "type": "cyclic"
+          },
+          "cyclicMinus_068": {
+            "face_count": 40,
+            "start_face": 278370,
+            "type": "cyclic"
+          },
+          "cyclicMinus_069": {
+            "face_count": 40,
+            "start_face": 278450,
+            "type": "cyclic"
+          },
+          "cyclicMinus_070": {
+            "face_count": 40,
+            "start_face": 278530,
+            "type": "cyclic"
+          },
+          "cyclicMinus_071": {
+            "face_count": 40,
+            "start_face": 278610,
+            "type": "cyclic"
+          },
+          "cyclicMinus_072": {
+            "face_count": 40,
+            "start_face": 278690,
+            "type": "cyclic"
+          },
+          "cyclicMinus_073": {
+            "face_count": 40,
+            "start_face": 278770,
+            "type": "cyclic"
+          },
+          "cyclicMinus_074": {
+            "face_count": 40,
+            "start_face": 278850,
+            "type": "cyclic"
+          },
+          "cyclicMinus_075": {
+            "face_count": 40,
+            "start_face": 278930,
+            "type": "cyclic"
+          },
+          "cyclicMinus_076": {
+            "face_count": 40,
+            "start_face": 279010,
+            "type": "cyclic"
+          },
+          "cyclicMinus_077": {
+            "face_count": 40,
+            "start_face": 279090,
+            "type": "cyclic"
+          },
+          "cyclicMinus_078": {
+            "face_count": 40,
+            "start_face": 279170,
+            "type": "cyclic"
+          },
+          "cyclicMinus_079": {
+            "face_count": 40,
+            "start_face": 279250,
+            "type": "cyclic"
+          },
+          "cyclicMinus_080": {
+            "face_count": 40,
+            "start_face": 279330,
+            "type": "cyclic"
+          },
+          "cyclicMinus_081": {
+            "face_count": 40,
+            "start_face": 279410,
+            "type": "cyclic"
+          },
+          "cyclicMinus_082": {
+            "face_count": 40,
+            "start_face": 279490,
+            "type": "cyclic"
+          },
+          "cyclicMinus_083": {
+            "face_count": 40,
+            "start_face": 279570,
+            "type": "cyclic"
+          },
+          "cyclicMinus_084": {
+            "face_count": 40,
+            "start_face": 279650,
+            "type": "cyclic"
+          },
+          "cyclicMinus_085": {
+            "face_count": 40,
+            "start_face": 279730,
+            "type": "cyclic"
+          },
+          "cyclicMinus_086": {
+            "face_count": 40,
+            "start_face": 279810,
+            "type": "cyclic"
+          },
+          "cyclicMinus_087": {
+            "face_count": 40,
+            "start_face": 279890,
+            "type": "cyclic"
+          },
+          "cyclicMinus_088": {
+            "face_count": 40,
+            "start_face": 279970,
+            "type": "cyclic"
+          },
+          "cyclicMinus_089": {
+            "face_count": 40,
+            "start_face": 280050,
+            "type": "cyclic"
+          },
+          "cyclicMinus_090": {
+            "face_count": 40,
+            "start_face": 280130,
+            "type": "cyclic"
+          },
+          "cyclicMinus_091": {
+            "face_count": 40,
+            "start_face": 280210,
+            "type": "cyclic"
+          },
+          "cyclicMinus_092": {
+            "face_count": 40,
+            "start_face": 280290,
+            "type": "cyclic"
+          },
+          "cyclicMinus_093": {
+            "face_count": 40,
+            "start_face": 280370,
+            "type": "cyclic"
+          },
+          "cyclicMinus_094": {
+            "face_count": 40,
+            "start_face": 280450,
+            "type": "cyclic"
+          },
+          "cyclicMinus_095": {
+            "face_count": 40,
+            "start_face": 280530,
+            "type": "cyclic"
+          },
+          "cyclicMinus_096": {
+            "face_count": 40,
+            "start_face": 280610,
+            "type": "cyclic"
+          },
+          "cyclicMinus_097": {
+            "face_count": 40,
+            "start_face": 280690,
+            "type": "cyclic"
+          },
+          "cyclicMinus_098": {
+            "face_count": 40,
+            "start_face": 280770,
+            "type": "cyclic"
+          },
+          "cyclicMinus_099": {
+            "face_count": 40,
+            "start_face": 280850,
+            "type": "cyclic"
+          },
+          "cyclicMinus_100": {
+            "face_count": 40,
+            "start_face": 280930,
+            "type": "cyclic"
+          },
+          "cyclicMinus_101": {
+            "face_count": 40,
+            "start_face": 281010,
+            "type": "cyclic"
+          },
+          "cyclicMinus_102": {
+            "face_count": 40,
+            "start_face": 281090,
+            "type": "cyclic"
+          },
+          "cyclicMinus_103": {
+            "face_count": 40,
+            "start_face": 281170,
+            "type": "cyclic"
+          },
+          "cyclicPlus_000": {
+            "face_count": 40,
+            "start_face": 273226,
+            "type": "cyclic"
+          },
+          "cyclicPlus_001": {
+            "face_count": 40,
+            "start_face": 273306,
+            "type": "cyclic"
+          },
+          "cyclicPlus_002": {
+            "face_count": 40,
+            "start_face": 273386,
+            "type": "cyclic"
+          },
+          "cyclicPlus_003": {
+            "face_count": 40,
+            "start_face": 273466,
+            "type": "cyclic"
+          },
+          "cyclicPlus_004": {
+            "face_count": 40,
+            "start_face": 273546,
+            "type": "cyclic"
+          },
+          "cyclicPlus_005": {
+            "face_count": 40,
+            "start_face": 273626,
+            "type": "cyclic"
+          },
+          "cyclicPlus_006": {
+            "face_count": 40,
+            "start_face": 273706,
+            "type": "cyclic"
+          },
+          "cyclicPlus_007": {
+            "face_count": 40,
+            "start_face": 273786,
+            "type": "cyclic"
+          },
+          "cyclicPlus_008": {
+            "face_count": 40,
+            "start_face": 273866,
+            "type": "cyclic"
+          },
+          "cyclicPlus_009": {
+            "face_count": 40,
+            "start_face": 273946,
+            "type": "cyclic"
+          },
+          "cyclicPlus_010": {
+            "face_count": 40,
+            "start_face": 274026,
+            "type": "cyclic"
+          },
+          "cyclicPlus_011": {
+            "face_count": 40,
+            "start_face": 274106,
+            "type": "cyclic"
+          },
+          "cyclicPlus_012": {
+            "face_count": 40,
+            "start_face": 274186,
+            "type": "cyclic"
+          },
+          "cyclicPlus_013": {
+            "face_count": 40,
+            "start_face": 274266,
+            "type": "cyclic"
+          },
+          "cyclicPlus_014": {
+            "face_count": 40,
+            "start_face": 274346,
+            "type": "cyclic"
+          },
+          "cyclicPlus_015": {
+            "face_count": 40,
+            "start_face": 274426,
+            "type": "cyclic"
+          },
+          "cyclicPlus_016": {
+            "face_count": 40,
+            "start_face": 274506,
+            "type": "cyclic"
+          },
+          "cyclicPlus_017": {
+            "face_count": 40,
+            "start_face": 274586,
+            "type": "cyclic"
+          },
+          "cyclicPlus_018": {
+            "face_count": 40,
+            "start_face": 274666,
+            "type": "cyclic"
+          },
+          "cyclicPlus_019": {
+            "face_count": 40,
+            "start_face": 274746,
+            "type": "cyclic"
+          },
+          "cyclicPlus_020": {
+            "face_count": 40,
+            "start_face": 274826,
+            "type": "cyclic"
+          },
+          "cyclicPlus_021": {
+            "face_count": 40,
+            "start_face": 274906,
+            "type": "cyclic"
+          },
+          "cyclicPlus_022": {
+            "face_count": 40,
+            "start_face": 274986,
+            "type": "cyclic"
+          },
+          "cyclicPlus_023": {
+            "face_count": 40,
+            "start_face": 275066,
+            "type": "cyclic"
+          },
+          "cyclicPlus_024": {
+            "face_count": 36,
+            "start_face": 275142,
+            "type": "cyclic"
+          },
+          "cyclicPlus_025": {
+            "face_count": 36,
+            "start_face": 275214,
+            "type": "cyclic"
+          },
+          "cyclicPlus_026": {
+            "face_count": 36,
+            "start_face": 275286,
+            "type": "cyclic"
+          },
+          "cyclicPlus_027": {
+            "face_count": 36,
+            "start_face": 275358,
+            "type": "cyclic"
+          },
+          "cyclicPlus_028": {
+            "face_count": 36,
+            "start_face": 275430,
+            "type": "cyclic"
+          },
+          "cyclicPlus_029": {
+            "face_count": 36,
+            "start_face": 275502,
+            "type": "cyclic"
+          },
+          "cyclicPlus_030": {
+            "face_count": 36,
+            "start_face": 275574,
+            "type": "cyclic"
+          },
+          "cyclicPlus_031": {
+            "face_count": 36,
+            "start_face": 275646,
+            "type": "cyclic"
+          },
+          "cyclicPlus_032": {
+            "face_count": 36,
+            "start_face": 275718,
+            "type": "cyclic"
+          },
+          "cyclicPlus_033": {
+            "face_count": 36,
+            "start_face": 275790,
+            "type": "cyclic"
+          },
+          "cyclicPlus_034": {
+            "face_count": 36,
+            "start_face": 275862,
+            "type": "cyclic"
+          },
+          "cyclicPlus_035": {
+            "face_count": 36,
+            "start_face": 275934,
+            "type": "cyclic"
+          },
+          "cyclicPlus_036": {
+            "face_count": 36,
+            "start_face": 276006,
+            "type": "cyclic"
+          },
+          "cyclicPlus_037": {
+            "face_count": 36,
+            "start_face": 276078,
+            "type": "cyclic"
+          },
+          "cyclicPlus_038": {
+            "face_count": 36,
+            "start_face": 276150,
+            "type": "cyclic"
+          },
+          "cyclicPlus_039": {
+            "face_count": 36,
+            "start_face": 276222,
+            "type": "cyclic"
+          },
+          "cyclicPlus_040": {
+            "face_count": 36,
+            "start_face": 276294,
+            "type": "cyclic"
+          },
+          "cyclicPlus_041": {
+            "face_count": 36,
+            "start_face": 276366,
+            "type": "cyclic"
+          },
+          "cyclicPlus_042": {
+            "face_count": 36,
+            "start_face": 276438,
+            "type": "cyclic"
+          },
+          "cyclicPlus_043": {
+            "face_count": 36,
+            "start_face": 276510,
+            "type": "cyclic"
+          },
+          "cyclicPlus_044": {
+            "face_count": 36,
+            "start_face": 276582,
+            "type": "cyclic"
+          },
+          "cyclicPlus_045": {
+            "face_count": 36,
+            "start_face": 276654,
+            "type": "cyclic"
+          },
+          "cyclicPlus_046": {
+            "face_count": 36,
+            "start_face": 276726,
+            "type": "cyclic"
+          },
+          "cyclicPlus_047": {
+            "face_count": 36,
+            "start_face": 276798,
+            "type": "cyclic"
+          },
+          "cyclicPlus_048": {
+            "face_count": 36,
+            "start_face": 276870,
+            "type": "cyclic"
+          },
+          "cyclicPlus_049": {
+            "face_count": 36,
+            "start_face": 276942,
+            "type": "cyclic"
+          },
+          "cyclicPlus_050": {
+            "face_count": 36,
+            "start_face": 277014,
+            "type": "cyclic"
+          },
+          "cyclicPlus_051": {
+            "face_count": 36,
+            "start_face": 277086,
+            "type": "cyclic"
+          },
+          "cyclicPlus_052": {
+            "face_count": 36,
+            "start_face": 277158,
+            "type": "cyclic"
+          },
+          "cyclicPlus_053": {
+            "face_count": 36,
+            "start_face": 277230,
+            "type": "cyclic"
+          },
+          "cyclicPlus_054": {
+            "face_count": 36,
+            "start_face": 277302,
+            "type": "cyclic"
+          },
+          "cyclicPlus_055": {
+            "face_count": 36,
+            "start_face": 277374,
+            "type": "cyclic"
+          },
+          "cyclicPlus_056": {
+            "face_count": 40,
+            "start_face": 277450,
+            "type": "cyclic"
+          },
+          "cyclicPlus_057": {
+            "face_count": 40,
+            "start_face": 277530,
+            "type": "cyclic"
+          },
+          "cyclicPlus_058": {
+            "face_count": 40,
+            "start_face": 277610,
+            "type": "cyclic"
+          },
+          "cyclicPlus_059": {
+            "face_count": 40,
+            "start_face": 277690,
+            "type": "cyclic"
+          },
+          "cyclicPlus_060": {
+            "face_count": 40,
+            "start_face": 277770,
+            "type": "cyclic"
+          },
+          "cyclicPlus_061": {
+            "face_count": 40,
+            "start_face": 277850,
+            "type": "cyclic"
+          },
+          "cyclicPlus_062": {
+            "face_count": 40,
+            "start_face": 277930,
+            "type": "cyclic"
+          },
+          "cyclicPlus_063": {
+            "face_count": 40,
+            "start_face": 278010,
+            "type": "cyclic"
+          },
+          "cyclicPlus_064": {
+            "face_count": 40,
+            "start_face": 278090,
+            "type": "cyclic"
+          },
+          "cyclicPlus_065": {
+            "face_count": 40,
+            "start_face": 278170,
+            "type": "cyclic"
+          },
+          "cyclicPlus_066": {
+            "face_count": 40,
+            "start_face": 278250,
+            "type": "cyclic"
+          },
+          "cyclicPlus_067": {
+            "face_count": 40,
+            "start_face": 278330,
+            "type": "cyclic"
+          },
+          "cyclicPlus_068": {
+            "face_count": 40,
+            "start_face": 278410,
+            "type": "cyclic"
+          },
+          "cyclicPlus_069": {
+            "face_count": 40,
+            "start_face": 278490,
+            "type": "cyclic"
+          },
+          "cyclicPlus_070": {
+            "face_count": 40,
+            "start_face": 278570,
+            "type": "cyclic"
+          },
+          "cyclicPlus_071": {
+            "face_count": 40,
+            "start_face": 278650,
+            "type": "cyclic"
+          },
+          "cyclicPlus_072": {
+            "face_count": 40,
+            "start_face": 278730,
+            "type": "cyclic"
+          },
+          "cyclicPlus_073": {
+            "face_count": 40,
+            "start_face": 278810,
+            "type": "cyclic"
+          },
+          "cyclicPlus_074": {
+            "face_count": 40,
+            "start_face": 278890,
+            "type": "cyclic"
+          },
+          "cyclicPlus_075": {
+            "face_count": 40,
+            "start_face": 278970,
+            "type": "cyclic"
+          },
+          "cyclicPlus_076": {
+            "face_count": 40,
+            "start_face": 279050,
+            "type": "cyclic"
+          },
+          "cyclicPlus_077": {
+            "face_count": 40,
+            "start_face": 279130,
+            "type": "cyclic"
+          },
+          "cyclicPlus_078": {
+            "face_count": 40,
+            "start_face": 279210,
+            "type": "cyclic"
+          },
+          "cyclicPlus_079": {
+            "face_count": 40,
+            "start_face": 279290,
+            "type": "cyclic"
+          },
+          "cyclicPlus_080": {
+            "face_count": 40,
+            "start_face": 279370,
+            "type": "cyclic"
+          },
+          "cyclicPlus_081": {
+            "face_count": 40,
+            "start_face": 279450,
+            "type": "cyclic"
+          },
+          "cyclicPlus_082": {
+            "face_count": 40,
+            "start_face": 279530,
+            "type": "cyclic"
+          },
+          "cyclicPlus_083": {
+            "face_count": 40,
+            "start_face": 279610,
+            "type": "cyclic"
+          },
+          "cyclicPlus_084": {
+            "face_count": 40,
+            "start_face": 279690,
+            "type": "cyclic"
+          },
+          "cyclicPlus_085": {
+            "face_count": 40,
+            "start_face": 279770,
+            "type": "cyclic"
+          },
+          "cyclicPlus_086": {
+            "face_count": 40,
+            "start_face": 279850,
+            "type": "cyclic"
+          },
+          "cyclicPlus_087": {
+            "face_count": 40,
+            "start_face": 279930,
+            "type": "cyclic"
+          },
+          "cyclicPlus_088": {
+            "face_count": 40,
+            "start_face": 280010,
+            "type": "cyclic"
+          },
+          "cyclicPlus_089": {
+            "face_count": 40,
+            "start_face": 280090,
+            "type": "cyclic"
+          },
+          "cyclicPlus_090": {
+            "face_count": 40,
+            "start_face": 280170,
+            "type": "cyclic"
+          },
+          "cyclicPlus_091": {
+            "face_count": 40,
+            "start_face": 280250,
+            "type": "cyclic"
+          },
+          "cyclicPlus_092": {
+            "face_count": 40,
+            "start_face": 280330,
+            "type": "cyclic"
+          },
+          "cyclicPlus_093": {
+            "face_count": 40,
+            "start_face": 280410,
+            "type": "cyclic"
+          },
+          "cyclicPlus_094": {
+            "face_count": 40,
+            "start_face": 280490,
+            "type": "cyclic"
+          },
+          "cyclicPlus_095": {
+            "face_count": 40,
+            "start_face": 280570,
+            "type": "cyclic"
+          },
+          "cyclicPlus_096": {
+            "face_count": 40,
+            "start_face": 280650,
+            "type": "cyclic"
+          },
+          "cyclicPlus_097": {
+            "face_count": 40,
+            "start_face": 280730,
+            "type": "cyclic"
+          },
+          "cyclicPlus_098": {
+            "face_count": 40,
+            "start_face": 280810,
+            "type": "cyclic"
+          },
+          "cyclicPlus_099": {
+            "face_count": 40,
+            "start_face": 280890,
+            "type": "cyclic"
+          },
+          "cyclicPlus_100": {
+            "face_count": 40,
+            "start_face": 280970,
+            "type": "cyclic"
+          },
+          "cyclicPlus_101": {
+            "face_count": 40,
+            "start_face": 281050,
+            "type": "cyclic"
+          },
+          "cyclicPlus_102": {
+            "face_count": 40,
+            "start_face": 281130,
+            "type": "cyclic"
+          },
+          "cyclicPlus_103": {
+            "face_count": 40,
+            "start_face": 281210,
+            "type": "cyclic"
+          },
+          "housing": {
+            "face_count": 2496,
+            "start_face": 268200,
+            "type": "wall"
+          },
+          "inlet": {
+            "face_count": 909,
+            "start_face": 266382,
+            "type": "patch"
+          },
+          "outlet": {
+            "face_count": 909,
+            "start_face": 267291,
+            "type": "patch"
+          },
+          "rotorBlade": {
+            "face_count": 1696,
+            "start_face": 271490,
+            "type": "wall"
+          },
+          "rotorHub": {
+            "face_count": 794,
+            "start_face": 270696,
+            "type": "wall"
+          }
+        },
+        "performance_available": false,
+        "physical_rotor_qualified": false,
+        "plan": {
+          "anisotropic_cells_in_sector_outer_gap": 9216,
+          "axial_nodes_m": [
+            -0.32000000000000006,
+            -0.3181249999999578,
+            -0.3152254144128317,
+            -0.3107413629050616,
+            -0.3038070209723357,
+            -0.29308343807935666,
+            -0.2764999999999789,
+            -0.2595833333333122,
+            -0.24266666666664555,
+            -0.22574999999997888,
+            -0.20883333333331222,
+            -0.19191666666664556,
+            -0.1749999999999789,
+            -0.15808333333331223,
+            -0.14116666666664557,
+            -0.1242499999999789,
+            -0.10733333333331224,
+            -0.09041666666664558,
+            -0.07349999999997892,
+            -0.05691656192060113,
+            -0.04619297902762208,
+            -0.03925863709489617,
+            -0.03477458558712603,
+            -0.031875,
+            -0.03,
+            -0.028124999999999997,
+            -0.02625,
+            -0.024375,
+            -0.0225,
+            -0.020624999999999998,
+            -0.01875,
+            -0.016875,
+            -0.015,
+            -0.013124999999999998,
+            -0.01125,
+            -0.009375000000000001,
+            -0.0075,
+            -0.005624999999999998,
+            -0.00375,
+            -0.0018750000000000017,
+            0.0,
+            0.0018750000000000017,
+            0.0037500000000000033,
+            0.005624999999999998,
+            0.0075,
+            0.009375000000000001,
+            0.011249999999999996,
+            0.013124999999999998,
+            0.015,
+            0.016875,
+            0.018750000000000003,
+            0.020624999999999998,
+            0.0225,
+            0.024375,
+            0.026249999999999996,
+            0.028124999999999997,
+            0.03,
+            0.031875,
+            0.034269831785202015,
+            0.03732861540088942,
+            0.04123542725523787,
+            0.04622537776595664,
+            0.0525987602137723,
+            0.060739122275253674,
+            0.07113634777279405,
+            0.08441613769248608,
+            0.10137766462607745,
+            0.12304166666667729,
+            0.14550000000001062,
+            0.16795833333334395,
+            0.19041666666667728,
+            0.2128750000000106,
+            0.23533333333334394,
+            0.2577916666666773,
+            0.28025000000001066,
+            0.302708333333344,
+            0.3251666666666774,
+            0.34762500000001073,
+            0.3700833333333441,
+            0.39254166666667745,
+            0.4150000000000108,
+            0.43745833333334416,
+            0.4599166666666775,
+            0.4823750000000109,
+            0.5048333333333442,
+            0.5272916666666776,
+            0.549750000000011,
+            0.5722083333333443,
+            0.5946666666666777,
+            0.617125000000011,
+            0.6395833333333444,
+            0.6620416666666777,
+            0.6845000000000111,
+            0.7069583333333445,
+            0.7286223353739443,
+            0.7455838623075356,
+            0.7588636522272276,
+            0.769260877724768,
+            0.7774012397862494,
+            0.7837746222340651,
+            0.788764572744784,
+            0.7926713845991324,
+            0.7957301682148199,
+            0.798125000000022,
+            0.8
+          ],
+          "azimuth_cells_per_sector": 24,
+          "bore_treatment": "Sleeve bore sealed with common idealized solid core only within original hub axial span; exterior hub surface unchanged",
+          "core_angular_cells_by_radial_ring": [
+            0,
+            3,
+            6,
+            12,
+            24
+          ],
+          "core_cross_section_cells": 45,
+          "cross_section_cells": 909,
+          "effective_config": {
+            "axial_length_mm": 60.0,
+            "band_thickness_mm": 2.0,
+            "banded": false,
+            "blade_count": 6,
+            "blade_thickness_mm": 2.4,
+            "bore_diameter_mm": 0,
+            "housing_clearance_mm": 1.0,
+            "housing_wall_mm": 3.0,
+            "hub_diameter_mm": 40.0,
+            "join_overlap_mm": 0.6,
+            "minimum_clearance_mm": 0.25,
+            "minimum_wall_mm": 0.8,
+            "outer_diameter_mm": 160.0,
+            "reference_mode": "equal_blades",
+            "root_flare_mm": 0.8,
+            "root_flare_span_mm": 4.0,
+            "splitter_count_per_passage": 0,
+            "splitter_span_fraction": 0.0,
+            "sweep_deg": 20.0,
+            "twist_deg": 70.0
+          },
+          "equivalent_full_annulus_fluid_cells": 549360,
+          "farfield_grid": "Radial and angular distributions relax to uniform spacing outside rotor over one diameter; physical housing radius and open axis unchanged",
+          "fluid_cells": 91560,
+          "gap_radial_cell_size_m": 0.0002500000000000002,
+          "gap_radial_cells": 12,
+          "isotropic_cells_in_full_outer_gap_alone": 5754392.431727338,
+          "logical_cells_before_solid_removal": 94536,
+          "memory_assumption_kib_per_fluid_cell": [
+            0.8,
+            2.5
+          ],
+          "memory_estimate_note": "Planning assumption, not measured solver RSS; excludes process baseline and meshing peak",
+          "nominal_clearance_m": 0.0030000000000000027,
+          "performance_available": false,
+          "periodic_boundary": "One rotational cyclic pair per axial layer, unique maximum-radius face per strip, exact one-to-one congruence and OpenFOAM coupled-point audit required",
+          "radial_nodes_m": [
+            0.0,
+            0.01,
+            0.014142135623730952,
+            0.017320508075688773,
+            0.02,
+            0.022416666666666668,
+            0.024833333333333332,
+            0.02725,
+            0.029666666666666668,
+            0.03208333333333333,
+            0.0345,
+            0.03691666666666667,
+            0.03933333333333333,
+            0.041749999999999995,
+            0.04416666666666666,
+            0.04658333333333333,
+            0.049,
+            0.051416666666666666,
+            0.05383333333333333,
+            0.056249999999999994,
+            0.05866666666666666,
+            0.06108333333333332,
+            0.0635,
+            0.06591666666666667,
+            0.06833333333333333,
+            0.07075,
+            0.07316666666666666,
+            0.07558333333333332,
+            0.078,
+            0.07825,
+            0.0785,
+            0.07875,
+            0.079,
+            0.07925,
+            0.0795,
+            0.07975,
+            0.08,
+            0.08025,
+            0.0805,
+            0.08075,
+            0.081
+          ],
+          "resolution": {
+            "band_radial": 8,
+            "blade_azimuth": 2,
+            "blade_radial": 24,
+            "core_radial": 4,
+            "downstream_axial": 48,
+            "gap_radial": 4,
+            "passage_each_side": 11,
+            "rotor_axial": 32,
+            "upstream_axial": 24
+          },
+          "rotation_convention": "Positive helix uses negative Omega about +z for positive-z throughflow; solver must set signed Omega explicitly",
+          "scope": "three_dimensional_geometry_preparation_only",
+          "sector_degrees": 60.0,
+          "solver_memory_estimate_gib": [
+            0.069854736328125,
+            0.21829605102539062
+          ],
+          "source_config": {
+            "axial_length_mm": 60.0,
+            "band_thickness_mm": 2.0,
+            "banded": false,
+            "blade_count": 6,
+            "blade_thickness_mm": 2.4,
+            "bore_diameter_mm": 8.0,
+            "housing_clearance_mm": 1.0,
+            "housing_wall_mm": 3.0,
+            "hub_diameter_mm": 40.0,
+            "join_overlap_mm": 0.6,
+            "minimum_clearance_mm": 0.25,
+            "minimum_wall_mm": 0.8,
+            "outer_diameter_mm": 160.0,
+            "reference_mode": "equal_blades",
+            "root_flare_mm": 0.8,
+            "root_flare_span_mm": 4.0,
+            "splitter_count_per_passage": 0,
+            "splitter_span_fraction": 0.0,
+            "sweep_deg": 20.0,
+            "twist_deg": 70.0
+          },
+          "units": "m"
+        },
+        "schema_version": 1,
+        "source_sha256": {
+          "cfd_mesh.py": "4ba888c1a938aec0500b89909c245617c025641413f9c2877ff84565fdf9c366",
+          "geometry.py": "663f2f87b0d10812aec5646b98d41280cdc69c98b1a73d2cdb35630529b47a60"
+        },
+        "status": "pass"
+      }
+    }
+  },
+  "current_default_rotor_axial": 34,
+  "interpretation": "Mesh geometry/topology audits only; no fluid solution. Raw mesh source hashes and exact resolution are retained.",
+  "new_factor2_and_factor3_status": "planned_not_executed_in_this_witness",
+  "performance_available": false,
+  "physical_rotor_qualified": false,
+  "schema_version": 1,
+  "status": "executed_coarse_mesh_checks_passed_gap_refinement_required"
+}
