@@ -1,0 +1,602 @@
+{
+  "custom_edited_example": {
+    "audit": {
+      "boundary_edges": 0,
+      "bounds_mm": [
+        160.0,
+        160.0,
+        60.0
+      ],
+      "centroid_mm": [
+        -8.49963805980866e-16,
+        3.2948009853281776e-15,
+        4.119379002624514e-08
+      ],
+      "connected_components": 1,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -12,
+      "filename": "edited.fused.stl",
+      "inconsistent_edges": 0,
+      "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+      "nonmanifold_edges": 0,
+      "polar_volume_moment_mm5": 707392964.681393,
+      "signed_volume_mm3": 220695.61188454798,
+      "surface_area_mm2": 161179.06459117768,
+      "triangles": 278148,
+      "valid": true,
+      "valid_single_solid_surface": true,
+      "vertices": 139062
+    },
+    "config": {
+      "axial_length_mm": 60.0,
+      "band_thickness_mm": 2.5,
+      "banded": true,
+      "blade_count": 6,
+      "blade_thickness_mm": 2.8,
+      "bore_diameter_mm": 8.0,
+      "housing_clearance_mm": 1.0,
+      "housing_wall_mm": 3.0,
+      "hub_diameter_mm": 40.0,
+      "join_overlap_mm": 0.6,
+      "minimum_clearance_mm": 0.25,
+      "minimum_wall_mm": 0.8,
+      "outer_diameter_mm": 160.0,
+      "reference_mode": "equal_blades",
+      "root_flare_mm": 0.8,
+      "root_flare_span_mm": 4.0,
+      "splitter_count_per_passage": 1,
+      "splitter_span_fraction": 0.25,
+      "sweep_deg": 20.0,
+      "twist_deg": 85
+    },
+    "construction": "openscad_planar_boolean_then_symmetric_twist",
+    "geometry_status": "pass",
+    "relative_polar_volume_moment_error": -0.0008849444509313464,
+    "relative_volume_error": -0.0003841341309458457,
+    "source_sha256": "22a1c68da0e632f2119ac6ffef39389846ccf4742d79e807f62362654b455959",
+    "stl_sha256": "22d62c1e7c727a97e79969d55e5561f320f819a47013ee9c79b689dd3352995e",
+    "tessellation": null
+  },
+  "fused_convergence": [
+    {
+      "axial_segments": 16,
+      "circumferential_segments": 48,
+      "label": "coarse",
+      "radial_segments": 8,
+      "relative_polar_volume_moment_error": -0.0033199076022170093,
+      "relative_volume_error": 0.00018644020486591195,
+      "status": "exported"
+    },
+    {
+      "axial_segments": 32,
+      "circumferential_segments": 96,
+      "label": "medium",
+      "radial_segments": 12,
+      "relative_polar_volume_moment_error": -0.002078380134299951,
+      "relative_volume_error": -0.0011456594668046716,
+      "status": "exported"
+    },
+    {
+      "axial_segments": 64,
+      "circumferential_segments": 128,
+      "label": "fine",
+      "radial_segments": 24,
+      "relative_polar_volume_moment_error": -0.0008104001298764318,
+      "relative_volume_error": -0.0003329197725532307,
+      "status": "exported"
+    }
+  ],
+  "models": {
+    "axial_straight": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          159.99404907226562,
+          153.60958862304688,
+          60.0
+        ],
+        "centroid_mm": [
+          -2.7389111625589634e-15,
+          -6.147229588251712e-15,
+          0.5977961395877988
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "filename": "axial_straight.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 72549299.80795349,
+        "signed_volume_mm3": 90785.86913601439,
+        "surface_area_mm2": 29547.237790147607,
+        "triangles": 17472,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 8736
+      },
+      "config": {
+        "axial_envelope_mm": 60.0,
+        "blade_count": 6,
+        "bore_diameter_mm": 8.0,
+        "chord_root_mm": 20.0,
+        "chord_tip_mm": 28.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "pitch_root_deg": 55.0,
+        "pitch_tip_deg": 25.0,
+        "root_overlap_mm": 0.6,
+        "sweep_deg": 0.0,
+        "thickness_ratio": 0.12,
+        "trailing_edge_thickness_mm": 0.8
+      },
+      "construction": "direct_openscad_boolean",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": -0.002350309976944409,
+      "relative_volume_error": -0.0008612560949943227,
+      "source_sha256": "07507ee3378cdf6bb845ee0b82f60b1a22a380173aa5838a212860eb73da3d14",
+      "stl_sha256": "01a32bf72b6421b2c1cfaef17484b5b7241e8bd0927d0c77dfba11a97f551c52",
+      "tessellation": {
+        "axial_segments": 64,
+        "chord_segments": 24,
+        "circumferential_segments": 128,
+        "radial_segments": 12
+      }
+    },
+    "axial_swept": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          157.35218811035156,
+          159.96205139160156,
+          60.0
+        ],
+        "centroid_mm": [
+          -6.29936255293124e-15,
+          -2.655232267592734e-15,
+          0.5977561280277245
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "filename": "axial_swept.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 72546079.74806637,
+        "signed_volume_mm3": 90784.96776435921,
+        "surface_area_mm2": 29700.96265300712,
+        "triangles": 17472,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 8736
+      },
+      "config": {
+        "axial_envelope_mm": 60.0,
+        "blade_count": 6,
+        "bore_diameter_mm": 8.0,
+        "chord_root_mm": 20.0,
+        "chord_tip_mm": 28.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "pitch_root_deg": 55.0,
+        "pitch_tip_deg": 25.0,
+        "root_overlap_mm": 0.6,
+        "sweep_deg": 15,
+        "thickness_ratio": 0.12,
+        "trailing_edge_thickness_mm": 0.8
+      },
+      "construction": "direct_openscad_boolean",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": -0.0023945900975899104,
+      "relative_volume_error": -0.0008711760897238685,
+      "source_sha256": "71bd76ad7001e29af2897c08ac78431a1180d4ed41d4954008b2f3a08d6c8533",
+      "stl_sha256": "dff4c054e3c903ea5457ceb0a02d92041fdf1284ada0370cb909e5effc09ff7d",
+      "tessellation": {
+        "axial_segments": 64,
+        "chord_segments": 24,
+        "circumferential_segments": 128,
+        "radial_segments": 12
+      }
+    },
+    "banded": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          160.0,
+          160.0,
+          60.0
+        ],
+        "centroid_mm": [
+          -9.20672012073629e-15,
+          -4.95870715274744e-15,
+          1.1814183475832093e-07
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": -12,
+        "filename": "banded.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 523790864.5420833,
+        "signed_volume_mm3": 183000.994158559,
+        "surface_area_mm2": 133688.5431325319,
+        "triangles": 67884,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 33930
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": -0.002078380134299951,
+      "relative_volume_error": -0.0011456594668046716,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "6047a2808a431b5ddd1fbd5123e576c748ed093c17917c19a344640706543191",
+      "stl_sha256": "b272dbda001e3b1f9e9ec1fd7a884d430b8250556485369586b3a3c95eb750cd"
+    },
+    "banded_large_splitters": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          160.0,
+          160.0,
+          60.0
+        ],
+        "centroid_mm": [
+          -5.130755219008585e-15,
+          3.5526626799447773e-15,
+          5.4074461613906163e-08
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": -12,
+        "filename": "banded_large_splitters.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 616210888.0692644,
+        "signed_volume_mm3": 203586.92247026498,
+        "surface_area_mm2": 162996.5985656339,
+        "triangles": 88164,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 44070
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 1,
+        "splitter_span_fraction": 0.4,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": -0.002177073543035646,
+      "relative_volume_error": -0.0012008386858990416,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "4344f212d120ec9ccb56488f8fae9ff69efcf6801ac2d802d6be5747752ad556",
+      "stl_sha256": "1b2f5d3cbad3d03fdf3f63def180a4523f36954cf54e6bd855aa906e1d099708"
+    },
+    "banded_small_splitters": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          160.0,
+          160.0,
+          60.0
+        ],
+        "centroid_mm": [
+          1.4938957785763836e-14,
+          -1.5164486948750678e-15,
+          9.137060574877893e-08
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": -12,
+        "filename": "banded_small_splitters.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 579349130.9244019,
+        "signed_volume_mm3": 193570.29089691408,
+        "surface_area_mm2": 149031.13191392046,
+        "triangles": 88164,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 44070
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": true,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 1,
+        "splitter_span_fraction": 0.2,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": -0.00221821025971225,
+      "relative_volume_error": -0.0012331738693648342,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "ecb629c1322d1ba31389859cce8ed2662f3b216a0225ee6fe490d600d55f03f6",
+      "stl_sha256": "baa03d8b69c5b9b85e3c71b22f8cce7a42d7aefd5e8fd3b6cf8d041eb30f4e9b"
+    },
+    "conventional_equal_blades": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          155.9964141845703,
+          155.99986267089844,
+          60.0
+        ],
+        "centroid_mm": [
+          1.651269895090199e-15,
+          2.546571831522829e-15,
+          -7.667271239859225e-08
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "filename": "conventional_equal_blades.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 153637111.33197337,
+        "signed_volume_mm3": 123657.6887256247,
+        "surface_area_mm2": 74419.49157862931,
+        "triangles": 42900,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 21450
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": false,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_blades",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": 0.0036422605471500002,
+      "relative_volume_error": 9.214984516869862e-05,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "6acc5746ec22ed06167c1e123f6e6f1bc81f14acc596e20478ddfd901950ca31",
+      "stl_sha256": "9bedc074006cc92711a3ea93f63b47555a38360f219569452af033389734a3e7"
+    },
+    "conventional_equal_clearance": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          155.9964141845703,
+          155.99986267089844,
+          60.0
+        ],
+        "centroid_mm": [
+          1.651269895090199e-15,
+          2.546571831522829e-15,
+          -7.667271239859225e-08
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "filename": "conventional_equal_clearance.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 153637111.33197337,
+        "signed_volume_mm3": 123657.6887256247,
+        "surface_area_mm2": 74419.49157862931,
+        "triangles": 42900,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 21450
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": false,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_clearance",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": 0.0036422605471500002,
+      "relative_volume_error": 9.214984516869862e-05,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "9cef14805b5bb9915dfe69b51b41c346ae3b7d8c80abe48e7533a772badd2af6",
+      "stl_sha256": "9bedc074006cc92711a3ea93f63b47555a38360f219569452af033389734a3e7"
+    },
+    "conventional_equal_envelope": {
+      "audit": {
+        "boundary_edges": 0,
+        "bounds_mm": [
+          159.99575805664062,
+          159.99972534179688,
+          60.0
+        ],
+        "centroid_mm": [
+          -1.9568749729717855e-16,
+          -7.079370590447336e-16,
+          -4.9780187188391274e-08
+        ],
+        "connected_components": 1,
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "filename": "conventional_equal_envelope.fused.stl",
+        "inconsistent_edges": 0,
+        "interpretation": "Mesh validity only; no manufacturing or rotor qualification",
+        "nonmanifold_edges": 0,
+        "polar_volume_moment_mm5": 164788280.39555508,
+        "signed_volume_mm3": 125433.14798265634,
+        "surface_area_mm2": 77199.8823769101,
+        "triangles": 42900,
+        "valid": true,
+        "valid_single_solid_surface": true,
+        "vertices": 21450
+      },
+      "config": {
+        "axial_length_mm": 60.0,
+        "band_thickness_mm": 2.0,
+        "banded": false,
+        "blade_count": 6,
+        "blade_thickness_mm": 2.4,
+        "bore_diameter_mm": 8.0,
+        "housing_clearance_mm": 1.0,
+        "housing_wall_mm": 3.0,
+        "hub_diameter_mm": 40.0,
+        "join_overlap_mm": 0.6,
+        "minimum_clearance_mm": 0.25,
+        "minimum_wall_mm": 0.8,
+        "outer_diameter_mm": 160.0,
+        "reference_mode": "equal_envelope",
+        "root_flare_mm": 0.8,
+        "root_flare_span_mm": 4.0,
+        "splitter_count_per_passage": 0,
+        "splitter_span_fraction": 0.0,
+        "sweep_deg": 20.0,
+        "twist_deg": 70.0
+      },
+      "construction": "openscad_planar_boolean_then_symmetric_twist",
+      "geometry_status": "pass",
+      "relative_polar_volume_moment_error": 0.00453811329443865,
+      "relative_volume_error": 0.0004694203390747109,
+      "resolution_from_executed_scad": {
+        "$fn": 96.0,
+        "axial_segments": 32.0,
+        "radial_segments": 12.0
+      },
+      "source_scad_sha256": "f5cf82531892ecfaff65a24b06f4816652825e6626c4628cfc27ebe466345f38",
+      "stl_sha256": "5aabec67f134fc45b0af3c08e4ddf292cd13da3af10d2127fe3bf454364cdfe3"
+    }
+  },
+  "module_hashes_at_report_assembly": {
+    "conventional_geometry.py": "64d7b7244676d9bbc34d4009e31c178a503b12c358995b7b7c249bd55ec9c21a",
+    "geometry.py": "db03bb2c9ace296c68cb0ce93158107da7b905fa175fc04e1de832c760fdff21",
+    "geometry_experiments.py": "8bebc8757f0358d8f62108f33f62c39ce73854c19944e32e6fc961a5c77cd07a"
+  },
+  "physical_rotor_qualified": false,
+  "python": "3.12.16",
+  "relative_volume_and_polar_moment_tolerance": 0.005,
+  "schema_version": 1,
+  "scope": "executed_computational_geometry_only",
+  "single_campaign_note": "Most recent full local campaign recorded failure when the swept conventional OpenSCAD process was killed with return code -9. Subsequent bounded individual straight and swept exports both passed; these are separate executed attempts, not a rewritten campaign result.",
+  "single_campaign_pass": false,
+  "status": "all_eight_families_passed_individually",
+  "unit_tests": {
+    "full_geometry_suite": 43,
+    "outcome": "pass",
+    "subsequent_outcome": "pass",
+    "subsequent_parameter_roundtrip_tests": 2
+  }
+}
