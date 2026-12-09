@@ -1,0 +1,20 @@
+{
+  "status": "archive_integrity_pass",
+  "label": "rotor-lowq482142-free-Q0.0001",
+  "archive_bytes": 19981618,
+  "archive_sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e",
+  "manifest_sha256": "6338e9b345728d768f9ee313e049a3b27a5b4cabb1674e3653370db462fed208",
+  "member_count": 57,
+  "segments": 3,
+  "source_tree_before_after_identical": true,
+  "zip_crcs_and_member_hashes_match": true,
+  "reassembly": {
+    "status": "archive_reassembled_and_verified",
+    "path": "/workspace/library-files/archimedefan-b9db/archimedefan-geometry/artifacts/lowq_archives/free_q0001/verified-reassembly.zip",
+    "bytes": 19981618,
+    "sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e"
+  },
+  "temporary_reassembly_removed_after_verification": true,
+  "original_numerical_status_modified": false,
+  "flow_solver_executed_by_archiver": false
+}

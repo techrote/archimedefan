@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "historical_interim_checkpoint_superseded_by_complete_per_case_manifests",
+  "source_workflow_run_id": 48214225573,
+  "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+  "cases": [
+    {
+      "case": "banded_q0003",
+      "archive_bytes": 18782845,
+      "archive_sha256": "fdf83e0be1d3888f742f21076fc71a9aecca82a65be079a0024f40754ee5c955",
+      "artifact_id": 16243421459,
+      "outer_artifact_sha256": "a5ccd619933cf563a697f2ac97531fd8266fbc526250d4fb221105fc8191bb0c",
+      "segments": [
+        {
+          "index": 1,
+          "path": "results/cfd_rotor/raw_lowq482142/banded_q0003/rotor-lowq482142-banded-Q0.0003.zip.part01",
+          "bytes": 7000000,
+          "git_blob_sha1": "4ea3af1460a45a2e0808884feba4029fedf8f00d"
+        },
+        {
+          "index": 2,
+          "path": "results/cfd_rotor/raw_lowq482142/banded_q0003/rotor-lowq482142-banded-Q0.0003.zip.part02",
+          "bytes": 7000000,
+          "git_blob_sha1": "955dcb92a960186f3bab21dc5a9021335dc31fb1"
+        },
+        {
+          "index": 3,
+          "path": "results/cfd_rotor/raw_lowq482142/banded_q0003/rotor-lowq482142-banded-Q0.0003.zip.part03",
+          "bytes": 4782845,
+          "git_blob_sha1": "0550b1cf973d61aab839236ce0c52207305dc3bb"
+        }
+      ]
+    },
+    {
+      "case": "free_q0001",
+      "archive_bytes": 19981618,
+      "archive_sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e",
+      "artifact_id": 16243985824,
+      "outer_artifact_sha256": "67513064b6f9e4411fdd52ba3f91d0dc52ea34470ae497137e05ac0682372663",
+      "segments": [
+        {
+          "index": 1,
+          "path": "results/cfd_rotor/raw_lowq482142/free_q0001/rotor-lowq482142-free-Q0.0001.zip.part01",
+          "bytes": 7000000,
+          "git_blob_sha1": "a9f264f822569670c1db1066dfb583d620f2973f"
+        },
+        {
+          "index": 2,
+          "path": "results/cfd_rotor/raw_lowq482142/free_q0001/rotor-lowq482142-free-Q0.0001.zip.part02",
+          "bytes": 7000000,
+          "git_blob_sha1": "0b57a2737538aa082f66d94405e18573439bedca"
+        },
+        {
+          "index": 3,
+          "path": "results/cfd_rotor/raw_lowq482142/free_q0001/rotor-lowq482142-free-Q0.0001.zip.part03",
+          "bytes": 5981618,
+          "git_blob_sha1": "a882f91ffef8069dfca2ee099ce939af2f0f5d64"
+        }
+      ]
+    }
+  ],
+  "local_verification_completed_before_disconnect": [
+    "Each original tree had 57 files, all preserved unchanged",
+    "All ZIP CRCs and every member SHA256 matched",
+    "Actual segment reassembly matched whole-ZIP size and SHA256",
+    "Downloaded outer artifact, nested ZIP, extracted members and archived members matched",
+    "All uploaded Git blob SHAs matched independent local whole-file Git object digests"
+  ],
+  "limitation": "Executor transport disconnected before the complete per-member manifests, execution receipts and remaining case archives could be published. These binaries and independently recorded full-ZIP digests are retained as a durable interim checkpoint; no unperformed verification is inferred.",
+  "original_numerical_status_for_both": "executed_criteria_not_met",
+  "numerical_qualification_inferred": false,
+  "superseded_by": "archive_index.json",
+  "historical_notice": "The limitation below records the earlier executor outage. Complete manifests and execution receipts for all four low-flow cases were subsequently published. Consult archive_index.json for the current retained cases."
+}

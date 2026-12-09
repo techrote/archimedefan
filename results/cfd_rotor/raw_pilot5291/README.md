@@ -45,8 +45,11 @@ Python 3.10 or later is sufficient; OpenFOAM is not required for reconstruction.
 
 The original solver returned zero after 2,000 iterations in both cases. The
 original `rotor_study.json` records `execution_failed` because its subsequent
-scalar patch reader could not process a uniform patch value. That original
-report is preserved verbatim. Later corrected read-only field reductions and
+scalar patch reader did not reconstruct the zeroGradient inlet-pressure patch,
+which omits an explicit value. Its error message mentioned uniform patch values,
+but that wording did not identify the actual missing-value condition. The later
+reader reconstructs only a declared zeroGradient patch from its owner cells.
+The original report is preserved verbatim. Later corrected read-only field reductions and
 qualified native-force replays are separate results; they do not rewrite these
 original case files. Raw force histories here are retained for provenance and
 must be interpreted with the later executable/force-replay qualification.

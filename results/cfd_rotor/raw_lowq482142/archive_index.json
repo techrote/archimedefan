@@ -1,0 +1,54 @@
+{
+  "source_run_id": 48214225573,
+  "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+  "publication_status": "all_four_original_cases_retained",
+  "total_archive_bytes": 77446432,
+  "total_original_files": 228,
+  "cases": [
+    {
+      "case": "banded_q0001",
+      "artifact_id": 16243786956,
+      "archive_bytes": 18760587,
+      "archive_sha256": "c67325c07749b636341f159ae66164355f5c8a2e4dc0077066758fc693760c90",
+      "files": 57,
+      "original_study_status": "executed_criteria_not_met",
+      "original_solver_return_code": 0,
+      "archive_integrity_pass": true,
+      "download_extraction_archive_link_pass": true
+    },
+    {
+      "case": "banded_q0003",
+      "artifact_id": 16243421459,
+      "archive_bytes": 18782845,
+      "archive_sha256": "fdf83e0be1d3888f742f21076fc71a9aecca82a65be079a0024f40754ee5c955",
+      "files": 57,
+      "original_study_status": "executed_criteria_not_met",
+      "original_solver_return_code": 0,
+      "archive_integrity_pass": true,
+      "download_extraction_archive_link_pass": true
+    },
+    {
+      "case": "free_q0001",
+      "artifact_id": 16243985824,
+      "archive_bytes": 19981618,
+      "archive_sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e",
+      "files": 57,
+      "original_study_status": "executed_criteria_not_met",
+      "original_solver_return_code": 0,
+      "archive_integrity_pass": true,
+      "download_extraction_archive_link_pass": true
+    },
+    {
+      "case": "free_q0003",
+      "artifact_id": 16241374697,
+      "archive_bytes": 19921382,
+      "archive_sha256": "46ee92fe31d22aaceb7bea81f08d9503e5a101c5a67b532fed3bacf116a61f80",
+      "files": 57,
+      "original_study_status": "executed_criteria_not_met",
+      "original_solver_return_code": 0,
+      "archive_integrity_pass": true,
+      "download_extraction_archive_link_pass": true
+    }
+  ],
+  "interpretation": "Archive integrity only. All four original numerical attempts failed their declared acceptance criteria and are not pressure-flow performance points."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "download_extraction_archive_link_pass",
+  "artifact_id": 16243985824,
+  "source_workflow_run_id": 48214225573,
+  "source_commit": "bfa12a8abd1c626cfc87b31aea2f501fb786861a",
+  "outer_artifact_path": "/workspace/library-files/archimedefan-b9db/archimedefan-aerodynamics/artifacts/lowq482142/free_q0001/outer.zip",
+  "outer_artifact_bytes": 17173132,
+  "outer_artifact_sha256": "67513064b6f9e4411fdd52ba3f91d0dc52ea34470ae497137e05ac0682372663",
+  "nested_evidence_zip_bytes": 20078992,
+  "nested_evidence_zip_sha256": "8fdf6f168a1441d10fbc7645c36361f70b93c9e757cce5a1bfbcb92b206fcc94",
+  "new_archive_sha256": "45a59a32c5186b402513bd046d5705cb838e68a08fe9920c75932fe194f54c0e",
+  "new_archive_bytes": 19981618,
+  "archive_manifest_sha256": "6338e9b345728d768f9ee313e049a3b27a5b4cabb1674e3653370db462fed208",
+  "member_count": 57,
+  "all_outer_and_nested_zip_crcs": true,
+  "outer_member_matches_nested_zip": true,
+  "all_downloaded_extracted_archived_members_identical": true,
+  "normalized_archive_metadata": "New archive uses a recorded prefix, timestamps and modes; every original file's bytes are unchanged",
+  "numerical_qualification_inferred": false,
+  "verification_script_sha256": "5a6a8fe37a9594b7a890c3ab20d2786c427bc6b814aa213379ea1079a6377376"
+}
